@@ -70,6 +70,7 @@ Do not overwrite the frozen feature-export executable between builds.
 The exact data and feature digests are recorded in [data-manifest.json](data-manifest.json).
 
 Initial calibrated-body fit is preserved in [fit-calibrated/report.json](fit-calibrated/report.json).
-It did not establish improvement at validation. Further predeclared objective
-ablations and actual native/game verification follow. Do not promote a prototype
-based on static score loss or in the absence of verified paired games.
+It did not establish improvement at validation. The final validation-selected raw-target candidate, independent exact score
+parity and faster direct AVX2 kernel are frozen in [frozen/README.md](frozen/README.md).
+The completed [RESULTS.md](RESULTS.md) records all matched games and limitations.
+The body remains an experimental prototype; no strength promotion.

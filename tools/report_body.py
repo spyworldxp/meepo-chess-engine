@@ -69,6 +69,9 @@ def main():
    if nodes:m[side+'_median_nodes_per_move']=statistics.median(nodes)
    m[side+'_median_response_ms']=statistics.median(v['response_ms']for v in samples)
   manifest['matches'][name]=m|dict(records_sha256=sha(js),pgn_sha256=sha(pgn),games=len(j['games']))
+ manifest['training_checkpoint']=dict(sha256='4ad17e08543a8efa137fb87680b329471c24a7cb6434f08b29f4361fe9a36e45',bytes=45452760,description='Separate exact selected optimizer state, original chess labels, sparse feature matrices and alternate objective models; not embedded in the Git tree')
+ manifest['training_environment']=dict(logical_cpus=9,ram_gib=9.7,accelerator_exposed=False,backend='NumPy/SciPy CPU sparse')
+ manifest['decision']='No promotion: no demonstrated strength against base or SF19; faster exact body is a validated architecture prototype.'
  manifest['verified_sf19_wins']=wins;manifest['scheduled_games']=sum(m['games']for m in manifest['matches'].values())
  manifest['clock_contention_flagged_matches']=[k for k,v in manifest['matches'].items()if v.get('high_host_contention')]
  with zipfile.ZipFile(out/'evidence.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
@@ -95,8 +98,12 @@ def main():
   budget=f"{m['ms_per_move']} ms/move" if m['ms_per_move'] else f"{m['nodes_per_move']} nodes/move"
   lines.append(f"| {name.split('-')[1]} | {budget} | {m['wins']} | {m['draws']} | {m['losses']} | {m['unfinished']} |")
  lines+=['','## Decision','',f"Outright verified SF19 clock-game wins: {sum(w['match']!='body-sf19-8000'for w in wins)} across the two distinct clock/opening sets. A separately predeclared deterministic equal-node target comparison is auxiliary and not pooled with these results. The prototype stays opt-in; the differences are not evidence of 90% wins.",
- 'Host steal flags: '+(', '.join(manifest['clock_contention_flagged_matches'])or 'none')+'. Preserve all original outcomes; do not claim a repeat not run.',
- '','The prototype establishes a real trainable body, scalable atomic data/optimizer checkpoints, feature/integer parity and an incremental inference path. The small learning dataset still does not establish strong engine improvement. Future work should prioritize substantially broader original data, expressive threat features and exact hot-path optimization rather than another tiny output-head adjustment.',
+ 'Host steal flags: '+(', '.join(manifest['clock_contention_flagged_matches'])or 'none')+'. Preserve all original outcomes; no timing repeats were claimed. The SF19 100ms set remained below the predefined 20% per-core flag. Deterministic equal-node target games are independent of scheduler steal.',
+ '','**No promotion.** The actual paired games show no strength gain against frozen v5 or Stockfish 19, despite the exact incremental engineering improvement. The 9,340 independent integer parity cases validate implementation correctness, not engine Elo.',
+ '','## Next major investment',
+ 'This CPU-only cloud can build and test a functional original Rust feature body, generate modest synthetic teacher/self-play data, run reproducible checkpoints, verify sparse incremental integer inference and perform compact benchmark matches. Its 9 logical CPUs, 9.7 GiB RAM, variable host steal and absence of an exposed GPU are not enough to establish a world-class neural backbone or credible high-Elo long-clock performance.',
+ 'A materially different next effort should train a full original backbone, not a small gated residual on a frozen anchor: start with **millions or more** independently generated positions and game-disjoint validation, teacher WDL/value plus game-outcome and reliable deeper move-choice objectives, learned king/threat features and optimized incremental accumulators. Use appropriate accelerators and sufficient data-generation compute if authorized. Measure every intervention with legal balanced color-reversed pairs, independent opening sets, high-quality longer time controls and statistically powered tests; compact 50/100ms screens are diagnostic only. Neither larger models nor more compute guarantee 90% outright wins against unrestricted Stockfish.',
+ '','The separate resumable training checkpoint (45,452,760 bytes, SHA-256 4ad17e08543a8efa137fb87680b329471c24a7cb6434f08b29f4361fe9a36e45) retains the selected optimizer state, exact sparse matrices, original synthetic labels, alternate model weights and trainer. The Git tree retains deploy weights, source, original data and all match evidence.',
  '','[Architecture and reproducible training](README.md) · [Generated original corpus](generated-data.zip) · [Full verification evidence](evidence.zip) · [Manifest](manifest.json)','']
  (out/'RESULTS.md').write_text('\n'.join(lines))
  print(json.dumps(dict(games=manifest['scheduled_games'],sf19_wins=wins,flags=manifest['clock_contention_flagged_matches'])))
