@@ -17,3 +17,9 @@ pub mod threat;
 
 #[cfg(feature = "body-export")]
 pub mod body;
+
+#[cfg(feature = "gpu-export")]
+pub mod gpu_body;
+
+#[cfg(feature = "body-geometry")]
+pub mod body_features;

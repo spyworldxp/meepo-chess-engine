@@ -78,25 +78,42 @@ pub(crate) fn conversion(b: &Board) -> Option<i32> {
 }
 
 pub fn evaluate(b: &Board) -> i32 {
-    #[cfg(feature = "nnue")]
+    #[cfg(feature = "gpu-backbone")]
+    {
+        conversion(b).unwrap_or_else(|| crate::gpu_body::Cache::default().score(b))
+    }
+    #[cfg(all(not(feature = "gpu-backbone"), feature = "nnue"))]
     {
         if let Some(s) = conversion(b) {
             return s;
         }
         crate::nnue::Accumulator::from_board(b).score(b)
     }
-    #[cfg(all(feature = "fitted", not(feature = "nnue")))]
+    #[cfg(all(
+        not(feature = "gpu-backbone"),
+        feature = "fitted",
+        not(feature = "nnue")
+    ))]
     {
         if let Some(s) = conversion(b) {
             return s;
         }
         crate::tuned::score(b)
     }
-    #[cfg(all(feature = "pretrained", not(any(feature = "fitted", feature = "nnue"))))]
+    #[cfg(all(
+        not(feature = "gpu-backbone"),
+        feature = "pretrained",
+        not(any(feature = "fitted", feature = "nnue"))
+    ))]
     {
         conversion(b).unwrap_or_else(|| crate::pretrained::Cache::default().score(b))
     }
-    #[cfg(not(any(feature = "fitted", feature = "nnue", feature = "pretrained")))]
+    #[cfg(not(any(
+        feature = "gpu-backbone",
+        feature = "fitted",
+        feature = "nnue",
+        feature = "pretrained"
+    )))]
     {
         evaluate_classical(b)
     }

@@ -33,8 +33,14 @@ struct EvalEntry {
 pub struct Table {
     slots: Vec<Entry>,
     evaluations: Vec<EvalEntry>,
-    #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+    #[cfg(all(
+        not(feature = "gpu-backbone"),
+        feature = "pretrained",
+        not(any(feature = "nnue", feature = "fitted"))
+    ))]
     net: crate::pretrained::Cache,
+    #[cfg(feature = "gpu-backbone")]
+    net: crate::gpu_body::Cache,
 }
 impl Table {
     pub fn new(mb: usize) -> Self {
@@ -48,8 +54,14 @@ impl Table {
             / std::mem::size_of::<Entry>())
         .max(1);
         Self {
-            #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+            #[cfg(all(
+                not(feature = "gpu-backbone"),
+                feature = "pretrained",
+                not(any(feature = "nnue", feature = "fitted"))
+            ))]
             net: crate::pretrained::Cache::default(),
+            #[cfg(feature = "gpu-backbone")]
+            net: crate::gpu_body::Cache::default(),
             slots: vec![Entry::default(); count],
             evaluations: vec![EvalEntry::default(); cache_count],
         }
@@ -58,9 +70,12 @@ impl Table {
         self.slots.fill(Entry::default());
         self.evaluations.fill(EvalEntry::default());
     }
-    #[cfg(any(not(feature = "nnue"), test))]
+    #[cfg(any(not(feature = "nnue"), feature = "gpu-backbone", test))]
     fn static_eval(&mut self, b: &Board) -> i32 {
-        #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+        #[cfg(any(
+            feature = "gpu-backbone",
+            all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))
+        ))]
         {
             let key = b.hash();
             let idx = key as usize & (self.evaluations.len() - 1);
@@ -76,10 +91,16 @@ impl Table {
             };
             score
         }
-        #[cfg(not(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))))]
+        #[cfg(not(any(
+            feature = "gpu-backbone",
+            all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))
+        )))]
         self.cached_eval(b, || crate::eval::evaluate(b))
     }
-    #[cfg(not(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))))]
+    #[cfg(not(any(
+        feature = "gpu-backbone",
+        all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))
+    )))]
     fn cached_eval(&mut self, b: &Board, compute: impl FnOnce() -> i32) -> i32 {
         let key = b.hash();
         let index = key as usize & (self.evaluations.len() - 1);
@@ -188,35 +209,35 @@ struct Worker<'a> {
     killers: [[Option<Move>; 2]; MAX],
     quiet: [[[i32; 64]; 64]; 2],
     in_null: bool,
-    #[cfg(feature = "nnue")]
+    #[cfg(all(feature = "nnue", not(feature = "gpu-backbone")))]
     accumulators: [crate::nnue::Accumulator; MAX],
 }
 impl Worker<'_> {
     fn static_eval(&mut self, b: &Board, _ply: usize) -> i32 {
-        #[cfg(feature = "nnue")]
+        #[cfg(all(feature = "nnue", not(feature = "gpu-backbone")))]
         {
             let accumulator = &self.accumulators[_ply];
             self.table.cached_eval(b, || {
                 crate::eval::conversion(b).unwrap_or_else(|| accumulator.score(b))
             })
         }
-        #[cfg(not(feature = "nnue"))]
+        #[cfg(any(not(feature = "nnue"), feature = "gpu-backbone"))]
         {
             self.table.static_eval(b)
         }
     }
-    #[cfg(feature = "nnue")]
+    #[cfg(all(feature = "nnue", not(feature = "gpu-backbone")))]
     fn transition_move(&mut self, b: &Board, n: &Board, m: Move, p: usize) {
         self.accumulators[p + 1] = self.accumulators[p].after_move(b, n, m);
     }
-    #[cfg(not(feature = "nnue"))]
+    #[cfg(any(not(feature = "nnue"), feature = "gpu-backbone"))]
     #[inline(always)]
     fn transition_move(&mut self, _b: &Board, _n: &Board, _m: Move, _p: usize) {}
-    #[cfg(feature = "nnue")]
+    #[cfg(all(feature = "nnue", not(feature = "gpu-backbone")))]
     fn transition_pass(&mut self, p: usize) {
         self.accumulators[p + 1] = self.accumulators[p];
     }
-    #[cfg(not(feature = "nnue"))]
+    #[cfg(any(not(feature = "nnue"), feature = "gpu-backbone"))]
     #[inline(always)]
     fn transition_pass(&mut self, _p: usize) {}
     fn tick(&mut self) -> Option<()> {
@@ -575,7 +596,7 @@ pub fn search(
         killers: [[None; 2]; MAX],
         quiet: [[[0; 64]; 64]; 2],
         in_null: false,
-        #[cfg(feature = "nnue")]
+        #[cfg(all(feature = "nnue", not(feature = "gpu-backbone")))]
         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
     };
     let mut last = ResultLine {
@@ -673,7 +694,7 @@ mod tests {
             killers: [[None; 2]; MAX],
             quiet: [[[0; 64]; 64]; 2],
             in_null: false,
-            #[cfg(feature = "nnue")]
+            #[cfg(all(feature = "nnue", not(feature = "gpu-backbone")))]
             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
         };
         assert!(w.drawn(&b));

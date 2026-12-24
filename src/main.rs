@@ -99,7 +99,9 @@ fn uci() {
         let tail = tail.trim();
         match cmd {
             "uci" => {
-                let evaluation = if cfg!(feature = "nnue") {
+                let evaluation = if cfg!(feature = "gpu-backbone") {
+                    "Independent Meepo GPU-trained NNUE backbone"
+                } else if cfg!(feature = "nnue") {
                     "Meepo research NNUE"
                 } else if cfg!(feature = "fitted") {
                     "fitted"
@@ -228,6 +230,13 @@ const BENCH: &[&str] = &[
 ];
 fn run() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    #[cfg(feature = "gpu-backbone")]
+    if matches!(
+        args.first().map(String::as_str),
+        None | Some("uci" | "play" | "bench" | "gpu-score" | "gpu-info")
+    ) {
+        meepo_chess_engine::gpu_body::model_width()?;
+    }
     match args.first().map(String::as_str) {
         None | Some("uci") => uci(),
         #[cfg(feature = "nnue")]
@@ -311,6 +320,54 @@ fn run() -> Result<(), String> {
                         .join(" ")
                 );
             }
+        }
+        #[cfg(feature = "gpu-export")]
+        Some("gpu-features") => {
+            use meepo_chess_engine::{body_features as body, gpu_body};
+            use std::io::Write;
+            let mut out = std::io::BufWriter::new(io::stdout().lock());
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let mat = gpu_body::material(&b);
+                let maps = body::maps(&b);
+                let side = b.side_to_move();
+                out.write_all(&mat.to_le_bytes())
+                    .map_err(|e| e.to_string())?;
+                out.write_all(&(body::phase(&b) as u16).to_le_bytes())
+                    .map_err(|e| e.to_string())?;
+                for c in [side, !side] {
+                    let ids = body::ids(&b, &maps, c);
+                    out.write_all(&(ids.len() as u16).to_le_bytes())
+                        .map_err(|e| e.to_string())?;
+                    for i in ids {
+                        out.write_all(&i.to_le_bytes()).map_err(|e| e.to_string())?;
+                    }
+                }
+            }
+            out.flush().map_err(|e| e.to_string())?;
+        }
+        #[cfg(feature = "gpu-export")]
+        Some("gpu-score") => {
+            use meepo_chess_engine::gpu_body;
+            gpu_body::model_width()?;
+            let mut cache = gpu_body::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let val = cache.score(&b);
+                if val != gpu_body::full_score(&b) {
+                    return Err(format!("Backbone cache/full mismatch: {fen}"));
+                }
+                println!("{val}");
+            }
+        }
+        #[cfg(feature = "gpu-export")]
+        Some("gpu-info") => {
+            println!(
+                "MGPU0001 width {}",
+                meepo_chess_engine::gpu_body::model_width()?
+            );
         }
         #[cfg(feature = "body-export")]
         Some("body-features") => {
