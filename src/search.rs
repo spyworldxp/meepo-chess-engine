@@ -1,7 +1,31 @@
 //! Single-worker iterative deepening. A separate reader can stop the worker at
 //! any node; interrupted iterations never replace the last completed result.
-use crate::{eval::ORDER_VALUE, game};
+#[cfg(feature = "move-stack")]
+use crate::move_buffer::MoveBuffer;
+use crate::{
+    eval::ORDER_VALUE,
+    game,
+    hotpath::{count, Area, Event, Span},
+};
 use cozy_chess::{Board, Move, Piece};
+#[cfg(not(feature = "move-stack"))]
+type MoveBuffer = Vec<Move>;
+
+fn search_moves(b: &Board) -> MoveBuffer {
+    #[cfg(feature = "move-stack")]
+    {
+        let _span = Span::new(Area::FullMoves);
+        let mut moves = MoveBuffer::with_capacity(48);
+        b.generate_moves(|batch| {
+            moves.extend(batch);
+            false
+        });
+        moves
+    }
+    #[cfg(not(feature = "move-stack"))]
+    game::legal_moves(b)
+}
+
 use std::{
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -62,12 +86,15 @@ impl Table {
     fn static_eval(&mut self, b: &Board) -> i32 {
         #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
         {
+            let _span = Span::new(Area::EvalCache);
             let key = b.hash();
             let idx = key as usize & (self.evaluations.len() - 1);
             let e = self.evaluations[idx];
             if e.valid && e.key == key {
+                count(Event::EvalHit, 1);
                 return i32::from(e.score);
             }
+            count(Event::EvalMiss, 1);
             let score = crate::eval::conversion(b).unwrap_or_else(|| self.net.score(b));
             self.evaluations[idx] = EvalEntry {
                 key,
@@ -81,12 +108,15 @@ impl Table {
     }
     #[cfg(not(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))))]
     fn cached_eval(&mut self, b: &Board, compute: impl FnOnce() -> i32) -> i32 {
+        let _span = Span::new(Area::EvalCache);
         let key = b.hash();
         let index = key as usize & (self.evaluations.len() - 1);
         let entry = self.evaluations[index];
         if entry.valid && entry.key == key {
+            count(Event::EvalHit, 1);
             return i32::from(entry.score);
         }
+        count(Event::EvalMiss, 1);
         let score = compute();
         self.evaluations[index] = EvalEntry {
             key,
@@ -96,10 +126,14 @@ impl Table {
         score
     }
     fn get(&self, k: u64) -> Option<Entry> {
+        let _span = Span::new(Area::TtRead);
         let e = self.slots[(k as usize) % self.slots.len()];
-        (e.bound != 0 && e.key == k).then_some(e)
+        let hit = e.bound != 0 && e.key == k;
+        count(Event::TtHit, u64::from(hit));
+        hit.then_some(e)
     }
     fn put(&mut self, e: Entry) {
+        let _span = Span::new(Area::TtWrite);
         let i = e.key as usize % self.slots.len();
         let old = self.slots[i];
         if old.key != e.key || old.context != e.context || old.depth <= e.depth || e.bound == 1 {
@@ -230,6 +264,7 @@ impl Worker<'_> {
         Some(())
     }
     fn drawn(&self, b: &Board) -> bool {
+        let _span = Span::new(Area::DrawCheck);
         game::insufficient(b)
             || (!self.in_null && (b.halfmove_clock() >= 100 || game::repeated(b, &self.history)))
     }
@@ -254,6 +289,7 @@ impl Worker<'_> {
         self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize]
     }
     fn sort(&self, b: &Board, moves: &mut [Move], ply: usize, tt: Option<Move>) {
+        let _span = Span::new(Area::Sort);
         if moves.len() < 2 {
             return;
         }
@@ -288,19 +324,34 @@ impl Worker<'_> {
     }
     fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize) -> Option<i32> {
         self.tick()?;
+        count(Event::QNode, 1);
         let check = !b.checkers().is_empty();
+        #[cfg(not(feature = "defer-legal"))]
         if !game::has_legal(b) {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
         if self.drawn(b) {
+            #[cfg(feature = "defer-legal")]
+            if check && !game::has_legal(b) {
+                return Some(-MATE + p as i32);
+            }
             return Some(0);
         }
         if p >= MAX - 1 {
+            #[cfg(feature = "defer-legal")]
+            if !game::has_legal(b) {
+                return Some(if check { -MATE + p as i32 } else { 0 });
+            }
             return Some(self.static_eval(b, p));
         }
         let stand = if !check {
             let score = self.static_eval(b, p);
             if score >= beta {
+                #[cfg(feature = "defer-legal")]
+                if !game::has_legal(b) {
+                    return Some(0);
+                }
+                count(Event::StandCutoff, 1);
                 return Some(score);
             }
             alpha = alpha.max(score);
@@ -316,20 +367,33 @@ impl Worker<'_> {
             cozy_chess::Square::new(f, cozy_chess::Rank::Sixth.relative_to(b.side_to_move()))
                 .bitboard()
         });
-        let mut moves = Vec::with_capacity(if check { 16 } else { 8 });
-        b.generate_moves(|mut group| {
-            if !check {
-                group.to &= if group.piece == Piece::Pawn {
-                    captures | promotion | ep
-                } else {
-                    captures
-                };
-            }
-            moves.extend(group);
-            false
-        });
+        let mut moves = MoveBuffer::with_capacity(if check { 16 } else { 8 });
+        #[cfg(feature = "defer-legal")]
+        let mut any_legal = false;
+        {
+            let _span = Span::new(Area::TacticalMoves);
+            b.generate_moves(|mut group| {
+                #[cfg(feature = "defer-legal")]
+                {
+                    any_legal |= !group.to.is_empty();
+                }
+                if !check {
+                    group.to &= if group.piece == Piece::Pawn {
+                        captures | promotion | ep
+                    } else {
+                        captures
+                    };
+                }
+                moves.extend(group);
+                false
+            });
+        }
+        #[cfg(feature = "defer-legal")]
+        if !any_legal {
+            return Some(if check { -MATE + p as i32 } else { 0 });
+        }
         self.sort(b, &mut moves, p, None);
-        for m in moves {
+        for &m in moves.iter() {
             let n = game::after(b, m);
             // Delta pruning only in material-rich, non-check quiescence.
             // Leave checking captures, promotions, evasions and endgames intact.
@@ -368,6 +432,7 @@ impl Worker<'_> {
             return self.q(b, alpha, beta, p);
         }
         self.tick()?;
+        count(Event::MainNode, 1);
         let check = !b.checkers().is_empty();
         if self.drawn(b) {
             return Some(if check && !game::has_legal(b) {
@@ -388,7 +453,9 @@ impl Worker<'_> {
                 }
             }
         }
-        let mut moves = game::legal_moves(b);
+        #[cfg(not(feature = "defer-legal"))]
+        let mut moves = search_moves(b);
+        #[cfg(not(feature = "defer-legal"))]
         if moves.is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
@@ -408,6 +475,11 @@ impl Worker<'_> {
         // can establish a fail-high without a tactical probe; check and mate
         // windows are excluded.
         if d <= 6 && static_eval.is_some_and(|v| v >= beta + 85 * d) {
+            #[cfg(feature = "defer-legal")]
+            if !game::has_legal(b) {
+                return Some(0);
+            }
+            count(Event::ReverseFutility, 1);
             return static_eval;
         }
         // Null move is only a fail-high heuristic. Do not attempt it in a
@@ -424,6 +496,10 @@ impl Worker<'_> {
             && !pieces.is_empty()
             && static_eval.is_some_and(|v| v >= beta)
         {
+            #[cfg(feature = "defer-legal")]
+            if !game::has_legal(b) {
+                return Some(0);
+            }
             if let Some(pass) = b.null_move() {
                 self.in_null = true;
                 self.transition_pass(p);
@@ -434,9 +510,16 @@ impl Worker<'_> {
                 self.in_null = false;
                 let score = -result?;
                 if score >= beta && score.abs() < MATE_RANGE {
+                    count(Event::NullCutoff, 1);
                     return Some(score);
                 }
             }
+        }
+        #[cfg(feature = "defer-legal")]
+        let mut moves = search_moves(b);
+        #[cfg(feature = "defer-legal")]
+        if moves.is_empty() {
+            return Some(if check { -MATE + p as i32 } else { 0 });
         }
         self.sort(b, &mut moves, p, first);
         let orig = alpha;

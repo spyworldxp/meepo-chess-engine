@@ -1,0 +1,2 @@
+20000 exact cached evaluator outputs for every run; {'meepo-v5-release': {'median_cpu_s': 0.15043799999999985, 'median_wall_s': 0.219940078000036}, 'meepo-v9-row': {'median_cpu_s': 0.20379600000000014, 'median_wall_s': 0.31495847099995444}}
+Exact 4096/4096 side-to-move integer evaluations, seed 61025.

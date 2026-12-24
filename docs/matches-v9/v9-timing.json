@@ -1,0 +1,448 @@
+{
+  "depth": 10,
+  "repeats": 5,
+  "summary": {
+    "meepo-v5-release": {
+      "median_engine_s": 0.695,
+      "median_wall_s": 0.6998064800000066,
+      "median_cpu_s": 0.698634,
+      "nodes": 312474,
+      "all_engine_s": [
+        0.695,
+        0.552,
+        0.878,
+        0.643,
+        0.957
+      ]
+    },
+    "meepo-v9-stack": {
+      "median_engine_s": 0.495,
+      "median_wall_s": 0.49974826700008634,
+      "median_cpu_s": 0.49714299999999945,
+      "nodes": 312474,
+      "all_engine_s": [
+        0.492,
+        0.49,
+        0.636,
+        0.497,
+        0.495
+      ]
+    },
+    "meepo-v9-defer": {
+      "median_engine_s": 0.464,
+      "median_wall_s": 0.4678453050000826,
+      "median_cpu_s": 0.4643119999999996,
+      "nodes": 312474,
+      "all_engine_s": [
+        0.442,
+        0.44,
+        0.476,
+        0.569,
+        0.464
+      ]
+    },
+    "meepo-v9-row": {
+      "median_engine_s": 0.488,
+      "median_wall_s": 0.493713372000002,
+      "median_cpu_s": 0.49233699999999914,
+      "nodes": 312474,
+      "all_engine_s": [
+        0.45,
+        0.709,
+        0.5,
+        0.488,
+        0.455
+      ]
+    },
+    "meepo-v9-combined": {
+      "median_engine_s": 0.43,
+      "median_wall_s": 0.43483588499998405,
+      "median_cpu_s": 0.43420900000000096,
+      "nodes": 312474,
+      "all_engine_s": [
+        0.463,
+        0.407,
+        0.541,
+        0.402,
+        0.43
+      ]
+    }
+  },
+  "runs": [
+    {
+      "binary": "meepo-v5-release",
+      "trial": 0,
+      "nodes": 312474,
+      "engine_s": 0.695,
+      "wall_s": 0.6998064800000066,
+      "cpu_s": 0.698634,
+      "nps": 449563,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-row",
+      "trial": 0,
+      "nodes": 312474,
+      "engine_s": 0.45,
+      "wall_s": 0.45418877800011614,
+      "cpu_s": 0.45243900000000004,
+      "nps": 694346,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-stack",
+      "trial": 0,
+      "nodes": 312474,
+      "engine_s": 0.492,
+      "wall_s": 0.4958811839999271,
+      "cpu_s": 0.49515200000000004,
+      "nps": 635741,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-defer",
+      "trial": 0,
+      "nodes": 312474,
+      "engine_s": 0.442,
+      "wall_s": 0.44638150600007975,
+      "cpu_s": 0.44573499999999977,
+      "nps": 707247,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-combined",
+      "trial": 0,
+      "nodes": 312474,
+      "engine_s": 0.463,
+      "wall_s": 0.468656190000047,
+      "cpu_s": 0.4669460000000001,
+      "nps": 675150,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-defer",
+      "trial": 1,
+      "nodes": 312474,
+      "engine_s": 0.44,
+      "wall_s": 0.44519928699992306,
+      "cpu_s": 0.44464900000000007,
+      "nps": 709790,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-stack",
+      "trial": 1,
+      "nodes": 312474,
+      "engine_s": 0.49,
+      "wall_s": 0.49487976499995057,
+      "cpu_s": 0.49433000000000016,
+      "nps": 637223,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-combined",
+      "trial": 1,
+      "nodes": 312474,
+      "engine_s": 0.407,
+      "wall_s": 0.41094916900010503,
+      "cpu_s": 0.4103889999999999,
+      "nps": 768016,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v5-release",
+      "trial": 1,
+      "nodes": 312474,
+      "engine_s": 0.552,
+      "wall_s": 0.5559639539999353,
+      "cpu_s": 0.5521480000000003,
+      "nps": 566529,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-row",
+      "trial": 1,
+      "nodes": 312474,
+      "engine_s": 0.709,
+      "wall_s": 0.7134307429998898,
+      "cpu_s": 0.7090019999999999,
+      "nps": 440624,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-defer",
+      "trial": 2,
+      "nodes": 312474,
+      "engine_s": 0.476,
+      "wall_s": 0.48022494799988635,
+      "cpu_s": 0.47755100000000006,
+      "nps": 656420,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-stack",
+      "trial": 2,
+      "nodes": 312474,
+      "engine_s": 0.636,
+      "wall_s": 0.6398381919998428,
+      "cpu_s": 0.6392920000000002,
+      "nps": 491407,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v5-release",
+      "trial": 2,
+      "nodes": 312474,
+      "engine_s": 0.878,
+      "wall_s": 0.8866080039999815,
+      "cpu_s": 0.8836049999999993,
+      "nps": 355871,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-combined",
+      "trial": 2,
+      "nodes": 312474,
+      "engine_s": 0.541,
+      "wall_s": 0.5475278769999932,
+      "cpu_s": 0.5453070000000002,
+      "nps": 577938,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-row",
+      "trial": 2,
+      "nodes": 312474,
+      "engine_s": 0.5,
+      "wall_s": 0.504753275999974,
+      "cpu_s": 0.5041950000000002,
+      "nps": 624518,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-combined",
+      "trial": 3,
+      "nodes": 312474,
+      "engine_s": 0.402,
+      "wall_s": 0.4059922450001068,
+      "cpu_s": 0.4055719999999994,
+      "nps": 776644,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v5-release",
+      "trial": 3,
+      "nodes": 312474,
+      "engine_s": 0.643,
+      "wall_s": 0.6474062570000569,
+      "cpu_s": 0.6197060000000008,
+      "nps": 486118,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-stack",
+      "trial": 3,
+      "nodes": 312474,
+      "engine_s": 0.497,
+      "wall_s": 0.5016320689999247,
+      "cpu_s": 0.49714299999999945,
+      "nps": 628222,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-defer",
+      "trial": 3,
+      "nodes": 312474,
+      "engine_s": 0.569,
+      "wall_s": 0.5735773480000717,
+      "cpu_s": 0.573049000000001,
+      "nps": 548793,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-row",
+      "trial": 3,
+      "nodes": 312474,
+      "engine_s": 0.488,
+      "wall_s": 0.493713372000002,
+      "cpu_s": 0.49233699999999914,
+      "nps": 639932,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-row",
+      "trial": 4,
+      "nodes": 312474,
+      "engine_s": 0.455,
+      "wall_s": 0.45961195900008533,
+      "cpu_s": 0.45679799999999915,
+      "nps": 686725,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-combined",
+      "trial": 4,
+      "nodes": 312474,
+      "engine_s": 0.43,
+      "wall_s": 0.43483588499998405,
+      "cpu_s": 0.43420900000000096,
+      "nps": 726115,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-stack",
+      "trial": 4,
+      "nodes": 312474,
+      "engine_s": 0.495,
+      "wall_s": 0.49974826700008634,
+      "cpu_s": 0.4988279999999996,
+      "nps": 630897,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v9-defer",
+      "trial": 4,
+      "nodes": 312474,
+      "engine_s": 0.464,
+      "wall_s": 0.4678453050000826,
+      "cpu_s": 0.4643119999999996,
+      "nps": 674083,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    },
+    {
+      "binary": "meepo-v5-release",
+      "trial": 4,
+      "nodes": 312474,
+      "engine_s": 0.957,
+      "wall_s": 0.9676816730002429,
+      "cpu_s": 0.9426180000000013,
+      "nps": 326498,
+      "results": [
+        "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+        "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+        "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+        "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+      ]
+    }
+  ]
+}

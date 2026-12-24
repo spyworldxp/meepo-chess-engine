@@ -1,0 +1,74 @@
+[
+  {
+    "file": "v9-combined-v5",
+    "features": "all three",
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "games": 16,
+    "wins": 4,
+    "draws": 9,
+    "losses": 3,
+    "unfinished": 0,
+    "candidate_sha256": "b2171f08865c98f0a84159bbf9482884905b3e96678dcca6d72dc90e3303d682",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "median_depths": [
+      8,
+      8
+    ]
+  },
+  {
+    "file": "v9-combined-sf",
+    "features": "all three",
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "games": 16,
+    "wins": 1,
+    "draws": 3,
+    "losses": 12,
+    "unfinished": 0,
+    "candidate_sha256": "b2171f08865c98f0a84159bbf9482884905b3e96678dcca6d72dc90e3303d682",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "median_depths": [
+      8,
+      13
+    ]
+  },
+  {
+    "file": "v9-stackdefer-v5",
+    "features": "stack + defer",
+    "opponent": "Meepo v5",
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "games": 16,
+    "wins": 2,
+    "draws": 7,
+    "losses": 7,
+    "unfinished": 0,
+    "candidate_sha256": "e611a568efae5cbd777f22b51f62fe038123268a681821d7126aadb53dc57a27",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "median_depths": [
+      8.0,
+      8.0
+    ]
+  },
+  {
+    "file": "v9-stackdefer-sf",
+    "features": "stack + defer",
+    "opponent": "Stockfish 19",
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "games": 16,
+    "wins": 0,
+    "draws": 1,
+    "losses": 15,
+    "unfinished": 0,
+    "candidate_sha256": "e611a568efae5cbd777f22b51f62fe038123268a681821d7126aadb53dc57a27",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "median_depths": [
+      8.0,
+      14.0
+    ]
+  }
+]

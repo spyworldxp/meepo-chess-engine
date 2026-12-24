@@ -1,6 +1,7 @@
 //! King-bucketed, incrementally refreshed evaluation for the MIT-licensed
 //! Akimbo v1.0.0 network by Jamie Whiting. Meepo implements its own feature
 //! cache and search. See third_party/akimbo for the model's provenance.
+use crate::hotpath::{count, Area, Event, Span};
 use cozy_chess::{Board, Color, Piece};
 use std::sync::OnceLock;
 
@@ -50,12 +51,16 @@ pub struct Cache {
     // One accumulator per side, mirror orientation and king bucket; avoids
     // copying a large accumulator for every explored move or null move.
     cells: Box<[Cell]>,
+    #[cfg(all(feature = "avx2-row", target_arch = "x86_64"))]
+    use_avx2: bool,
 }
 
 impl Default for Cache {
     fn default() -> Self {
         let bias = &weights().rows[INPUT];
         Self {
+            #[cfg(all(feature = "avx2-row", target_arch = "x86_64"))]
+            use_avx2: std::is_x86_feature_detected!("avx2"),
             cells: (0..16)
                 .map(|_| Cell {
                     prev: [0; 12],
@@ -68,7 +73,12 @@ impl Default for Cache {
 
 impl Cache {
     pub fn score(&mut self, b: &Board) -> i32 {
+        let _scope = Span::new(Area::Neural);
         let w = weights();
+        #[cfg(all(feature = "avx2-row", target_arch = "x86_64"))]
+        let fast = self.use_avx2;
+        #[cfg(not(all(feature = "avx2-row", target_arch = "x86_64")))]
+        let fast = false;
         let mut halves = [0; 2];
         for side in Color::ALL {
             let king = b.king(side) as usize ^ (56 * side as usize);
@@ -81,32 +91,38 @@ impl Cache {
             };
             let cell = &mut self.cells[8 * side as usize + wing * 4 + bucket];
             let flip = (wing * 7) ^ (side as usize * 56);
-            for col in Color::ALL {
-                for pc in Piece::ALL {
-                    let slot = col as usize * 6 + pc as usize;
-                    let new = b.colored_pieces(col, pc).0;
-                    let old = std::mem::replace(&mut cell.prev[slot], new);
-                    let base = bucket * 768 + usize::from(side != col) * 384 + pc as usize * 64;
-                    let mut gone = old & !new;
-                    while gone != 0 {
-                        let row = &w.rows[base + (gone.trailing_zeros() as usize ^ flip)];
-                        gone &= gone - 1;
-                        for (a, &v) in cell.acc.iter_mut().zip(row) {
-                            *a = a.wrapping_sub(v);
+            {
+                let _delta = Span::new(Area::DeltaRefresh);
+                let mut rows = 0;
+                for col in Color::ALL {
+                    for pc in Piece::ALL {
+                        let slot = col as usize * 6 + pc as usize;
+                        let new = b.colored_pieces(col, pc).0;
+                        let old = std::mem::replace(&mut cell.prev[slot], new);
+                        let base = bucket * 768 + usize::from(side != col) * 384 + pc as usize * 64;
+                        let mut gone = old & !new;
+                        while gone != 0 {
+                            let row = &w.rows[base + (gone.trailing_zeros() as usize ^ flip)];
+                            gone &= gone - 1;
+                            rows += 1;
+                            apply_row::<true>(&mut cell.acc, row, fast);
                         }
-                    }
-                    let mut added = new & !old;
-                    while added != 0 {
-                        let row = &w.rows[base + (added.trailing_zeros() as usize ^ flip)];
-                        added &= added - 1;
-                        for (a, &v) in cell.acc.iter_mut().zip(row) {
-                            *a = a.wrapping_add(v);
+                        let mut added = new & !old;
+                        while added != 0 {
+                            let row = &w.rows[base + (added.trailing_zeros() as usize ^ flip)];
+                            added &= added - 1;
+                            rows += 1;
+                            apply_row::<false>(&mut cell.acc, row, fast);
                         }
                     }
                 }
+                count(Event::DeltaRows, rows);
             }
             let out = &w.rows[INPUT + 1 + usize::from(side != b.side_to_move())];
-            halves[side as usize] = dot(&cell.acc, out);
+            {
+                let _dot = Span::new(Area::OutputDot);
+                halves[side as usize] = dot(&cell.acc, out);
+            }
         }
         let sum = i64::from(halves[0].wrapping_add(halves[1]));
         let raw = ((sum / 255 + i64::from(w.offset)) * 400) / (255 * 64);
@@ -117,6 +133,36 @@ impl Cache {
     }
 }
 
+#[inline(always)]
+fn apply_row<const SUBTRACT: bool>(acc: &mut Row, row: &Row, fast: bool) {
+    #[cfg(all(feature = "avx2-row", target_arch = "x86_64"))]
+    if fast {
+        // CPU feature selected once when constructing Cache; body uses
+        // ordinary fixed-array Rust arithmetic and no unchecked indexing.
+        unsafe {
+            apply_avx2::<SUBTRACT>(acc, row);
+        }
+        return;
+    }
+    let _ = fast;
+    apply_scalar::<SUBTRACT>(acc, row);
+}
+#[inline(always)]
+fn apply_scalar<const SUBTRACT: bool>(acc: &mut Row, row: &Row) {
+    for (a, &v) in acc.iter_mut().zip(row) {
+        *a = if SUBTRACT {
+            a.wrapping_sub(v)
+        } else {
+            a.wrapping_add(v)
+        };
+    }
+}
+#[cfg(all(feature = "avx2-row", target_arch = "x86_64"))]
+#[target_feature(enable = "avx2")]
+unsafe fn apply_avx2<const SUBTRACT: bool>(acc: &mut Row, row: &Row) {
+    // Let LLVM vectorize the original arithmetic for this CPU target.
+    apply_scalar::<SUBTRACT>(acc, row)
+}
 #[inline]
 fn scalar_dot(acc: &Row, out: &Row) -> i32 {
     acc.iter()
@@ -162,6 +208,25 @@ unsafe fn avx2_dot(acc: &Row, out: &Row) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn accelerated_row_math_matches_wrapping_reference() {
+        #[cfg(all(feature = "avx2-row", target_arch = "x86_64"))]
+        if std::is_x86_feature_detected!("avx2") {
+            let w = weights();
+            let mut a = w.rows[INPUT];
+            let mut b = a;
+            for i in 0..100 {
+                let row = &w.rows[(i * 157) % INPUT];
+                apply_row::<false>(&mut a, row, true);
+                apply_scalar::<false>(&mut b, row);
+                assert_eq!(a, b);
+                let row = &w.rows[(i * 71) % INPUT];
+                apply_row::<true>(&mut a, row, true);
+                apply_scalar::<true>(&mut b, row);
+                assert_eq!(a, b);
+            }
+        }
+    }
     #[test]
     fn output_kernel_matches_scalar_and_weights_fit() {
         for output in &weights().rows[INPUT + 1..] {

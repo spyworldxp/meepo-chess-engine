@@ -1,7 +1,9 @@
 //! Rules boundary: use legal moves from cozy-chess, expose standard UCI castling.
+use crate::hotpath::{Area, Span};
 use cozy_chess::{util, BitBoard, Board, Color, Move, Piece, Rank, Square};
 
 pub fn legal_moves(b: &Board) -> Vec<Move> {
+    let _span = Span::new(Area::FullMoves);
     let mut moves = Vec::with_capacity(48);
     b.generate_moves(|batch| {
         moves.extend(batch);
@@ -10,12 +12,19 @@ pub fn legal_moves(b: &Board) -> Vec<Move> {
     moves
 }
 pub fn has_legal(b: &Board) -> bool {
+    let _span = Span::new(Area::AnyLegal);
     b.generate_moves(|_| true)
 }
 /// Clone the board and play a move already produced or validated by this module.
 pub fn after(b: &Board, mv: Move) -> Board {
-    let mut n = b.clone();
-    n.play_unchecked(mv);
+    let mut n = {
+        let _span = Span::new(Area::BoardClone);
+        b.clone()
+    };
+    {
+        let _span = Span::new(Area::BoardPlay);
+        n.play_unchecked(mv);
+    }
     n
 }
 pub fn coordinate(b: &Board, mv: Move) -> String {
@@ -60,6 +69,7 @@ pub fn capture(b: &Board, m: Move) -> Option<Piece> {
 /// FIDE position identity ignores an EP square when no *legal* EP capture exists,
 /// including an apparent capturer pinned along its rank or file.
 pub fn key(b: &Board) -> u64 {
+    let _span = Span::new(Area::BoardKey);
     let Some(f) = b.en_passant() else {
         return b.hash();
     };

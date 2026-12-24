@@ -1,0 +1,65 @@
+{
+  "positions": 20000,
+  "runs": [
+    {
+      "binary": "meepo-v5-release",
+      "cpu_s": 0.172935,
+      "wall_s": 0.24989919799986637
+    },
+    {
+      "binary": "meepo-v9-row",
+      "cpu_s": 0.21982500000000005,
+      "wall_s": 0.31843566399993506
+    },
+    {
+      "binary": "meepo-v9-row",
+      "cpu_s": 0.11481600000000006,
+      "wall_s": 0.16982449900001484
+    },
+    {
+      "binary": "meepo-v5-release",
+      "cpu_s": 0.12111500000000003,
+      "wall_s": 0.17758143499986545
+    },
+    {
+      "binary": "meepo-v5-release",
+      "cpu_s": 0.12869699999999998,
+      "wall_s": 0.18841665900004045
+    },
+    {
+      "binary": "meepo-v9-row",
+      "cpu_s": 0.340746,
+      "wall_s": 0.4861796690001938
+    },
+    {
+      "binary": "meepo-v9-row",
+      "cpu_s": 0.20379600000000014,
+      "wall_s": 0.31495847099995444
+    },
+    {
+      "binary": "meepo-v5-release",
+      "cpu_s": 0.28796800000000006,
+      "wall_s": 0.4635494699998617
+    },
+    {
+      "binary": "meepo-v5-release",
+      "cpu_s": 0.15043799999999985,
+      "wall_s": 0.219940078000036
+    },
+    {
+      "binary": "meepo-v9-row",
+      "cpu_s": 0.11981700000000012,
+      "wall_s": 0.17755578900005276
+    }
+  ],
+  "summary": {
+    "meepo-v5-release": {
+      "median_cpu_s": 0.15043799999999985,
+      "median_wall_s": 0.219940078000036
+    },
+    "meepo-v9-row": {
+      "median_cpu_s": 0.20379600000000014,
+      "median_wall_s": 0.31495847099995444
+    }
+  }
+}

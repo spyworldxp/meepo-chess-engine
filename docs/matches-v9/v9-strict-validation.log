@@ -1,0 +1,118 @@
+   Compiling meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v9-hotpath-src)
+    Finished `release` profile [optimized] target(s) in 16.18s
+   Compiling cozy-chess-types v0.2.2
+   Compiling cozy-chess v0.3.4
+    Checking meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v9-hotpath-src)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.46s
+    Checking meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v9-hotpath-src)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.70s
+   Compiling meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v9-hotpath-src)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.54s
+     Running unittests src/lib.rs (target/debug/deps/meepo_chess_engine-a6829589e40ec0c4)
+
+running 13 tests
+test eval::tests::bare_king_guidance_never_scores_unwinnable_knight_material_as_mate ... ok
+test eval::tests::bare_king_conversion_prefers_edge_and_friendly_king_proximity ... ok
+test move_buffer::tests::preserves_all_ordered_data_across_heap_fallback ... ok
+test nnue::tests::exact_color_symmetry ... ok
+test nnue::tests::all_special_move_deltas_match_refresh ... ok
+test nnue::tests::quantized_export_matches_python_parity_fixture ... ok
+test pretrained::tests::accelerated_row_math_matches_wrapping_reference ... ok
+test nnue::tests::thousands_of_incremental_transitions_match_refresh ... ok
+test pretrained::tests::output_kernel_matches_scalar_and_weights_fit ... ok
+test search::tests::hypothetical_pass_cannot_claim_real_game_draws_or_write_bounds ... ok
+test search::tests::static_cache_respects_hash_budget_matches_uncached_and_clears ... ok
+test tuned::tests::relative_feature_map_is_color_symmetric ... ok
+test pretrained::tests::cache_across_moves_and_unrelated_positions_matches_fresh ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running unittests src/main.rs (target/debug/deps/meepo-48c5af5e30ad619b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-cdf66f611b8c90ad)
+
+running 11 tests
+test all_promotions_and_rejections ... ok
+test castle_uses_standard_coordinates ... ok
+test draw_and_mate_precedence ... ok
+test en_passant_pins_and_position_identity ... ok
+test finds_forced_mate_and_winning_capture ... ok
+test hash_and_fen_roundtrip_without_mutating_parent ... ok
+test public_game_status_and_from_fen_clock_policy ... ok
+test repetition_and_one_reversible_cycle_are_distinct ... ok
+test bounded_search_and_evaluation ... ok
+test special_position_perfts ... ok
+test start_perft ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/protocol.rs (target/debug/deps/protocol-0d9111516486a15e)
+
+running 3 tests
+test ready_during_search_and_stop_returns_one_bestmove ... ok
+test terminal_client_plays_a_reply ... ok
+test budgets_malformed_position_and_reuse ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests meepo_chess_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v9-hotpath-src)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.64s
+     Running unittests src/lib.rs (target/debug/deps/meepo_chess_engine-6da207ba46f60c00)
+
+running 6 tests
+test eval::tests::bare_king_guidance_never_scores_unwinnable_knight_material_as_mate ... ok
+test eval::tests::bare_king_conversion_prefers_edge_and_friendly_king_proximity ... ok
+test move_buffer::tests::preserves_all_ordered_data_across_heap_fallback ... ok
+test search::tests::hypothetical_pass_cannot_claim_real_game_draws_or_write_bounds ... ok
+test tuned::tests::relative_feature_map_is_color_symmetric ... ok
+test search::tests::static_cache_respects_hash_budget_matches_uncached_and_clears ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/main.rs (target/debug/deps/meepo-80c6673bd67a2147)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-25fb2d3223042394)
+
+running 11 tests
+test all_promotions_and_rejections ... ok
+test castle_uses_standard_coordinates ... ok
+test draw_and_mate_precedence ... ok
+test en_passant_pins_and_position_identity ... ok
+test finds_forced_mate_and_winning_capture ... ok
+test bounded_search_and_evaluation ... ok
+test public_game_status_and_from_fen_clock_policy ... ok
+test hash_and_fen_roundtrip_without_mutating_parent ... ok
+test repetition_and_one_reversible_cycle_are_distinct ... ok
+test special_position_perfts ... ok
+test start_perft ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/protocol.rs (target/debug/deps/protocol-0dd06d20d31ac0f4)
+
+running 3 tests
+test ready_during_search_and_stop_returns_one_bestmove ... ok
+test budgets_malformed_position_and_reuse ... ok
+test terminal_client_plays_a_reply ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+   Doc-tests meepo_chess_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

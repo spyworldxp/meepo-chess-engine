@@ -26,6 +26,17 @@ go movetime 1000
 
 After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, MultiPV, Chess960, tablebases, or parallel search.
 
+## Throughput research (v9 branch)
+
+This branch is based on the exact v5 playing engine, to isolate throughput from all optional v7/v8 search changes. Cargo features are independently selectable:
+
+- move-stack: inline move storage with checked heap overflow; same established full move-order sorting.
+- defer-legal: delay full legal-list generation until expensive search is required; preserve mate/stalemate, null and repetition behavior.
+- avx2-row: runtime-detected AVX2 feature-row arithmetic for the existing network, with portable scalar fallback.
+- hotpath: release-only inclusive time/call/allocation instrumentation for diagnostics; **never enable for time-controlled matches**.
+
+Default features remain unchanged. These experimental features have exact-node, PV, rules and evaluator parity gates. See [v9 measured evidence](docs/hotpath-v9.md) for timing variability and actual WDL versus Meepo and Stockfish 19; none achieves 90% wins.
+
 ## Current version: 0.2.0
 
 The default now embeds [Akimbo v1.0.0's MIT-licensed, self-play-trained evaluation network](third_party/akimbo/README.md) in Meepo's native Rust search. This is not a Stockfish wrapper and the network is **not** Meepo-trained. For the 50 ms and 250 ms color-paired results against Stockfish 19, including every game and the first recorded checkmate, see [match evidence](docs/strength-iteration-5.md). Meepo remains far short of 90% outright wins.

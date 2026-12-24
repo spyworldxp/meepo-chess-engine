@@ -1,4 +1,8 @@
 mod play;
+#[cfg(feature = "hotpath")]
+#[global_allocator]
+static ALLOCATOR: meepo_chess_engine::hotpath::CountingAllocator =
+    meepo_chess_engine::hotpath::CountingAllocator;
 use cozy_chess::Board;
 use meepo_chess_engine::{
     game,
@@ -351,10 +355,13 @@ fn run() -> Result<(), String> {
             let mut total = 0;
             for (idx, pos) in BENCH.iter().enumerate() {
                 let (b, h) = game::position(pos)?;
+                let mut table = Table::new(16);
+                #[cfg(feature = "hotpath")]
+                meepo_chess_engine::hotpath::reset();
                 let r = search(
                     &b,
                     h,
-                    &mut Table::new(16),
+                    &mut table,
                     Limits {
                         depth: d,
                         ..Default::default()
@@ -370,6 +377,8 @@ fn run() -> Result<(), String> {
                     r.nodes,
                     pv_string(&b, &r)
                 );
+                #[cfg(feature = "hotpath")]
+                meepo_chess_engine::hotpath::print();
                 total += r.nodes;
             }
             let s = clock.elapsed().as_secs_f64();

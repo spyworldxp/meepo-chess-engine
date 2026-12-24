@@ -1,0 +1,16 @@
+Exact depth, nodes, score and PV equality in 38 positions for all 4 candidates.
+Matched 64 seeded legal positions, 334046 leaf nodes
+PASS 8/8/8/1Q6/8/8/3K4/k7 w - - 0 1 got d2c1 expected d2c3,d2c2,d2c1
+PASS 8/8/8/q7/4k3/8/8/3K4 b - - 0 1 got e4d3 expected e4d3
+PASS k7/8/8/2K2Q2/8/8/8/8 w - - 0 1 got c5b6 expected c5b6
+PASS 8/8/8/8/8/3k2q1/8/5K2 b - - 0 1 got g3h2 expected g3h2
+PASS 8/8/8/2Q5/8/8/5K2/3k4 w - - 0 1 got f2e3 expected f2e3
+PASS 3K4/8/5k2/8/8/8/8/1q6 b - - 0 1 got b1b7 expected b1b7
+PASS 2k5/8/3R4/K7/8/8/8/8 w - - 0 1 got a5b6 expected a5b6
+PASS 8/8/8/4k3/8/7K/1r6/8 b - - 0 1 got e5f4 expected e5f4
+PASS 8/8/3R4/8/8/5K2/8/4k3 w - - 0 1 got d6d3 expected d6d8,d6d7,d6d5,d6d4,d6d3
+PASS 8/8/8/8/8/8/7K/3r1k2 b - - 0 1 got d1d3 expected d1d3
+PASS 2R5/7k/8/6K1/8/8/8/8 w - - 0 1 got g5f6 expected g5f6
+PASS 8/8/2r5/K7/8/3k4/8/8 b - - 0 1 got d3c4 expected d3c4
+Mate-in-two 12/12
+perft depth 5 nodes 4865609 time 0.054s

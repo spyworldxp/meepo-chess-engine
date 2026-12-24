@@ -1,0 +1,101 @@
+position 1 depth 9 score cp 43 nodes 32210 pv e2e3 c7c5 g1f3 g8f6 d2d4 e7e6 d4c5 f8c5 d1d7
+profile area FullMoves calls 6962 ns 4501243
+profile area AnyLegal calls 16805 ns 1642461
+profile area TacticalMoves calls 8163 ns 2473550
+profile area Sort calls 15124 ns 7559101
+profile area BoardClone calls 78927 ns 3256905
+profile area BoardPlay calls 78927 ns 6373322
+profile area BoardKey calls 32111 ns 1217113
+profile area DrawCheck calls 32211 ns 1423083
+profile area TtRead calls 15226 ns 7133077
+profile area TtWrite calls 6505 ns 346422
+profile area EvalCache calls 29852 ns 47506657
+profile area Neural calls 17151 ns 33700663
+profile area DeltaRefresh calls 34302 ns 24801140
+profile area OutputDot calls 34302 ns 3566586
+profile event MainNode 15181
+profile event QNode 17029
+profile event EvalHit 12701
+profile event EvalMiss 17151
+profile event TtHit 3641
+profile event DeltaRows 148179
+profile event ReverseFutility 7497
+profile event NullCutoff 105
+profile event StandCutoff 8866
+profile allocator allocs 33 reallocs 10 bytes_requested 5822 deallocs 32
+position 2 depth 9 score cp -179 nodes 50913 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3
+profile area FullMoves calls 5005 ns 3784384
+profile area AnyLegal calls 26213 ns 1548498
+profile area TacticalMoves calls 19356 ns 8033899
+profile area Sort calls 24341 ns 8526765
+profile area BoardClone calls 118788 ns 5708153
+profile area BoardPlay calls 118788 ns 8957684
+profile area BoardKey calls 50911 ns 1820201
+profile area DrawCheck calls 50914 ns 3714650
+profile area TtRead calls 16255 ns 6619017
+profile area TtWrite calls 4650 ns 272885
+profile area EvalCache calls 44254 ns 56211563
+profile area Neural calls 20861 ns 44598583
+profile area DeltaRefresh calls 41722 ns 33760542
+profile area OutputDot calls 41722 ns 3779122
+profile event MainNode 16210
+profile event QNode 34703
+profile event EvalHit 23393
+profile event EvalMiss 20861
+profile event TtHit 2996
+profile event DeltaRows 216414
+profile event ReverseFutility 10611
+profile event NullCutoff 47
+profile event StandCutoff 15347
+profile allocator allocs 477 reallocs 11 bytes_requested 185498 deallocs 477
+position 3 depth 9 score cp 289 nodes 23513 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5
+profile area FullMoves calls 5504 ns 14348846
+profile area AnyLegal calls 9794 ns 359114
+profile area TacticalMoves calls 7716 ns 1160343
+profile area Sort calls 13219 ns 3345752
+profile area BoardClone calls 24037 ns 872161
+profile area BoardPlay calls 24037 ns 1582555
+profile area BoardKey calls 23515 ns 3151237
+profile area DrawCheck calls 23514 ns 691047
+profile area TtRead calls 6487 ns 4376679
+profile area TtWrite calls 5320 ns 909852
+profile area EvalCache calls 16284 ns 15775786
+profile area Neural calls 8800 ns 12627965
+profile area DeltaRefresh calls 17600 ns 8035622
+profile area OutputDot calls 17600 ns 1269898
+profile event MainNode 6442
+profile event QNode 17071
+profile event EvalHit 7484
+profile event EvalMiss 8800
+profile event TtHit 3172
+profile event DeltaRows 67245
+profile event ReverseFutility 377
+profile event NullCutoff 42
+profile event StandCutoff 9355
+profile allocator allocs 23 reallocs 9 bytes_requested 1006 deallocs 23
+position 4 depth 9 score cp -4 nodes 21853 pv c3d5 e7d8 h2h3 g4h5 c4e2 h5g6 d5c3 f8e8 d1d2
+profile area FullMoves calls 3539 ns 2360831
+profile area AnyLegal calls 10301 ns 650997
+profile area TacticalMoves calls 7624 ns 2200976
+profile area Sort calls 11162 ns 4297670
+profile area BoardClone calls 59218 ns 2201539
+profile area BoardPlay calls 59218 ns 4126846
+profile area BoardKey calls 21782 ns 837726
+profile area DrawCheck calls 21854 ns 2342391
+profile area TtRead calls 9211 ns 4010308
+profile area TtWrite calls 3267 ns 151249
+profile area EvalCache calls 19379 ns 23192382
+profile area Neural calls 10384 ns 17948090
+profile area DeltaRefresh calls 20768 ns 13264259
+profile area OutputDot calls 20768 ns 1913559
+profile event MainNode 9166
+profile event QNode 12687
+profile event EvalHit 8995
+profile event EvalMiss 10384
+profile event TtHit 2040
+profile event DeltaRows 95461
+profile event ReverseFutility 5076
+profile event NullCutoff 69
+profile event StandCutoff 5063
+profile allocator allocs 143 reallocs 10 bytes_requested 49478 deallocs 143
+bench nodes 128489 elapsed 0.396s nps 324095

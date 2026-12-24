@@ -9,6 +9,10 @@ description = "A portable UCI engine with native search and a licensed neural ev
 default = ["pretrained"]
 pretrained = []
 fitted = []
+hotpath = []
+move-stack = []
+defer-legal = []
+avx2-row = []
 nnue = []
 
 [dependencies]
