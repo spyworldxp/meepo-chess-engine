@@ -24,6 +24,9 @@ assert list(map(int,out.split()))==[int(b)for a,b in v]
 print(m,len(v),'exact native integer parity cases')
 PY
   sha256sum "$out/meepo-$m" "src/scale-ranking-$m.bin"
+done
+# Both candidates and binary hashes are frozen before any game outcome.
+for m in global phase; do
   for pair in v5 sf19; do
     if [ "$pair" = v5 ]; then opp="$v5"; title="Meepo v0.2.0"; else opp="$sf"; title="Stockfish 19"; fi
     for ms in 50 100; do

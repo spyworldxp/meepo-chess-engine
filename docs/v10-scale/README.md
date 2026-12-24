@@ -30,7 +30,8 @@ synthetic chess JSONL data; no network is fetched by the generator):
 python tools/generate_ranking_shards.py SF19 ME_EVAL tools/openings-smoke.txt shards \
   --exclude prior-static.jsonl prior-ranking.jsonl \
   --chunks 0:4 --cpus 0,1 --shard-games 2
-python tools/merge_ranking_shards.py shards ranking.jsonl --expected-chunks 4
+python tools/merge_ranking_shards.py shards ranking.jsonl --expected-chunks 4 \
+  --holdout-openings tools/openings-scale-screen.txt tools/openings-scale-confirmation.txt
 ```
 
 Use the same configuration and additional disjoint chunk ranges to resume or
