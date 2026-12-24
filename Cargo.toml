@@ -17,6 +17,8 @@ ranking-head = ["teacher-head"]
 ranking-q4 = ["pretrained"]
 scale-ranking-global = ["ranking-q4"]
 scale-ranking-phase = ["ranking-q4"]
+body-export = ["pretrained"]
+body-nnue = ["body-export"]
 fitted = []
 nnue = []
 

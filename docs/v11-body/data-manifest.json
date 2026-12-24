@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "test": 8565,
+    "dropped_test": 1,
+    "validation": 11248,
+    "dropped_validation": 5,
+    "train": 43781,
+    "dropped_train": 26
+  },
+  "static_games": {
+    "train": 945,
+    "validation": 236,
+    "test": 190
+  },
+  "ranking_roots": 5377,
+  "ranking_split_counts": {
+    "test": 563,
+    "validation": 541,
+    "train": 4273
+  },
+  "static_ranking_exact_overlap": 0,
+  "benchmark_positions_excluded": 24,
+  "input_sha256": {
+    "body-runs/frozen-body-export": "ab5a1efb165c3fc523a73cbc3abd9beff3bab5e5ce8e760da878f020e3cfbdd0",
+    "../.meepo-tools/nnue-independent-holdout.jsonl": "62e7249932cfc9086a6270cca5ebdb5d51394d1d2c49901320cf73dbfd22164f",
+    "../.meepo-tools/teacher-sf19-seed8412.jsonl": "c4b0fc12e4ecd09324be7403c1ea1cecb535dace3c2797382e6b1bf630550aef",
+    "../meepo-v7-threat/threat-runs/fresh.jsonl": "1b81d928d60ce9e48d091f4a3c0530e7ed8aa26a17f3f13652817cf91b3326ad",
+    "../meepo-v10-scale-ranking/scale-runs/final-480.jsonl": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842",
+    "tools/openings-scale-screen.txt": "9c3812ea865a0b2b95e7ea7764ca73196322109c925f7c66ffbde39bd34ec5f3",
+    "tools/openings-scale-confirmation.txt": "050c2bd48f249c0e05fc09e0797855610e3100be155bb7856431e7f3e2ed2eff"
+  },
+  "static_sha256": "f256561cbb17a1e3ab60d0c1ee79239adc5975a8898da7c55ff8cbd32a064b98",
+  "ranking_sha256": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842",
+  "static_features_sha256": "d4b77f8ee2aa84b951e360ce8d4174a5ac81d619e2b365167d59f83111f72747",
+  "ranking_features_sha256": "bc0f67450f271cf7894212690401eb02cc672282291ef286242a1f93a5011c71",
+  "architecture": {
+    "hidden": 128,
+    "maps": 42,
+    "buckets": 8
+  }
+}

@@ -109,12 +109,16 @@ pub struct Cache {
     // One accumulator per side, mirror orientation and king bucket; avoids
     // copying a large accumulator for every explored move or null move.
     cells: Box<[Cell]>,
+    #[cfg(feature = "body-nnue")]
+    body: crate::body::Cache,
 }
 
 impl Default for Cache {
     fn default() -> Self {
         let bias = &weights().rows[INPUT];
         Self {
+            #[cfg(feature = "body-nnue")]
+            body: crate::body::Cache::default(),
             cells: (0..16)
                 .map(|_| Cell {
                     prev: [0; 12],
@@ -128,11 +132,22 @@ impl Default for Cache {
 impl Cache {
     pub fn score(&mut self, b: &Board) -> i32 {
         let base = self.base_score(b);
-        #[cfg(all(feature = "threat-residual", not(feature = "teacher-head")))]
+        #[cfg(feature = "body-nnue")]
+        {
+            (base + self.body.correction(b, base)).clamp(-29000, 29000)
+        }
+        #[cfg(all(
+            not(feature = "body-nnue"),
+            feature = "threat-residual",
+            not(feature = "teacher-head")
+        ))]
         {
             crate::threat::corrected(b, base)
         }
-        #[cfg(any(not(feature = "threat-residual"), feature = "teacher-head"))]
+        #[cfg(all(
+            not(feature = "body-nnue"),
+            any(not(feature = "threat-residual"), feature = "teacher-head")
+        ))]
         {
             base
         }

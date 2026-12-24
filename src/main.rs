@@ -103,6 +103,8 @@ fn uci() {
                     "Meepo research NNUE"
                 } else if cfg!(feature = "fitted") {
                     "fitted"
+                } else if cfg!(feature = "body-nnue") {
+                    "Akimbo + Meepo incremental 128-wide interaction body"
                 } else if cfg!(feature = "ranking-q4") {
                     "Akimbo + Meepo quarter-unit PV-leaf ranking head"
                 } else if cfg!(feature = "ranking-head") {
@@ -308,6 +310,50 @@ fn run() -> Result<(), String> {
                         .collect::<Vec<_>>()
                         .join(" ")
                 );
+            }
+        }
+        #[cfg(feature = "body-export")]
+        Some("body-features") => {
+            use meepo_chess_engine::body;
+            use std::io::Write;
+            let mut buf = std::io::BufWriter::new(io::stdout().lock());
+            let mut anchor = meepo_chess_engine::pretrained::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let base = anchor.base_score(&b);
+                let z = body::maps(&b);
+                let side = b.side_to_move();
+                buf.write_all(&base.to_le_bytes())
+                    .map_err(|e| e.to_string())?;
+                buf.write_all(&(body::phase(&b) as u16).to_le_bytes())
+                    .map_err(|e| e.to_string())?;
+                for c in [side, !side] {
+                    let ids = body::ids(&b, &z, c);
+                    buf.write_all(&(ids.len() as u16).to_le_bytes())
+                        .map_err(|e| e.to_string())?;
+                    for i in ids {
+                        buf.write_all(&i.to_le_bytes()).map_err(|e| e.to_string())?;
+                    }
+                }
+            }
+            buf.flush().map_err(|e| e.to_string())?;
+        }
+        #[cfg(feature = "body-export")]
+        Some("body-score") => {
+            use meepo_chess_engine::body;
+            let mut anchor = meepo_chess_engine::pretrained::Cache::default();
+            let mut cache = body::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let base = anchor.base_score(&b);
+                let delta = cache.correction(&b, base);
+                let full = body::full_correction(&b, base);
+                if delta != full {
+                    return Err(format!("body cache mismatch at {fen}"));
+                }
+                println!("{base} {delta}");
             }
         }
         #[cfg(feature = "head-export")]

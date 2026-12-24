@@ -14,3 +14,6 @@ pub mod pretrained;
 
 #[cfg(feature = "threat-residual")]
 pub mod threat;
+
+#[cfg(feature = "body-export")]
+pub mod body;
