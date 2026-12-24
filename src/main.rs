@@ -204,6 +204,37 @@ fn run() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         None | Some("uci") => uci(),
+        Some("features") => {
+            use meepo_chess_engine::{eval, tuned};
+            let (mg, eg) = tuned::prior();
+            let prior = mg
+                .into_iter()
+                .chain(eg)
+                .map(|w| w.to_string())
+                .collect::<Vec<_>>()
+                .join(",");
+            println!("prior\t{prior}");
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let mut f = [0i32; tuned::FEATURE_COUNT];
+                let phase = tuned::visit(&b, |i, n| f[i] += n);
+                let white = if b.side_to_move() == cozy_chess::Color::White {
+                    1
+                } else {
+                    -1
+                };
+                let static_cp = eval::evaluate_classical(&b) * white;
+                let feature = f
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, v)| **v != 0)
+                    .map(|(i, v)| format!("{i}:{v}"))
+                    .collect::<Vec<_>>()
+                    .join(",");
+                println!("{phase}\t{static_cp}\t{feature}");
+            }
+        }
         Some("play") => {
             let depth = args
                 .get(1)

@@ -1,0 +1,1838 @@
+{
+  "matches": [
+    {
+      "candidate_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 0,
+      "draws": 1,
+      "losses": 15,
+      "unfinished": 0,
+      "name": "v2-smoke-vs-sf19",
+      "summary": {
+        "candidate": {
+          "median_depth": 5.0,
+          "median_response_ms": 26.871
+        },
+        "reference": {
+          "median_depth": 13,
+          "median_response_ms": 28.054
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 144
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 87
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 116
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 105
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 214
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 43
+        },
+        {
+          "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 74
+        },
+        {
+          "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 81
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 123
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 87
+        },
+        {
+          "opening": "c2c4 e7e5 b1c3 g8f6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 44
+        },
+        {
+          "opening": "c2c4 e7e5 b1c3 g8f6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 117
+        },
+        {
+          "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 118
+        },
+        {
+          "opening": "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 73
+        },
+        {
+          "opening": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 76
+        },
+        {
+          "opening": "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 99
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 0,
+      "draws": 2,
+      "losses": 14,
+      "unfinished": 0,
+      "name": "v2-holdout-vs-sf19",
+      "summary": {
+        "candidate": {
+          "median_depth": 4,
+          "median_response_ms": 26.231
+        },
+        "reference": {
+          "median_depth": 13,
+          "median_response_ms": 27.107
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 28
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 61
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 48
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 41
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 114
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 83
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 94
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 159
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 56
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 53
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 76
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 81
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 96
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 74
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 76
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 96
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "8262cc17939aef9e0b00156cec76faf75e921b93be317c9386ffd57071cd5289",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 0,
+      "draws": 1,
+      "losses": 15,
+      "unfinished": 0,
+      "name": "default-holdout-vs-sf19",
+      "summary": {
+        "candidate": {
+          "median_depth": 5.0,
+          "median_response_ms": 26.177
+        },
+        "reference": {
+          "median_depth": 13.0,
+          "median_response_ms": 27.045
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 74
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 67
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 77
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 109
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 102
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 151
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 80
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 49
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 64
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 131
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 106
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 91
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 40
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 97
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 74
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 61
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "8262cc17939aef9e0b00156cec76faf75e921b93be317c9386ffd57071cd5289",
+      "reference_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 7,
+      "draws": 6,
+      "losses": 3,
+      "unfinished": 0,
+      "name": "default-holdout-vs-v2-time",
+      "summary": {
+        "candidate": {
+          "median_depth": 5,
+          "median_response_ms": 26.948
+        },
+        "reference": {
+          "median_depth": 5.0,
+          "median_response_ms": 26.783
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 182
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 181
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 165
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 146
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 133
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 67
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 57
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 85
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 111
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 63
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 127
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 84
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 124
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 78
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 164
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 23
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "8262cc17939aef9e0b00156cec76faf75e921b93be317c9386ffd57071cd5289",
+      "reference_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "nodes_per_move": 16000,
+      "ms_per_move": null,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 9,
+      "draws": 4,
+      "losses": 3,
+      "unfinished": 0,
+      "name": "default-holdout-vs-v2-nodes",
+      "summary": {
+        "candidate": {
+          "median_depth": 5.0,
+          "median_response_ms": 15.542
+        },
+        "reference": {
+          "median_depth": 5.0,
+          "median_response_ms": 14.02
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 61
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 152
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 129
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 84
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 156
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 137
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 63
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 150
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 153
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 123
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 116
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 117
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 116
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 80
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 101
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 72
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "8262cc17939aef9e0b00156cec76faf75e921b93be317c9386ffd57071cd5289",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "nodes_per_move": null,
+      "ms_per_move": 50,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 0,
+      "draws": 1,
+      "losses": 15,
+      "unfinished": 0,
+      "name": "default-confirm-vs-sf19",
+      "summary": {
+        "candidate": {
+          "median_depth": 6,
+          "median_response_ms": 51.026
+        },
+        "reference": {
+          "median_depth": 14.0,
+          "median_response_ms": 51.492
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 f2f4 e5f4 g1f3 g7g5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 66
+        },
+        {
+          "opening": "e2e4 e7e5 f2f4 e5f4 g1f3 g7g5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 57
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 96
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 59
+        },
+        {
+          "opening": "e2e4 e7e5 b1c3 g8f6 f1c4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 114
+        },
+        {
+          "opening": "e2e4 e7e5 b1c3 g8f6 f1c4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 67
+        },
+        {
+          "opening": "d2d4 f7f5 c2c4 e7e6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 80
+        },
+        {
+          "opening": "d2d4 f7f5 c2c4 e7e6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 55
+        },
+        {
+          "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 59
+        },
+        {
+          "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 71
+        },
+        {
+          "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 98
+        },
+        {
+          "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 57
+        },
+        {
+          "opening": "c2c4 c7c5 g1f3 g8f6 b1c3 b8c6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 66
+        },
+        {
+          "opening": "c2c4 c7c5 g1f3 g8f6 b1c3 b8c6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 59
+        },
+        {
+          "opening": "b2b3 e7e5 c1b2 b8c6 e2e3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 52
+        },
+        {
+          "opening": "b2b3 e7e5 c1b2 b8c6 e2e3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 67
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "8262cc17939aef9e0b00156cec76faf75e921b93be317c9386ffd57071cd5289",
+      "reference_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "nodes_per_move": null,
+      "ms_per_move": 50,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 6,
+      "draws": 6,
+      "losses": 4,
+      "unfinished": 0,
+      "name": "default-confirm-vs-v2",
+      "summary": {
+        "candidate": {
+          "median_depth": 7,
+          "median_response_ms": 51.236
+        },
+        "reference": {
+          "median_depth": 7,
+          "median_response_ms": 51.238
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 f2f4 e5f4 g1f3 g7g5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 135
+        },
+        {
+          "opening": "e2e4 e7e5 f2f4 e5f4 g1f3 g7g5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 143
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 147
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 c7c5 d4d5 e7e6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 123
+        },
+        {
+          "opening": "e2e4 e7e5 b1c3 g8f6 f1c4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 179
+        },
+        {
+          "opening": "e2e4 e7e5 b1c3 g8f6 f1c4",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 88
+        },
+        {
+          "opening": "d2d4 f7f5 c2c4 e7e6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 245
+        },
+        {
+          "opening": "d2d4 f7f5 c2c4 e7e6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 155
+        },
+        {
+          "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 119
+        },
+        {
+          "opening": "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 73
+        },
+        {
+          "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 182
+        },
+        {
+          "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 81
+        },
+        {
+          "opening": "c2c4 c7c5 g1f3 g8f6 b1c3 b8c6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 179
+        },
+        {
+          "opening": "c2c4 c7c5 g1f3 g8f6 b1c3 b8c6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 68
+        },
+        {
+          "opening": "b2b3 e7e5 c1b2 b8c6 e2e3 g8f6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 131
+        },
+        {
+          "opening": "b2b3 e7e5 c1b2 b8c6 e2e3 g8f6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 170
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "128cc3e0e6b06ad622bfe9ea016629aabf2e52d07b6182f639dadf24dcacffff",
+      "reference_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 4,
+      "draws": 5,
+      "losses": 7,
+      "unfinished": 0,
+      "name": "fitted-alone-vs-v2",
+      "summary": {
+        "candidate": {
+          "median_depth": 5.0,
+          "median_response_ms": 26.323
+        },
+        "reference": {
+          "median_depth": 5.0,
+          "median_response_ms": 26.314
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 84
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 174
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 164
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 147
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 66
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 79
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 48
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 76
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 120
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 102
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 137
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 125
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 118
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 240
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 146
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 167
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "25273fe29a23c21a8daf0fd8a320a00a45809f777176e9f5f6adf1c4e3d0d34a",
+      "reference_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 7,
+      "draws": 5,
+      "losses": 4,
+      "unfinished": 0,
+      "name": "fitted-search-vs-v2",
+      "summary": {
+        "candidate": {
+          "median_depth": 6,
+          "median_response_ms": 26.223
+        },
+        "reference": {
+          "median_depth": 5,
+          "median_response_ms": 26.218
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 141
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 152
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 35
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 154
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 67
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 102
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 162
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 113
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 126
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 55
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 187
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 120
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 96
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 186
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 155
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 177
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "25273fe29a23c21a8daf0fd8a320a00a45809f777176e9f5f6adf1c4e3d0d34a",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 0,
+      "draws": 1,
+      "losses": 15,
+      "unfinished": 0,
+      "name": "fitted-search-vs-sf19",
+      "summary": {
+        "candidate": {
+          "median_depth": 5,
+          "median_response_ms": 26.07
+        },
+        "reference": {
+          "median_depth": 13.0,
+          "median_response_ms": 26.619
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 74
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 105
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 42
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 47
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 105
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 37
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 168
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 81
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 146
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 85
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 74
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 71
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 68
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 101
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 72
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 77
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "71abd126e8e5280a0864a3bb8c9521dc2833e32785e525e37d2f1ee2bc6d67a3",
+      "reference_sha256": "757cf429f3715c72110974717d72a022e3d8b67d07a6ec2738cd5d9a65acd49b",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 5,
+      "draws": 4,
+      "losses": 7,
+      "unfinished": 0,
+      "name": "aggressive-search-vs-v2",
+      "summary": {
+        "candidate": {
+          "median_depth": 6,
+          "median_response_ms": 26.256
+        },
+        "reference": {
+          "median_depth": 5,
+          "median_response_ms": 26.244
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 139
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 144
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 118
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 76
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 134
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 77
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 112
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 171
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 204
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 132
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 96
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 63
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 91
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 246
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 123
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 112
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "71abd126e8e5280a0864a3bb8c9521dc2833e32785e525e37d2f1ee2bc6d67a3",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "nodes_per_move": null,
+      "ms_per_move": 25,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 0,
+      "draws": 1,
+      "losses": 15,
+      "unfinished": 0,
+      "name": "aggressive-search-vs-sf19",
+      "summary": {
+        "candidate": {
+          "median_depth": 5.0,
+          "median_response_ms": 26.199
+        },
+        "reference": {
+          "median_depth": 13,
+          "median_response_ms": 26.946
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 85
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 79
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 110
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 83
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 64
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 81
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 52
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 53
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 152
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 79
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 48
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 91
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 56
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 241
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 62
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 139
+        }
+      ]
+    },
+    {
+      "candidate_sha256": "71abd126e8e5280a0864a3bb8c9521dc2833e32785e525e37d2f1ee2bc6d67a3",
+      "reference_sha256": "8262cc17939aef9e0b00156cec76faf75e921b93be317c9386ffd57071cd5289",
+      "nodes_per_move": 16000,
+      "ms_per_move": null,
+      "thread_setting": 1,
+      "hash_mib": 16,
+      "wins": 6,
+      "draws": 5,
+      "losses": 5,
+      "unfinished": 0,
+      "name": "aggressive-vs-retained-nodes",
+      "summary": {
+        "candidate": {
+          "median_depth": 5,
+          "median_response_ms": 18.365
+        },
+        "reference": {
+          "median_depth": 5.0,
+          "median_response_ms": 17.284
+        }
+      },
+      "games": [
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 123
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 64
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 164
+        },
+        {
+          "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 151
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 84
+        },
+        {
+          "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 121
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "white",
+          "result": "0-1",
+          "candidate_score": 0,
+          "plies": 116
+        },
+        {
+          "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 126
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 133
+        },
+        {
+          "opening": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 105
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 168
+        },
+        {
+          "opening": "e2e4 c7c5 g1f3 b8c6 f1b5",
+          "candidate_color": "black",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 94
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "white",
+          "result": "1-0",
+          "candidate_score": 1,
+          "plies": 171
+        },
+        {
+          "opening": "c2c4 g8f6 b1c3 e7e6 g2g3 d7d5",
+          "candidate_color": "black",
+          "result": "0-1",
+          "candidate_score": 1,
+          "plies": 114
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "white",
+          "result": "1/2-1/2",
+          "candidate_score": 0.5,
+          "plies": 120
+        },
+        {
+          "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 g7g6",
+          "candidate_color": "black",
+          "result": "1-0",
+          "candidate_score": 0,
+          "plies": 157
+        }
+      ]
+    }
+  ],
+  "fitted_model": {
+    "dataset_sha256": "566f03900c16709c8400a571a77f17b511bef48ffdea1fc0b5c091d317e141b9",
+    "features_each_phase": 243,
+    "train": 8595,
+    "holdout": 2091,
+    "ridge": 64.0,
+    "blend": 0.75,
+    "inner_validation": {
+      "mae": 171.06524294670845,
+      "rmse": 220.7700824165451,
+      "sign_agreement": 0.9357366771159875
+    },
+    "train_fitted": {
+      "mae": 140.60730075625364,
+      "rmse": 186.85235289708015,
+      "sign_agreement": 0.9101803374054683
+    },
+    "holdout_fitted": {
+      "mae": 145.95221584568785,
+      "rmse": 194.3683567853928,
+      "sign_agreement": 0.8971783835485414
+    },
+    "holdout_classical": {
+      "mae": 152.79292204686752,
+      "rmse": 205.41787669295155,
+      "sign_agreement": 0.8775705404112865
+    },
+    "holdout_prior": {
+      "mae": 150.96901402837557,
+      "rmse": 202.8520268913232,
+      "sign_agreement": 0.8723098995695839
+    }
+  },
+  "fixed_depth": {
+    "baseline_nodes6": 488673,
+    "candidate_nodes6": 135512,
+    "baseline_nodes7": 1603883,
+    "candidate_nodes7": 444027,
+    "baseline_ms6": [
+      494,
+      446,
+      493,
+      507,
+      596
+    ],
+    "candidate_ms6": [
+      188,
+      221,
+      160,
+      183,
+      183
+    ]
+  }
+}

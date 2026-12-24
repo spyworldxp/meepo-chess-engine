@@ -5,6 +5,9 @@ edition = "2021"
 rust-version = "1.82"
 description = "A portable UCI engine with original search and evaluation"
 
+[features]
+fitted = []
+
 [dependencies]
 cozy-chess = "=0.3.4"
 

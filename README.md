@@ -28,12 +28,16 @@ After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `posit
 
 ## Latest iteration
 
+The third iteration adds a hash-budgeted static-evaluation cache and guarded selective pruning. The default search now visits 72% fewer nodes at depths 6 and 7 on the fixed suite and median depth-6 elapsed time fell from 494 to 183 ms. It won 22, drew 16 and lost 10 comparisons against the previous Meepo over three sample budgets. **It still won zero of 32 paired games against Stockfish 19** at equal 25/50 ms. The 90% outright-winning goal is not met. See the [strength research report](docs/strength-iteration-3.md) for exact settings, results, independent supervision/fit methodology and limitations. The fitted evaluator is an optional experimental Cargo feature, not the default or a trained NNUE.
+
+### Previous iteration
+
 The latest build adds guarded null-move search and elementary endgame conversion. Compared with the first published baseline, it reduced the four-position depth-6 search from 516,058 to 488,673 nodes with unchanged scores, and converted 13/24 seeded bare-king positions instead of 3/24. Whole-game paired matches were mixed (better in a 12 ms sample, worse at 16,000 nodes). See the [reproducible measurements and limitations](docs/strength-iteration-2.md) before drawing performance or Elo conclusions.
 
 ## Inside
 
 - **Rules** (`src/game.rs`): legal bitboard generation from cozy-chess, standard castling translation, en passant including pinned-pawn cases, all four promotions, checkmate/stalemate, common dead-material positions, and threefold/fifty-move draw handling. For search and the terminal client, claimable draws are taken immediately. A bare FEN cannot encode past repetitions: pass the move history. Boards are copied before search moves; no mutable undo stack is shared.
-- **Search** (`src/search.rs`): iterative deepening, principal-variation alpha-beta search, aspiration windows, quiescence with all legal check evasions, conservative late-move reductions with verification on alpha raises, guarded null-move fail-high probes isolated from legal repetition and TT score bounds, TT-first ordering, capture/promotion priority, killers and quiet history. Zobrist board keys normalize uncapturable en-passant rights. TT score reuse also checks reversible history/clock context; near-mate scores are normalized across ply. If interrupted, return the last complete iteration or a legal fallback.
+- **Search** (`src/search.rs`): iterative deepening, principal-variation alpha-beta search, aspiration windows, quiescence with all legal check evasions, conservative late-move reductions with verification on alpha raises, guarded shallow futility and quiescence delta pruning, hash-budgeted static-evaluation cache, guarded null-move fail-high probes isolated from legal repetition and TT score bounds, TT-first ordering, capture/promotion priority, killers and quiet history. Zobrist board keys normalize uncapturable en-passant rights. TT score reuse also checks reversible history/clock context; near-mate scores are normalized across ply. If interrupted, return the last complete iteration or a legal fallback.
 - **Evaluation** (`src/eval.rs`): tapered opening/endgame material and formula-based piece-square terms; passed, doubled, isolated and supported pawns; mobility, bishop pair, open rook files, king shelter, threats near the king, endgame centralization and bare-king conversion guidance (not tablebase-perfect play).
 - **Integration**: `game::position`, `game::status`, `game::parse_move` and `search::search` are public. A UCI process owns one active game analysis. For concurrent web games, use a bounded process pool, send each job its position and move history, and enforce time/node/memory limits. This repo does **not** ship a hosted game, authentication or matchmaking.
 
@@ -48,6 +52,8 @@ cargo run --release --locked -- bench 6
 ```
 
 Known checks: opening depth 5 = **4,865,609** legal leaves; Kiwipete depth 4 = **4,085,603**. Tests include four special-move perft positions; castling through check, pinned en passant, underpromotion, hash/FEN round trips, draw/mate precedence, tactics, node limits, live UCI cancellation and terminal play.
+
+Optional supervised evaluation research uses `meepo features`, `tools/generate_training.py` and `tools/fit_evaluation.py` to regenerate and fit independent teacher-labelled legal positions. See the research report before building with the non-default `fitted` feature.
 
 Optional independent verification uses `python-chess` only as a test referee. Install it in an isolated virtual environment. Supply your own separately installed reference executable:
 

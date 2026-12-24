@@ -78,6 +78,19 @@ fn conversion(b: &Board) -> Option<i32> {
 }
 
 pub fn evaluate(b: &Board) -> i32 {
+    #[cfg(feature = "fitted")]
+    {
+        if let Some(s) = conversion(b) {
+            return s;
+        }
+        crate::tuned::score(b)
+    }
+    #[cfg(not(feature = "fitted"))]
+    {
+        evaluate_classical(b)
+    }
+}
+pub fn evaluate_classical(b: &Board) -> i32 {
     if let Some(s) = conversion(b) {
         return s;
     }

@@ -71,7 +71,7 @@ def matches(binary, reference, nodes, movetime_ms, openings, report=None):
         print("Candidate:", meepo.id.get("name"), digest(binary), flush=True)
         print("Reference:", other.id.get("name"), digest(reference), flush=True)
         for eng in (meepo, other):
-            options = {k: v for k, v in (("Threads", 1), ("Hash", 16), ("Move Overhead", 0)) if k in eng.options}
+            options = {k: v for k, v in (("Threads", 1), ("Hash", 16), ("Move Overhead", 0), ("Skill Level", 20), ("UCI_LimitStrength", False)) if k in eng.options}
             eng.configure(options)
         for opening in starts:
             for meepo_color in (chess.WHITE, chess.BLACK):

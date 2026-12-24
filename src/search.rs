@@ -27,18 +27,50 @@ struct Entry {
     bound: u8,
 }
 
+#[derive(Clone, Copy, Default)]
+struct EvalEntry {
+    key: u64,
+    score: i16,
+    valid: bool,
+}
 pub struct Table {
     slots: Vec<Entry>,
+    evaluations: Vec<EvalEntry>,
 }
 impl Table {
     pub fn new(mb: usize) -> Self {
-        let count = (mb.clamp(1, 256) * 1024 * 1024 / std::mem::size_of::<Entry>()).max(1);
+        let bytes = mb.clamp(1, 256) * 1024 * 1024;
+        // Partition the existing Hash memory budget; don't silently allocate
+        // extra transposition-like storage outside the configured limit.
+        let cache_count = (bytes / 8 / std::mem::size_of::<EvalEntry>())
+            .max(1)
+            .next_power_of_two();
+        let count = ((bytes - cache_count * std::mem::size_of::<EvalEntry>())
+            / std::mem::size_of::<Entry>())
+        .max(1);
         Self {
             slots: vec![Entry::default(); count],
+            evaluations: vec![EvalEntry::default(); cache_count],
         }
     }
     pub fn clear(&mut self) {
         self.slots.fill(Entry::default());
+        self.evaluations.fill(EvalEntry::default());
+    }
+    fn static_eval(&mut self, b: &Board) -> i32 {
+        let key = b.hash();
+        let index = key as usize & (self.evaluations.len() - 1);
+        let entry = self.evaluations[index];
+        if entry.valid && entry.key == key {
+            return i32::from(entry.score);
+        }
+        let score = evaluate(b);
+        self.evaluations[index] = EvalEntry {
+            key,
+            score: score as i16,
+            valid: true,
+        };
+        score
     }
     fn get(&self, k: u64) -> Option<Entry> {
         let e = self.slots[(k as usize) % self.slots.len()];
@@ -212,15 +244,18 @@ impl Worker<'_> {
             return Some(0);
         }
         if p >= MAX - 1 {
-            return Some(evaluate(b));
+            return Some(self.table.static_eval(b));
         }
-        if !check {
-            let stand = evaluate(b);
-            if stand >= beta {
-                return Some(stand);
+        let stand = if !check {
+            let score = self.table.static_eval(b);
+            if score >= beta {
+                return Some(score);
             }
-            alpha = alpha.max(stand);
-        }
+            alpha = alpha.max(score);
+            Some(score)
+        } else {
+            None
+        };
         let mut moves = Vec::with_capacity(if check { 16 } else { 8 });
         b.generate_moves(|g| {
             for m in g {
@@ -233,6 +268,18 @@ impl Worker<'_> {
         self.sort(b, &mut moves, p, None);
         for m in moves {
             let n = game::after(b, m);
+            // Delta pruning only in material-rich, non-check quiescence.
+            // Leave checking captures, promotions, evasions and endgames intact.
+            if let (Some(base), Some(victim)) = (stand, game::capture(b, m)) {
+                if m.promotion.is_none()
+                    && n.checkers().is_empty()
+                    && alpha.abs() < MATE_RANGE
+                    && b.occupied().len() >= 16
+                    && base + ORDER_VALUE[victim as usize] + 250 < alpha
+                {
+                    continue;
+                }
+            }
             self.history.push(game::key(&n));
             let value = self.q(&n, -beta, -alpha, p + 1);
             self.history.pop();
@@ -281,6 +328,24 @@ impl Worker<'_> {
         if moves.is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
+        let can_prune = p > 0
+            && !check
+            && beta == alpha + 1
+            && alpha.abs() < MATE_RANGE
+            && beta.abs() < MATE_RANGE
+            && b.halfmove_clock() < 80
+            && b.occupied().len() >= 10;
+        let static_eval = if can_prune {
+            Some(self.table.static_eval(b))
+        } else {
+            None
+        };
+        // Reverse futility at shallow non-PV nodes. A very high static margin
+        // can establish a fail-high without a tactical probe; check and mate
+        // windows are excluded.
+        if d <= 3 && static_eval.is_some_and(|v| v >= beta + 150 * d) {
+            return static_eval;
+        }
         // Null move is only a fail-high heuristic. Do not attempt it in a
         // principal variation, at root, in check, near a draw threshold or
         // mate bound, or in material-sparse positions prone to zugzwang.
@@ -293,7 +358,7 @@ impl Worker<'_> {
             && !check
             && b.halfmove_clock() < 80
             && pieces.len() >= 2
-            && evaluate(b) >= beta
+            && static_eval.is_some_and(|v| v >= beta)
         {
             if let Some(pass) = b.null_move() {
                 self.in_null = true;
@@ -315,6 +380,14 @@ impl Worker<'_> {
         for (i, m) in moves.into_iter().enumerate() {
             let quiet = game::capture(b, m).is_none() && m.promotion.is_none();
             let n = game::after(b, m);
+            if d == 1
+                && i > 0
+                && quiet
+                && n.checkers().is_empty()
+                && static_eval.is_some_and(|v| v + 220 <= alpha)
+            {
+                continue;
+            }
             let nk = game::key(&n);
             let ctx = next_context(context, &n, nk);
             self.history.push(nk);
@@ -462,6 +535,31 @@ pub fn search(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
+        for mb in [1, 16] {
+            let mut table = Table::new(mb);
+            assert!(
+                table.slots.len() * std::mem::size_of::<Entry>()
+                    + table.evaluations.len() * std::mem::size_of::<EvalEntry>()
+                    <= mb * 1024 * 1024
+            );
+            let mut b = Board::default();
+            for i in 0..30 {
+                let expected = evaluate(&b);
+                assert_eq!(table.static_eval(&b), expected);
+                assert_eq!(table.static_eval(&b), expected);
+                let moves = game::legal_moves(&b);
+                if moves.is_empty() {
+                    break;
+                }
+                b.play_unchecked(moves[(i * 13) % moves.len()]);
+            }
+            table.clear();
+            assert!(table.evaluations.iter().all(|e| !e.valid));
+        }
+    }
 
     #[test]
     fn hypothetical_pass_cannot_claim_real_game_draws_or_write_bounds() {
