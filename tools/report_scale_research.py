@@ -30,12 +30,12 @@ def main():
             js=runs/(name+'.json');pgn=runs/(name+'.pgn');r=read(js);files.extend([js,pgn])
             assert r['candidate_sha256']==sha(binary) and r['thread_setting']==1 and r['hash_mib']==16
             assert len(r['games'])==24
-            pairs=collections.defaultdict(set);score=collections.Counter()
+            pairs=collections.defaultdict(set);paths=collections.defaultdict(list);score=collections.Counter()
             for gi,g in enumerate(r['games']):
                 b=chess.Board()
                 for s in g['opening'].split()+g['moves']:b.push_uci(s)
                 assert b.ply()==g['plies'] and b.result(claim_draw=True)==g['result']
-                pairs[g['opening']].add(g['candidate_color']);outcome=b.outcome(claim_draw=True)
+                pairs[g['opening']].add(g['candidate_color']);paths[g['opening']].append(g['moves']);outcome=b.outcome(claim_draw=True)
                 if outcome is None:k='unfinished'
                 elif outcome.winner is None:k='draws'
                 elif outcome.winner==(g['candidate_color']=='white'):k='wins'
@@ -50,6 +50,7 @@ def main():
                     game=chess.pgn.read_game(f);assert game is not None and not game.errors and game.end().board().result(claim_draw=True)==g['result']
                 assert chess.pgn.read_game(f) is None
             meta={k:v for k,v in r.items()if k!='games'}
+            meta['identical_reversed_pair_move_lists']=sum(len(v)==2 and v[0]==v[1]for v in paths.values())
             before=runs/(name+'.cpu-before.txt');after=runs/(name+'.cpu-after.txt')
             if before.exists() and after.exists():
                 files.extend([before,after])
@@ -68,6 +69,8 @@ def main():
                 if times:meta[side+'_median_response_ms']=statistics.median(times);meta[side+'_p95_response_ms']=float(np.percentile(times,95))
             manifest['matches'][name]=meta|dict(records_sha256=sha(js),pgn_sha256=sha(pgn),games=len(r['games']))
     manifest['scheduled_games']=sum(v['games']for v in manifest['matches'].values())
+    manifest['clock_contention_flagged_matches']=[k for k,v in manifest['matches'].items()if v.get('high_host_contention')]
+    manifest['decision']='No promotion. Global weak positional signal, balanced actual equal-node/time against base, 0 SF19 wins. Phase selected zero on validation.'
     with zipfile.ZipFile(out/'evidence.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
         for f in files:z.write(f,f.name)
     with zipfile.ZipFile(out/'evidence.zip')as z:assert z.testzip() is None
@@ -93,6 +96,13 @@ def main():
     for name,r in manifest['matches'].items():
         budget=f"{r['ms_per_move']} ms/move"if r['ms_per_move']else f"{r['nodes_per_move']} nodes/move"
         lines.append(f"| {name.rsplit('-',1)[0]} | {budget} | {r['wins']} | {r['draws']} | {r['losses']} | {r['unfinished']} |")
+    g50=manifest['matches']['global-sf19-50'];g100=manifest['matches']['global-sf19-100']
+    p50=manifest['matches']['phase-sf19-50'];p100=manifest['matches']['phase-sf19-100']
+    lines.extend(['','## Decision','',
+      f"**Do not promote.** The learned global head won {g50['wins']}/{g50['games']} at 50 ms and {g100['wins']}/{g100['games']} at 100 ms against unrestricted Stockfish 19. These are separate opening/time sets, not one homogeneous match. The learned candidate also failed to demonstrate strength against frozen Meepo at equal nodes or equal clock.",
+      f"The phase architecture selected zero deltas in validation. Its {p50['wins']}/{p50['games']} and {p100['wins']}/{p100['games']} SF19 wins belong to the unchanged-evaluation control, not a trained improvement. At equal nodes all {manifest['matches']['phase-v5-8000']['identical_reversed_pair_move_lists']} reversed opening pairs reproduced identical board move sequences.",
+      "Host steal exceeded the predefined 20% flag in: "+(", ".join(manifest['clock_contention_flagged_matches']) or 'none')+". Originals are retained without outcome-based exclusion. A post-run CPU-load preflight remained high; repeats were not claimed. Timing-sensitive results under contention have reduced precision; the under-threshold 50ms learned SF19 screen and deterministic equal-node comparisons independently show no demonstrated improvement.",
+      "A materially different next research step is training a larger original neural feature representation and optimized incremental updates, rather than more tiny frozen output adapters; this needs substantially broader independent data and rigorous engine matches."])
     lines.extend(['','All variants remain experimental. Distinct time controls and opening sets are not pooled into one strength estimate.',
       '','## Reproduce','',
       'See [pipeline and training instructions](README.md), the frozen [match script](../../tools/run_scale_research.sh), and exact input and output digests in [manifest.json](manifest.json).',
