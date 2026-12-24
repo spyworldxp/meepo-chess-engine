@@ -114,23 +114,28 @@ def save_state(path,params,m,v,epoch,step,rng,best,best_loss,history,fingerprint
  os.replace(tmp,path)
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('data');p.add_argument('model');p.add_argument('report');p.add_argument('checkpoint');p.add_argument('--epochs',type=int,default=12);p.add_argument('--static-epochs',type=int,default=6);p.add_argument('--batch',type=int,default=2048);p.add_argument('--seed',type=int,default=118718)
- p.add_argument('--resume',action='store_true');a=p.parse_args();assert 1<=a.static_epochs<a.epochs and a.batch>0
+ p.add_argument('--resume',action='store_true')
+ p.add_argument('--target-mode',choices=['calibrated','raw'],default='calibrated')
+ p.add_argument('--rank-weight',type=float,default=.15)
+ p.add_argument('--selection',choices=['composite','rank'],default='composite')
+ p.add_argument('--validation-only',action='store_true')
+ a=p.parse_args();assert 1<=a.static_epochs<a.epochs and a.batch>0 and a.rank_weight>0
  folder=Path(a.data);meta=json.loads((folder/'manifest.json').read_text())
  assert sha(folder/'static.jsonl')==meta['static_sha256'] and sha(folder/'ranking.jsonl')==meta['ranking_sha256']
  assert sha(folder/'static-features.npz')==meta['static_features_sha256'] and sha(folder/'ranking-features.npz')==meta['ranking_features_sha256']
- fingerprint=hashlib.sha256(json.dumps(dict(data=meta,epochs=a.epochs,static_epochs=a.static_epochs,batch=a.batch,seed=a.seed,code=sha(__file__)),sort_keys=True).encode()).hexdigest()
+ fingerprint=hashlib.sha256(json.dumps(dict(data=meta,epochs=a.epochs,static_epochs=a.static_epochs,batch=a.batch,seed=a.seed,target_mode=a.target_mode,rank_weight=a.rank_weight,selection=a.selection,validation_only=a.validation_only,code=sha(__file__)),sort_keys=True).encode()).hexdigest()
  sr=read(folder/'static.jsonl');rr=Ranking(read(folder/'ranking.jsonl'))
  sx,sb,sp0=unpack(folder/'static-features');rx,rb,rp=unpack(folder/'ranking-features')
  assert len(sr)==len(sb) and len(rr.cp)==len(rb)
  Xs=factor(sx);Xr=factor(rx);print('feature matrices',Xs.shape,Xr.shape,flush=True)
  sy=np.array([r['teacher_cp']for r in sr],'f');ss=np.array([r['split']for r in sr]);sw=(.25+.75/(1+(sb/500.)**2)).astype('f')*np.array([1.15 if r['tactical'] else 1. for r in sr],'f')
  tr=np.flatnonzero(ss=='train');va=np.flatnonzero(ss=='validation');rt=np.flatnonzero(rr.splits=='train');rv=np.concatenate([rr.groups[r]for r in np.where(rr.splits=='validation')[0]])
- cal,knots,centers=calibration(sb,sy,tr);target=np.clip((sy-cal)/CPS,-1.25,1.25).astype('f')
+ cal,knots,centers=calibration(sb,sy,tr);target=np.clip((sy-(cal if a.target_mode=='calibrated' else sb))/CPS,-1.25,1.25).astype('f')
  base_static=static_metrics(sy[va],cal[va]);base_rank=rr.metric(rr.cp,'validation')
  def validation(q):
   c=qpredict(q,sx,va,sp0,sb);d=qpredict(q,rx,rv,rp,rb)
   s=static_metrics(sy[va],cal[va]+c);p=rr.cp.copy();p[rv]+=rr.sign[rv]*d;r=rr.metric(p,'validation')
-  loss=(s['mae']-base_static['mae'])/CPS+.6*(r['pair_cross_entropy']-base_rank['pair_cross_entropy'])
+  loss=((s['mae']-base_static['mae'])/CPS+.6*(r['pair_cross_entropy']-base_rank['pair_cross_entropy']) if a.selection=='composite' else (r['pair_cross_entropy']-base_rank['pair_cross_entropy'])+.05*(s['mae']-base_static['mae'])/CPS)
   return loss,s,r
  rng=np.random.default_rng(a.seed);w=rng.normal(0,.018,(F+INPUT,H)).astype('f');w[F:]*=.4
  params=[w,np.full(H,.3,'f'),rng.normal(0,.018,(H,2)).astype('f'),np.zeros(2,'f')]
@@ -154,7 +159,7 @@ def main():
    if joint:
     root_cp=rr.cp[rid]+rr.sign[rid]*pred[n:]*CPS;logits=(root_cp[ii]-root_cp[jj])/96
     de=(expit(logits)-yt)*wt/wt.sum()
-    dd=(np.bincount(ii,weights=de,minlength=len(rid))-np.bincount(jj,weights=de,minlength=len(rid)))*rr.sign[rid]*(CPS/96)*.15
+    dd=(np.bincount(ii,weights=de,minlength=len(rid))-np.bincount(jj,weights=de,minlength=len(rid)))*rr.sign[rid]*(CPS/96)*a.rank_weight
     d=np.concatenate([d,dd.astype('f')])
    grads=backward(params,xb,d,cache);step+=1
    for k,(p0,g)in enumerate(zip(params,grads)):
@@ -173,12 +178,14 @@ def main():
  q=parse_model(best);Path(a.model).write_bytes(best)
  cs=qpredict(q,sx,np.arange(len(sb)),sp0,sb);cr=qpredict(q,rx,np.arange(len(rb)),rp,rb);pr=rr.cp+rr.sign*cr
  stat={}
- for s in ('train','validation','test'):
+ splits=('train','validation')if a.validation_only else ('train','validation','test')
+ for s in splits:
   ix=np.flatnonzero(ss==s);stat[s]=dict(rows=len(ix),base=static_metrics(sy[ix],sb[ix]),calibration_only=static_metrics(sy[ix],cal[ix]),body_only=static_metrics(sy[ix],sb[ix]+cs[ix]),calibrated_body=static_metrics(sy[ix],cal[ix]+cs[ix]))
- ranking={s:dict(baseline=rr.metric(rr.cp,s),candidate=rr.metric(pr,s))for s in ('train','validation','test')}
- sel=np.concatenate([rng.choice(np.flatnonzero(ss==s),128,replace=False)for s in ('train','validation','test')])
- rsel=rng.choice(len(rb),128,replace=False)
+ ranking={s:dict(baseline=rr.metric(rr.cp,s),candidate=rr.metric(pr,s))for s in splits}
+ sel=np.concatenate([rng.choice(np.flatnonzero(ss==s),128,replace=False)for s in splits])
+ rpool=np.concatenate([rr.groups[r]for r in np.where(np.isin(rr.splits,splits))[0]])
+ rsel=rng.choice(rpool,128,replace=False)
  parity=Path(a.report).with_suffix('.parity.tsv');parity.write_text(''.join(f"{sr[i]['fen']}\t{int(sb[i])}\t{int(cs[i])}\n"for i in sel)+''.join(f"{rr.fens[i]}\t{int(rb[i])}\t{int(cr[i])}\n"for i in rsel))
- report=dict(architecture='original 128-wide sparse factorized piece/interaction/8 king bucket embeddings, two tapered nonlinear heads and frozen MIT Akimbo anchor',trainable_params=int(sum(p.size for p in params)),exported_params=int(sum(x.size for x in q)),nonzero_embedding_weights=int(np.count_nonzero(q[0])),nonzero_output_weights=int(np.count_nonzero(q[2])),selection='validation calibrated residual MAE/400 + 0.6*difference in paired rank CE; zero baseline competitor',validation_eligible=best_loss<0,best_epoch=min(history,key=lambda r:r['score'])['epoch'],best_gain=min(history,key=lambda r:r['score'])['gain'],best_loss=best_loss,static=stat,ranking=ranking,calibration=dict(knots=knots,centers=centers),data_manifest=meta,epochs=history,model_sha256=hashlib.sha256(best).hexdigest(),fingerprint=fingerprint)
+ report=dict(architecture='original 128-wide sparse factorized piece/interaction/8 king bucket embeddings, two tapered nonlinear heads and frozen MIT Akimbo anchor',trainable_params=int(sum(p.size for p in params)),exported_params=int(sum(x.size for x in q)),nonzero_embedding_weights=int(np.count_nonzero(q[0])),nonzero_output_weights=int(np.count_nonzero(q[2])),selection=('validation residual MAE/400 + 0.6*difference in paired rank CE'if a.selection=='composite'else 'validation pair CE plus 0.05-scaled calibrated residual MAE')+'; zero baseline competitor',target_mode=a.target_mode,rank_weight=a.rank_weight,validation_only=a.validation_only,validation_eligible=best_loss<0,best_epoch=min(history,key=lambda r:r['score'])['epoch'],best_gain=min(history,key=lambda r:r['score'])['gain'],best_loss=best_loss,static=stat,ranking=ranking,calibration=dict(knots=knots,centers=centers),data_manifest=meta,epochs=history,model_sha256=hashlib.sha256(best).hexdigest(),fingerprint=fingerprint)
  Path(a.report).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items()if k not in ('epochs','calibration','data_manifest')},indent=2))
 if __name__=='__main__':main()
