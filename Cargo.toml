@@ -15,6 +15,8 @@ teacher-head = ["pretrained"]
 teacher-head-uncapped = ["teacher-head"]
 ranking-head = ["teacher-head"]
 ranking-q4 = ["pretrained"]
+scale-ranking-global = ["ranking-q4"]
+scale-ranking-phase = ["ranking-q4"]
 fitted = []
 nnue = []
 

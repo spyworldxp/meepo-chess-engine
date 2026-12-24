@@ -13,9 +13,9 @@ struct Weights {
     rows: Box<[Row]>,
     offset: i16,
     #[cfg(feature = "ranking-q4")]
-    wide: Box<[Row; 2]>,
+    wide: Box<[[Row; 2]; 3]>,
     #[cfg(feature = "ranking-q4")]
-    center: [i64; 2],
+    center: [[i64; 2]; 3],
 }
 
 fn weights() -> &'static Weights {
@@ -56,17 +56,39 @@ fn weights() -> &'static Weights {
         );
         #[cfg(feature = "ranking-q4")]
         let wide = {
-            let delta = include_bytes!("ranking-q4.bin");
-            assert_eq!(&delta[..8], b"MHQ40001");
-            assert_eq!(delta.len(), 8 + 2 * WIDTH);
-            Box::new(std::array::from_fn(|k| {
-                std::array::from_fn(|i| {
-                    4 * rows[INPUT + 1 + k][i] + i16::from(delta[8 + k * WIDTH + i] as i8)
+            #[cfg(feature = "scale-ranking-phase")]
+            let delta: &[u8] = include_bytes!("scale-ranking-phase.bin");
+            #[cfg(all(feature = "scale-ranking-global", not(feature = "scale-ranking-phase")))]
+            let delta: &[u8] = include_bytes!("scale-ranking-global.bin");
+            #[cfg(not(any(feature = "scale-ranking-global", feature = "scale-ranking-phase")))]
+            let delta: &[u8] = include_bytes!("ranking-q4.bin");
+            let phase_model = cfg!(feature = "scale-ranking-phase");
+            assert_eq!(
+                &delta[..8],
+                if phase_model {
+                    b"MHSCALE1"
+                } else {
+                    b"MHQ40001"
+                }
+            );
+            assert_eq!(
+                delta.len(),
+                8 + if phase_model { 6 * WIDTH } else { 2 * WIDTH }
+            );
+            Box::new(std::array::from_fn(|phase| {
+                std::array::from_fn(|k| {
+                    std::array::from_fn(|i| {
+                        let group = if phase_model { phase } else { 0 };
+                        4 * rows[INPUT + 1 + k][i]
+                            + i16::from(delta[8 + (2 * group + k) * WIDTH + i] as i8)
+                    })
                 })
             }))
         };
         #[cfg(feature = "ranking-q4")]
-        let center = std::array::from_fn(|k| wide[k].iter().map(|&w| i64::from(w) * 32768).sum());
+        let center = std::array::from_fn(|phase| {
+            std::array::from_fn(|k| wide[phase][k].iter().map(|&w| i64::from(w) * 32768).sum())
+        });
         Weights {
             #[cfg(feature = "ranking-q4")]
             wide,
@@ -146,6 +168,16 @@ impl Cache {
     }
     pub fn base_score(&mut self, b: &Board) -> i32 {
         let w = weights();
+        let mat = 450 * (b.pieces(Piece::Knight) | b.pieces(Piece::Bishop)).len()
+            + 650 * b.pieces(Piece::Rook).len()
+            + 1250 * b.pieces(Piece::Queen).len();
+        #[cfg(feature = "ranking-q4")]
+        let phase = if cfg!(feature = "scale-ranking-phase") {
+            let scaled = 700 + mat / 32;
+            usize::from(scaled >= 811) + usize::from(scaled >= 901)
+        } else {
+            0
+        };
         #[cfg(not(feature = "ranking-q4"))]
         let mut halves = [0; 2];
         #[cfg(feature = "ranking-q4")]
@@ -192,7 +224,7 @@ impl Cache {
             }
             #[cfg(feature = "ranking-q4")]
             {
-                wide_sum += wide_dot(&cell.acc, &w.wide[k], w.center[k]);
+                wide_sum += wide_dot(&cell.acc, &w.wide[phase][k], w.center[phase][k]);
             }
         }
         #[cfg(not(feature = "ranking-q4"))]
@@ -200,9 +232,6 @@ impl Cache {
         #[cfg(feature = "ranking-q4")]
         let sum = i64::from((wide_sum / 4) as i32);
         let raw = ((sum / 255 + i64::from(w.offset)) * 400) / (255 * 64);
-        let mat = 450 * (b.pieces(Piece::Knight) | b.pieces(Piece::Bishop)).len()
-            + 650 * b.pieces(Piece::Rook).len()
-            + 1250 * b.pieces(Piece::Queen).len();
         ((raw * i64::from(700 + mat / 32) / 1024) as i32).clamp(-29000, 29000)
     }
 }
