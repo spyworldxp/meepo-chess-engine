@@ -1,0 +1,162 @@
+[
+  {
+    "file": "v8-singular-v5",
+    "mode": "singular",
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "wins": 5,
+    "draws": 7,
+    "losses": 4,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "candidate_options": {
+      "Search Refinement": "singular"
+    },
+    "median_depths": [
+      7,
+      7.0
+    ]
+  },
+  {
+    "file": "v8-singular-sf",
+    "mode": "singular",
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "wins": 0,
+    "draws": 3,
+    "losses": 13,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "candidate_options": {
+      "Search Refinement": "singular"
+    },
+    "median_depths": [
+      7.0,
+      13
+    ]
+  },
+  {
+    "file": "v8-adaptive-v5",
+    "mode": "adaptive",
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "wins": 3,
+    "draws": 5,
+    "losses": 8,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "candidate_options": {
+      "Search Refinement": "adaptive"
+    },
+    "median_depths": [
+      7.0,
+      7.0
+    ]
+  },
+  {
+    "file": "v8-adaptive-sf",
+    "mode": "adaptive",
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "wins": 0,
+    "draws": 2,
+    "losses": 14,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "candidate_options": {
+      "Search Refinement": "adaptive"
+    },
+    "median_depths": [
+      8,
+      13
+    ]
+  },
+  {
+    "file": "v8-correction-v5",
+    "mode": "correction",
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "wins": 4,
+    "draws": 8,
+    "losses": 4,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "candidate_options": {
+      "Search Refinement": "correction"
+    },
+    "median_depths": [
+      7,
+      7
+    ]
+  },
+  {
+    "file": "v8-correction-sf",
+    "mode": "correction",
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "wins": 0,
+    "draws": 2,
+    "losses": 14,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "candidate_options": {
+      "Search Refinement": "correction"
+    },
+    "median_depths": [
+      8,
+      13.0
+    ]
+  },
+  {
+    "file": "v8-singular-confirm-v5",
+    "mode": "singular",
+    "opponent": "Meepo v5",
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "wins": 3,
+    "draws": 9,
+    "losses": 4,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "candidate_options": {
+      "Search Refinement": "singular"
+    },
+    "median_depths": [
+      8,
+      9.0
+    ]
+  },
+  {
+    "file": "v8-singular-confirm-sf",
+    "mode": "singular",
+    "opponent": "Stockfish 19",
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "wins": 0,
+    "draws": 2,
+    "losses": 14,
+    "unfinished": 0,
+    "candidate_sha256": "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "candidate_options": {
+      "Search Refinement": "singular"
+    },
+    "median_depths": [
+      8.0,
+      14
+    ]
+  }
+]

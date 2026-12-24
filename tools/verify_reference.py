@@ -77,7 +77,7 @@ def matches(binary, reference, nodes, movetime_ms, openings, report=None, candid
         # are invariant, and no weaker Stockfish setting can be inserted.
         for eng,extra in ((meepo,candidate_options),(other,reference_options)):
             if extra:
-                assert set(extra)<= {"Root Policy"}, "unsupported experimental option"
+                assert set(extra)<= {"Root Policy","Search Refinement"}, "unsupported experimental option"
                 eng.configure(extra)
         for opening in starts:
             for meepo_color in (chess.WHITE, chess.BLACK):

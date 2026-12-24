@@ -2,6 +2,7 @@
 //! Applications can own separate Boards and search Tables for independent games.
 pub mod eval;
 pub mod game;
+pub mod refinement;
 pub mod root;
 pub mod search;
 pub mod tuned;

@@ -1,0 +1,239 @@
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "1"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "insufficient material"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 { End of predetermined opening; colors reversed for the paired game. } 4... Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 O-O 9. O-O cxd5 10. Bg5 c6 11. Qf3 Be7 12. Qg3 Nh5 13. Bxe7 Qxe7 14. Qe3 Qb4 15. b3 Nf6 16. Na4 Re8 17. Qc5 Qxc5 18. Nxc5 Kf8 19. Rfe1 Rxe1+ 20. Rxe1 Rb8 21. c4 Nd7 22. Na4 dxc4 23. Bxc4 Nb6 24. Nb2 Nxc4 25. Nxc4 Be6 26. Ne5 Rc8 27. Rc1 c5 28. f3 Ke7 29. Kf2 Rc7 30. h4 g6 31. Nc4 Rd7 32. Ke3 Rd5 33. g3 h6 34. Rc2 Rd1 35. Nd2 Re1+ 36. Kf2 Ra1 37. Ke3 h5 38. Ne4 Bf5 39. Rxc5 Bxe4 40. Kxe4 Rxa2 41. Rc7+ Kf6 42. g4 Rh2 43. Rxa7 Rxh4 44. Kf4 g5+ 45. Kg3 hxg4 46. fxg4 Rh1 47. Ra6+ Kg7 48. b4 Rg1+ 49. Kf3 Rf1+ 50. Kg3 Rb1 51. Ra3 Kg6 52. b5 Rb4 53. Kf3 Rf4+ 54. Kg3 Rb4 55. Kf3 Kg7 56. b6 Rxb6 57. Kg3 Re6 58. Ra8 Re3+ 59. Kg2 Re4 60. Kg3 Re2 61. Kf3 Re1 62. Kg2 Re4 63. Kg3 f6 64. Ra6 Re1 65. Kf3 Re8 66. Ra7+ Kg8 67. Ra1 Kf8 68. Ra6 Rb8 69. Rxf6+ Kg7 70. Rf5 Ra8 71. Ke2 Ra1 72. Kf2 Ra4 73. Rxg5+ Kh6 74. Rc5 Kg6 75. Kf1 Ra6 76. Ke1 Ra2 77. Rh5 Ra6 78. Kd1 Ra1+ 79. Ke2 Kg7 80. Rd5 Kg6 81. g5 Ra7 82. Kf1 Rf7+ 83. Ke1 Re7+ 84. Kf2 Re8 85. Rd6+ Kxg5 86. Rd1 Kf5 87. Ra1 Rf8 88. Ke1 Rb8 89. Ke2 Ke4 90. Kd1 Rh8 91. Ra7 Rh1+ 92. Ke2 Kd4 93. Kd2 Ke5 94. Rb7 Kf5 95. Rb4 Rf1 96. Rc4 Rg1 97. Rc5+ Kf6 98. Rc1 Rxc1 99. Kxc1 1/2-1/2
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "2"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 { End of predetermined opening; colors reversed for the paired game. } 4... Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 O-O 9. O-O cxd5 10. Bg5 Be7 11. Re1 Be6 12. Qf3 h6 13. Bh4 c6 14. h3 Rb8 15. b3 Rb4 16. Bg3 Rd4 17. a3 a5 18. Bf1 Rd2 19. Rec1 Nd7 20. Ne2 Bg5 21. b4 Re8 22. h4 Bf6 23. Qe3 Rxc2 24. Rxc2 Bxa1 25. Rxc6 axb4 26. axb4 Bg4 27. Qd2 Be5 28. Bxe5 Nxe5 29. Rc5 Qxh4 30. Nc3 Be6 31. Nxd5 Ng4 32. Qf4 Bxd5 33. Rxd5 Re1 34. Rd8+ Qxd8 35. Qxg4 Qd3 36. Qc8+ Kh7 37. Qc5 Rxf1+ 38. Kh2 Qe4 39. Kh3 g5 40. Qxg5 hxg5 41. f4 Rh1+ 42. Kg3 Qxf4# 0-1
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "3"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "threefold repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 { End of predetermined opening; colors reversed for the paired game. } 4. c3 Bb6 5. d4 Nf6 6. dxe5 Ng4 7. O-O Ngxe5 8. Nbd2 O-O 9. Bd5 d6 10. Qc2 h6 11. h3 Nxf3+ 12. Nxf3 Qf6 13. Qe2 Be6 14. Be3 Bxe3 15. Qxe3 Bxd5 16. exd5 Ne7 17. Qd2 Ng6 18. Rae1 Rfe8 19. Rxe8+ Rxe8 20. Re1 Rxe1+ 21. Nxe1 Nf4 22. c4 g5 23. Qc2 b6 24. Kf1 a5 25. Qd2 Qf5 26. b3 Kh7 27. Qd1 Kg6 28. Nc2 Qe5 29. Nd4 Qe4 30. Qc2 Nd3 31. Qc3 Nf4 32. Qc2 Qxc2 33. Nxc2 Nd3 34. Nd4 Nc1 35. a3 Kf6 36. b4 axb4 37. axb4 Nd3 38. Nb5 Nxb4 39. Nxc7 Ke5 40. Na8 Nd3 41. Nxb6 Nb2 42. Nd7+ Kd4 43. Ke2 Nxc4 44. Nf6 Nb6 45. Ng8 h5 46. Nf6 Nxd5 47. Nxh5 Nc3+ 48. Ke1 d5 49. Nf6 Ke5 50. Ng4+ Kf4 51. g3+ Ke4 52. h4 gxh4 53. gxh4 Kf4 54. h5 Kg5 55. h6 Kg6 56. Kd2 Ne4+ 57. Ke3 Kh7 58. f4 Ng3 59. Kd4 Ne2+ 60. Ke3 Ng3 61. Kd4 Ne2+ 62. Ke3 1/2-1/2
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "4"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "threefold repetition"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 { End of predetermined opening; colors reversed for the paired game. } 4. d3 Nf6 5. O-O O-O 6. c3 d5 7. exd5 Nxd5 8. Nbd2 Nb6 9. Bb5 Bd6 10. Re1 a6 11. Bxc6 bxc6 12. Ne4 Bg4 13. h3 Bh5 14. d4 exd4 15. cxd4 Re8 16. Bd2 Bf8 17. Qb3 a5 18. Ne5 a4 19. Qc3 Qd5 20. Ng3 Bg6 21. h4 c5 22. h5 cxd4 23. Qxc7 Qd6 24. Qxd6 Bxd6 25. Nxg6 fxg6 26. Ne4 Be7 27. hxg6 hxg6 28. Rac1 Rec8 29. b3 Rxc1 30. Rxc1 axb3 31. axb3 Ra3 32. Rc7 Bd8 33. Rb7 Ra8 34. g3 Nd5 35. Rd7 Nc3 36. Nxc3 dxc3 37. Bxc3 Bf6 38. Rd3 Rb8 39. Bd2 g5 40. Kf1 Kf7 41. Ke2 g4 42. b4 Ke6 43. Rb3 Kd5 44. Kd3 Rb5 45. Be3 Be7 46. Kc3 Bf6+ 47. Kd3 Be7 48. Bd2 Bc5 49. Ke2 Kc4 50. Rc3+ Kxb4 51. Re3+ Kc4 52. Re4+ Bd4 53. Rxg4 Rb2 54. f3 Ra2 55. Rh4 Ra1 56. Be3 Ra2+ 57. Kd1 Ra1+ 58. Ke2 Ra2+ 59. Kf1 Ra1+ 1/2-1/2
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "5"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 { End of predetermined opening; colors reversed for the paired game. } 4. Nf3 O-O 5. Qc2 c5 6. a3 Bxc3+ 7. Qxc3 cxd4 8. Nxd4 d5 9. cxd5 Nxd5 10. Qg3 Qb6 11. e3 Nc6 12. Nxc6 Qxc6 13. Bd3 Nf6 14. O-O Rd8 15. Be2 Bd7 16. Bf3 Qc2 17. e4 Bb5 18. Bg5 Bxf1 19. Bxf6 g6 20. Rxf1 Rd2 21. h4 Qd3 22. h5 Rc8 23. Qg5 Qxf1+ 24. Kh2 e5 25. Qxd2 Qc1 26. Qd7 Qc6 27. Qg4 Qe6 28. Qg5 h6 29. Qxe5 Qxe5+ 30. Bxe5 Rc2 31. hxg6 Rxf2 32. gxf7+ Kxf7 33. Kg3 Rc2 34. Bc3 b6 35. Kg4 Ke6 36. Kh5 b5 37. Kxh6 a5 38. Kg6 b4 39. axb4 a4 40. Bf6 Rc4 41. g4 Rxb4 42. g5 Rb3 43. Bg4+ Kd6 44. Bd1 Rb4 45. Kf5 Rb5+ 46. e5+ Kc7 47. g6 Rxb2 48. g7 Rf2+ 49. Kg5 a3 50. g8=Q a2 51. Qd8+ Kc6 52. Qd6+ Kb7 53. Qd5+ Kb8 54. Qd6+ Kb7 55. Qa3 Kc7 56. Bb3 Rg2+ 57. Kf5 Rf2+ 58. Ke6 Kb8 59. Bd5 Rxf6+ 60. exf6 a1=Q 61. Qd6+ Kc8 62. Qc6+ Kd8 63. Qd7# 1-0
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "6"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 { End of predetermined opening; colors reversed for the paired game. } 4. e3 c5 5. Bd3 d5 6. cxd5 exd5 7. dxc5 O-O 8. Ne2 Bxc5 9. O-O Nc6 10. h3 Re8 11. Bc2 Bb6 12. a3 h6 13. Bd2 Be6 14. Rc1 d4 15. exd4 Nxd4 16. Nxd4 Qxd4 17. Be3 Qxd1 18. Nxd1 Bxe3 19. Nxe3 g6 20. Bd1 Nd5 21. Bf3 Nxe3 22. fxe3 Rac8 23. Bxb7 Rb8 24. Bc6 Red8 25. b4 Rd3 26. Ra1 a6 27. Rfe1 h5 28. Bf3 Rb3 29. Red1 Rb6 30. Kf2 Rb2+ 31. Kg1 Rb3 32. Kf2 Rb5 33. Rdb1 Rc3 34. a4 Rb6 35. b5 Rc2+ 36. Kg1 Bc4 37. bxa6 Rxb1+ 38. Rxb1 Bxa6 39. Rb6 Bd3 40. Bd5 Rc1+ 41. Kf2 Rf1+ 42. Kg3 Ra1 43. Rb7 h4+ 44. Kxh4 Rxa4+ 45. Kg5 Ra5 46. e4 Rb5 47. Rxb5 Bxb5 48. Kf6 Be8 49. e5 Kf8 50. h4 Kg8 51. g4 Kf8 52. g5 Kg8 53. Ba2 Kf8 54. Bd5 Kg8 55. Ke7 Ba4 56. h5 Kh7 57. h6 Bb5 58. Kf6 Bd3 59. Bxf7 Bc2 60. e6 Bb3 61. Be8 Bxe6 62. Kxe6 Kh8 63. Kf7 Kh7 64. Kf6 Kh8 65. Bxg6 Kg8 66. Bf5 Kh8 67. g6 Kg8 68. h7+ Kh8 69. g7# 1-0
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "7"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "threefold repetition"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 { End of predetermined opening; colors reversed for the paired game. } 4. e3 e6 5. Be2 Be7 6. O-O dxc4 7. Bxc4 O-O 8. Nc3 Nbd7 9. Qc2 c5 10. dxc5 Nxc5 11. b3 Qc7 12. Nb5 Qb6 13. Bb2 Bd7 14. Nc3 Rfc8 15. Qe2 Qa5 16. Rac1 Be8 17. a3 Nce4 18. Nxe4 Nxe4 19. Bd3 Rxc1 20. Rxc1 Nd6 21. b4 Qa4 22. Rc7 Bd8 23. Rc1 a5 24. b5 Be7 25. Rc7 Bd8 26. Rc5 Be7 27. Rc7 Bd8 28. Rc5 Be7 1/2-1/2
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "8"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "threefold repetition"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 { End of predetermined opening; colors reversed for the paired game. } 4. e3 g6 5. Be2 dxc4 6. Bxc4 Bg7 7. O-O O-O 8. Nc3 b5 9. Bd3 a5 10. e4 Bg4 11. Be3 e5 12. dxe5 Nfd7 13. e6 Bxe6 14. Ng5 Qe7 15. f4 Na6 16. e5 Nb4 17. Nxe6 fxe6 18. Bb1 Nd5 19. Nxd5 cxd5 20. Bd3 b4 21. Rc1 Rfc8 22. Qe2 Nc5 23. Bb5 Bh6 24. g3 b3 25. a4 Ne4 26. Kg2 Bf8 27. Bb6 Qb4 28. Bg1 Rxc1 29. Rxc1 Bc5 30. Be3 Kh8 31. Bd7 Qb6 32. Bxc5 Nxc5 33. Qb5 Nxd7 34. Qxd7 Qe3 35. Rc7 Qe2+ 36. Kh3 Qh5+ 37. Kg2 Qe2+ 38. Kh3 Qh5+ 39. Kg2 1/2-1/2
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "9"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 { End of predetermined opening; colors reversed for the paired game. } 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 7. Re1 Qc7 8. a4 e5 9. a5 Nbd7 10. h3 exd4 11. Nxd4 Nc5 12. Bf4 Ncxe4 13. Nxe4 Nxe4 14. Bf3 Nf6 15. a6 Re8 16. b4 bxa6 17. Bxc6 Rxe1+ 18. Qxe1 Bb7 19. Rxa6 Bxa6 20. Bxa8 Bc4 21. Bf3 Bd5 22. Bxd5 Nxd5 23. Qe8+ Bf8 24. Bh6 Qe7 25. Qb8 Nc3 26. Bxf8 Qxf8 27. Qxa7 Qe8 28. Qa1 Ne2+ 29. Nxe2 Qxe2 30. Qb1 Qb5 31. c4 Qxc4 32. b5 Qc7 33. b6 Qb7 34. Qb4 d5 35. Qc5 Qa6 36. Qc7 Qa1+ 37. Kh2 f5 38. b7 Qa7 39. b8=Q+ Qxb8 40. Qxb8+ Kf7 41. Qa7+ Kg8 42. Kg3 h6 43. Kf4 Kf8 44. Ke5 Kg8 45. Kf6 d4 46. Qg7# 1-0
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "10"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 { End of predetermined opening; colors reversed for the paired game. } 4. Nf3 Bg7 5. Be2 O-O 6. O-O Nc6 7. h3 e5 8. dxe5 dxe5 9. Rb1 Qe7 10. Bg5 Be6 11. Qc1 a6 12. Qe3 Nb4 13. Rbc1 Nc6 14. a3 Qe8 15. Rcd1 Rc8 16. Rd2 Nd7 17. Bh6 f6 18. Bxg7 Kxg7 19. Nd5 Bxd5 20. Rxd5 Nb6 21. Rd3 Nd8 22. Rfd1 Ne6 23. Rb3 Rb8 24. h4 Na4 25. Rb4 c5 26. Rb3 Nd4 27. Nxd4 cxd4 28. Qc1 Nc5 29. Rb4 b5 30. c3 a5 31. cxd4 axb4 32. dxc5 bxa3 33. bxa3 Qc6 34. Rd6 Qxe4 35. Bd3 Qf4 36. Qc2 Qxh4 37. c6 Rf7 38. g3 Qa4 39. Qc5 Qa7 40. Qb4 Ra8 41. Qxb5 Qxa3 42. Qd5 Qc1+ 43. Kg2 Ra1 44. Kf3 Qd1+ 45. Ke3 Rc1 46. Qxf7+ Kxf7 47. Bc4+ Ke7 48. Rxd1 Rxd1 49. Bg8 Rc1 50. Bxh7 Kf7 51. f4 exf4+ 52. Kxf4 Kg7 53. Bxg6 Kxg6 54. c7 Rxc7 55. Kg4 Rc4+ 56. Kf3 Kf5 57. g4+ Rxg4 58. Kf2 Kf4 59. Ke2 Rg2+ 60. Kf1 Kf3 61. Ke1 Re2+ 62. Kd1 Ke3 63. Kc1 f5 64. Kb1 f4 65. Ka1 f3 66. Kb1 f2 67. Ka1 f1=Q# 0-1
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "11"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "threefold repetition"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 { End of predetermined opening; colors reversed for the paired game. } 3... Nf6 4. Nc3 d6 5. e5 dxe5 6. Bxc6+ bxc6 7. Nxe5 Nd7 8. Qe2 Nxe5 9. Qxe5 Qd4 10. Qc7 Qd7 11. Qe5 Qf5 12. Qc7 Qg6 13. Qg3 Qxc2 14. O-O Qg6 15. Qe3 e6 16. b3 Ba6 17. Re1 Be7 18. Ba3 Qd3 19. Ne4 Qxe3 20. dxe3 Bd3 21. Nxc5 Bb5 22. Rac1 O-O 23. h3 Rfd8 24. Rc2 a5 25. Ra1 e5 26. Rac1 f6 27. g4 Kf7 28. Bb2 Bxc5 29. Rxc5 a4 30. bxa4 Bxa4 31. a3 Bb5 32. Kg2 Ra6 33. Ra1 Rd5 34. Rac1 g5 35. Rxd5 cxd5 36. f3 Bc4 37. Rc2 Rb6 38. Bc1 Kg6 39. Rb2 Rc6 40. a4 Ra6 41. Rb4 Bd3 42. Bd2 h5 43. gxh5+ Kxh5 44. Kg3 Bc2 45. h4 Bxa4 46. hxg5 Kxg5 47. e4+ Kg6 48. exd5 Bd7 49. f4 Ra3+ 50. Kf2 Ra2 51. Ke1 Ra1+ 52. Ke2 Bg4+ 53. Kd3 Ra3+ 54. Kc4 e4 55. Rb3 Be2+ 56. Kc3 Rxb3+ 57. Kxb3 Kf7 58. Bb4 Ke8 59. Kc3 Kd8 60. Kd4 Bf3 61. Ke3 Kc7 62. Be7 f5 63. Kd4 Kd7 64. Bb4 Bg4 65. Ke5 Bh3 66. Be1 Bf1 67. Bf2 Bh3 68. Be1 Bg4 69. Ba5 Bh3 1/2-1/2
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "12"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 Nc6 3. Bb5 { End of predetermined opening; colors reversed for the paired game. } 3... Nf6 4. Bxc6 bxc6 5. e5 Nd5 6. O-O g6 7. Nc3 Bg7 8. Ne4 O-O 9. Nxc5 d6 10. exd6 exd6 11. Ne4 f5 12. Nc3 Nc7 13. d4 f4 14. Re1 g5 15. d5 c5 16. h3 Bf5 17. Bd2 h5 18. h4 g4 19. Ng5 Be5 20. Rxe5 dxe5 21. Qe2 Qd6 22. Nge4 Bxe4 23. Nxe4 Qxd5 24. c4 Qf7 25. Bc3 Qf5 26. Nxc5 f3 27. Qxe5 Qxe5 28. Bxe5 Rf5 29. Nd7 Ne6 30. gxf3 gxf3 31. Re1 Rd8 32. Nf6+ Kf7 33. Nd5 Rg8+ 34. Kf1 Re8 35. b4 Ng5 36. Bb2 Ne4 37. Bc1 Nd6 38. Rxe8 Kxe8 39. Bg5 Nxc4 40. Ne3 Nxe3+ 41. fxe3 Rd5 42. Kf2 Rd2+ 43. Kxf3 Rxa2 44. Bf6 a6 45. Kf4 Kf7 46. Bd8 Rg2 47. Kf5 Rg8 48. Bf6 Rc8 49. Bd4 Rc4 50. Kg5 Rxb4 51. Kxh5 a5 52. Kg4 a4 53. h5 a3 54. h6 a2 55. h7 Rxd4+ 56. exd4 Kg7 57. d5 a1=Q 58. h8=Q+ Kxh8 59. d6 Kg7 60. d7 Qd4+ 61. Kf5 Qxd7+ 62. Kf4 Qd3 63. Ke5 Kg6 64. Kf4 Kf6 65. Kg4 Qe3 66. Kh4 Kf5 67. Kh5 Qg5# 0-1
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "13"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. c4 Nf6 2. Nc3 e6 3. g3 d5 { End of predetermined opening; colors reversed for the paired game. } 4. d4 Be7 5. cxd5 exd5 6. Bg2 O-O 7. Nf3 c6 8. Bf4 Re8 9. O-O Nbd7 10. Qc2 Nf8 11. Bd2 h6 12. Bf4 Ng6 13. Bd2 Bd6 14. Rfe1 Be6 15. a4 a5 16. Rec1 Qd7 17. Qb3 Bf5 18. Be1 Bb4 19. e3 Re7 20. Nb1 Bd6 21. Bc3 h5 22. Be1 h4 23. Nc3 Bg4 24. Nd2 h3 25. Bh1 Bb4 26. Nf1 Qf5 27. Nb1 Bd6 28. Nc3 Nf8 29. Qc2 Qh5 30. Qd3 N8h7 31. Nd2 Rae8 32. Qf1 Bb4 33. f3 Bf5 34. Nd1 Qh6 35. Nb1 Bd3 36. Qf2 Bxe1 37. Qxe1 Nh5 38. Qf2 Kf8 39. Nbc3 Qg6 40. e4 f5 41. e5 f4 42. g4 Ng5 43. Qh4 Nf6 44. Nf2 Nfh7 45. Re1 Bc4 46. Nxh3 Nxh3+ 47. Qxh3 Ng5 48. Qh4 Ne6 49. Qf2 c5 50. dxc5 Qg5 51. Bg2 Rc7 52. Bf1 Bxf1 53. Qxf1 Rxc5 54. Rad1 Rd8 55. Qd3 Kg8 56. Qf5 Qh6 57. h4 Rf8 58. Qh5 Qxh5 59. gxh5 d4 60. Nb5 Rd8 61. Rd2 Rcd5 62. Re4 d3 63. Re1 b6 64. Nc3 Rd4 65. Ne4 Kf8 66. Rc1 Rxa4 67. h6 gxh6 68. Rc6 Nd4 69. Rf6+ Ke7 70. Kg2 Nb3 71. Rd1 Ra1 72. Rxa1 Nxa1 73. Nd2 Rd5 74. Rxh6 Rxe5 75. Ne4 Nc2 76. Rxb6 d2 77. Rb7+ Ke6 78. Rb6+ Kf7 79. Nxd2 Re2+ 80. Kh3 Rxd2 81. Rb7+ Kf6 82. Kg4 Nb4 83. Kxf4 Rxb2 84. Kg3 Nd3 85. Ra7 Rb5 86. Ra6+ Ke7 87. Ra8 Ke6 88. Ra6+ Kd7 89. Kg4 Ne5+ 90. Kg3 Kc7 91. Re6 Nd7 92. Re1 Rc5 93. Rh1 Nf6 94. Ra1 Kb6 95. Kf4 Ka6 96. Re1 Nh5+ 97. Ke4 Rc4+ 98. Kf5 Rxh4 99. Kg5 Rh2 100. f4 Ng7 101. Kf6 Rg2 102. Rf1 a4 103. f5 Ka5 104. Rf3 Kb4 105. Rf4+ Kb3 106. Ke5 Rg5 107. Rf3+ Kb4 108. Rf4+ Kb5 109. Kd4 Rxf5 110. Rg4 Rf4+ 111. Rxf4 Ne6+ 112. Kd3 Nxf4+ 113. Kc2 Kc5 114. Kb2 Ne6 115. Ka3 Kb5 116. Kb2 Kb4 117. Kc1 Kb3 118. Kd2 a3 119. Kd3 a2 120. Ke4 a1=Q 121. Kf5 Qe1 122. Kf6 Kc4 123. Kf5 Kd5 124. Kf6 Qf2+ 125. Kg6 Ke5 126. Kh6 Qf6+ 127. Kh5 Qg5# 0-1
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "14"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. c4 Nf6 2. Nc3 e6 3. g3 d5 { End of predetermined opening; colors reversed for the paired game. } 4. d4 Be7 5. Bg2 dxc4 6. Nf3 O-O 7. Ne5 Nd5 8. Nxc4 c5 9. dxc5 Nxc3 10. Qxd8 Rxd8 11. bxc3 Bxc5 12. a4 Nc6 13. a5 Bd7 14. O-O Rac8 15. Rb1 e5 16. Rxb7 Be6 17. Bxc6 Bxc4 18. Bf3 Ba6 19. Rb1 Rc7 20. Re1 h6 21. Be4 Bf8 22. Be3 Bc5 23. Rbd1 Rxd1 24. Rxd1 g5 25. Bxc5 Rxc5 26. Rd7 Bxe2 27. Rxa7 g4 28. h3 gxh3 29. Kh2 Kg7 30. Kxh3 Rxc3 31. Bd5 Bh5 32. a6 Ra3 33. Bc4 Kf6 34. Kh4 Bg6 35. Rc7 Ra1 36. g4 Rh1+ 37. Kg3 Rg1+ 38. Kh2 Ra1 39. a7 Be4 40. Rxf7+ Kg5 41. f3 Ba8 42. Kg3 Ra3 43. Rg7+ Kf6 44. Rf7+ Kg6 45. Kh4 Rxf3 46. Rxf3 Bxf3 47. Bd3+ Kg7 48. Kg3 Ba8 49. Bf1 e4 50. Bg2 Bc6 51. Kf4 e3 52. Bxc6 e2 53. a8=Q e1=Q 54. Qa7+ Kf8 55. Qc5+ Kg7 56. Qd4+ Kf8 57. Qd6+ Kf7 58. Bd5+ Kg7 59. Qc7+ Kh8 60. Qb8+ Qe8 61. Qxe8+ Kg7 62. Qf7+ Kh8 63. Qg8# 1-0
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "15"]
+[White "Meepo v8 singular"]
+[Black "Meepo v5"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "checkmate"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 g6 { End of predetermined opening; colors reversed for the paired game. } 4. c4 dxc4 5. Qa4+ c6 6. Qxc4 Bg7 7. O-O Be6 8. Qc2 Na6 9. a3 O-O 10. d3 Qd7 11. Bd2 Rac8 12. Bc3 c5 13. Nbd2 b5 14. Rfc1 Nb8 15. Ng5 Bg4 16. Nb3 c4 17. dxc4 Rxc4 18. h3 h6 19. Nxf7 Bf5 20. Ne5 Bxc2 21. Nxd7 Bxb3 22. Nxf8 Kxf8 23. Be5 Nbd7 24. Rxc4 bxc4 25. Bc3 Ne8 26. Bxg7+ Nxg7 27. Rc1 Nf5 28. Rc3 Nd4 29. Bf1 Nc5 30. e3 Nf3+ 31. Kg2 Ne1+ 32. Kh2 Ne4 33. Bxc4 Nxc3 34. Bxb3 Ne4 35. f4 Nd2 36. Ba2 Nd3 37. b4 Ne1 38. Kg1 Nc2 39. Kf2 Nxa3 40. Ke2 Ne4 41. Kf3 Nc3 42. Bb3 Nab1 43. Bc2 Nd2+ 44. Kf2 Kg7 45. h4 h5 46. Bd3 Kf6 47. Bc2 Nd5 48. b5 Nb4 49. Ba4 Ne4+ 50. Kf3 Nd2+ 51. Ke2 Ne4 52. Kf3 Nc3 53. b6 axb6 54. Bd7 Nd3 55. g4 hxg4+ 56. Kxg4 Nc5 57. Be8 b5 58. Bxb5 Nxb5 59. h5 Nd6 60. hxg6 Kxg6 61. f5+ Kf6 62. Kf4 Nxf5 63. Kf3 Ke5 64. Kg4 Nxe3+ 65. Kg5 Nf5 66. Kg6 Nd6 67. Kg7 Ne6+ 68. Kh7 Ke4 69. Kh8 Kd3 70. Kh7 Nd4 71. Kg8 e5 72. Kg7 e4 73. Kf6 Nc4 74. Ke7 e3 75. Kf6 e2 76. Ke7 e1=Q+ 77. Kf7 Qe6+ 78. Kg7 Nf5+ 79. Kf8 Qe7+ 80. Kg8 Qg7# 0-1
+
+[Event "Meepo controlled match: openings-holdout.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "16"]
+[White "Meepo v5"]
+[Black "Meepo v8 singular"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28"]
+[Termination "insufficient material"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 g6 { End of predetermined opening; colors reversed for the paired game. } 4. c4 dxc4 5. Na3 Bg7 6. Nxc4 c5 7. b3 O-O 8. Bb2 Be6 9. O-O Nc6 10. Nce5 Nxe5 11. Bxe5 Bd5 12. Qc1 Rc8 13. Qb2 Qd7 14. d3 b6 15. Rac1 Bh6 16. Rc2 Ba8 17. Rc4 Nh5 18. Bc3 Bg7 19. Bxg7 Nxg7 20. b4 cxb4 21. Ne5 Qd6 22. Bxa8 Rxa8 23. Rxb4 Rac8 24. Rc4 Rxc4 25. Nxc4 Qe6 26. Ne3 Rc8 27. d4 Ne8 28. Qb4 Qd7 29. d5 h5 30. Rd1 Nd6 31. a4 a5 32. Qh4 Rb8 33. Rb1 b5 34. axb5 Rxb5 35. Rxb5 Qxb5 36. Qxe7 Qb4 37. Qc7 Qb1+ 38. Kg2 Qb4 39. Kg1 h4 40. Qd8+ Kg7 41. Qxh4 Qxh4 42. gxh4 Kf6 43. f4 a4 44. Kf2 Ne4+ 45. Kg2 Nc3 46. Kf3 Ke7 47. f5 gxf5 48. h5 a3 49. d6+ Kxd6 50. Nc4+ Ke7 51. Nxa3 Kf6 52. h6 Kg6 53. Nc4 Kxh6 54. Nd6 Kg5 55. Ke3 f6 56. Kd3 Nd1 57. Kd2 Nf2 58. h4+ Kg4 59. h5 Kxh5 60. Ke3 Nh3 61. Kf3 f4 62. Nb5 Kg6 63. Nd6 Kg7 64. Nb7 Kf8 65. Na5 Ke8 66. Nc6 Ng1+ 67. Kxf4 Nxe2+ 68. Ke4 Nc3+ 69. Kd3 Kd7 70. Nd4 Nb5 71. Nxb5 Ke6 72. Nd4+ Ke5 73. Ne2 f5 74. Ke3 f4+ 75. Kf2 Kd6 76. Nc1 f3 77. Nd3 Kc7 78. Kg3 f2 79. Nxf2 1/2-1/2

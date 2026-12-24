@@ -26,6 +26,12 @@ go movetime 1000
 
 After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, legal root restrictions `searchmoves`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, Chess960, tablebases, or parallel search.
 
+## Selective-search research (v8 branch)
+
+Set UCI Search Refinement to classic, singular, adaptive or correction to select independent research modes. Classic remains the default and changing mode clears the TT and online correction state. Optional Search Stats shows per-search invocation counters; meepo bench 9 singular provides a deterministic diagnostic. Combined non-classic root/refinement policies are not validated.
+
+The singular extension improved selected tactical diagnostic move quality, but did not establish general match strength or wins against SF19. All variants remain opt-in. See [v8 results](docs/selective-search-v8.md) and the previous v7 root research below.
+
 ## Root analysis research (v7 branch)
 
 UCI now supports bounded `MultiPV` (1–16), legal `go searchmoves`, optional `Root Trace`, and independently selectable `Root Policy` experiments. The default `classic` policy remains Meepo 0.2.0's established search. `ranked`, `review`, and `challenge` are **experimental**, not claimed superior to Stockfish. See [measured root-analysis evidence](docs/root-coverage-v7.md) for exact outcomes.

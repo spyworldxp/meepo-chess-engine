@@ -3,6 +3,7 @@
 use crate::{
     eval::ORDER_VALUE,
     game,
+    refinement::{Corrections, Refinement, RefinementStats},
     root::{Bound as RootBound, Coverage, RankedLine, RootOptions, RootPolicy},
 };
 use cozy_chess::{Board, Move, Piece};
@@ -37,6 +38,9 @@ struct EvalEntry {
 pub struct Table {
     slots: Vec<Entry>,
     evaluations: Vec<EvalEntry>,
+    refinement: Refinement,
+    corrections: Corrections,
+    stats: RefinementStats,
     #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
     net: crate::pretrained::Cache,
 }
@@ -55,12 +59,27 @@ impl Table {
             #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
             net: crate::pretrained::Cache::default(),
             slots: vec![Entry::default(); count],
+            refinement: Refinement::Classic,
+            corrections: Corrections::new(),
+            stats: RefinementStats::default(),
             evaluations: vec![EvalEntry::default(); cache_count],
         }
     }
     pub fn clear(&mut self) {
         self.slots.fill(Entry::default());
         self.evaluations.fill(EvalEntry::default());
+        self.corrections.clear();
+        self.stats = RefinementStats::default();
+    }
+    pub fn set_refinement(&mut self, mode: Refinement) {
+        if mode != self.refinement {
+            self.clear();
+            self.refinement = mode;
+            self.corrections.configure(mode == Refinement::Correction);
+        }
+    }
+    pub fn refinement_stats(&self) -> RefinementStats {
+        self.stats
     }
     #[cfg(any(not(feature = "nnue"), test))]
     fn static_eval(&mut self, b: &Board) -> i32 {
@@ -200,11 +219,15 @@ struct Worker<'a> {
     in_null: bool,
     trace_root: bool,
     trace: Vec<Coverage>,
+    excluded: [Option<Move>; MAX],
+    verifying: bool,
+    iteration: u8,
+    evaluations: [Option<i32>; MAX],
     #[cfg(feature = "nnue")]
     accumulators: [crate::nnue::Accumulator; MAX],
 }
 impl Worker<'_> {
-    fn static_eval(&mut self, b: &Board, _ply: usize) -> i32 {
+    fn raw_eval(&mut self, b: &Board, _ply: usize) -> i32 {
         #[cfg(feature = "nnue")]
         {
             let accumulator = &self.accumulators[_ply];
@@ -215,6 +238,59 @@ impl Worker<'_> {
         #[cfg(not(feature = "nnue"))]
         {
             self.table.static_eval(b)
+        }
+    }
+    fn correction_enabled(&self, b: &Board) -> bool {
+        self.table.refinement == Refinement::Correction
+            && !self.in_null
+            && b.checkers().is_empty()
+            && b.halfmove_clock() < 80
+            && b.occupied().len() >= 10
+    }
+    fn static_eval(&mut self, b: &Board, p: usize) -> i32 {
+        let raw = self.raw_eval(b, p);
+        if self.correction_enabled(b) {
+            let (adjust, hit) = self.table.corrections.read(Corrections::key(b));
+            self.table.stats.correction_hits += u64::from(hit);
+            (raw + adjust).clamp(-MATE_RANGE + 1, MATE_RANGE - 1)
+        } else {
+            raw
+        }
+    }
+    fn learn_correction(
+        &mut self,
+        b: &Board,
+        p: usize,
+        d: i32,
+        best: i32,
+        window: (i32, i32),
+        m: Option<Move>,
+    ) {
+        let (orig, beta) = window;
+        // Only usable non-mate values from genuinely quiet lines; bounds can
+        // update in their justified direction, never the reverse.
+        if p == 0
+            || d < 3
+            || !self.correction_enabled(b)
+            || best.abs() >= MATE_RANGE
+            || orig >= MATE_RANGE
+            || beta <= -MATE_RANGE
+            || m.is_none_or(|m| {
+                game::capture(b, m).is_some()
+                    || m.promotion.is_some()
+                    || !game::after(b, m).checkers().is_empty()
+            })
+        {
+            return;
+        }
+        let key = Corrections::key(b);
+        let raw = self.raw_eval(b, p);
+        let corrected = raw + self.table.corrections.read(key).0;
+        if best <= orig && best >= corrected || best >= beta && best <= corrected {
+            return;
+        }
+        if self.table.corrections.learn(key, best - raw, d) {
+            self.table.stats.correction_updates += 1;
         }
     }
     #[cfg(feature = "nnue")]
@@ -381,6 +457,7 @@ impl Worker<'_> {
         }
         self.tick()?;
         let check = !b.checkers().is_empty();
+        let excluded = self.excluded[p];
         if self.drawn(b) {
             return Some(if check && !game::has_legal(b) {
                 -MATE + p as i32
@@ -391,9 +468,14 @@ impl Worker<'_> {
         let k = *self.history.last().unwrap();
         let sig = tt_context(context, b);
         let entry = self.table.get(k);
-        let first = entry.and_then(|e| e.best);
+        let first = entry.and_then(|e| e.best).filter(|m| Some(*m) != excluded);
         if let Some(e) = entry {
-            if !self.in_null && e.depth as i32 >= d && e.context == sig && p != 0 {
+            if excluded.is_none()
+                && !self.in_null
+                && e.depth as i32 >= d
+                && e.context == sig
+                && p != 0
+            {
                 let v = unpack(e.score, p);
                 if e.bound == 1 || (e.bound == 2 && v >= beta) || (e.bound == 3 && v <= alpha) {
                     return Some(v);
@@ -404,7 +486,14 @@ impl Worker<'_> {
         if moves.is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
-        let can_prune = p > 0
+        if let Some(m) = excluded {
+            moves.retain(|&a| a != m);
+            if moves.is_empty() {
+                return Some(beta - 1);
+            }
+        }
+        let can_prune = excluded.is_none()
+            && p > 0
             && !check
             && beta == alpha + 1
             && alpha.abs() < MATE_RANGE
@@ -416,6 +505,9 @@ impl Worker<'_> {
         } else {
             None
         };
+        if self.table.refinement == Refinement::Adaptive {
+            self.evaluations[p] = static_eval;
+        }
         // Reverse futility at shallow non-PV nodes. A very high static margin
         // can establish a fail-high without a tactical probe; check and mate
         // windows are excluded.
@@ -426,7 +518,8 @@ impl Worker<'_> {
         // principal variation, at root, in check, near a draw threshold or
         // mate bound, or in material-sparse positions prone to zugzwang.
         let pieces = b.colors(b.side_to_move()) & !(b.pieces(Piece::King) | b.pieces(Piece::Pawn));
-        if !self.in_null
+        if excluded.is_none()
+            && !self.in_null
             && p > 0
             && d >= 4
             && beta == alpha + 1
@@ -447,6 +540,42 @@ impl Worker<'_> {
                 let score = -result?;
                 if score >= beta && score.abs() < MATE_RANGE {
                     return Some(score);
+                }
+            }
+        }
+        let mut extend = None;
+        if self.table.refinement == Refinement::Singular
+            && excluded.is_none()
+            && !self.verifying
+            && !self.in_null
+            && !check
+            && p > 0
+            && p < 2 * usize::from(self.iteration)
+            && d >= 6
+            && b.halfmove_clock() < 70
+            && b.occupied().len() >= 10
+        {
+            if let (Some(e), Some(m)) = (entry, first) {
+                let v = unpack(e.score, p);
+                if e.context == sig
+                    && i32::from(e.depth) + 3 >= d
+                    && matches!(e.bound, 1 | 2)
+                    && v.abs() < MATE_RANGE - 256
+                    && moves.contains(&m)
+                {
+                    let threshold = v - 25 - 4 * d;
+                    self.excluded[p] = Some(m);
+                    self.verifying = true;
+                    let before = self.nodes;
+                    let probe = self.node(b, (d - 2) / 2, threshold - 1, threshold, p, context);
+                    self.excluded[p] = None;
+                    self.verifying = false;
+                    self.table.stats.singular_tests += 1;
+                    self.table.stats.singular_nodes += self.nodes - before;
+                    if probe? < threshold {
+                        extend = Some(m);
+                        self.table.stats.singular_extensions += 1;
+                    }
                 }
             }
         }
@@ -487,11 +616,20 @@ impl Worker<'_> {
             let nk = game::key(&n);
             let ctx = next_context(context, &n, nk);
             self.history.push(nk);
+            let child_depth = d - 1 + i32::from(extend == Some(m));
             let val = (|| -> Option<i32> {
                 if i == 0 {
-                    return self.node(&n, d - 1, -beta, -alpha, p + 1, ctx).map(|s| -s);
+                    return self
+                        .node(&n, child_depth, -beta, -alpha, p + 1, ctx)
+                        .map(|s| -s);
                 }
-                let reduction = if d >= 3 && i >= 3 && quiet && !check && n.checkers().is_empty() {
+                let mut reduction = if excluded.is_none()
+                    && d >= 3
+                    && i >= 3
+                    && quiet
+                    && !check
+                    && n.checkers().is_empty()
+                {
                     (1 + i32::from(i >= 7)
                         + i32::from(i >= 15 && d >= 5)
                         + i32::from(d >= 7 && i >= 6)
@@ -500,18 +638,52 @@ impl Worker<'_> {
                 } else {
                     0
                 };
-                reached = d - reduction;
+                let mut adaptive = false;
+                if self.table.refinement == Refinement::Adaptive
+                    && can_prune
+                    && !self.in_null
+                    && reduction > 0
+                {
+                    let history =
+                        self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize];
+                    let improving = if p >= 2 {
+                        self.evaluations[p]
+                            .zip(self.evaluations[p - 2])
+                            .map(|(a, b)| a > b + 20)
+                    } else {
+                        None
+                    };
+                    let adjusted = if self.killers[p].contains(&Some(m))
+                        || history > 768
+                        || improving == Some(true)
+                    {
+                        reduction - 1
+                    } else if history < -512 && improving == Some(false) {
+                        reduction + 1
+                    } else {
+                        reduction
+                    }
+                    .clamp(0, d - 2);
+                    self.table.stats.adaptive_more += u64::from(adjusted > reduction);
+                    self.table.stats.adaptive_less += u64::from(adjusted < reduction);
+                    adaptive = adjusted != reduction;
+                    reduction = adjusted;
+                }
+                reached = child_depth + 1 - reduction;
                 let mut score =
-                    -self.node(&n, d - 1 - reduction, -alpha - 1, -alpha, p + 1, ctx)?;
+                    -self.node(&n, child_depth - reduction, -alpha - 1, -alpha, p + 1, ctx)?;
                 if reduction > 0 && score > alpha {
-                    reached = d;
+                    reached = child_depth + 1;
                     probes += 1;
-                    score = -self.node(&n, d - 1, -alpha - 1, -alpha, p + 1, ctx)?;
+                    if adaptive {
+                        self.table.stats.adaptive_verifications += 1;
+                    }
+                    score = -self.node(&n, child_depth, -alpha - 1, -alpha, p + 1, ctx)?;
                 }
                 if score > alpha && score < beta {
-                    reached = d;
+                    reached = child_depth + 1;
                     probes += 1;
-                    score = -self.node(&n, d - 1, -beta, -alpha, p + 1, ctx)?;
+                    score = -self.node(&n, child_depth, -beta, -alpha, p + 1, ctx)?;
                 }
                 Some(score)
             })();
@@ -542,7 +714,7 @@ impl Worker<'_> {
             }
             alpha = alpha.max(score);
             if alpha >= beta {
-                if quiet {
+                if quiet && excluded.is_none() {
                     self.reward(b, m, p, d);
                     // Reduce history values for previous quiets that failed to cut.
                     for &failed in &moves[..i] {
@@ -557,7 +729,10 @@ impl Worker<'_> {
                 break;
             }
         }
-        if !self.in_null {
+        if excluded.is_none() && !self.in_null {
+            if self.table.refinement == Refinement::Correction {
+                self.learn_correction(b, p, d, best, (orig, beta), bestmove);
+            }
             self.table.put(Entry {
                 key: k,
                 context: sig,
@@ -783,6 +958,7 @@ fn search_classic(
     mut report: impl FnMut(&ResultLine),
 ) -> ResultLine {
     let start = Instant::now();
+    table.stats = RefinementStats::default();
     let k = game::key(b);
     if history.last() != Some(&k) {
         history.push(k);
@@ -800,6 +976,10 @@ fn search_classic(
         in_null: false,
         trace_root,
         trace: vec![],
+        excluded: [None; MAX],
+        verifying: false,
+        iteration: 0,
+        evaluations: [None; MAX],
         #[cfg(feature = "nnue")]
         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
     };
@@ -820,6 +1000,7 @@ fn search_classic(
         return last;
     }
     for d in 1..=limits.depth.clamp(1, 96) {
+        w.iteration = d;
         let window = if d >= 4 { 32 } else { INF };
         let lo = (last.score - window).max(-INF);
         let hi = (last.score + window).min(INF);
@@ -871,6 +1052,7 @@ pub fn search_with_root(
         return search_classic(b, history, table, limits, stop, options.trace, report);
     }
     let start = Instant::now();
+    table.stats = RefinementStats::default();
     let k = game::key(b);
     if history.last() != Some(&k) {
         history.push(k);
@@ -888,6 +1070,10 @@ pub fn search_with_root(
         in_null: false,
         trace_root: false,
         trace: vec![],
+        excluded: [None; MAX],
+        verifying: false,
+        iteration: 0,
+        evaluations: [None; MAX],
         #[cfg(feature = "nnue")]
         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
     };
@@ -931,6 +1117,7 @@ pub fn search_with_root(
         }
     }
     for depth in 1..=limits.depth.clamp(1, 96) {
+        w.iteration = depth;
         let Some((lines, coverage)) = w.root_iteration(
             b,
             depth,
@@ -973,6 +1160,96 @@ pub fn search_with_root(
 mod tests {
     use super::*;
 
+    #[test]
+    fn singular_excluded_root_does_not_reuse_or_store_its_unrestricted_bound() {
+        let b = Board::default();
+        let key = game::key(&b);
+        let context = initial_context(&b, &[key]);
+        let sig = tt_context(context, &b);
+        let m = game::parse_move(&b, "e2e4").unwrap();
+        let mut t = Table::new(1);
+        t.set_refinement(Refinement::Singular);
+        let e = Entry {
+            key,
+            context: sig,
+            best: Some(m),
+            score: 17222,
+            depth: 9,
+            bound: 1,
+        };
+        t.put(e);
+        let mut w = Worker {
+            table: &mut t,
+            stop: Arc::new(AtomicBool::new(false)),
+            begin: Instant::now(),
+            limits: Limits::default(),
+            nodes: 0,
+            history: vec![key],
+            killers: [[None; 2]; MAX],
+            quiet: [[[0; 64]; 64]; 2],
+            in_null: false,
+            trace_root: false,
+            trace: vec![],
+            excluded: [None; MAX],
+            verifying: true,
+            iteration: 7,
+            evaluations: [None; MAX],
+            #[cfg(feature = "nnue")]
+            accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
+        };
+        w.excluded[1] = Some(m);
+        let value = w.node(&b, 2, -INF, INF, 1, context).unwrap();
+        assert_ne!(value, 17222);
+        assert_eq!(w.table.get(key).unwrap().score, 17222);
+        assert_eq!(w.history, vec![key]);
+    }
+    #[test]
+    fn stopped_singular_verification_restores_exclusion_and_history() {
+        let b = Board::default();
+        let key = game::key(&b);
+        let context = initial_context(&b, &[key]);
+        let sig = tt_context(context, &b);
+        let m = game::parse_move(&b, "e2e4").unwrap();
+        let mut t = Table::new(1);
+        t.set_refinement(Refinement::Singular);
+        t.put(Entry {
+            key,
+            context: sig,
+            best: Some(m),
+            score: 100,
+            depth: 5,
+            bound: 1,
+        });
+        let mut w = Worker {
+            table: &mut t,
+            stop: Arc::new(AtomicBool::new(false)),
+            begin: Instant::now(),
+            limits: Limits {
+                nodes: 1,
+                ..Default::default()
+            },
+            nodes: 0,
+            history: vec![key],
+            killers: [[None; 2]; MAX],
+            quiet: [[[0; 64]; 64]; 2],
+            in_null: false,
+            trace_root: false,
+            trace: vec![],
+            excluded: [None; MAX],
+            verifying: false,
+            iteration: 7,
+            evaluations: [None; MAX],
+            #[cfg(feature = "nnue")]
+            accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
+        };
+        assert!(w.node(&b, 6, -INF, INF, 1, context).is_none());
+        assert_eq!(w.table.stats.singular_tests, 1);
+        assert_eq!(w.excluded[1], None);
+        assert!(!w.verifying);
+        assert_eq!(w.history, vec![key]);
+        assert!(!w.in_null);
+        assert_eq!(w.table.get(key).unwrap().score, 100);
+    }
     #[test]
     fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
         for mb in [1, 16] {
@@ -1019,6 +1296,10 @@ mod tests {
             in_null: false,
             trace_root: false,
             trace: vec![],
+            excluded: [None; MAX],
+            verifying: false,
+            iteration: 0,
+            evaluations: [None; MAX],
             #[cfg(feature = "nnue")]
             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
         };

@@ -1,0 +1,810 @@
+[
+  {
+    "mode": "classic",
+    "mates": 12,
+    "mate_cases": 12,
+    "diagnostics": [
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 20000,
+        "best": "d2b4",
+        "depth": 6,
+        "score": "+61",
+        "reported_nodes": 10011,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 100000,
+        "best": "d1c1",
+        "depth": 8,
+        "score": "+3",
+        "reported_nodes": 38666,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "a2b1",
+        "teacher_best_forced_cp": -64,
+        "teacher_selected_forced_cp": -58,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 20000,
+        "best": "f7f5",
+        "depth": 8,
+        "score": "-141",
+        "reported_nodes": 19976,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 100000,
+        "best": "f7f5",
+        "depth": 11,
+        "score": "-130",
+        "reported_nodes": 63355,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "c4d6",
+        "teacher_best_forced_cp": -14,
+        "teacher_selected_forced_cp": -354,
+        "teacher_regret_cp": 340
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 500000,
+        "best": "c4d6",
+        "depth": 14,
+        "score": "-139",
+        "reported_nodes": 487800,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 20000,
+        "best": "b3a5",
+        "depth": 6,
+        "score": "-185",
+        "reported_nodes": 18531,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 100000,
+        "best": "a4a5",
+        "depth": 9,
+        "score": "-181",
+        "reported_nodes": 44960,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "g2g3",
+        "teacher_best_forced_cp": -546,
+        "teacher_selected_forced_cp": -201,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 20000,
+        "best": "e2f3",
+        "depth": 11,
+        "score": "-95",
+        "reported_nodes": 14895,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 100000,
+        "best": "e2f3",
+        "depth": 14,
+        "score": "-46",
+        "reported_nodes": 60045,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "e2f3",
+        "teacher_best_forced_cp": -95,
+        "teacher_selected_forced_cp": -95,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 20000,
+        "best": "c4c3",
+        "depth": 6,
+        "score": "+19",
+        "reported_nodes": 6183,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 100000,
+        "best": "h7h6",
+        "depth": 10,
+        "score": "-76",
+        "reported_nodes": 95396,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "f7f6",
+        "teacher_best_forced_cp": -46,
+        "teacher_selected_forced_cp": -77,
+        "teacher_regret_cp": 31
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 20000,
+        "best": "b1b2",
+        "depth": 6,
+        "score": "-73",
+        "reported_nodes": 18273,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 100000,
+        "best": "b1b2",
+        "depth": 9,
+        "score": "-118",
+        "reported_nodes": 74257,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "d1d3",
+        "teacher_best_forced_cp": -87,
+        "teacher_selected_forced_cp": -120,
+        "teacher_regret_cp": 33
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 20000,
+        "best": "f6e4",
+        "depth": 8,
+        "score": "-6",
+        "reported_nodes": 14961,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 100000,
+        "best": "f6e4",
+        "depth": 12,
+        "score": "+43",
+        "reported_nodes": 83267,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "f6e4",
+        "teacher_best_forced_cp": -31,
+        "teacher_selected_forced_cp": -31,
+        "teacher_regret_cp": 0
+      }
+    ],
+    "edges": [
+      {
+        "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 100 51",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+        "move": "e3d3",
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      }
+    ]
+  },
+  {
+    "mode": "singular",
+    "mates": 12,
+    "mate_cases": 12,
+    "diagnostics": [
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 20000,
+        "best": "d2b4",
+        "depth": 6,
+        "score": "+61",
+        "reported_nodes": 10011,
+        "stats": "refinements RefinementStats { singular_tests: 15, singular_extensions: 7, singular_nodes: 698, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 100000,
+        "best": "d1c1",
+        "depth": 9,
+        "score": "-24",
+        "reported_nodes": 60012,
+        "stats": "refinements RefinementStats { singular_tests: 194, singular_extensions: 74, singular_nodes: 9283, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "a2b1",
+        "teacher_best_forced_cp": -64,
+        "teacher_selected_forced_cp": -58,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 20000,
+        "best": "f7f5",
+        "depth": 8,
+        "score": "-117",
+        "reported_nodes": 19424,
+        "stats": "refinements RefinementStats { singular_tests: 22, singular_extensions: 17, singular_nodes: 1424, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 100000,
+        "best": "c4b6",
+        "depth": 10,
+        "score": "-192",
+        "reported_nodes": 97267,
+        "stats": "refinements RefinementStats { singular_tests: 160, singular_extensions: 83, singular_nodes: 7683, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "c4d6",
+        "teacher_best_forced_cp": -14,
+        "teacher_selected_forced_cp": -134,
+        "teacher_regret_cp": 120
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 500000,
+        "best": "c4d6",
+        "depth": 13,
+        "score": "-162",
+        "reported_nodes": 428670,
+        "stats": "refinements RefinementStats { singular_tests: 809, singular_extensions: 403, singular_nodes: 45812, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 20000,
+        "best": "b3a5",
+        "depth": 6,
+        "score": "-185",
+        "reported_nodes": 18531,
+        "stats": "refinements RefinementStats { singular_tests: 2, singular_extensions: 1, singular_nodes: 266, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 100000,
+        "best": "a4a5",
+        "depth": 9,
+        "score": "-202",
+        "reported_nodes": 76243,
+        "stats": "refinements RefinementStats { singular_tests: 200, singular_extensions: 130, singular_nodes: 12120, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "g2g3",
+        "teacher_best_forced_cp": -546,
+        "teacher_selected_forced_cp": -201,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 20000,
+        "best": "e2f3",
+        "depth": 9,
+        "score": "-32",
+        "reported_nodes": 12135,
+        "stats": "refinements RefinementStats { singular_tests: 64, singular_extensions: 51, singular_nodes: 2080, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 100000,
+        "best": "e2f3",
+        "depth": 12,
+        "score": "-60",
+        "reported_nodes": 93416,
+        "stats": "refinements RefinementStats { singular_tests: 376, singular_extensions: 221, singular_nodes: 13384, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "e2f3",
+        "teacher_best_forced_cp": -95,
+        "teacher_selected_forced_cp": -95,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 20000,
+        "best": "c4c3",
+        "depth": 6,
+        "score": "+19",
+        "reported_nodes": 6183,
+        "stats": "refinements RefinementStats { singular_tests: 11, singular_extensions: 6, singular_nodes: 363, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 100000,
+        "best": "c6d5",
+        "depth": 9,
+        "score": "-45",
+        "reported_nodes": 58921,
+        "stats": "refinements RefinementStats { singular_tests: 185, singular_extensions: 93, singular_nodes: 6823, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "f7f6",
+        "teacher_best_forced_cp": -46,
+        "teacher_selected_forced_cp": -49,
+        "teacher_regret_cp": 3
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 20000,
+        "best": "b1b2",
+        "depth": 6,
+        "score": "-73",
+        "reported_nodes": 18273,
+        "stats": "refinements RefinementStats { singular_tests: 4, singular_extensions: 1, singular_nodes: 146, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 100000,
+        "best": "b1b2",
+        "depth": 9,
+        "score": "-89",
+        "reported_nodes": 99487,
+        "stats": "refinements RefinementStats { singular_tests: 63, singular_extensions: 24, singular_nodes: 5870, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "d1d3",
+        "teacher_best_forced_cp": -87,
+        "teacher_selected_forced_cp": -120,
+        "teacher_regret_cp": 33
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 20000,
+        "best": "f6e4",
+        "depth": 8,
+        "score": "+3",
+        "reported_nodes": 19000,
+        "stats": "refinements RefinementStats { singular_tests: 25, singular_extensions: 11, singular_nodes: 797, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 100000,
+        "best": "f6e4",
+        "depth": 11,
+        "score": "-49",
+        "reported_nodes": 95140,
+        "stats": "refinements RefinementStats { singular_tests: 233, singular_extensions: 101, singular_nodes: 7998, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "f6e4",
+        "teacher_best_forced_cp": -31,
+        "teacher_selected_forced_cp": -31,
+        "teacher_regret_cp": 0
+      }
+    ],
+    "edges": [
+      {
+        "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 100 51",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+        "move": "e3d3",
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      }
+    ]
+  },
+  {
+    "mode": "adaptive",
+    "mates": 12,
+    "mate_cases": 12,
+    "diagnostics": [
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 20000,
+        "best": "d1c1",
+        "depth": 7,
+        "score": "+72",
+        "reported_nodes": 15316,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 183, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 100000,
+        "best": "d1c1",
+        "depth": 11,
+        "score": "-17",
+        "reported_nodes": 88859,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 72, adaptive_less: 2618, adaptive_verifications: 4, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "a2b1",
+        "teacher_best_forced_cp": -64,
+        "teacher_selected_forced_cp": -58,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 20000,
+        "best": "f7f5",
+        "depth": 7,
+        "score": "-110",
+        "reported_nodes": 9979,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 160, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 100000,
+        "best": "f7f5",
+        "depth": 11,
+        "score": "-110",
+        "reported_nodes": 67293,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 353, adaptive_less: 3123, adaptive_verifications: 2, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "c4d6",
+        "teacher_best_forced_cp": -14,
+        "teacher_selected_forced_cp": -354,
+        "teacher_regret_cp": 340
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 500000,
+        "best": "c4d6",
+        "depth": 13,
+        "score": "-139",
+        "reported_nodes": 393269,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 9410, adaptive_less: 18815, adaptive_verifications: 35, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 20000,
+        "best": "g2g3",
+        "depth": 5,
+        "score": "+30",
+        "reported_nodes": 4613,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 74, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 100000,
+        "best": "b3a5",
+        "depth": 9,
+        "score": "-120",
+        "reported_nodes": 44738,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 1388, adaptive_verifications: 5, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "g2g3",
+        "teacher_best_forced_cp": -546,
+        "teacher_selected_forced_cp": -134,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 20000,
+        "best": "e2f3",
+        "depth": 11,
+        "score": "-32",
+        "reported_nodes": 14179,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 403, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 100000,
+        "best": "e2f3",
+        "depth": 14,
+        "score": "-46",
+        "reported_nodes": 60231,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 85, adaptive_less: 2440, adaptive_verifications: 7, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "e2f3",
+        "teacher_best_forced_cp": -95,
+        "teacher_selected_forced_cp": -95,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 20000,
+        "best": "c4c3",
+        "depth": 6,
+        "score": "+19",
+        "reported_nodes": 5604,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 149, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 100000,
+        "best": "h7h6",
+        "depth": 9,
+        "score": "-45",
+        "reported_nodes": 44781,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 156, adaptive_less: 2421, adaptive_verifications: 13, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "f7f6",
+        "teacher_best_forced_cp": -46,
+        "teacher_selected_forced_cp": -77,
+        "teacher_regret_cp": 31
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 20000,
+        "best": "b1b2",
+        "depth": 6,
+        "score": "-73",
+        "reported_nodes": 18426,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 24, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 100000,
+        "best": "b1b2",
+        "depth": 9,
+        "score": "-118",
+        "reported_nodes": 80643,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 41, adaptive_less: 1472, adaptive_verifications: 14, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "d1d3",
+        "teacher_best_forced_cp": -87,
+        "teacher_selected_forced_cp": -120,
+        "teacher_regret_cp": 33
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 20000,
+        "best": "f6e4",
+        "depth": 8,
+        "score": "-6",
+        "reported_nodes": 15270,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 65, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 100000,
+        "best": "f6e4",
+        "depth": 12,
+        "score": "-39",
+        "reported_nodes": 86040,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 2526, adaptive_verifications: 7, correction_hits: 0, correction_updates: 0 }",
+        "teacher_best": "f6e4",
+        "teacher_best_forced_cp": -31,
+        "teacher_selected_forced_cp": -31,
+        "teacher_regret_cp": 0
+      }
+    ],
+    "edges": [
+      {
+        "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 100 51",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+        "move": "e3d3",
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      }
+    ]
+  },
+  {
+    "mode": "correction",
+    "mates": 12,
+    "mate_cases": 12,
+    "diagnostics": [
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 20000,
+        "best": "d2b4",
+        "depth": 6,
+        "score": "+61",
+        "reported_nodes": 9378,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 5265, correction_updates: 17 }"
+      },
+      {
+        "move_number": 19,
+        "fen": "r1b3k1/1pq1rpp1/2n4p/1R6/p1Ppn3/P4N1P/B1PB1PP1/3QR1K1 w - - 2 19",
+        "nodes_limit": 100000,
+        "best": "d1c1",
+        "depth": 10,
+        "score": "0",
+        "reported_nodes": 54918,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 24836, correction_updates: 115 }",
+        "teacher_best": "a2b1",
+        "teacher_best_forced_cp": -64,
+        "teacher_selected_forced_cp": -58,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 20000,
+        "best": "f7f5",
+        "depth": 8,
+        "score": "-141",
+        "reported_nodes": 19968,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 495, correction_updates: 14 }"
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 100000,
+        "best": "f7f5",
+        "depth": 11,
+        "score": "-118",
+        "reported_nodes": 64021,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 7363, correction_updates: 195 }",
+        "teacher_best": "c4d6",
+        "teacher_best_forced_cp": -14,
+        "teacher_selected_forced_cp": -354,
+        "teacher_regret_cp": 340
+      },
+      {
+        "move_number": 32,
+        "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+        "nodes_limit": 500000,
+        "best": "c4b6",
+        "depth": 13,
+        "score": "-185",
+        "reported_nodes": 351206,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 44057, correction_updates: 938 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 20000,
+        "best": "b3a5",
+        "depth": 6,
+        "score": "-185",
+        "reported_nodes": 18541,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 148, correction_updates: 16 }"
+      },
+      {
+        "move_number": 22,
+        "fen": "1r3rk1/p3p2p/3pp1p1/p3q3/Rn2PnQ1/1N5P/2PB1PP1/R5K1 w - - 4 22",
+        "nodes_limit": 100000,
+        "best": "a4a5",
+        "depth": 9,
+        "score": "-181",
+        "reported_nodes": 44936,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 8225, correction_updates: 84 }",
+        "teacher_best": "g2g3",
+        "teacher_best_forced_cp": -546,
+        "teacher_selected_forced_cp": -201,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 20000,
+        "best": "e2f3",
+        "depth": 11,
+        "score": "-95",
+        "reported_nodes": 15008,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 566, correction_updates: 48 }"
+      },
+      {
+        "move_number": 28,
+        "fen": "4r1k1/2p2p1p/1p1p1n1r/pP4p1/2PPpN2/4PqPP/P3QP2/2R2RK1 w - - 0 28",
+        "nodes_limit": 100000,
+        "best": "e2f3",
+        "depth": 14,
+        "score": "-46",
+        "reported_nodes": 60674,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 2732, correction_updates: 138 }",
+        "teacher_best": "e2f3",
+        "teacher_best_forced_cp": -95,
+        "teacher_selected_forced_cp": -95,
+        "teacher_regret_cp": 0
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 20000,
+        "best": "a8b8",
+        "depth": 7,
+        "score": "-28",
+        "reported_nodes": 14966,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 4165, correction_updates: 78 }"
+      },
+      {
+        "move_number": 20,
+        "fen": "r1qb1rk1/p4ppp/2bPp3/2p1P1N1/2p2B2/P7/5PPP/1R1QR1K1 b - - 2 20",
+        "nodes_limit": 100000,
+        "best": "h7h6",
+        "depth": 9,
+        "score": "-45",
+        "reported_nodes": 32074,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 19028, correction_updates: 323 }",
+        "teacher_best": "f7f6",
+        "teacher_best_forced_cp": -46,
+        "teacher_selected_forced_cp": -77,
+        "teacher_regret_cp": 31
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 20000,
+        "best": "b1b2",
+        "depth": 6,
+        "score": "-73",
+        "reported_nodes": 18317,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 599, correction_updates: 14 }"
+      },
+      {
+        "move_number": 15,
+        "fen": "r4rk1/p3pp1p/1pnp2p1/2p5/2PPP1n1/2P2NPq/P4P1P/1RBQR1K1 w - - 0 15",
+        "nodes_limit": 100000,
+        "best": "b1b2",
+        "depth": 9,
+        "score": "-118",
+        "reported_nodes": 70973,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 4493, correction_updates: 83 }",
+        "teacher_best": "d1d3",
+        "teacher_best_forced_cp": -87,
+        "teacher_selected_forced_cp": -120,
+        "teacher_regret_cp": 33
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 20000,
+        "best": "f6e4",
+        "depth": 8,
+        "score": "-6",
+        "reported_nodes": 14944,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 2099, correction_updates: 35 }"
+      },
+      {
+        "move_number": 13,
+        "fen": "r3k2r/p3ppbp/3p1np1/q1p3B1/2P1N3/3Q2P1/PP2PP1P/R4RK1 b kq - 1 13",
+        "nodes_limit": 100000,
+        "best": "f6e4",
+        "depth": 12,
+        "score": "+11",
+        "reported_nodes": 89251,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 19845, correction_updates: 262 }",
+        "teacher_best": "f6e4",
+        "teacher_best_forced_cp": -31,
+        "teacher_selected_forced_cp": -31,
+        "teacher_regret_cp": 0
+      }
+    ],
+    "edges": [
+      {
+        "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 100 51",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "move": null,
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      },
+      {
+        "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+        "move": "e3d3",
+        "stats": "refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }"
+      }
+    ]
+  }
+]

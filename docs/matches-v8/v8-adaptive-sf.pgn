@@ -1,0 +1,239 @@
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "1"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. Nf3 d5 2. c4 d4 3. e3 { End of predetermined opening; colors reversed for the paired game. } 3... Nc6 4. exd4 Nxd4 5. Nxd4 Qxd4 6. d3 Nh6 7. Nc3 c6 8. h3 Nf5 9. Be2 Qb6 10. O-O g6 11. Re1 Bg7 12. Bg4 Nd4 13. Bxc8 Rxc8 14. Rb1 Nf5 15. Ne4 Qc7 16. g4 Nd4 17. Be3 Rd8 18. b4 h5 19. g5 Nf5 20. Nf6+ Kf8 21. Ne4 Kg8 22. a4 Kh7 23. a5 b6 24. b5 bxa5 25. b6 axb6 26. Bxb6 Qf4 27. Bxd8 Rxd8 28. Rb7 Be5 29. Kf1 a4 30. Ra7 Bd4 31. Rxa4 Ng3+ 32. Kg2 Nxe4 33. Rxe4 Qxf2+ 34. Kh1 Rb8 35. Ra1 Rb2 36. Qe2 Rxe2 37. Rxe2 Qxe2 38. c5 Bxa1 39. d4 Bxd4 40. h4 Qf1+ 41. Kh2 Be5# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. Nf3 d5 2. c4 d4 3. e3 { End of predetermined opening; colors reversed for the paired game. } 3... c5 4. b4 dxe3 5. fxe3 cxb4 6. d4 Nf6 7. a3 e6 8. Bd3 bxa3 9. O-O Be7 10. Bxa3 O-O 11. Bxe7 Qxe7 12. e4 Nc6 13. e5 Ng4 14. Qd2 Qd8 15. Bc2 a6 16. h3 Nh6 17. Nc3 a5 18. Rae1 Nb4 19. Bb1 Nf5 20. g4 Nh4 21. Ng5 Ng6 22. h4 Nc6 23. Rd1 h6 24. Nxf7 Rxf7 25. Rxf7 Kxf7 26. Qf2+ Kg8 27. Bxg6 Bd7 28. Rf1 Qe7 29. Bb1 Nb4 30. Qf4 Bc6 31. g5 hxg5 32. hxg5 Rf8 33. Qxf8+ Qxf8 34. Bh7+ Kxh7 35. Rxf8 a4 36. Ra8 Kg6 37. Ra5 a3 38. d5 exd5 39. cxd5 Kxg5 40. e6 Kf6 41. Ne4+ Ke7 42. dxc6 Nxc6 43. Rxa3 Kxe6 44. Kf2 Kd7 45. Rd3+ Kc7 46. Rd1 b5 47. Ke3 b4 48. Rb1 b3 49. Kd3 g5 50. Kc3 g4 51. Ng3 Na5 52. Kb4 Kb6 53. Rb2 Nc6+ 54. Kxb3 Ne5 55. Re2 Nc6 56. Rd2 Kc7 57. Nh5 g3 58. Nf4 g2 59. Rxg2 Kd7 60. Rg6 Ne7 61. Rg1 Kd8 62. Kc4 Nf5 63. Nd5 Nd6+ 64. Kc5 Nf7 65. Rg4 Ke8 66. Rg3 Kf8 67. Rf3 Kg8 68. Rf2 Kg7 69. Kb6 Nd6 70. Rg2+ Kf7 71. Kc5 Ne4+ 72. Kd4 Nd6 73. Kc5 Ne8 74. Rg5 Ke6 75. Kd4 Nd6 76. Rg6+ Kd7 77. Nb6+ Ke7 78. Nd5+ Kd7 79. Rf6 Nb7 80. Rf7+ Kc8 81. Nb6+ Kb8 82. Nd7+ Kc8 83. Nb6+ Kb8 84. Nc4 Nd8 85. Rd7 Kc8 86. Nb6+ Kb8 87. Rxd8+ Kc7 88. Rd5 Kxb6 89. Kc4 Kc6 90. Rd2 Kb6 91. Rd6+ Kb7 92. Kd5 Ka7 93. Kc6 Ka6 94. Rd7 Ka5 95. Rd4 Ka6 96. Ra4# 1-0
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "3"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 { End of predetermined opening; colors reversed for the paired game. } 3... c6 4. Bb3 d5 5. Nf3 a5 6. Nc3 Bb4 7. a3 Bxc3+ 8. bxc3 a4 9. Ba2 Qc7 10. exd5 cxd5 11. O-O O-O 12. c4 d4 13. Re1 Nc6 14. h3 Nd7 15. Rb1 Nc5 16. Rb5 b6 17. Nh4 Bd7 18. Qf3 f5 19. Qd5+ Kh8 20. Rxc5 bxc5 21. Nf3 Rfe8 22. Ng5 h6 23. Nf7+ Kh7 24. Qxc5 Re6 25. f4 Rf6 26. Qd5 Be6 27. Qd6 Qa5 28. Rxe5 Nxe5 29. fxe5 Qe1+ 30. Kh2 Rg6 31. Ng5+ hxg5 32. c5 g4 33. hxg4 fxg4 34. g3 Qf2+ 35. Kh1 Qf3+ 36. Kg1 Qd1+ 37. Kf2 Qxc2+ 38. Bd2 Qxd2+ 39. Kg1 Rh6 40. Bxe6 Qc1+ 41. Kg2 Qh1+ 42. Kf2 Rh2# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "4"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 { End of predetermined opening; colors reversed for the paired game. } 3... c6 4. Nc3 d5 5. Bb3 dxe4 6. dxe4 Qxd1+ 7. Kxd1 Na6 8. Ke2 Nc5 9. Nf3 Bg4 10. h3 Bxf3+ 11. Kxf3 b5 12. Be3 Nfd7 13. a4 b4 14. Nb1 Nxb3 15. cxb3 Nc5 16. Nd2 Rd8 17. Rac1 Rxd2 18. Bxd2 Nxb3 19. Rcd1 Nd4+ 20. Ke3 Nb3 21. Kd3 Nc5+ 22. Kc2 b3+ 23. Kb1 Nxa4 24. Rc1 Kd7 25. Rhd1 Bd6 26. Bb4 c5 27. Bxc5 Nxc5 28. Rxc5 Ke7 29. Ra5 a6 30. Rxa6 Bc5 31. Rc1 Rc8 32. Ra5 Kd6 33. Rb5 h5 34. Rxb3 Ra8 35. f4 Bd4 36. Rb5 Ke6 37. Rc6+ Kd7 38. Rc4 f6 39. Rb7+ Kd6 40. f5 h4 41. Rbc7 Ra6 42. Rxg7 Rb6 43. Rcc7 Rc6 44. Rgd7+ Kc5 45. Rxc6+ Kxc6 46. Rf7 Kc5 47. Rxf6 Be3 48. Rg6 Kd4 49. Rg4 Kd3 50. f6 Ke2 51. b4 Bd2 52. b5 Ba5 53. f7 Bb4 54. Kc2 Be7 55. b6 Bd6 56. b7 Ke3 57. Kc3 Ke2 58. Kc4 Ke3 59. Kd5 Ba3 60. b8=Q Bc5 61. Kxc5 Kd2 62. Qb2+ Ke1 63. f8=Q Kd1 64. Qf1# 1-0
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "5"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 { End of predetermined opening; colors reversed for the paired game. } 5. Nb3 Nf6 6. Nc3 Bg7 7. Be2 d6 8. O-O O-O 9. Be3 Be6 10. a4 d5 11. exd5 Nxd5 12. Nxd5 Bxd5 13. c3 b6 14. a5 bxa5 15. Nc5 Rb8 16. c4 Be6 17. Nxe6 fxe6 18. Bg4 Qc8 19. Ra2 Rd8 20. Qe2 h5 21. Bh3 Kh7 22. g3 Nd4 23. Bxd4 Bxd4 24. Bxe6 Qc5 25. Bd5 Kg7 26. Re1 e5 27. Qd2 Rf8 28. Re2 a4 29. Kg2 h4 30. Qg5 hxg3 31. hxg3 Rf5 32. Qd2 Rbf8 33. f3 Rh5 34. g4 Rh7 35. b4 axb3 36. Ra5 Rfh8 37. Kg3 Rh3+ 38. Kg2 Rh2+ 39. Kf1 Rh1+ 40. Kg2 Rg1# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "6"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "threefold repetition"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 { End of predetermined opening; colors reversed for the paired game. } 5. Nc3 Bg7 6. Be3 d6 7. Qd2 Nf6 8. f3 O-O 9. O-O-O d5 10. Ndb5 a6 11. Nd4 Nxd4 12. Qxd4 Nxe4 13. Qxd5 Nd6 14. Qd2 Be6 15. a3 Nf5 16. Qxd8 Rfxd8 17. Rxd8+ Rxd8 18. Bd2 Bxc3 19. Bxc3 Ne3 20. Bd2 Nxf1 21. Rxf1 f6 22. h4 Kf7 23. g3 Bc4 24. Re1 Bb5 25. f4 Rd5 26. b3 Bc6 27. a4 Rd4 28. Ba5 Re4 29. Rxe4 Bxe4 30. Bb4 e5 31. fxe5 fxe5 32. Kd2 g5 33. hxg5 Kg6 34. Be7 Kf5 35. c4 Bc6 36. a5 Bg2 37. b4 Bf1 38. Kc3 Ke6 39. Bf8 Kf5 40. Be7 Ke6 41. Bc5 Kf7 42. Bd6 Ke6 43. Bc5 Be2 44. Bf8 Kf5 45. Bd6 Ke6 46. Bf8 Kf5 47. Bg7 Bf1 48. Bh8 Be2 49. Bg7 Bf1 50. Bh8 Ke6 51. Bf6 Be2 52. Bh8 Kd6 53. Bg7 Bf1 54. Bf6 Ke6 55. Bg7 1/2-1/2
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "7"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 { End of predetermined opening; colors reversed for the paired game. } 4. exd5 exd5 5. Ngf3 Nf6 6. Bb5+ Bd7 7. Bxd7+ Nbxd7 8. O-O Be7 9. dxc5 Nxc5 10. Nd4 O-O 11. N2b3 Re8 12. c3 Qd7 13. h3 a5 14. Be3 b6 15. Nd2 a4 16. N2f3 a3 17. b3 Nfe4 18. Ne2 Bf6 19. Bd4 Qf5 20. Rc1 h6 21. Be3 Qd7 22. Bd4 Bd8 23. Be3 Bf6 24. Bd4 Bd8 25. Re1 Bc7 26. Be3 b5 27. Qc2 Ra6 28. Rcd1 Rg6 29. Bxc5 Nxc5 30. Ned4 Ne4 31. Kf1 Bd6 32. b4 Rc8 33. Ne2 Qa7 34. Rd4 Bxb4 35. Nd2 Rxc3 36. Nxc3 Qxd4 37. Ndxe4 dxe4 38. Ne2 Qe5 39. Rd1 Rd6 40. Rxd6 Bxd6 41. Nc3 b4 42. Nxe4 b3 43. axb3 a2 44. Qxa2 Qxe4 45. Qd2 Qb1+ 46. Qe1 Qxb3 47. Kg1 Qd3 48. h4 Kh7 49. g3 f5 50. h5 Bc5 51. Kg2 Qc2 52. Kh2 Bxf2 53. Qe8 Ba7+ 54. Kh3 Qe4 55. Qg6+ Kg8 56. g4 Qd3+ 57. Kg2 Qe2+ 58. Kh3 Qf1+ 59. Kg3 Bb8+ 60. Qd6 Bxd6+ 61. Kh4 Qh1# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "8"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 { End of predetermined opening; colors reversed for the paired game. } 4. Ngf3 Nc6 5. exd5 exd5 6. Bb5 cxd4 7. Qe2+ Qe7 8. Ne5 a6 9. Bxc6+ bxc6 10. Nxc6 Qxe2+ 11. Kxe2 f6 12. Nb3 Bd6 13. Nbxd4 Bd7 14. c3 Kf7 15. Be3 f5 16. g3 Nf6 17. f3 Rhe8 18. Kd2 a5 19. Nb5 Bb8 20. Ncd4 a4 21. b4 Be5 22. Bf4 Bxf4+ 23. gxf4 Reb8 24. Nd6+ Kf8 25. N6xf5 Nh5 26. Rae1 g6 27. Ne3 Nxf4 28. Ng4 Rb7 29. Re5 Re8 30. Rhe1 Kf7 31. Rxe8 Bxe8 32. Ne5+ Kf6 33. Ng4+ Kf7 34. Ne5+ Kf6 35. Nd3 Nxd3 36. Kxd3 Bd7 37. f4 Bh3 38. Re8 Bf1+ 39. Kd2 Bc4 40. a3 Re7 41. Rxe7 Kxe7 42. Nc6+ Kf6 43. Ke3 Ke6 44. Kd4 Kd6 45. Nd8 h5 46. Nf7+ Ke6 47. Ne5 Be2 48. Nxg6 Kf5 49. Ne7+ Kxf4 50. Nxd5+ Kf5 51. c4 Bf3 52. b5 Ke6 53. b6 Bxd5 54. cxd5+ Kd7 55. Kc5 Kd8 56. d6 h4 57. b7 Kd7 58. b8=Q Ke6 59. Qf8 h3 60. Qf4 Kd7 61. Qf7+ Kd8 62. Qc7+ Ke8 63. Qe7# 1-0
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "9"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3 { End of predetermined opening; colors reversed for the paired game. } 4... Nc6 5. c3 Nf6 6. Nf3 Bg4 7. O-O Qc7 8. h3 Bh5 9. Re1 e6 10. Bg5 h6 11. Bh4 Bd6 12. Na3 a6 13. Bxf6 gxf6 14. Be2 O-O-O 15. Nh4 Bxe2 16. Qxe2 Bxa3 17. bxa3 Kb8 18. Rab1 Ka8 19. g3 h5 20. Qf3 f5 21. Ng2 h4 22. Nxh4 f4 23. Kh1 Rdg8 24. Rg1 Na5 25. Rbe1 Nc4 26. Re2 Nxa3 27. Rb2 Nc4 28. Rc2 Rg7 29. Re2 Rh6 30. Rg2 Rgh7 31. Rg1 Ka7 32. Kg2 f5 33. Rh1 Rg7 34. Kf1 fxg3 35. Ng2 Rhg6 36. Qf4 Qa5 37. f3 Qxc3 38. Rg1 e5 39. dxe5 d4 40. Ne1 d3 41. Re3 g2+ 42. Rxg2 Nd2+ 43. Kf2 Qb2 44. Re2 Rxg2+ 45. Nxg2 dxe2 46. Ne1 Nf1 47. e6 Ng3 48. Qd6 f4 49. Qc5+ b6 50. Qc7+ Rxc7 51. a4 Nh1+ 52. Kg1 Rg7+ 53. Kxh1 Qd4 54. Ng2 e1=Q+ 55. Nxe1 Qg1# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "10"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3 { End of predetermined opening; colors reversed for the paired game. } 4... g6 5. Nf3 Bg7 6. O-O Nf6 7. Nbd2 O-O 8. Re1 Qc7 9. c3 Nc6 10. a4 Re8 11. h3 e5 12. Nxe5 Nxe5 13. dxe5 Rxe5 14. Rxe5 Qxe5 15. a5 a6 16. Nf3 Qc7 17. Qa4 Bd7 18. Qd4 Nh5 19. Qxd5 Bc6 20. Qc4 Qd6 21. Bc2 Bxf3 22. gxf3 Re8 23. Bg5 Qe5 24. Be3 Qf6 25. Qg4 Qd8 26. Rd1 Qxa5 27. Qd7 Qe5 28. f4 Qb8 29. Bb3 Rf8 30. Rd6 Bh6 31. Rb6 Nxf4 32. Rxb7 Nxh3+ 33. Kf1 Qh2 34. Bxf7+ Kh8 35. Bd4+ Bg7 36. Bxg7+ Kxg7 37. Qd4+ Qe5 38. Qxe5+ Kh6 39. Rb4 Nf4 40. Rxf4 a5 41. Rh4# 1-0
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "11"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 { End of predetermined opening; colors reversed for the paired game. } 4. Bf4 Qb6 5. Nc3 Nf6 6. Qc2 Nc6 7. e3 Bf5 8. Qd2 Ne4 9. Nxd5 Qd8 10. Nc7+ Kd7 11. Qe2 e5 12. f3 Bb4+ 13. Kd1 Kxc7 14. fxe4 Bxe4 15. Bg3 Rc8 16. Nf3 Kb8 17. Nxe5 Nxe5 18. Bxe5+ Ka8 19. Qb5 Bc2+ 20. Ke2 Ba5 21. b4 Bb6 22. Kf2 f6 23. Bf4 g5 24. Bg3 Bxd4 25. Bc4 Bxe3+ 26. Kxe3 Re8+ 27. Qxe8 Qxe8+ 28. Kf2 Qe4 29. Rhe1 Qd4+ 30. Kf1 Qxc4+ 31. Kg1 Qxb4 32. a3 Qb6+ 33. Bf2 Qb2 34. a4 f5 35. a5 Kb8 36. h3 a6 37. Bg3+ f4 38. Bf2 Qc3 39. Rec1 h5 40. Bb6 f3 41. Bf2 fxg2 42. h4 Qh3 43. Bb6 Qh1+ 44. Kf2 Qh2 45. Rg1 Qf4+ 46. Kxg2 Be4+ 47. Kh3 Qxh4# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "12"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "threefold repetition"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 { End of predetermined opening; colors reversed for the paired game. } 4. Nc3 e6 5. Bf4 Nf6 6. e3 Nc6 7. Nf3 Be7 8. h4 Qb6 9. Nb5 Qa5+ 10. Nd2 O-O 11. Bc7 Qb4 12. a3 Qxb2 13. Rb1 Qa2 14. Ra1 Qb2 15. Rb1 Qa2 16. Rb3 Nxd4 17. exd4 e5 18. Nc3 Qxb3 19. Nxb3 Bxa3 20. Be2 Bb4 21. Ba5 Bxc3+ 22. Bxc3 e4 23. Bb4 Re8 24. O-O h6 25. Bd2 b6 26. Be3 Bd7 27. Qb1 a5 28. Bf4 a4 29. Na1 Rec8 30. Qb2 a3 31. Qa2 b5 32. Bd1 b4 33. Re1 Bb5 34. Bb3 Bc4 35. Bd6 Bxb3 36. Qxb3 a2 37. Qxb4 Ng4 38. Qb3 Rc4 39. f3 exf3 40. gxf3 Nf6 41. Bc5 Nh5 42. Qb7 Rca4 43. Bd6 R4a7 44. Qxd5 Ra5 45. Qb3 R5a6 46. Qb7 R6a7 47. Qc6 Ra6 48. Qc7 Ra5 49. Qc3 R5a6 50. Qc7 R6a7 51. Qb6 Ra6 1/2-1/2
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "13"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 { End of predetermined opening; colors reversed for the paired game. } 4. Nc3 Bb4 5. Bd2 O-O 6. e3 d5 7. cxd5 exd5 8. Be2 Bd6 9. O-O Re8 10. Qc2 a6 11. Rfc1 c5 12. dxc5 bxc5 13. Be1 Nbd7 14. Rd1 Bb7 15. Rac1 Qe7 16. b3 Rad8 17. Bf1 Ne5 18. Qe2 Nxf3+ 19. Qxf3 d4 20. Qf5 dxc3 21. Bxc3 Ne4 22. Ba5 Rc8 23. Bc4 Nf6 24. h3 Bb8 25. Bc3 Rcd8 26. Bxf6 Qxf6 27. Qxf6 gxf6 28. Ra1 Bc7 29. Rac1 f5 30. Bd3 Be4 31. Bxa6 Rxd1+ 32. Rxd1 Ra8 33. Rd7 Rxa6 34. Rxc7 Rg6 35. Rxc5 Rxg2+ 36. Kf1 Rh2 37. a4 Rxh3 38. Ke2 Rh1 39. b4 Ra1 40. a5 Ra2+ 41. Ke1 Kg7 42. f3 Bxf3 43. Rxf5 Be4 44. Rg5+ Kh6 45. Rc5 f5 46. Rc7 Kg6 47. Rd7 h5 48. Rd6+ Kg5 49. Rd2 Rxd2 50. Kxd2 h4 51. a6 h3 52. b5 h2 53. b6 h1=Q 54. a7 Qh2+ 55. Ke1 Qg3+ 56. Ke2 Qf3+ 57. Kd2 Qf2+ 58. Kc3 Qxe3+ 59. Kb2 Qxb6+ 60. Kc1 Qb1+ 61. Kd2 Qd3+ 62. Ke1 Bf3 63. Kf2 Qe2+ 64. Kg1 Qg2# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "14"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 { End of predetermined opening; colors reversed for the paired game. } 4. Bf4 Be7 5. Nc3 Bb7 6. Qc2 c5 7. e4 cxd4 8. Nxd4 Na6 9. e5 Nh5 10. Bc1 Rc8 11. Qe2 g6 12. Bh6 Bg5 13. Bxg5 Qxg5 14. Ndb5 O-O 15. h4 Qf4 16. Rh3 Rc5 17. Re3 Qxh4 18. g3 Qe7 19. Na4 Rcc8 20. Nd6 Rb8 21. Nxb7 Rxb7 22. Nc3 Ng7 23. Ne4 Nf5 24. Ra3 Nb4 25. O-O-O Nc6 26. g4 Nh4 27. f4 f5 28. exf6 Rxf6 29. Nxf6+ Qxf6 30. Qd2 h6 31. Kb1 g5 32. fxg5 Qxg5 33. Qh2 Ne5 34. Be2 Nhg6 35. Rh3 Nf4 36. Rxh6 Nf7 37. Rh5 Nxh5 38. gxh5 Kf8 39. Rf1 Ke7 40. Bf3 b5 41. Bxb7 Nd6 42. Bh1 Nxc4 43. Ka1 Ne3 44. Rg1 Nc2+ 45. Kb1 Qc5 46. Rc1 Na3+ 47. bxa3 Qxa3 48. Qh4+ Ke8 49. Rc8+ Kf7 50. Qf4+ Kg7 51. h6+ Kg6 52. Rg8+ Kh7 53. Qf7+ Kxh6 54. Qg6# 1-0
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "15"]
+[White "Meepo v8 adaptive"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. c4 c5 2. Nc3 Nc6 3. g3 g6 { End of predetermined opening; colors reversed for the paired game. } 4. Nf3 Bg7 5. b3 Nf6 6. Bb2 O-O 7. Bg2 d5 8. Nxd5 Nxd5 9. Bxg7 Kxg7 10. cxd5 Qxd5 11. d3 b6 12. O-O Bb7 13. Nd2 Qd7 14. Rc1 f6 15. Re1 Rad8 16. h4 h6 17. a3 g5 18. b4 gxh4 19. Nf1 Nd4 20. Bxb7 Qxb7 21. bxc5 f5 22. c6 Nxc6 23. Rc4 hxg3 24. Nxg3 f4 25. Nh5+ Kh7 26. Rxf4 Rxf4 27. Nxf4 Rg8+ 28. Kh2 Ne5 29. f3 Ng6 30. Nxg6 Qc7+ 31. Kh1 Qg3 32. Nf8+ Rxf8 33. d4 Rg8 34. Qc2+ Kh8 35. Qg6 Qxg6 36. Rc1 Qg2# 0-1
+
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "16"]
+[White "Stockfish 19"]
+[Black "Meepo v8 adaptive"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "5659ce73b7806dd556ae14043ffb49d1ca985cce41c23209b0f65fb6be73eff8"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. c4 c5 2. Nc3 Nc6 3. g3 g6 { End of predetermined opening; colors reversed for the paired game. } 4. Bg2 d6 5. Nf3 Bg7 6. O-O Nf6 7. d4 cxd4 8. Nxd4 Bd7 9. b3 h5 10. Nf3 O-O 11. Bg5 a5 12. Rc1 Nh7 13. Bf4 Re8 14. Qd2 Rc8 15. Be3 Nb4 16. Nd4 Bc6 17. Nxc6 Nxc6 18. Nb5 Nf6 19. Nc3 Ng4 20. Bf4 Kh7 21. h3 Nf6 22. Rfd1 Qd7 23. c5 d5 24. Nxd5 Nxd5 25. Qxd5 Qxd5 26. Rxd5 Red8 27. Rcd1 Kg8 28. Rd7 Nd4 29. Rxd8+ Rxd8 30. Kf1 e5 31. Bg5 Rc8 32. Bxb7 Rxc5 33. Rc1 Rxc1+ 34. Bxc1 Nc2 35. Bb2 Nb4 36. a3 Nc2 37. e3 e4 38. Bxg7 Kxg7 39. Bxe4 Nxa3 40. Ke2 Nb5 41. Kd3 Kf8 42. Bc6 Nd6 43. Kd4 Ke7 44. Kc5 g5 45. Kb6 Kd8 46. Bd5 h4 47. gxh4 gxh4 48. Kxa5 Kc7 49. b4 f6 50. Ka6 f5 51. b5 Nc8 52. Be6 Nd6 53. f4 Kd8 54. b6 Ke7 55. Bxf5 Nxf5 56. b7 Nxe3 57. b8=Q Nf1 58. Qb4+ Kf6 59. Qf8+ Ke6 60. Qc8+ Kf6 61. Qg4 Nh2 62. Qg2 Kf5 63. Qxh2 Ke4 64. Qf2 Kd3 65. Qf3+ Kd2 66. Qe4 Kc3 67. f5 Kb2 68. Qc6 Ka2 69. Qc3 Kb1 70. f6 Ka2 71. f7 Kb1 72. f8=Q Ka2 73. Qc2+ Ka1 74. Qf6# 1-0

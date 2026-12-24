@@ -231,3 +231,25 @@ fn classic_trace_does_not_switch_root_policy() {
     e.send("quit");
     assert!(e.child.wait().unwrap().success());
 }
+
+#[test]
+fn optional_refinements_are_legal_bounded_and_can_be_switched() {
+    let mut e = Engine::new();
+    e.send("uci");
+    e.expect("uciok");
+    e.send("setoption name Search Stats value true");
+    for policy in ["singular", "adaptive", "correction", "classic"] {
+        e.send(&format!("setoption name Search Refinement value {policy}"));
+        e.send("setoption name Hash value 4");
+        e.send("position startpos moves e2e4 e7e5");
+        e.send("go nodes 8000");
+        e.expect("info string refinements ");
+        let s = e.expect("bestmove ");
+        let b = meepo_chess_engine::game::position("startpos moves e2e4 e7e5")
+            .unwrap()
+            .0;
+        assert!(meepo_chess_engine::game::parse_move(&b, &s[9..]).is_ok());
+    }
+    e.send("quit");
+    assert!(e.child.wait().unwrap().success());
+}

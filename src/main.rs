@@ -2,6 +2,7 @@ mod play;
 use cozy_chess::{Board, Move};
 use meepo_chess_engine::{
     game,
+    refinement::Refinement,
     root::{RootOptions, RootPolicy},
     search::{search, search_with_root, uci_score, Limits, ResultLine, Table},
 };
@@ -136,6 +137,8 @@ fn uci() {
     let mut multi = 1usize;
     let mut root_policy = RootPolicy::Classic;
     let mut trace = false;
+    let mut refinement = Refinement::Classic;
+    let mut search_stats = false;
     for line in io::stdin().lock().lines().map_while(Result::ok) {
         let txt = line.trim();
         let (cmd, tail) = txt.split_once(char::is_whitespace).unwrap_or((txt, ""));
@@ -162,6 +165,8 @@ fn uci() {
                 say("option name MultiPV type spin default 1 min 1 max 16");
                 say("option name Root Policy type combo default classic var classic var ranked var review var challenge");
                 say("option name Root Trace type check default false");
+                say("option name Search Refinement type combo default classic var classic var singular var adaptive var correction");
+                say("option name Search Stats type check default false");
                 say("uciok");
             }
             "isready" => say("readyok"),
@@ -180,7 +185,9 @@ fn uci() {
                 match name.to_ascii_lowercase().as_str() {
                     "hash" => {
                         if let Ok(n) = value.parse() {
-                            table = Arc::new(Mutex::new(Table::new(n)));
+                            let mut fresh = Table::new(n);
+                            fresh.set_refinement(refinement);
+                            table = Arc::new(Mutex::new(fresh));
                         } else {
                             say("info string invalid Hash value");
                         }
@@ -203,6 +210,19 @@ fn uci() {
                         "true" => trace = true,
                         "false" => trace = false,
                         _ => say("info string invalid Root Trace value"),
+                    },
+                    "search refinement" => {
+                        if let Some(mode) = Refinement::parse(value) {
+                            refinement = mode;
+                            table.lock().unwrap().set_refinement(mode);
+                        } else {
+                            say("info string invalid Search Refinement value")
+                        }
+                    }
+                    "search stats" => match value {
+                        "true" => search_stats = true,
+                        "false" => search_stats = false,
+                        _ => say("info string invalid Search Stats value"),
                     },
                     "clear hash" => table.lock().unwrap().clear(),
                     "move overhead" => {
@@ -269,6 +289,12 @@ fn uci() {
                                     }
                                 },
                             );
+                            if search_stats {
+                                say(&format!(
+                                    "info string refinements {:?}",
+                                    t.lock().unwrap().refinement_stats()
+                                ));
+                            }
                             while infinite && !signal.load(Ordering::Relaxed) {
                                 thread::sleep(Duration::from_millis(2));
                             }
@@ -431,14 +457,20 @@ fn run() -> Result<(), String> {
             if !(1..=16).contains(&d) {
                 return Err("bench supports depths 1..16".into());
             }
+            let mode = args
+                .get(2)
+                .map_or(Some(Refinement::Classic), |s| Refinement::parse(s))
+                .ok_or("unknown refinement")?;
             let clock = Instant::now();
             let mut total = 0;
             for (idx, pos) in BENCH.iter().enumerate() {
                 let (b, h) = game::position(pos)?;
+                let mut table = Table::new(16);
+                table.set_refinement(mode);
                 let r = search(
                     &b,
                     h,
-                    &mut Table::new(16),
+                    &mut table,
                     Limits {
                         depth: d,
                         ..Default::default()
@@ -454,6 +486,9 @@ fn run() -> Result<(), String> {
                     r.nodes,
                     pv_string(&b, &r)
                 );
+                if args.get(2).is_some() {
+                    println!("refinements {:?}", table.refinement_stats());
+                }
                 total += r.nodes;
             }
             let s = clock.elapsed().as_secs_f64();

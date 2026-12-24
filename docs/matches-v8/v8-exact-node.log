@@ -1,0 +1,51 @@
+classic mates 12 / 12 Italian [(20000, 'f7f5', 8), (100000, 'f7f5', 11), (500000, 'c4d6', 14)]
+singular mates 12 / 12 Italian [(20000, 'f7f5', 8), (100000, 'c4b6', 10), (500000, 'c4d6', 13)]
+adaptive mates 12 / 12 Italian [(20000, 'f7f5', 7), (100000, 'f7f5', 11), (500000, 'c4d6', 13)]
+correction mates 12 / 12 Italian [(20000, 'f7f5', 8), (100000, 'f7f5', 11), (500000, 'c4b6', 13)]
+POLICY classic
+position 1 depth 9 score cp 43 nodes 32210 pv e2e3 c7c5 g1f3 g8f6 d2d4 e7e6 d4c5 f8c5 d1d7
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 2 depth 9 score cp -179 nodes 50913 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 3 depth 9 score cp 289 nodes 23513 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 4 depth 9 score cp -4 nodes 21853 pv c3d5 e7d8 h2h3 g4h5 c4e2 h5g6 d5c3 f8e8 d1d2
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+bench nodes 128489 elapsed 0.747s nps 171980
+POLICY singular
+position 1 depth 9 score cp 43 nodes 31965 pv e2e3 c7c5 g1f3 e7e6 d2d4 g8f6 c2c4 f8e7 f1e2
+refinements RefinementStats { singular_tests: 60, singular_extensions: 4, singular_nodes: 650, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 2 depth 9 score cp -173 nodes 89353 pv e2a6 b4c3 d2c3 e6d5 e5g4 h3g2 f3g2 e7e6 g4f6
+refinements RefinementStats { singular_tests: 96, singular_extensions: 39, singular_nodes: 9927, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 3 depth 9 score cp 289 nodes 23575 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5
+refinements RefinementStats { singular_tests: 4, singular_extensions: 0, singular_nodes: 62, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 4 depth 9 score cp -37 nodes 56529 pv c4f1 c6e5 f1e2 g4f3 e2f3 a8d8 f3e2 c7c6 d1d2
+refinements RefinementStats { singular_tests: 72, singular_extensions: 32, singular_nodes: 2615, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+bench nodes 201422 elapsed 0.772s nps 261057
+POLICY adaptive
+position 1 depth 9 score cp 43 nodes 36672 pv e2e3 c7c5 g1f3 e7e6 d2d4 g8f6 c2c4 f8e7 f1e2
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 406, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 2 depth 9 score cp -179 nodes 56014 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 572, adaptive_verifications: 1, correction_hits: 0, correction_updates: 0 }
+position 3 depth 9 score cp 289 nodes 24079 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 3, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 4 depth 9 score cp -19 nodes 25212 pv c3d5 e7d8 h2h3 g4h5 d1d3 f6d7 g2g4 h5g6 d3c3
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 497, adaptive_verifications: 2, correction_hits: 0, correction_updates: 0 }
+bench nodes 141977 elapsed 0.475s nps 298847
+POLICY correction
+position 1 depth 9 score cp 43 nodes 32292 pv e2e3 c7c5 g1f3 g8f6 d2d4 e7e6 d4c5 f8c5 d1d7
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 1326, correction_updates: 117 }
+position 2 depth 9 score cp -179 nodes 50918 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 394, correction_updates: 4 }
+position 3 depth 9 score cp 289 nodes 23513 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 0, correction_updates: 0 }
+position 4 depth 9 score cp -25 nodes 24062 pv c3d5 f6d5 e4d5 c6e5 c4e2 g4f3 e2f3 e7h4 g2g3
+refinements RefinementStats { singular_tests: 0, singular_extensions: 0, singular_nodes: 0, adaptive_more: 0, adaptive_less: 0, adaptive_verifications: 0, correction_hits: 4698, correction_updates: 26 }
+bench nodes 130785 elapsed 0.409s nps 320113
+position 1 depth 9 score cp 43 nodes 32210 pv e2e3 c7c5 g1f3 g8f6 d2d4 e7e6 d4c5 f8c5 d1d7
+position 2 depth 9 score cp -179 nodes 50913 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3
+position 3 depth 9 score cp 289 nodes 23513 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5
+position 4 depth 9 score cp -4 nodes 21853 pv c3d5 e7d8 h2h3 g4h5 c4e2 h5g6 d5c3 f8e8 d1d2
+bench nodes 128489 elapsed 0.408s nps 315144
+Matched 64 seeded legal positions, 334046 leaf nodes
+perft depth 5 nodes 4865609 time 0.058s
