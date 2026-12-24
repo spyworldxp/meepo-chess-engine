@@ -128,14 +128,14 @@ def gen():
     for k in ('sf','meepo','openings','out'):p.add_argument(k)
     p.add_argument('--exclude',nargs='+',required=True)
     p.add_argument('--chunks',required=True,help='inclusive start, exclusive end, e.g. 0:10')
-    p.add_argument('--cpus',required=True)
+    p.add_argument('--cpus',required=True);p.add_argument('--stride',type=int,default=1,help='scheduler-only chunk stride; use to recover one failed lane')
     p.add_argument('--nodes',type=int,default=24000);p.add_argument('--deep-nodes',type=int,default=48000)
     p.add_argument('--seed',type=int,default=183491)
     p.add_argument('--game-offset',type=int,default=100000);p.add_argument('--shard-games',type=int,default=12);p.add_argument('--positions-per-game',type=int,default=8)
     args=p.parse_args()
     assert args.deep_nodes>=args.nodes>0
     out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
-    meta={k:v for k,v in vars(args).items() if k not in ('chunks','cpus','sf','meepo','openings','out','exclude')}
+    meta={k:v for k,v in vars(args).items() if k not in ('chunks','cpus','stride','sf','meepo','openings','out','exclude')}
     meta['inputs']={str(i):sha(i) for i in [args.sf,args.meepo,args.openings,*args.exclude]}
     fingerprint=hashlib.sha256(json.dumps(meta,sort_keys=True).encode()).hexdigest()
     manifest=out/'generation.json'
@@ -154,8 +154,8 @@ def gen():
         temp.write_text('\n'.join(sorted(old))+'\n')
         os.replace(temp,cache)
     starts=[l for l in Path(args.openings).read_text().splitlines() if l and not l.startswith('#')]
-    cs=list(map(int,args.cpus.split(',')));lo,hi=map(int,args.chunks.split(':'));print(f'{len(old)} excluded positions, chunks {lo}:{hi} on {cs}',flush=True)
+    cs=list(map(int,args.cpus.split(',')));lo,hi=map(int,args.chunks.split(':'));assert args.stride>0;print(f'{len(old)} excluded positions, chunks {lo}:{hi}:{args.stride} on {cs}',flush=True)
     with concurrent.futures.ProcessPoolExecutor(max_workers=len(cs)) as pool:
-        list(pool.map(run_worker,[(args,cpu,range(lo+i,hi,len(cs)),starts,old,fingerprint)for i,cpu in enumerate(cs)]))
+        list(pool.map(run_worker,[(args,cpu,range(lo+i*args.stride,hi,len(cs)*args.stride),starts,old,fingerprint)for i,cpu in enumerate(cs)]))
 
 if __name__=='__main__':gen()
