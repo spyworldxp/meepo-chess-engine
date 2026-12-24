@@ -127,7 +127,7 @@ fn canonical(b: &Board, side: Color) -> (usize, usize, usize) {
     (wing, bucket, flip)
 }
 fn normalized_map(m: usize, side: Color) -> usize {
-    (m / PER_COLOR ^ side as usize) * PER_COLOR + m % PER_COLOR
+    ((m / PER_COLOR) ^ side as usize) * PER_COLOR + m % PER_COLOR
 }
 pub fn ids(b: &Board, m: &[u64; MAPS], side: Color) -> Vec<u16> {
     let (_, bucket, flip) = canonical(b, side);
@@ -221,12 +221,62 @@ fn sub(acc: &mut Row, row: &Row) {
         *a = a.wrapping_sub(r);
     }
 }
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn refresh_direct_avx2(
+    c: &mut Cell,
+    rows: &[Row],
+    m: &[u64; MAPS],
+    base: usize,
+    flip: usize,
+    side: Color,
+) {
+    use std::arch::x86_64::*;
+    for (i, &new) in m.iter().enumerate() {
+        let old = std::mem::replace(&mut c.prev[i], new);
+        if old == new {
+            continue;
+        }
+        let start = base + normalized_map(i, side) * 64;
+        let mut gone = old & !new;
+        while gone != 0 {
+            let sq = gone.trailing_zeros() as usize;
+            gone &= gone - 1;
+            let row = &rows[start + (sq ^ flip)];
+            for j in (0..H).step_by(16) {
+                let x = _mm256_loadu_si256(c.acc.as_ptr().add(j).cast());
+                let y = _mm256_loadu_si256(row.as_ptr().add(j).cast());
+                _mm256_storeu_si256(c.acc.as_mut_ptr().add(j).cast(), _mm256_sub_epi16(x, y));
+            }
+        }
+        let mut plus = new & !old;
+        while plus != 0 {
+            let sq = plus.trailing_zeros() as usize;
+            plus &= plus - 1;
+            let row = &rows[start + (sq ^ flip)];
+            for j in (0..H).step_by(16) {
+                let x = _mm256_loadu_si256(c.acc.as_ptr().add(j).cast());
+                let y = _mm256_loadu_si256(row.as_ptr().add(j).cast());
+                _mm256_storeu_si256(c.acc.as_mut_ptr().add(j).cast(), _mm256_add_epi16(x, y));
+            }
+        }
+    }
+}
 impl Cache {
     fn refresh(&mut self, b: &Board, m: &[u64; MAPS], side: Color) -> usize {
         let (wing, bucket, flip) = canonical(b, side);
         let index = side as usize * 2 * BUCKETS + wing * BUCKETS + bucket;
         let w = weights();
         let c = &mut self.cells[index];
+        #[cfg(target_arch = "x86_64")]
+        if std::is_x86_feature_detected!("avx2") {
+            // SAFETY: run-time feature check; all indexed rows are in the
+            // checked feature domain and fixed-width arrays are 128 lanes.
+            unsafe {
+                refresh_direct_avx2(c, &w.rows, m, bucket * F, flip, side);
+            }
+            return index;
+        }
         for (i, &new) in m.iter().enumerate() {
             let old = std::mem::replace(&mut c.prev[i], new);
             if old == new {

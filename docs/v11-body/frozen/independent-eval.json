@@ -1,0 +1,212 @@
+{
+  "selected": "raw",
+  "model_sha256": "49333e7e9cf64deb79866eb81d20ae975843d62ae3dffa4e67ba8bceccc8af54",
+  "binary_sha256": "1afadeade986da267a2b6f62b30dc3cce13c5ef430474838b0cc45b2e24b933a",
+  "static_independent": {
+    "rows": 8565,
+    "base": {
+      "mae": 301.9298307063631,
+      "rmse": 509.00643199360275
+    },
+    "body": {
+      "mae": 301.76509048453005,
+      "rmse": 508.96561701108516
+    },
+    "calibration_only": {
+      "mae": 70.22635342357054,
+      "rmse": 97.28482695783296
+    },
+    "calibrated_body": {
+      "mae": 70.23480885420375,
+      "rmse": 97.35357291761807
+    },
+    "median_abs_delta": 0.0,
+    "p95_abs_delta": 9.0
+  },
+  "fresh_ranking": {
+    "fresh_data_sha256": "4b050994fd2de50f63b664220517bbd657ebcfb1024868a74962d039298b4398",
+    "baseline": {
+      "roots": 244,
+      "pairs": 711,
+      "best_fraction": 0.5819672131147541,
+      "teacher_regret_cp": 23.74590163934426,
+      "pair_accuracy": 0.70042194092827,
+      "pair_cross_entropy": 0.5422047788616531
+    },
+    "candidate": {
+      "roots": 244,
+      "pairs": 711,
+      "best_fraction": 0.5819672131147541,
+      "teacher_regret_cp": 23.647540983606557,
+      "pair_accuracy": 0.7011251758087201,
+      "pair_cross_entropy": 0.542177284153078
+    },
+    "candidate_leaves": 775,
+    "median_abs_delta": 1.0,
+    "p95_abs_delta": 10.0
+  },
+  "historical_v10_test": {
+    "baseline": {
+      "roots": 563,
+      "pairs": 1595,
+      "best_fraction": 0.5506216696269982,
+      "teacher_regret_cp": 22.337477797513323,
+      "pair_accuracy": 0.6974921630094043,
+      "pair_cross_entropy": 0.5456700014818611
+    },
+    "candidate": {
+      "roots": 563,
+      "pairs": 1595,
+      "best_fraction": 0.5506216696269982,
+      "teacher_regret_cp": 22.460035523978686,
+      "pair_accuracy": 0.6990595611285266,
+      "pair_cross_entropy": 0.5459289563844878
+    }
+  },
+  "exact_native_integer_parity": {
+    "static_test": 8565,
+    "fresh_rank_leaves": 775
+  },
+  "selection": {
+    "selected": "raw",
+    "model_sha256": "49333e7e9cf64deb79866eb81d20ae975843d62ae3dffa4e67ba8bceccc8af54",
+    "common_validation_score": -0.00030092542466756013,
+    "zero_score": 0,
+    "validation_eligible": true,
+    "criterion": "difference in validation pair cross entropy plus 0.05*calibrated static MAE difference /400",
+    "all_candidates": [
+      {
+        "name": "calibrated",
+        "model_sha256": "cca45b93d3f59441c52966c5fa4ce53df665342f0032b7a1f9de453b8f867c02",
+        "score": 0.00182008735771623,
+        "rank_validation": {
+          "baseline": {
+            "roots": 541,
+            "pairs": 1516,
+            "best_fraction": 0.5600739371534196,
+            "teacher_regret_cp": 22.360443622920517,
+            "pair_accuracy": 0.700197889182058,
+            "pair_cross_entropy": 0.6088390698477617
+          },
+          "candidate": {
+            "roots": 541,
+            "pairs": 1516,
+            "best_fraction": 0.5489833641404805,
+            "teacher_regret_cp": 22.931608133086876,
+            "pair_accuracy": 0.6952506596306068,
+            "pair_cross_entropy": 0.6106825418321981
+          }
+        },
+        "static_validation": {
+          "rows": 11248,
+          "base": {
+            "mae": 379.56143314367,
+            "rmse": 617.1054991666392
+          },
+          "calibration_only": {
+            "mae": 85.55937194824219,
+            "rmse": 131.54629516601562
+          },
+          "body_only": {
+            "mae": 379.7009246088193,
+            "rmse": 617.1064355310407
+          },
+          "calibrated_body": {
+            "mae": 85.37229493448122,
+            "rmse": 131.36649573075636
+          }
+        },
+        "best_epoch": 1,
+        "best_gain": 0.25
+      },
+      {
+        "name": "raw",
+        "model_sha256": "49333e7e9cf64deb79866eb81d20ae975843d62ae3dffa4e67ba8bceccc8af54",
+        "score": -0.00030092542466756013,
+        "rank_validation": {
+          "baseline": {
+            "roots": 541,
+            "pairs": 1516,
+            "best_fraction": 0.5600739371534196,
+            "teacher_regret_cp": 22.360443622920517,
+            "pair_accuracy": 0.700197889182058,
+            "pair_cross_entropy": 0.6088390698477617
+          },
+          "candidate": {
+            "roots": 541,
+            "pairs": 1516,
+            "best_fraction": 0.5619223659889094,
+            "teacher_regret_cp": 22.510166358595193,
+            "pair_accuracy": 0.6978891820580475,
+            "pair_cross_entropy": 0.6085407494880472
+          }
+        },
+        "static_validation": {
+          "rows": 11248,
+          "base": {
+            "mae": 379.56143314367,
+            "rmse": 617.1054991666392
+          },
+          "calibration_only": {
+            "mae": 85.55937194824219,
+            "rmse": 131.54629516601562
+          },
+          "body_only": {
+            "mae": 379.31072190611667,
+            "rmse": 617.050101956912
+          },
+          "calibrated_body": {
+            "mae": 85.53853142861814,
+            "rmse": 131.57486028402795
+          }
+        },
+        "best_epoch": 4,
+        "best_gain": 0.25
+      },
+      {
+        "name": "rank",
+        "model_sha256": "faec69048bc50b4aefb445043e9dde9a4acf5012f90c5cc7c2e101cdea234597",
+        "score": 0.0007400835252597568,
+        "rank_validation": {
+          "baseline": {
+            "roots": 541,
+            "pairs": 1516,
+            "best_fraction": 0.5600739371534196,
+            "teacher_regret_cp": 22.360443622920517,
+            "pair_accuracy": 0.700197889182058,
+            "pair_cross_entropy": 0.6088390698477617
+          },
+          "candidate": {
+            "roots": 541,
+            "pairs": 1516,
+            "best_fraction": 0.55637707948244,
+            "teacher_regret_cp": 22.752310536044362,
+            "pair_accuracy": 0.6965699208443271,
+            "pair_cross_entropy": 0.6095888441223706
+          }
+        },
+        "static_validation": {
+          "rows": 11248,
+          "base": {
+            "mae": 379.56143314367,
+            "rmse": 617.1054991666392
+          },
+          "calibration_only": {
+            "mae": 85.55937194824219,
+            "rmse": 131.54629516601562
+          },
+          "body_only": {
+            "mae": 379.523293029872,
+            "rmse": 617.0989123046382
+          },
+          "calibrated_body": {
+            "mae": 85.48184595344927,
+            "rmse": 131.52709629146858
+          }
+        },
+        "best_epoch": 4,
+        "best_gain": 0.25
+      }
+    ]
+  }
+}

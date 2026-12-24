@@ -15,8 +15,8 @@ def main():
  assert sha(r/'data/static.jsonl')==data['static_sha256'] and sha(r/'data/ranking.jsonl')==data['ranking_sha256']
  assert sha(r/'fresh-ranking-audited.jsonl')==fresh['data_sha256']==ind['fresh_ranking']['fresh_data_sha256']
  assert bench['baseline_zero_same_nodes_and_pv']
- manifest=dict(architecture='original trainable 128-wide 8-bucket sparse neural body, 42 interaction maps, frozen MIT Akimbo anchor',selected_model=sel,model_sha256=sel['model_sha256'],binary_sha256=binary,static_and_ranking_data=data,fresh_ranking_data=fresh,independent=ind,throughput=bench,default_changed=False,matches={})
- files=[r/'selection.json',r/'independent-eval.json',r/'throughput.json',r/'throughput-before-batched.json',r/'throughput-wall-first.json',r/'feature-parity.log',r/'legal-test.log',r/'body-report.json',r/'fit-raw.json',r/'fit-rank.json',r/'body-report.parity.tsv',r/'fit-raw.parity.tsv',r/'fit-rank.parity.tsv',r/'frozen.sha256']
+ manifest=dict(optimization_candidates={k:read(r/f'throughput-{k}.json')for k in ('before-batched','batched','direct')},architecture='original trainable 128-wide 8-bucket sparse neural body, 42 interaction maps, frozen MIT Akimbo anchor',selected_model=sel,model_sha256=sel['model_sha256'],binary_sha256=binary,static_and_ranking_data=data,fresh_ranking_data=fresh,independent=ind,throughput=bench,default_changed=False,matches={})
+ files=[r/'selection.json',r/'independent-eval.json',r/'throughput.json',r/'throughput-before-batched.json',r/'throughput-wall-first.json',r/'throughput-batched.json',r/'throughput-direct.json',r/'independent-eval-before.json',r/'independent-eval-batched.json',r/'independent-eval-direct.json',r/'feature-parity.log',r/'legal-test.log',r/'body-report.json',r/'fit-raw.json',r/'fit-rank.json',r/'body-report.parity.tsv',r/'fit-raw.parity.tsv',r/'fit-rank.parity.tsv',r/'frozen.sha256']
  files=[x for x in files if x.exists()]
  for fp in sorted(r.glob('preflight-cpu-*.json')):
   files.append(fp);manifest.setdefault('cpu_preflight',[]).append(read(fp))
