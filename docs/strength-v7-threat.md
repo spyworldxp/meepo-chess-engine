@@ -43,9 +43,14 @@ Each row: the stated opening book, colors reversed, one pinned CPU per pair, 1 t
 | teacher-head-8000 | 8,000 nodes/move | openings-holdout.txt | 3 | 8 | 5 | 0 |
 | threat-conditioned-8000 | 8,000 nodes/move | openings-holdout.txt | 6 | 8 | 2 | 0 |
 | threat-full-8000 | 8,000 nodes/move | openings-holdout.txt | 7 | 6 | 3 | 0 |
+| uncapped-8000 | 8,000 nodes/move | openings-holdout.txt | 4 | 8 | 4 | 0 |
 | uncapped-sf19-50 | 50 ms/move | openings-neural.txt | 0 | 3 | 13 | 0 |
 | uncapped-v5-50 | 50 ms/move | openings-holdout.txt | 6 | 5 | 5 | 0 |
 | v5-50 | 50 ms/move | openings-holdout.txt | 3 | 6 | 7 | 0 |
+
+## Decision
+
+No variant replaces the default. The explicit conditioned network went 9W/5D/2L against the base at 50 ms but failed the independent 100 ms confirmation (1W/10D/5L). At equal nodes the full and conditioned geometrical variants were promising, but fair timed results and the requested Stockfish win rate did not establish improvement. None won against SF19 in the complete 80-game set of distinct conditions. The unrestricted no-extra-cost head was 6W/5D/5L versus the base at 50 ms and 4W/8D/4L at equal nodes. [Manifest](v7-threat/manifest.json) and [complete game evidence](v7-threat/evidence.zip).
 
 ## Reproduction
 
