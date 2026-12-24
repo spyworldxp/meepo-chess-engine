@@ -38,7 +38,9 @@ for m in global phase; do
     if [ "$pair" = v5 ]; then opp="$v5"; title="Meepo v0.2.0"; else opp="$sf"; title="Stockfish 19"; fi
     for ms in 50 100; do
       if [ "$ms" = 50 ]; then book=tools/openings-scale-screen.txt; else book=tools/openings-scale-confirmation.txt; fi
+      if [ -r /proc/stat ]; then grep -E '^cpu[0-9]* ' /proc/stat > "$out/$m-$pair-$ms.cpu-before.txt"; fi
       "$py" tools/benchmark_pairs.py "$out/meepo-$m" "$opp" "$book" "$out/$m-$pair-$ms.json" --ms "$ms" --cpus "$cpus"
+      if [ -r /proc/stat ]; then grep -E '^cpu[0-9]* ' /proc/stat > "$out/$m-$pair-$ms.cpu-after.txt"; fi
       "$py" tools/export_matches.py "$out/$m-$pair-$ms.json" "$out/$m-$pair-$ms.pgn" "Meepo scale $m" "$title"
     done
   done

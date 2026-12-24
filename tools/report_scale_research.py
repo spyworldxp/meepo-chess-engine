@@ -48,9 +48,22 @@ def main():
                     game=chess.pgn.read_game(f);assert game is not None and not game.errors and game.end().board().result(claim_draw=True)==g['result']
                 assert chess.pgn.read_game(f) is None
             meta={k:v for k,v in r.items()if k!='games'}
+            before=runs/(name+'.cpu-before.txt');after=runs/(name+'.cpu-after.txt')
+            if before.exists() and after.exists():
+                files.extend([before,after])
+                def cpu(p):return {v.split()[0]:[int(x)for x in v.split()[1:9]]for v in p.read_text().splitlines()}
+                a0,a1=cpu(before),cpu(after)
+                steal={}
+                for key in a0.keys()&a1.keys():
+                    v=[y-x for x,y in zip(a0[key],a1[key])]
+                    if sum(v)>0 and v[7]>=0:steal[key]=round(v[7]*100/sum(v),3)
+                meta['cpu_steal_pct']=steal
+                meta['high_host_contention']=any(steal.get('cpu'+str(n),0)>20 for n in r['cpu_affinity'])
             for side in ('candidate','reference'):
                 nodes=[q['nodes']for g in r['games']for q in g[side]if q['nodes'] is not None]
                 if nodes:meta[side+'_median_nodes_per_move']=statistics.median(nodes)
+                times=[q['response_ms']for g in r['games']for q in g[side]]
+                if times:meta[side+'_median_response_ms']=statistics.median(times);meta[side+'_p95_response_ms']=float(np.percentile(times,95))
             manifest['matches'][name]=meta|dict(records_sha256=sha(js),pgn_sha256=sha(pgn),games=len(r['games']))
     manifest['scheduled_games']=sum(v['games']for v in manifest['matches'].values())
     with zipfile.ZipFile(out/'evidence.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
@@ -73,7 +86,7 @@ def main():
             lines.append(f"| {m} | {r['changed_weights']} | {s} | {b['best_fraction']:.1%} → {c['best_fraction']:.1%} | {b['teacher_regret_cp']:.2f} → {c['teacher_regret_cp']:.2f} | {b['pair_cross_entropy']:.5f} → {c['pair_cross_entropy']:.5f} |")
     lines.extend(['','Fixed-tree teacher ranking is a diagnostic, not evidence of stronger play. Exact quantized parity cases and the validation grid are in the evidence archive.','',
       '## Complete paired games','',
-      'Twelve new opening pairs per row, reversed colors, one thread, 16 MiB hash. Stockfish 19 skill 20 and strength limit disabled. Equal-node games are auxiliary; at 300 plies a live game stays explicitly incomplete. Every raw game and PGN was independently replayed.','',
+      'Twelve new opening pairs per row, reversed colors, one thread, 16 MiB hash. Stockfish 19 skill 20 and strength limit disabled. Equal-node games are auxiliary; at 300 plies a live game stays explicitly incomplete. Every raw game and PGN was independently replayed. Host CPU steal snapshots and per-move response times are archived; high VM contention is flagged, never silently removed based on results.','',
       '| Candidate/opponent | Budget | W | D | L | Incomplete |','|---|---|---:|---:|---:|---:|'])
     for name,r in manifest['matches'].items():
         budget=f"{r['ms_per_move']} ms/move"if r['ms_per_move']else f"{r['nodes_per_move']} nodes/move"
