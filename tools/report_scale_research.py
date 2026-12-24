@@ -13,6 +13,8 @@ def main():
     dm=read(data.with_suffix('.manifest.json'));assert dm['data_sha256']==sha(data)
     manifest={'data':dm,'models':{},'matches':{},'position_audit':'whole-game split with exact canonical root/leaf FEN overlap removal; predeclared benchmark roots excluded','host_architecture':platform.machine(),'default_changed':False}
     files=[];wins=[]
+    for fp in sorted(runs.glob('preflight-cpu-*.json')):
+        files.append(fp);manifest.setdefault('cpu_preflight',[]).append(read(fp))
     with zipfile.ZipFile(out/'generated-data.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
         for f in [data,data.with_suffix('.manifest.json')]:z.write(f,f.name)
         for f in [shards/'generation.json',shards/'excluded.keys',*[shards/f'shard-{i:05d}.json'for i in range(dm['chunks'])]]:
