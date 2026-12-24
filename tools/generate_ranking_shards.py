@@ -30,7 +30,8 @@ def write_atomic(p, obj):
     os.replace(t,p)
 
 def score(info,turn):
-    return info['score'].pov(turn).score()
+    result=info.get('score')
+    return result.pov(turn).score() if result is not None else None
 
 def play_game(gid,args,t,m,starts,old):
     rng=random.Random(args.seed*1000003+gid);b=chess.Board();game=object()
@@ -59,6 +60,9 @@ def play_game(gid,args,t,m,starts,old):
             turn=b.turn
             nominees=t.analyse(b,chess.engine.Limit(nodes=18000),multipv=3,game=object())
             my=m.analyse(b,chess.engine.Limit(nodes=5000),game=object())
+            if not my.get('pv'):
+                b.push(pv[0]);next_at=b.ply()+2
+                continue
             candidates=list(dict.fromkeys([q['pv'][0] for q in nominees if q.get('pv')]+[my['pv'][0]]))
             children=[]
             for mv in candidates:
