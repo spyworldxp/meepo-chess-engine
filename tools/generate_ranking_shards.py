@@ -126,7 +126,7 @@ def run_worker(spec):
 def gen():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('sf','meepo','openings','out'):p.add_argument(k)
-    p.add_argument('--exclude',nargs='+',required=True)
+    p.add_argument('--exclude',nargs='+',default=[]);p.add_argument('--resume-exclusion-cache',action='store_true',help='restore verified original synthetic FEN key checkpoint without requiring old raw files')
     p.add_argument('--chunks',required=True,help='inclusive start, exclusive end, e.g. 0:10')
     p.add_argument('--cpus',required=True);p.add_argument('--stride',type=int,default=1,help='scheduler-only chunk stride; use to recover one failed lane')
     p.add_argument('--nodes',type=int,default=24000);p.add_argument('--deep-nodes',type=int,default=48000)
@@ -135,17 +135,30 @@ def gen():
     args=p.parse_args()
     assert args.deep_nodes>=args.nodes>0
     out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
-    meta={k:v for k,v in vars(args).items() if k not in ('chunks','cpus','stride','sf','meepo','openings','out','exclude')}
-    meta['inputs']={str(i):sha(i) for i in [args.sf,args.meepo,args.openings,*args.exclude]}
+    meta={k:v for k,v in vars(args).items() if k not in ('chunks','cpus','stride','resume_exclusion_cache','sf','meepo','openings','out','exclude')}
+    manifest=out/'generation.json';cache=out/'excluded.keys'
+    if args.resume_exclusion_cache:
+        # Preserve the original input names and fingerprint even if restored
+        # to another location. Verify the actual binaries/book and saved FEN
+        # key cache before computing any new labels.
+        receipt=json.loads((out/'checkpoint-summary.json').read_text())
+        saved=json.loads(manifest.read_text());prior=saved['settings']
+        assert {k:v for k,v in prior.items()if k!='inputs'}==meta
+        assert list(prior['inputs'].values())[:3]==[sha(p)for p in (args.sf,args.meepo,args.openings)]
+        assert receipt['fingerprint']==saved['fingerprint']
+        assert sha(cache)==receipt['excluded_keys_sha256']
+        meta=prior
+    else:
+        assert args.exclude, 'fresh collection requires original exclusion inputs'
+        meta['inputs']={str(i):sha(i) for i in [args.sf,args.meepo,args.openings,*args.exclude]}
     fingerprint=hashlib.sha256(json.dumps(meta,sort_keys=True).encode()).hexdigest()
-    manifest=out/'generation.json'
     if manifest.exists():assert json.loads(manifest.read_text())['fingerprint']==fingerprint
     else:write_atomic(manifest,dict(fingerprint=fingerprint,settings=meta))
     old=set()
-    cache=out/'excluded.keys'
     if cache.exists():
         old=set(cache.read_text().splitlines())
     else:
+        assert not args.resume_exclusion_cache
         for p in args.exclude:
             for line in Path(p).read_text().splitlines():
                 r=json.loads(line);old.add(key(r.get('fen',r.get('root'))))
