@@ -63,6 +63,8 @@ def main():
     parser.add_argument("teacher")
     parser.add_argument("output")
     parser.add_argument("--games",type=int,default=512)
+    parser.add_argument("--game-offset",type=int,default=0,help="start game ID; use nonoverlapping ranges for reproducible shards")
+    parser.add_argument("--manifest",help="optional fresh JSON provenance file")
     parser.add_argument("--nodes",type=int,default=1400)
     parser.add_argument("--max-plies",type=int,default=100)
     parser.add_argument("--workers",type=int,default=4)
@@ -70,8 +72,8 @@ def main():
     parser.add_argument("--openings",default="tools/openings-smoke.txt")
     parser.add_argument("--cpus",help="optional comma-separated worker CPUs")
     args=parser.parse_args()
-    if min(args.games,args.nodes,args.workers,args.max_plies)<1:
-        parser.error("positive counts and budgets required")
+    if min(args.games,args.nodes,args.workers,args.max_plies)<1 or args.game_offset<0:
+        parser.error("positive counts/budgets and nonnegative game offset required")
     starts=[line.strip() for line in Path(args.openings).read_text().splitlines()
             if line.strip() and not line.startswith("#")]
     if not starts:
@@ -79,8 +81,9 @@ def main():
     cpus = [int(x) for x in args.cpus.split(",")] if args.cpus else [None] * args.workers
     workers=min(args.workers,args.games,len(cpus))
     chunk=(args.games+workers-1)//workers
-    tasks=[(args.teacher,starts,start,min(start+chunk,args.games),args.seed,args.nodes,
-            args.max_plies,cpus[i]) for i,start in enumerate(range(0,args.games,chunk))]
+    end=args.game_offset+args.games
+    tasks=[(args.teacher,starts,start,min(start+chunk,end),args.seed,args.nodes,
+            args.max_plies,cpus[i]) for i,start in enumerate(range(args.game_offset,end,chunk))]
     rows=[]
     with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
         for part in pool.map(one_shard,tasks):
@@ -101,9 +104,13 @@ def main():
             out.write(json.dumps({"game":gid,"split":split,"fen":fen,"white_cp":cp})+"\n")
     teacher_digest=hashlib.sha256(Path(args.teacher).read_bytes()).hexdigest()
     digest=hashlib.sha256(Path(args.output).read_bytes()).hexdigest()
-    print(json.dumps({"teacher_sha256":teacher_digest,"dataset_sha256":digest,
-                      "games":args.games,"nodes":args.nodes,"max_plies":args.max_plies,
-                      "seed":args.seed,**counts}),flush=True)
+    manifest={"teacher_sha256":teacher_digest,"dataset_sha256":digest,
+              "openings_sha256":hashlib.sha256(Path(args.openings).read_bytes()).hexdigest(),
+              "games":args.games,"game_offset":args.game_offset,"nodes":args.nodes,
+              "max_plies":args.max_plies,"seed":args.seed,**counts}
+    if args.manifest:
+        with open(args.manifest,"x",encoding="utf-8") as f:json.dump(manifest,f,indent=2)
+    print(json.dumps(manifest),flush=True)
 
 
 if __name__=="__main__":

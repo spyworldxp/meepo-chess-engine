@@ -5,3 +5,6 @@ pub mod game;
 pub mod search;
 pub mod tuned;
 pub use cozy_chess::{Board, Color, Move, Piece, Square};
+
+#[cfg(feature = "nnue")]
+pub mod nnue;

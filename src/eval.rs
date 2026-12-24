@@ -17,7 +17,7 @@ fn distance(a: Square, b: Square) -> i32 {
 }
 /// Conversion terms only for elementary, theoretically winning bare-king
 /// endings. This is guidance, not a tablebase or a fabricated mate score.
-fn conversion(b: &Board) -> Option<i32> {
+pub(crate) fn conversion(b: &Board) -> Option<i32> {
     if !b.pieces(Piece::Pawn).is_empty() {
         return None;
     }
@@ -78,14 +78,21 @@ fn conversion(b: &Board) -> Option<i32> {
 }
 
 pub fn evaluate(b: &Board) -> i32 {
-    #[cfg(feature = "fitted")]
+    #[cfg(feature = "nnue")]
+    {
+        if let Some(s) = conversion(b) {
+            return s;
+        }
+        crate::nnue::Accumulator::from_board(b).score(b)
+    }
+    #[cfg(all(feature = "fitted", not(feature = "nnue")))]
     {
         if let Some(s) = conversion(b) {
             return s;
         }
         crate::tuned::score(b)
     }
-    #[cfg(not(feature = "fitted"))]
+    #[cfg(not(any(feature = "fitted", feature = "nnue")))]
     {
         evaluate_classical(b)
     }

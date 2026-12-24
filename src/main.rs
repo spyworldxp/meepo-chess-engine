@@ -204,6 +204,61 @@ fn run() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         None | Some("uci") => uci(),
+        #[cfg(feature = "nnue")]
+        Some("nnue-score") => {
+            use meepo_chess_engine::nnue::Accumulator;
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                println!(
+                    "{}",
+                    Accumulator::from_board(&b).white_score(b.side_to_move())
+                );
+            }
+        }
+        #[cfg(feature = "nnue")]
+        Some("nnue-bench") => {
+            use meepo_chess_engine::nnue::Accumulator;
+            use std::hint::black_box;
+            let steps = args
+                .get(1)
+                .map_or(Ok(10000), |s| s.parse::<usize>())
+                .map_err(|_| "invalid steps")?;
+            if !(100..=100000).contains(&steps) {
+                return Err("nnue-bench supports 100..100000 transitions".into());
+            }
+            let mut rng = 8412u64;
+            let mut samples = Vec::with_capacity(steps);
+            let mut b = Board::default();
+            for i in 0..steps {
+                let mut moves = game::legal_moves(&b);
+                if moves.is_empty() || i % 80 == 0 {
+                    b = Board::default();
+                    moves = game::legal_moves(&b);
+                }
+                rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1);
+                let m = moves[((rng >> 32) as usize) % moves.len()];
+                let next = game::after(&b, m);
+                samples.push((b.clone(), next.clone(), m, Accumulator::from_board(&b)));
+                b = next;
+            }
+            let clock = Instant::now();
+            let mut full = 0i64;
+            for (_, n, _, _) in &samples {
+                full += i64::from(black_box(Accumulator::from_board(black_box(n)).score(n)));
+            }
+            let full_ns = clock.elapsed().as_nanos();
+            let clock = Instant::now();
+            let mut delta = 0i64;
+            for (b, n, m, a) in &samples {
+                delta += i64::from(black_box(black_box(a).after_move(b, n, *m).score(n)));
+            }
+            let delta_ns = clock.elapsed().as_nanos();
+            if full != delta {
+                return Err("incremental checksum mismatch".into());
+            }
+            println!("transitions {steps} refresh_ns_per {:.1} incremental_ns_per {:.1} speedup {:.2} checksum {full}",full_ns as f64/steps as f64,delta_ns as f64/steps as f64,full_ns as f64/delta_ns as f64);
+        }
         Some("features") => {
             use meepo_chess_engine::{eval, tuned};
             let (mg, eg) = tuned::prior();

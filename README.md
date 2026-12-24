@@ -26,7 +26,11 @@ go movetime 1000
 
 After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, MultiPV, Chess960, tablebases, neural evaluation, or parallel search.
 
-## Latest iteration
+## Latest iteration: experimental neural research
+
+A compact king-conditioned, quantized, incrementally updated neural model and CPU trainer now work end to end. The independent corpus grew to 44,280 positions; Rust inference matches 256/256 exported integer scores, and incremental evaluation is 3.25× faster than full neural refresh. **The trained model lost to current Meepo (0W/5D/11L at 50 ms), so classical remains the default.** Neural vs full Stockfish 19 was 0W/1D/15L; the requested 90% outright win rate remains unmet. To explore the research build use `cargo build --release --locked --features nnue`. See [architecture, training and evaluation evidence](docs/nnue-research.md) and [machine-readable results](docs/nnue-results.json).
+
+### Previous validated search iteration
 
 The third iteration adds a hash-budgeted static-evaluation cache and guarded selective pruning. The default search now visits 72% fewer nodes at depths 6 and 7 on the fixed suite and median depth-6 elapsed time fell from 494 to 183 ms. It won 22, drew 16 and lost 10 comparisons against the previous Meepo over three sample budgets. **It still won zero of 32 paired games against Stockfish 19** at equal 25/50 ms. The 90% outright-winning goal is not met. See the [strength research report](docs/strength-iteration-3.md) for exact settings, results, independent supervision/fit methodology and limitations. The fitted evaluator is an optional experimental Cargo feature, not the default or a trained NNUE.
 

@@ -1,9 +1,6 @@
 //! Single-worker iterative deepening. A separate reader can stop the worker at
 //! any node; interrupted iterations never replace the last completed result.
-use crate::{
-    eval::{evaluate, ORDER_VALUE},
-    game,
-};
+use crate::{eval::ORDER_VALUE, game};
 use cozy_chess::{Board, Move, Piece};
 use std::{
     sync::{
@@ -57,14 +54,18 @@ impl Table {
         self.slots.fill(Entry::default());
         self.evaluations.fill(EvalEntry::default());
     }
+    #[cfg(any(not(feature = "nnue"), test))]
     fn static_eval(&mut self, b: &Board) -> i32 {
+        self.cached_eval(b, || crate::eval::evaluate(b))
+    }
+    fn cached_eval(&mut self, b: &Board, compute: impl FnOnce() -> i32) -> i32 {
         let key = b.hash();
         let index = key as usize & (self.evaluations.len() - 1);
         let entry = self.evaluations[index];
         if entry.valid && entry.key == key {
             return i32::from(entry.score);
         }
-        let score = evaluate(b);
+        let score = compute();
         self.evaluations[index] = EvalEntry {
             key,
             score: score as i16,
@@ -165,8 +166,37 @@ struct Worker<'a> {
     killers: [[Option<Move>; 2]; MAX],
     quiet: [[[i32; 64]; 64]; 2],
     in_null: bool,
+    #[cfg(feature = "nnue")]
+    accumulators: [crate::nnue::Accumulator; MAX],
 }
 impl Worker<'_> {
+    fn static_eval(&mut self, b: &Board, _ply: usize) -> i32 {
+        #[cfg(feature = "nnue")]
+        {
+            let accumulator = &self.accumulators[_ply];
+            self.table.cached_eval(b, || {
+                crate::eval::conversion(b).unwrap_or_else(|| accumulator.score(b))
+            })
+        }
+        #[cfg(not(feature = "nnue"))]
+        {
+            self.table.static_eval(b)
+        }
+    }
+    #[cfg(feature = "nnue")]
+    fn transition_move(&mut self, b: &Board, n: &Board, m: Move, p: usize) {
+        self.accumulators[p + 1] = self.accumulators[p].after_move(b, n, m);
+    }
+    #[cfg(not(feature = "nnue"))]
+    #[inline(always)]
+    fn transition_move(&mut self, _b: &Board, _n: &Board, _m: Move, _p: usize) {}
+    #[cfg(feature = "nnue")]
+    fn transition_pass(&mut self, p: usize) {
+        self.accumulators[p + 1] = self.accumulators[p];
+    }
+    #[cfg(not(feature = "nnue"))]
+    #[inline(always)]
+    fn transition_pass(&mut self, _p: usize) {}
     fn tick(&mut self) -> Option<()> {
         if self.stop.load(Ordering::Relaxed)
             || self.nodes >= self.limits.nodes
@@ -244,10 +274,10 @@ impl Worker<'_> {
             return Some(0);
         }
         if p >= MAX - 1 {
-            return Some(self.table.static_eval(b));
+            return Some(self.static_eval(b, p));
         }
         let stand = if !check {
-            let score = self.table.static_eval(b);
+            let score = self.static_eval(b, p);
             if score >= beta {
                 return Some(score);
             }
@@ -280,6 +310,7 @@ impl Worker<'_> {
                     continue;
                 }
             }
+            self.transition_move(b, &n, m, p);
             self.history.push(game::key(&n));
             let value = self.q(&n, -beta, -alpha, p + 1);
             self.history.pop();
@@ -336,7 +367,7 @@ impl Worker<'_> {
             && b.halfmove_clock() < 80
             && b.occupied().len() >= 10;
         let static_eval = if can_prune {
-            Some(self.table.static_eval(b))
+            Some(self.static_eval(b, p))
         } else {
             None
         };
@@ -362,6 +393,7 @@ impl Worker<'_> {
         {
             if let Some(pass) = b.null_move() {
                 self.in_null = true;
+                self.transition_pass(p);
                 self.history.push(game::key(&pass));
                 let reduction = 2 + d / 5;
                 let result = self.node(&pass, d - 1 - reduction, -beta, -beta + 1, p + 1, 0);
@@ -388,6 +420,7 @@ impl Worker<'_> {
             {
                 continue;
             }
+            self.transition_move(b, &n, m, p);
             let nk = game::key(&n);
             let ctx = next_context(context, &n, nk);
             self.history.push(nk);
@@ -484,6 +517,8 @@ pub fn search(
         killers: [[None; 2]; MAX],
         quiet: [[[0; 64]; 64]; 2],
         in_null: false,
+        #[cfg(feature = "nnue")]
+        accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
     };
     let mut last = ResultLine {
         depth: 0,
@@ -547,7 +582,7 @@ mod tests {
             );
             let mut b = Board::default();
             for i in 0..30 {
-                let expected = evaluate(&b);
+                let expected = crate::eval::evaluate(&b);
                 assert_eq!(table.static_eval(&b), expected);
                 assert_eq!(table.static_eval(&b), expected);
                 let moves = game::legal_moves(&b);
@@ -580,6 +615,8 @@ mod tests {
             killers: [[None; 2]; MAX],
             quiet: [[[0; 64]; 64]; 2],
             in_null: false,
+            #[cfg(feature = "nnue")]
+            accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
         };
         assert!(w.drawn(&b));
         w.in_null = true;
