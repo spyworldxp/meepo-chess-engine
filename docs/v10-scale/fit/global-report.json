@@ -1,0 +1,217 @@
+{
+  "architecture": "single q4 output adapter",
+  "units_per_original_weight": 4,
+  "phase_bounds_scaled_material": [],
+  "lambda_selected": 0.0001,
+  "gain": 0.5,
+  "changed_weights": 231,
+  "max_abs_delta": 2,
+  "validation_beats_zero": true,
+  "data_sha256": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842",
+  "model_sha256": "fedb3ed4cb6ee2fe01c04ff73f6e69a72186c7e55939a545273b91ffac32215f",
+  "splits": {
+    "train": {
+      "baseline": {
+        "roots": 4273,
+        "pairs": 12226,
+        "best_fraction": 0.5867072314533115,
+        "teacher_regret_cp": 22.44184413760824,
+        "pair_accuracy": 0.6968346147554392,
+        "pair_cross_entropy": 0.564728696931456
+      },
+      "candidate": {
+        "roots": 4273,
+        "pairs": 12226,
+        "best_fraction": 0.5820266791481394,
+        "teacher_regret_cp": 22.28387549730868,
+        "pair_accuracy": 0.696098478652053,
+        "pair_cross_entropy": 0.5615264148586271
+      }
+    },
+    "validation": {
+      "baseline": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5600739371534196,
+        "teacher_regret_cp": 22.360443622920517,
+        "pair_accuracy": 0.700197889182058,
+        "pair_cross_entropy": 0.6088390767156928
+      },
+      "candidate": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5600739371534196,
+        "teacher_regret_cp": 22.88354898336414,
+        "pair_accuracy": 0.6982189973614776,
+        "pair_cross_entropy": 0.6088351614942729
+      }
+    },
+    "test": {
+      "baseline": {
+        "roots": 563,
+        "pairs": 1595,
+        "best_fraction": 0.5506216696269982,
+        "teacher_regret_cp": 22.337477797513323,
+        "pair_accuracy": 0.6974921630094043,
+        "pair_cross_entropy": 0.5456700084695232
+      },
+      "candidate": {
+        "roots": 563,
+        "pairs": 1595,
+        "best_fraction": 0.5506216696269982,
+        "teacher_regret_cp": 22.154529307282417,
+        "pair_accuracy": 0.6974921630094043,
+        "pair_cross_entropy": 0.5452812442030551
+      }
+    }
+  },
+  "phase_counts": [
+    17182
+  ],
+  "validation_grid": [
+    {
+      "lam": 0.0003,
+      "gain": 0.5,
+      "iterations": 11,
+      "changed": 19,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.31423290203327,
+      "pair_accuracy": 0.7011873350923482,
+      "pair_cross_entropy": 0.6092084326975868
+    },
+    {
+      "lam": 0.0003,
+      "gain": 1.0,
+      "iterations": 11,
+      "changed": 126,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.756007393715343,
+      "pair_accuracy": 0.6985488126649076,
+      "pair_cross_entropy": 0.6089131486855159
+    },
+    {
+      "lam": 0.0003,
+      "gain": 1.5,
+      "iterations": 11,
+      "changed": 272,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5508317929759704,
+      "teacher_regret_cp": 23.841035120147875,
+      "pair_accuracy": 0.6929419525065963,
+      "pair_cross_entropy": 0.6097197392710805
+    },
+    {
+      "lam": 0.0001,
+      "gain": 0.5,
+      "iterations": 13,
+      "changed": 231,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5600739371534196,
+      "teacher_regret_cp": 22.88354898336414,
+      "pair_accuracy": 0.6982189973614776,
+      "pair_cross_entropy": 0.6088351614942729
+    },
+    {
+      "lam": 0.0001,
+      "gain": 1.0,
+      "iterations": 13,
+      "changed": 605,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5545286506469501,
+      "teacher_regret_cp": 23.31238447319778,
+      "pair_accuracy": 0.6932717678100264,
+      "pair_cross_entropy": 0.609005959789749
+    },
+    {
+      "lam": 0.0001,
+      "gain": 1.5,
+      "iterations": 13,
+      "changed": 854,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5508317929759704,
+      "teacher_regret_cp": 23.380776340110906,
+      "pair_accuracy": 0.6876649076517151,
+      "pair_cross_entropy": 0.6103135428048734
+    },
+    {
+      "lam": 3e-05,
+      "gain": 0.5,
+      "iterations": 18,
+      "changed": 847,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.55637707948244,
+      "teacher_regret_cp": 23.266173752310536,
+      "pair_accuracy": 0.6936015831134564,
+      "pair_cross_entropy": 0.6089564634599556
+    },
+    {
+      "lam": 3e-05,
+      "gain": 1.0,
+      "iterations": 18,
+      "changed": 1269,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.75785582255083,
+      "pair_accuracy": 0.6903034300791557,
+      "pair_cross_entropy": 0.6104435497880667
+    },
+    {
+      "lam": 3e-05,
+      "gain": 1.5,
+      "iterations": 18,
+      "changed": 1441,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5526802218114603,
+      "teacher_regret_cp": 23.983364140480592,
+      "pair_accuracy": 0.6856860158311346,
+      "pair_cross_entropy": 0.6135632616804746
+    },
+    {
+      "lam": 1e-05,
+      "gain": 0.5,
+      "iterations": 1,
+      "changed": 847,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.55637707948244,
+      "teacher_regret_cp": 23.266173752310536,
+      "pair_accuracy": 0.6936015831134564,
+      "pair_cross_entropy": 0.6089564634599556
+    },
+    {
+      "lam": 1e-05,
+      "gain": 1.0,
+      "iterations": 1,
+      "changed": 1269,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.75785582255083,
+      "pair_accuracy": 0.6903034300791557,
+      "pair_cross_entropy": 0.6104435497880667
+    },
+    {
+      "lam": 1e-05,
+      "gain": 1.5,
+      "iterations": 1,
+      "changed": 1441,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5526802218114603,
+      "teacher_regret_cp": 23.983364140480592,
+      "pair_accuracy": 0.6856860158311346,
+      "pair_cross_entropy": 0.6135632616804746
+    }
+  ]
+}

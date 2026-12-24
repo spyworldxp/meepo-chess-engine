@@ -1,9 +1,10 @@
 # v10 large-corpus preference research (in progress)
 
-This branch is a resumable research scaffold, not a strength release. The two
-new opt-in files initially contain all-zero deltas until completed training.
-Nothing changes Meepo's default model or search. Do not publish a win-rate
-claim from placeholders or interrupted data collection.
+This branch is opt-in research, not a strength release. The completed corpus
+and frozen [fit decision](fit/README.md) are verified; the global output head
+has small nonzero deltas, while the phase candidate is the zero-delta control.
+Nothing changes Meepo's default model or search. Playing-strength games, not
+these positional diagnostics, determine the result.
 
 ## Data generation
 

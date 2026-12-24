@@ -1,0 +1,222 @@
+{
+  "architecture": "three material-phase q4 output adapters sharing a regularized common head",
+  "units_per_original_weight": 4,
+  "phase_bounds_scaled_material": [
+    811,
+    901
+  ],
+  "lambda_selected": 0.0,
+  "gain": 0.0,
+  "changed_weights": 0,
+  "max_abs_delta": 0,
+  "validation_beats_zero": false,
+  "data_sha256": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842",
+  "model_sha256": "ccd7bf7f2449f600f7ac32a0957e768fad7c4358f8baedd01a296047361689af",
+  "splits": {
+    "train": {
+      "baseline": {
+        "roots": 4273,
+        "pairs": 12226,
+        "best_fraction": 0.5867072314533115,
+        "teacher_regret_cp": 22.44184413760824,
+        "pair_accuracy": 0.6968346147554392,
+        "pair_cross_entropy": 0.564728696931456
+      },
+      "candidate": {
+        "roots": 4273,
+        "pairs": 12226,
+        "best_fraction": 0.5867072314533115,
+        "teacher_regret_cp": 22.44184413760824,
+        "pair_accuracy": 0.6968346147554392,
+        "pair_cross_entropy": 0.564728696931456
+      }
+    },
+    "validation": {
+      "baseline": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5600739371534196,
+        "teacher_regret_cp": 22.360443622920517,
+        "pair_accuracy": 0.700197889182058,
+        "pair_cross_entropy": 0.6088390767156928
+      },
+      "candidate": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5600739371534196,
+        "teacher_regret_cp": 22.360443622920517,
+        "pair_accuracy": 0.700197889182058,
+        "pair_cross_entropy": 0.6088390767156928
+      }
+    },
+    "test": {
+      "baseline": {
+        "roots": 563,
+        "pairs": 1595,
+        "best_fraction": 0.5506216696269982,
+        "teacher_regret_cp": 22.337477797513323,
+        "pair_accuracy": 0.6974921630094043,
+        "pair_cross_entropy": 0.5456700084695232
+      },
+      "candidate": {
+        "roots": 563,
+        "pairs": 1595,
+        "best_fraction": 0.5506216696269982,
+        "teacher_regret_cp": 22.337477797513323,
+        "pair_accuracy": 0.6974921630094043,
+        "pair_cross_entropy": 0.5456700084695232
+      }
+    }
+  },
+  "phase_counts": [
+    2875,
+    5014,
+    9293
+  ],
+  "validation_grid": [
+    {
+      "lam": 0.0003,
+      "gain": 0.5,
+      "iterations": 12,
+      "changed": 76,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.430683918669132,
+      "pair_accuracy": 0.6992084432717678,
+      "pair_cross_entropy": 0.6091942873726988
+    },
+    {
+      "lam": 0.0003,
+      "gain": 1.0,
+      "iterations": 12,
+      "changed": 487,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.866913123844732,
+      "pair_accuracy": 0.6992084432717678,
+      "pair_cross_entropy": 0.6093443172135499
+    },
+    {
+      "lam": 0.0003,
+      "gain": 1.5,
+      "iterations": 12,
+      "changed": 980,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5545286506469501,
+      "teacher_regret_cp": 23.304990757855823,
+      "pair_accuracy": 0.6982189973614776,
+      "pair_cross_entropy": 0.6104460143894309
+    },
+    {
+      "lam": 0.0001,
+      "gain": 0.5,
+      "iterations": 19,
+      "changed": 828,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5637707948243993,
+      "teacher_regret_cp": 22.68946395563771,
+      "pair_accuracy": 0.7005277044854881,
+      "pair_cross_entropy": 0.6094648956301228
+    },
+    {
+      "lam": 0.0001,
+      "gain": 1.0,
+      "iterations": 19,
+      "changed": 1969,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.55637707948244,
+      "teacher_regret_cp": 22.724584103512015,
+      "pair_accuracy": 0.6936015831134564,
+      "pair_cross_entropy": 0.6099366736546349
+    },
+    {
+      "lam": 0.0001,
+      "gain": 1.5,
+      "iterations": 19,
+      "changed": 2745,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5545286506469501,
+      "teacher_regret_cp": 23.151571164510166,
+      "pair_accuracy": 0.6879947229551451,
+      "pair_cross_entropy": 0.611166310589034
+    },
+    {
+      "lam": 3e-05,
+      "gain": 0.5,
+      "iterations": 31,
+      "changed": 2688,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5656192236598891,
+      "teacher_regret_cp": 22.730129390018483,
+      "pair_accuracy": 0.6965699208443271,
+      "pair_cross_entropy": 0.6095288039462315
+    },
+    {
+      "lam": 3e-05,
+      "gain": 1.0,
+      "iterations": 31,
+      "changed": 3932,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5600739371534196,
+      "teacher_regret_cp": 22.944547134935306,
+      "pair_accuracy": 0.6886543535620052,
+      "pair_cross_entropy": 0.6125349039515312
+    },
+    {
+      "lam": 3e-05,
+      "gain": 1.5,
+      "iterations": 31,
+      "changed": 4479,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5489833641404805,
+      "teacher_regret_cp": 24.09611829944547,
+      "pair_accuracy": 0.679089709762533,
+      "pair_cross_entropy": 0.6166088191770693
+    },
+    {
+      "lam": 1e-05,
+      "gain": 0.5,
+      "iterations": 52,
+      "changed": 4249,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5545286506469501,
+      "teacher_regret_cp": 23.41589648798521,
+      "pair_accuracy": 0.691952506596306,
+      "pair_cross_entropy": 0.6103716819525049
+    },
+    {
+      "lam": 1e-05,
+      "gain": 1.0,
+      "iterations": 52,
+      "changed": 5066,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5526802218114603,
+      "teacher_regret_cp": 23.97966728280961,
+      "pair_accuracy": 0.6820580474934037,
+      "pair_cross_entropy": 0.6163016001870627
+    },
+    {
+      "lam": 1e-05,
+      "gain": 1.5,
+      "iterations": 52,
+      "changed": 5369,
+      "roots": 541,
+      "pairs": 1516,
+      "best_fraction": 0.5378927911275416,
+      "teacher_regret_cp": 24.077634011090574,
+      "pair_accuracy": 0.6695250659630606,
+      "pair_cross_entropy": 0.6270142648133451
+    }
+  ]
+}

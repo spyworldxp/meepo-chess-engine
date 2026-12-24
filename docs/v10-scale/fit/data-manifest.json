@@ -1,0 +1,74 @@
+{
+  "fingerprint": "86a67a886aa5234d1d574af8ae958a3db9f728334fe3997a221fa90d505187c7",
+  "settings": {
+    "nodes": 24000,
+    "deep_nodes": 48000,
+    "seed": 183491,
+    "game_offset": 100000,
+    "shard_games": 2,
+    "positions_per_game": 8,
+    "inputs": {
+      "../.meepo-tools/sf19/stockfish/stockfish-linux-x86-64-universal": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "../.meepo-tools/meepo-v5-release": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "tools/openings-smoke.txt": "7f7408c8e9cf31e4ccf94422cc08a538880cf748fb0a1f1d9badcb0a9f0d217b",
+      "../.meepo-tools/teacher-sf19-seed2407.jsonl": "566f03900c16709c8400a571a77f17b511bef48ffdea1fc0b5c091d317e141b9",
+      "../.meepo-tools/teacher-sf19-seed8412.jsonl": "c4b0fc12e4ecd09324be7403c1ea1cecb535dace3c2797382e6b1bf630550aef",
+      "../.meepo-tools/nnue-independent-holdout.jsonl": "62e7249932cfc9086a6270cca5ebdb5d51394d1d2c49901320cf73dbfd22164f",
+      "../meepo-v7-threat/threat-runs/fresh.jsonl": "1b81d928d60ce9e48d091f4a3c0530e7ed8aa26a17f3f13652817cf91b3326ad",
+      "../meepo-v7-threat/threat-runs/v8-work/ranking.jsonl": "6302222687e8a7b2bbf2b4633501bbf688ed18a7eed76ac374fe143e2668cae7",
+      "../meepo-v8-move-ranking/ranking-runs/balanced.jsonl": "c68af127dc882a058d924243e610051cb4a7151dbec026d1eac77266465ff75a"
+    }
+  },
+  "chunks": 480,
+  "generated_roots": 5388,
+  "retained_roots": 5377,
+  "splits": {
+    "test": {
+      "roots": 563,
+      "games": 94,
+      "candidates": 1800,
+      "deep": 563,
+      "tactical": 234,
+      "sources": {
+        "meepo-selfplay": 191,
+        "teacher-selfplay": 212,
+        "mixed": 160
+      }
+    },
+    "validation": {
+      "roots": 541,
+      "games": 93,
+      "candidates": 1720,
+      "deep": 541,
+      "tactical": 228,
+      "sources": {
+        "mixed": 153,
+        "teacher-selfplay": 189,
+        "meepo-selfplay": 199
+      }
+    },
+    "train": {
+      "roots": 4273,
+      "games": 744,
+      "candidates": 13662,
+      "deep": 2703,
+      "tactical": 1807,
+      "sources": {
+        "teacher-selfplay": 1615,
+        "meepo-selfplay": 1434,
+        "mixed": 1224
+      }
+    }
+  },
+  "dropped": {
+    "train": 11
+  },
+  "candidate_paths_replayed": 17217,
+  "root_or_leaf_overlap_across_splits": 0,
+  "excluded_benchmark_roots": 24,
+  "benchmark_opening_sha256": {
+    "tools/openings-scale-screen.txt": "9c3812ea865a0b2b95e7ea7764ca73196322109c925f7c66ffbde39bd34ec5f3",
+    "tools/openings-scale-confirmation.txt": "050c2bd48f249c0e05fc09e0797855610e3100be155bb7856431e7f3e2ed2eff"
+  },
+  "data_sha256": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842"
+}
