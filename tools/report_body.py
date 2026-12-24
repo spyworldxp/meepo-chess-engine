@@ -34,7 +34,7 @@ def main():
  # Exact frozen reference build and genuine unrestricted SF19 fingerprints.
  refs={'v5':'f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28','sf19':'0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19'}
  wins=[]
- for name in ('body-v5-8000','body-v5-50','body-v5-100','body-sf19-50','body-sf19-100'):
+ for name in ('body-v5-8000','body-v5-50','body-v5-100','body-sf19-50','body-sf19-100','body-sf19-8000'):
   js=r/(name+'.json');pgn=r/(name+'.pgn');j=read(js);files.extend([js,pgn])
   assert j['candidate_sha256']==binary and j['reference_sha256']==refs[name.split('-')[1]]
   assert j['thread_setting']==1 and j['hash_mib']==16 and len(j['games'])==24
@@ -94,7 +94,7 @@ def main():
  for name,m in manifest['matches'].items():
   budget=f"{m['ms_per_move']} ms/move" if m['ms_per_move'] else f"{m['nodes_per_move']} nodes/move"
   lines.append(f"| {name.split('-')[1]} | {budget} | {m['wins']} | {m['draws']} | {m['losses']} | {m['unfinished']} |")
- lines+=['','## Decision','',f"Outright verified SF19 wins: {len(wins)} across the two distinct clock/opening sets. Do not pool settings to imply a general strength estimate. The prototype stays opt-in; the differences are not evidence of 90% wins.",
+ lines+=['','## Decision','',f"Outright verified SF19 clock-game wins: {sum(w['match']!='body-sf19-8000'for w in wins)} across the two distinct clock/opening sets. A separately predeclared deterministic equal-node target comparison is auxiliary and not pooled with these results. The prototype stays opt-in; the differences are not evidence of 90% wins.",
  'Host steal flags: '+(', '.join(manifest['clock_contention_flagged_matches'])or 'none')+'. Preserve all original outcomes; do not claim a repeat not run.',
  '','The prototype establishes a real trainable body, scalable atomic data/optimizer checkpoints, feature/integer parity and an incremental inference path. The small learning dataset still does not establish strong engine improvement. Future work should prioritize substantially broader original data, expressive threat features and exact hot-path optimization rather than another tiny output-head adjustment.',
  '','[Architecture and reproducible training](README.md) · [Generated original corpus](generated-data.zip) · [Full verification evidence](evidence.zip) · [Manifest](manifest.json)','']
