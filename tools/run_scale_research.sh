@@ -8,6 +8,9 @@ fi
 py="$1"; export_engine="$2"; v5="$3"; sf="$4"; corpus="$5"; out="$6"; cpus="$7"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p "$out"
+stage="${SCALE_STAGE:-all}"
+case "$stage" in all|fit|matches) ;; *) echo "Unknown SCALE_STAGE" >&2; exit 2;; esac
+if [ "$stage" != matches ]; then
 for m in global phase; do
   f=(); if [ "$m" = phase ]; then f+=(--phase); fi
   "$py" tools/train_scale_ranking.py "$export_engine" "$corpus" "src/scale-ranking-$m.bin" "$out/$m-report.json" "${f[@]}"
@@ -25,7 +28,11 @@ print(m,len(v),'exact native integer parity cases')
 PY
   sha256sum "$out/meepo-$m" "src/scale-ranking-$m.bin"
 done
+sha256sum "$out/meepo-global" "$out/meepo-phase" src/scale-ranking-global.bin src/scale-ranking-phase.bin > "$out/frozen.sha256"
+fi
+if [ "$stage" = fit ]; then exit 0; fi
 # Both candidates and binary hashes are frozen before any game outcome.
+sha256sum -c "$out/frozen.sha256"
 for m in global phase; do
   for pair in v5 sf19; do
     if [ "$pair" = v5 ]; then opp="$v5"; title="Meepo v0.2.0"; else opp="$sf"; title="Stockfish 19"; fi
