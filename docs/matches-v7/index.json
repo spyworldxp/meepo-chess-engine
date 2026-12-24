@@ -1,0 +1,192 @@
+[
+  {
+    "file": "v7-ranked-v5",
+    "policy": {
+      "Root Policy": "ranked"
+    },
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "wins": 2,
+    "draws": 4,
+    "losses": 10,
+    "unfinished": 0,
+    "candidate_sha256": "2e99288e016cd4205290e8a2d7e3fe890b6b735dde33696ccb80be8513906bb4",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "med_depth": [
+      7,
+      7.0
+    ]
+  },
+  {
+    "file": "v7-ranked-sf",
+    "policy": {
+      "Root Policy": "ranked"
+    },
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "wins": 0,
+    "draws": 0,
+    "losses": 16,
+    "unfinished": 0,
+    "candidate_sha256": "2e99288e016cd4205290e8a2d7e3fe890b6b735dde33696ccb80be8513906bb4",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "med_depth": [
+      8.0,
+      14.0
+    ]
+  },
+  {
+    "file": "v7-review-v5",
+    "policy": {
+      "Root Policy": "review"
+    },
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "wins": 7,
+    "draws": 4,
+    "losses": 5,
+    "unfinished": 0,
+    "candidate_sha256": "2e99288e016cd4205290e8a2d7e3fe890b6b735dde33696ccb80be8513906bb4",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "med_depth": [
+      7.0,
+      8
+    ]
+  },
+  {
+    "file": "v7-review-sf",
+    "policy": {
+      "Root Policy": "review"
+    },
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "wins": 0,
+    "draws": 3,
+    "losses": 13,
+    "unfinished": 0,
+    "candidate_sha256": "2e99288e016cd4205290e8a2d7e3fe890b6b735dde33696ccb80be8513906bb4",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "med_depth": [
+      8,
+      13.0
+    ]
+  },
+  {
+    "file": "v7-review-confirm-v5",
+    "policy": {
+      "Root Policy": "review"
+    },
+    "opponent": "Meepo v5",
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "wins": 3,
+    "draws": 11,
+    "losses": 2,
+    "unfinished": 0,
+    "candidate_sha256": "2e99288e016cd4205290e8a2d7e3fe890b6b735dde33696ccb80be8513906bb4",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "med_depth": [
+      7,
+      8.0
+    ]
+  },
+  {
+    "file": "v7-review-confirm-sf",
+    "policy": {
+      "Root Policy": "review"
+    },
+    "opponent": "Stockfish 19",
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "wins": 0,
+    "draws": 2,
+    "losses": 14,
+    "unfinished": 0,
+    "candidate_sha256": "2e99288e016cd4205290e8a2d7e3fe890b6b735dde33696ccb80be8513906bb4",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "med_depth": [
+      8.0,
+      14
+    ]
+  },
+  {
+    "file": "v7-challenge-v5",
+    "policy": {
+      "Root Policy": "challenge"
+    },
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "wins": 2,
+    "draws": 5,
+    "losses": 8,
+    "unfinished": 1,
+    "candidate_sha256": "6b7d8bc29850d3b28b3c9aaa4bf698958e34570b4548734ab6e207a8dd248dd8",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "med_depth": [
+      7.0,
+      8.0
+    ]
+  },
+  {
+    "file": "v7-challenge-sf",
+    "policy": {
+      "Root Policy": "challenge"
+    },
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "wins": 0,
+    "draws": 3,
+    "losses": 13,
+    "unfinished": 0,
+    "candidate_sha256": "6b7d8bc29850d3b28b3c9aaa4bf698958e34570b4548734ab6e207a8dd248dd8",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "med_depth": [
+      6.0,
+      12
+    ]
+  },
+  {
+    "file": "v7-final-review-v5",
+    "policy": {
+      "Root Policy": "review"
+    },
+    "opponent": "Meepo v5",
+    "ms": 50,
+    "openings": "openings-smoke.txt",
+    "wins": 7,
+    "draws": 7,
+    "losses": 2,
+    "unfinished": 0,
+    "candidate_sha256": "bd44776a3ea1fbfa919e0bf7480de0bdc431068ee426c23e5240ed32e1a608fc",
+    "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+    "med_depth": [
+      7.0,
+      8
+    ]
+  },
+  {
+    "file": "v7-final-review-sf",
+    "policy": {
+      "Root Policy": "review"
+    },
+    "opponent": "Stockfish 19",
+    "ms": 50,
+    "openings": "openings-smoke.txt",
+    "wins": 0,
+    "draws": 1,
+    "losses": 15,
+    "unfinished": 0,
+    "candidate_sha256": "bd44776a3ea1fbfa919e0bf7480de0bdc431068ee426c23e5240ed32e1a608fc",
+    "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "med_depth": [
+      7.0,
+      13.0
+    ]
+  }
+]

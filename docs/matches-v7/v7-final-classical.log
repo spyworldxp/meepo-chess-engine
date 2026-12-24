@@ -1,0 +1,53 @@
+   Compiling meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v7-root-src)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.06s
+     Running unittests src/lib.rs (target/debug/deps/meepo_chess_engine-dba7a1b0e856c481)
+
+running 5 tests
+test eval::tests::bare_king_guidance_never_scores_unwinnable_knight_material_as_mate ... ok
+test eval::tests::bare_king_conversion_prefers_edge_and_friendly_king_proximity ... ok
+test tuned::tests::relative_feature_map_is_color_symmetric ... ok
+test search::tests::hypothetical_pass_cannot_claim_real_game_draws_or_write_bounds ... ok
+test search::tests::static_cache_respects_hash_budget_matches_uncached_and_clears ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running unittests src/main.rs (target/debug/deps/meepo-857969048c986646)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-e64b34bc4234f412)
+
+running 11 tests
+test all_promotions_and_rejections ... ok
+test castle_uses_standard_coordinates ... ok
+test en_passant_pins_and_position_identity ... ok
+test repetition_and_one_reversible_cycle_are_distinct ... ok
+test public_game_status_and_from_fen_clock_policy ... ok
+test draw_and_mate_precedence ... ok
+test hash_and_fen_roundtrip_without_mutating_parent ... ok
+test finds_forced_mate_and_winning_capture ... ok
+test bounded_search_and_evaluation ... ok
+test start_perft ... ok
+test special_position_perfts ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/protocol.rs (target/debug/deps/protocol-d6278e57ed6fb06d)
+
+running 6 tests
+test terminal_client_plays_a_reply ... ok
+test restricted_analysis_honors_legal_root_moves_and_multipv ... ok
+test budgets_malformed_position_and_reuse ... ok
+test ready_during_search_and_stop_returns_one_bestmove ... ok
+test ranked_and_review_keep_node_budget_and_stop ... ok
+test classic_trace_does_not_switch_root_policy ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+   Doc-tests meepo_chess_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

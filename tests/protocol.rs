@@ -134,3 +134,100 @@ fn terminal_client_plays_a_reply() {
     let (b, _) = meepo_chess_engine::game::position("startpos moves e2e4").unwrap();
     assert!(meepo_chess_engine::game::parse_move(&b, m).is_ok());
 }
+
+#[test]
+fn restricted_analysis_honors_legal_root_moves_and_multipv() {
+    let mut e = Engine::new();
+    e.send("uci");
+    e.expect("uciok");
+    e.send("setoption name MultiPV value 3");
+    e.send("setoption name Root Trace value true");
+    e.send("position startpos");
+    e.send("go searchmoves e2e4 e2e4 d2d4 g1f3 depth 2");
+    let mut roots = std::collections::HashSet::new();
+    let mut values = Vec::new();
+    for i in 1..=3 {
+        let line = e.expect(&format!("info depth 2 multipv {i} score cp "));
+        let fields: Vec<_> = line.split_whitespace().collect();
+        values.push(fields[7].parse::<i32>().unwrap());
+        let mv = fields[fields.iter().position(|s| *s == "pv").unwrap() + 1];
+        assert!(["e2e4", "d2d4", "g1f3"].contains(&mv));
+        roots.insert(mv.to_string());
+    }
+    assert_eq!(roots.len(), 3);
+    assert!(values.windows(2).all(|w| w[0] >= w[1]));
+    let mut covered = std::collections::HashSet::new();
+    for _ in 0..3 {
+        let s = e.expect("info string root depth 2 move ");
+        let f: Vec<_> = s.split_whitespace().collect();
+        covered.insert(f[6].to_string());
+        assert!(s.contains("bound exact"));
+        assert!(s.contains("searched_depth 2"));
+    }
+    assert_eq!(covered, roots);
+    let best = e.expect("bestmove ");
+    assert!(roots.contains(&best[9..]));
+    e.send("setoption name MultiPV value 1");
+    e.send("go depth 1 searchmoves e2e5");
+    e.expect("info string illegal move");
+    e.send("go depth 1 searchmoves");
+    e.expect("info string searchmoves requires");
+    e.send("go searchmoves d2d4 nodes 0");
+    assert_eq!(e.expect("bestmove "), "bestmove d2d4");
+    e.send("quit");
+    assert!(e.child.wait().unwrap().success());
+}
+
+#[test]
+fn ranked_and_review_keep_node_budget_and_stop() {
+    let mut e = Engine::new();
+    e.send("uci");
+    e.expect("uciok");
+    for policy in ["ranked", "review", "challenge"] {
+        e.send(&format!("setoption name Root Policy value {policy}"));
+        e.send("position startpos");
+        e.send("go nodes 300");
+        let line = e.expect("info depth 1 ");
+        assert!(line.contains("multipv 1"));
+        let n: u64 = line
+            .split(" nodes ")
+            .nth(1)
+            .unwrap()
+            .split_whitespace()
+            .next()
+            .unwrap()
+            .parse()
+            .unwrap();
+        assert!(n <= 300);
+        let best = e.expect("bestmove ");
+        assert!(
+            meepo_chess_engine::game::parse_move(&cozy_chess::Board::default(), &best[9..]).is_ok()
+        );
+        e.send("go infinite");
+        e.expect("info depth 1 ");
+        e.send("stop");
+        e.expect("bestmove ");
+    }
+    e.send("quit");
+    assert!(e.child.wait().unwrap().success());
+}
+
+#[test]
+fn classic_trace_does_not_switch_root_policy() {
+    let mut e = Engine::new();
+    e.send("uci");
+    e.expect("uciok");
+    e.send("position startpos");
+    e.send("go nodes 2500");
+    let untraced = e.expect("bestmove ");
+    e.send("setoption name Clear Hash");
+    e.send("setoption name Root Trace value true");
+    e.send("go nodes 2500");
+    let first = e.expect("info depth 1 ");
+    assert!(!first.contains("multipv"));
+    e.expect("info string root depth 1 move ");
+    let traced = e.expect("bestmove ");
+    assert_eq!(traced, untraced);
+    e.send("quit");
+    assert!(e.child.wait().unwrap().success());
+}

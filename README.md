@@ -24,7 +24,20 @@ position startpos moves e2e4 e7e5
 go movetime 1000
 ```
 
-After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, MultiPV, Chess960, tablebases, or parallel search.
+After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, legal root restrictions `searchmoves`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, Chess960, tablebases, or parallel search.
+
+## Root analysis research (v7 branch)
+
+UCI now supports bounded `MultiPV` (1–16), legal `go searchmoves`, optional `Root Trace`, and independently selectable `Root Policy` experiments. The default `classic` policy remains Meepo 0.2.0's established search. `ranked`, `review`, and `challenge` are **experimental**, not claimed superior to Stockfish. See [measured root-analysis evidence](docs/root-coverage-v7.md) for exact outcomes.
+
+```text
+setoption name MultiPV value 3
+setoption name Root Trace value true
+position startpos
+go nodes 100000 searchmoves e2e4 d2d4 g1f3
+```
+
+With MultiPV or a root filter the separate root-search path is used (full-depth ranked analysis for MultiPV). Unrestricted single-PV classic tracing observes the same established search, not a different policy. MultiPV reports available complete lines only, ranked by the engine's internal selective search score. Root Trace (default off) adds per-move depth, nodes, probes, score and bound to UCI; leave it off for timed benchmarks.
 
 ## Current version: 0.2.0
 

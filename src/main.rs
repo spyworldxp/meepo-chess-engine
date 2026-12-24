@@ -1,8 +1,9 @@
 mod play;
-use cozy_chess::Board;
+use cozy_chess::{Board, Move};
 use meepo_chess_engine::{
     game,
-    search::{search, uci_score, Limits, ResultLine, Table},
+    root::{RootOptions, RootPolicy},
+    search::{search, search_with_root, uci_score, Limits, ResultLine, Table},
 };
 use std::{
     io::{self, BufRead, Write},
@@ -19,10 +20,9 @@ fn say(line: &str) {
     let _ = writeln!(out, "{line}");
     let _ = out.flush();
 }
-fn pv_string(b: &Board, result: &ResultLine) -> String {
+fn format_pv(b: &Board, moves: &[Move]) -> String {
     let mut b = b.clone();
-    result
-        .pv
+    moves
         .iter()
         .map(|&m| {
             let s = game::coordinate(&b, m);
@@ -32,17 +32,57 @@ fn pv_string(b: &Board, result: &ResultLine) -> String {
         .collect::<Vec<_>>()
         .join(" ")
 }
-fn go_limits(s: &str, b: &Board, overhead: u64) -> Result<(Limits, bool), String> {
+fn pv_string(b: &Board, result: &ResultLine) -> String {
+    format_pv(b, &result.pv)
+}
+fn go_keyword(s: &str) -> bool {
+    matches!(
+        s,
+        "infinite"
+            | "depth"
+            | "nodes"
+            | "movetime"
+            | "wtime"
+            | "btime"
+            | "winc"
+            | "binc"
+            | "movestogo"
+            | "searchmoves"
+    )
+}
+fn go_limits(
+    s: &str,
+    b: &Board,
+    overhead: u64,
+) -> Result<(Limits, bool, Option<Vec<Move>>), String> {
     let mut l = Limits::default();
     let mut infinite = false;
     let mut time = None;
     let mut clocks = [None; 2];
     let mut inc = [0; 2];
     let mut to_go = 28;
-    let mut it = s.split_whitespace();
+    let mut it = s.split_whitespace().peekable();
+    let mut restricted = None;
     while let Some(k) = it.next() {
         if k == "infinite" {
             infinite = true;
+            continue;
+        }
+        if k == "searchmoves" {
+            if restricted.is_some() {
+                return Err("duplicate searchmoves".into());
+            }
+            let mut selected = Vec::new();
+            while it.peek().is_some_and(|x| !go_keyword(x)) {
+                let m = game::parse_move(b, it.next().unwrap())?;
+                if !selected.contains(&m) {
+                    selected.push(m);
+                }
+            }
+            if selected.is_empty() {
+                return Err("searchmoves requires at least one legal move".into());
+            }
+            restricted = Some(selected);
             continue;
         }
         let n = it
@@ -76,7 +116,7 @@ fn go_limits(s: &str, b: &Board, overhead: u64) -> Result<(Limits, bool), String
             });
         l.time = budget.map(|n| Duration::from_millis(n.max(1)));
     }
-    Ok((l, infinite))
+    Ok((l, infinite, restricted))
 }
 struct Job {
     stop: Arc<AtomicBool>,
@@ -93,6 +133,9 @@ fn uci() {
     let mut table = Arc::new(Mutex::new(Table::new(16)));
     let mut job = None;
     let mut overhead = 20u64;
+    let mut multi = 1usize;
+    let mut root_policy = RootPolicy::Classic;
+    let mut trace = false;
     for line in io::stdin().lock().lines().map_while(Result::ok) {
         let txt = line.trim();
         let (cmd, tail) = txt.split_once(char::is_whitespace).unwrap_or((txt, ""));
@@ -116,6 +159,9 @@ fn uci() {
                 say("option name Hash type spin default 16 min 1 max 256");
                 say("option name Move Overhead type spin default 20 min 0 max 5000");
                 say("option name Clear Hash type button");
+                say("option name MultiPV type spin default 1 min 1 max 16");
+                say("option name Root Policy type combo default classic var classic var ranked var review var challenge");
+                say("option name Root Trace type check default false");
                 say("uciok");
             }
             "isready" => say("readyok"),
@@ -139,6 +185,25 @@ fn uci() {
                             say("info string invalid Hash value");
                         }
                     }
+                    "multipv" => {
+                        if let Ok(n) = value.parse::<usize>() {
+                            multi = n.clamp(1, 16)
+                        } else {
+                            say("info string invalid MultiPV value")
+                        }
+                    }
+                    "root policy" => {
+                        if let Some(policy) = RootPolicy::parse(value) {
+                            root_policy = policy
+                        } else {
+                            say("info string invalid Root Policy value")
+                        }
+                    }
+                    "root trace" => match value {
+                        "true" => trace = true,
+                        "false" => trace = false,
+                        _ => say("info string invalid Root Trace value"),
+                    },
                     "clear hash" => table.lock().unwrap().clear(),
                     "move overhead" => {
                         if let Ok(n) = value.parse::<u64>() {
@@ -161,28 +226,47 @@ fn uci() {
                 join(&mut job);
                 match go_limits(tail, &board, overhead) {
                     Err(e) => say(&format!("info string {e}")),
-                    Ok((limits, infinite)) => {
+                    Ok((limits, infinite, restrict)) => {
+                        let root = RootOptions {
+                            policy: root_policy,
+                            restrict,
+                            multipv: multi,
+                            trace,
+                        };
                         let (b, h, t) = (board.clone(), hist.clone(), table.clone());
                         let stop = Arc::new(AtomicBool::new(false));
                         let signal = stop.clone();
                         let thread = thread::spawn(move || {
-                            let r = search(
+                            let r = search_with_root(
                                 &b,
                                 h,
                                 &mut t.lock().unwrap(),
                                 limits,
+                                &root,
                                 signal.clone(),
                                 |r| {
                                     let ms = r.elapsed.as_millis() as u64;
-                                    say(&format!(
-                                        "info depth {} score {} nodes {} time {} nps {} pv {}",
-                                        r.depth,
-                                        uci_score(r.score),
-                                        r.nodes,
-                                        ms,
-                                        r.nodes.saturating_mul(1000) / ms.max(1),
-                                        pv_string(&b, r)
-                                    ));
+                                    let nps = r.nodes.saturating_mul(1000) / ms.max(1);
+                                    if r.lines.is_empty() {
+                                        say(&format!(
+                                            "info depth {} score {} nodes {} time {} nps {} pv {}",
+                                            r.depth,
+                                            uci_score(r.score),
+                                            r.nodes,
+                                            ms,
+                                            nps,
+                                            pv_string(&b, r)
+                                        ));
+                                    } else {
+                                        for (i, line) in r.lines.iter().enumerate() {
+                                            say(&format!("info depth {} multipv {} score {} nodes {} time {} nps {} pv {}",r.depth,i+1,uci_score(line.score),r.nodes,ms,nps,format_pv(&b,&line.pv)));
+                                        }
+                                    }
+                                    if root.trace {
+                                        for c in &r.coverage {
+                                            say(&format!("info string root depth {} move {} score {} bound {} searched_depth {} nodes {} probes {}",r.depth,game::coordinate(&b,c.mv),c.score,c.bound.label(),c.depth,c.nodes,c.probes));
+                                        }
+                                    }
                                 },
                             );
                             while infinite && !signal.load(Ordering::Relaxed) {

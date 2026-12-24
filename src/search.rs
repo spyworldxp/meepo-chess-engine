@@ -1,6 +1,10 @@
 //! Single-worker iterative deepening. A separate reader can stop the worker at
 //! any node; interrupted iterations never replace the last completed result.
-use crate::{eval::ORDER_VALUE, game};
+use crate::{
+    eval::ORDER_VALUE,
+    game,
+    root::{Bound as RootBound, Coverage, RankedLine, RootOptions, RootPolicy},
+};
 use cozy_chess::{Board, Move, Piece};
 use std::{
     sync::{
@@ -129,6 +133,8 @@ pub struct ResultLine {
     pub nodes: u64,
     pub elapsed: Duration,
     pub pv: Vec<Move>,
+    pub lines: Vec<RankedLine>,
+    pub coverage: Vec<Coverage>,
 }
 pub fn uci_score(score: i32) -> String {
     if score.abs() >= MATE_RANGE {
@@ -178,6 +184,10 @@ fn tt_context(history: u64, b: &Board) -> u64 {
     history ^ (b.halfmove_clock() as u64).wrapping_mul(0x8ebc6af09c88c6e3)
 }
 
+struct RootHints<'a> {
+    prior: &'a [Coverage],
+    static_scores: &'a [(Move, i32)],
+}
 struct Worker<'a> {
     table: &'a mut Table,
     stop: Arc<AtomicBool>,
@@ -188,6 +198,8 @@ struct Worker<'a> {
     killers: [[Option<Move>; 2]; MAX],
     quiet: [[[i32; 64]; 64]; 2],
     in_null: bool,
+    trace_root: bool,
+    trace: Vec<Coverage>,
     #[cfg(feature = "nnue")]
     accumulators: [crate::nnue::Accumulator; MAX],
 }
@@ -466,6 +478,11 @@ impl Worker<'_> {
             {
                 continue;
             }
+            let trace_this = self.trace_root && p == 0;
+            let before = self.nodes;
+            let threshold = alpha;
+            let mut reached = d;
+            let mut probes = 1;
             self.transition_move(b, &n, m, p);
             let nk = game::key(&n);
             let ctx = next_context(context, &n, nk);
@@ -483,18 +500,42 @@ impl Worker<'_> {
                 } else {
                     0
                 };
+                reached = d - reduction;
                 let mut score =
                     -self.node(&n, d - 1 - reduction, -alpha - 1, -alpha, p + 1, ctx)?;
                 if reduction > 0 && score > alpha {
+                    reached = d;
+                    probes += 1;
                     score = -self.node(&n, d - 1, -alpha - 1, -alpha, p + 1, ctx)?;
                 }
                 if score > alpha && score < beta {
+                    reached = d;
+                    probes += 1;
                     score = -self.node(&n, d - 1, -beta, -alpha, p + 1, ctx)?;
                 }
                 Some(score)
             })();
             self.history.pop();
             let score = val?;
+            if trace_this {
+                let bound = if reached < d {
+                    RootBound::Screened
+                } else if score <= threshold {
+                    RootBound::Upper
+                } else if score >= beta {
+                    RootBound::Lower
+                } else {
+                    RootBound::Exact
+                };
+                self.trace.push(Coverage {
+                    mv: m,
+                    score,
+                    bound,
+                    depth: reached as u8,
+                    nodes: self.nodes - before,
+                    probes,
+                });
+            }
             if score > best {
                 best = score;
                 bestmove = Some(m);
@@ -534,6 +575,177 @@ impl Worker<'_> {
         }
         Some(best)
     }
+    fn root_child(
+        &mut self,
+        b: &Board,
+        m: Move,
+        depth: u8,
+        alpha: i32,
+        beta: i32,
+        context: u64,
+    ) -> Option<i32> {
+        let child = game::after(b, m);
+        self.transition_move(b, &child, m, 0);
+        let nk = game::key(&child);
+        self.history.push(nk);
+        let value = self.node(
+            &child,
+            i32::from(depth) - 1,
+            -beta,
+            -alpha,
+            1,
+            next_context(context, &child, nk),
+        );
+        self.history.pop();
+        value.map(|v| -v)
+    }
+    fn root_iteration(
+        &mut self,
+        b: &Board,
+        depth: u8,
+        context: u64,
+        options: &RootOptions,
+        moves: &mut Vec<Move>,
+        hints: RootHints<'_>,
+    ) -> Option<(Vec<RankedLine>, Vec<Coverage>)> {
+        let RootHints {
+            prior,
+            static_scores,
+        } = hints;
+        self.tick()?;
+        let count = options.multipv.clamp(1, 16).min(moves.len());
+        let mut exact: Vec<RankedLine> = Vec::with_capacity(count);
+        let mut coverage = Vec::with_capacity(moves.len());
+        let mut next_order = Vec::with_capacity(moves.len());
+        // A fail-low score frequently equals alpha and gives almost no
+        // information about a competitor's actual value. Give one or two of
+        // these tied/plausible alternatives a wide-window verification,
+        // selecting by prior bound then the independent static child score.
+        // The verification is inside the original clock/node budget.
+        let mut challenge = Vec::new();
+        if options.policy == RootPolicy::Challenge && count == 1 && depth >= 4 {
+            if let Some(lead) = prior
+                .iter()
+                .filter(|c| c.bound == RootBound::Exact)
+                .map(|c| c.score)
+                .max()
+            {
+                if lead.abs() < MATE_RANGE {
+                    challenge = prior
+                        .iter()
+                        .filter(|c| {
+                            c.mv != moves[0]
+                                && c.score >= lead - 85
+                                && c.bound != RootBound::Screened
+                        })
+                        .map(|c| c.mv)
+                        .collect::<Vec<_>>();
+                    challenge.sort_by_cached_key(|m| {
+                        let c = prior.iter().find(|c| c.mv == *m).unwrap();
+                        let stat = static_scores
+                            .iter()
+                            .find(|(mv, _)| mv == m)
+                            .map_or(-INF, |(_, v)| *v);
+                        (
+                            std::cmp::Reverse(c.score),
+                            std::cmp::Reverse(stat),
+                            std::cmp::Reverse(c.nodes),
+                        )
+                    });
+                    challenge.truncate(if depth >= 8 { 2 } else { 1 });
+                }
+            }
+        }
+        for (i, &m) in moves.iter().enumerate() {
+            let t = self.nodes;
+            let mut probes = 1;
+            let mut reached = depth;
+            let mut status = RootBound::Exact;
+            let score = if exact.len() < count || challenge.contains(&m) {
+                self.root_child(b, m, depth, -INF, INF, context)?
+            } else {
+                let threshold = exact[count - 1].score;
+                // Only screen previously weak late quiets, and count reduced
+                // failures as estimates, not full-depth bounds. A quiet that
+                // stays within a margin of the leader receives full-depth work.
+                let prior_score = prior.iter().find(|x| x.mv == m).map(|x| x.score);
+                let quiet = m.promotion.is_none() && game::capture(b, m).is_none();
+                let margin = 45 + 5 * i32::from(depth);
+                let review = matches!(options.policy, RootPolicy::Review | RootPolicy::Challenge)
+                    && count == 1
+                    && depth >= 4
+                    && i >= 4
+                    && quiet
+                    && b.checkers().is_empty()
+                    && prior_score.is_some_and(|v| v < threshold - margin)
+                    && game::after(b, m).checkers().is_empty()
+                    && threshold.abs() < MATE_RANGE;
+                if review {
+                    let reduced = depth - 1 - u8::from(depth >= 8 && i >= 10);
+                    let aim = threshold - margin;
+                    let probe = self.root_child(b, m, reduced, aim - 1, aim, context)?;
+                    if probe < aim {
+                        reached = reduced;
+                        status = RootBound::Screened;
+                        probe
+                    } else {
+                        probes += 1;
+                        let value =
+                            self.root_child(b, m, depth, threshold, threshold + 1, context)?;
+                        if value <= threshold {
+                            status = RootBound::Upper;
+                            value
+                        } else {
+                            probes += 1;
+                            self.root_child(b, m, depth, -INF, INF, context)?
+                        }
+                    }
+                } else {
+                    let value = self.root_child(b, m, depth, threshold, threshold + 1, context)?;
+                    if value <= threshold {
+                        status = RootBound::Upper;
+                        value
+                    } else {
+                        probes += 1;
+                        self.root_child(b, m, depth, -INF, INF, context)?
+                    }
+                }
+            };
+            if status == RootBound::Exact {
+                let child = game::after(b, m);
+                let mut pv = vec![m];
+                pv.extend(self.line(&child, depth.saturating_sub(1)));
+                let rank = exact
+                    .iter()
+                    .position(|x| score > x.score)
+                    .unwrap_or(exact.len());
+                if rank < count {
+                    exact.insert(rank, RankedLine { score, pv });
+                    exact.truncate(count);
+                }
+            }
+            coverage.push(Coverage {
+                mv: m,
+                score,
+                bound: status,
+                depth: reached,
+                nodes: self.nodes - t,
+                probes,
+            });
+            next_order.push(m);
+        }
+        // Stable score ordering preserves previous iteration as tie-break.
+        // Verified top lines stay ahead of approximations at the same score.
+        next_order.sort_by_cached_key(|m| {
+            let c = coverage.iter().find(|x| x.mv == *m).unwrap();
+            (
+                std::cmp::Reverse(c.score),
+                std::cmp::Reverse(c.bound == RootBound::Exact),
+            )
+        });
+        *moves = next_order;
+        Some((exact, coverage))
+    }
     fn line(&self, b: &Board, depth: u8) -> Vec<Move> {
         let mut pv = Vec::new();
         let mut n = b.clone();
@@ -553,10 +765,21 @@ impl Worker<'_> {
 /// History includes the current board; use game::position for UCI histories.
 pub fn search(
     b: &Board,
+    history: Vec<u64>,
+    table: &mut Table,
+    limits: Limits,
+    stop: Arc<AtomicBool>,
+    report: impl FnMut(&ResultLine),
+) -> ResultLine {
+    search_classic(b, history, table, limits, stop, false, report)
+}
+fn search_classic(
+    b: &Board,
     mut history: Vec<u64>,
     table: &mut Table,
     limits: Limits,
     stop: Arc<AtomicBool>,
+    trace_root: bool,
     mut report: impl FnMut(&ResultLine),
 ) -> ResultLine {
     let start = Instant::now();
@@ -575,6 +798,8 @@ pub fn search(
         killers: [[None; 2]; MAX],
         quiet: [[[0; 64]; 64]; 2],
         in_null: false,
+        trace_root,
+        trace: vec![],
         #[cfg(feature = "nnue")]
         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
     };
@@ -584,6 +809,8 @@ pub fn search(
         nodes: 0,
         elapsed: Duration::ZERO,
         pv: game::legal_moves(b).into_iter().take(1).collect(),
+        lines: vec![],
+        coverage: vec![],
     };
     if last.pv.is_empty() {
         last.score = if b.checkers().is_empty() { 0 } else { -MATE };
@@ -596,10 +823,12 @@ pub fn search(
         let window = if d >= 4 { 32 } else { INF };
         let lo = (last.score - window).max(-INF);
         let hi = (last.score + window).min(INF);
+        w.trace.clear();
         let Some(mut score) = w.node(b, d as i32, lo, hi, 0, context) else {
             break;
         };
         if score <= lo || score >= hi {
+            w.trace.clear();
             let Some(s) = w.node(b, d as i32, -INF, INF, 0, context) else {
                 break;
             };
@@ -613,10 +842,125 @@ pub fn search(
                 pv,
                 nodes: w.nodes,
                 elapsed: start.elapsed(),
+                lines: vec![],
+                coverage: if trace_root { w.trace.clone() } else { vec![] },
             };
             report(&last);
         }
         if score.abs() >= MATE_RANGE && MATE - score.abs() <= d as i32 {
+            break;
+        }
+    }
+    last.nodes = w.nodes;
+    last.elapsed = start.elapsed();
+    last
+}
+
+/// UCI analysis and optional root-strength experiments remain opt-in; normal
+/// single-PV play retains the established classic search.
+pub fn search_with_root(
+    b: &Board,
+    mut history: Vec<u64>,
+    table: &mut Table,
+    limits: Limits,
+    options: &RootOptions,
+    stop: Arc<AtomicBool>,
+    mut report: impl FnMut(&ResultLine),
+) -> ResultLine {
+    if options.policy == RootPolicy::Classic && options.restrict.is_none() && options.multipv <= 1 {
+        return search_classic(b, history, table, limits, stop, options.trace, report);
+    }
+    let start = Instant::now();
+    let k = game::key(b);
+    if history.last() != Some(&k) {
+        history.push(k);
+    }
+    let context = initial_context(b, &history);
+    let mut w = Worker {
+        table,
+        stop,
+        begin: start,
+        limits,
+        nodes: 0,
+        history,
+        killers: [[None; 2]; MAX],
+        quiet: [[[0; 64]; 64]; 2],
+        in_null: false,
+        trace_root: false,
+        trace: vec![],
+        #[cfg(feature = "nnue")]
+        accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
+    };
+    let mut moves = game::legal_moves(b);
+    if let Some(filter) = &options.restrict {
+        moves.retain(|m| filter.contains(m))
+    }
+    let hint = w.table.get(k).and_then(|e| e.best);
+    w.sort(b, &mut moves, 0, hint);
+    let mut last = ResultLine {
+        depth: 0,
+        score: 0,
+        nodes: 0,
+        elapsed: Duration::ZERO,
+        pv: moves.first().copied().into_iter().collect(),
+        lines: vec![],
+        coverage: vec![],
+    };
+    if moves.is_empty() {
+        if !game::has_legal(b) && !b.checkers().is_empty() {
+            last.score = -MATE;
+        }
+        return last;
+    }
+    if w.drawn(b) {
+        return last;
+    }
+    let mut static_scores = Vec::new();
+    if options.policy == RootPolicy::Challenge && options.multipv <= 1 {
+        // Count child evaluation as a node and permit cancellation even in
+        // this single prepass; does not reinitialize the search time.
+        for &m in &moves {
+            if w.tick().is_none() {
+                last.nodes = w.nodes;
+                last.elapsed = start.elapsed();
+                return last;
+            }
+            let child = game::after(b, m);
+            w.transition_move(b, &child, m, 0);
+            static_scores.push((m, -w.static_eval(&child, 1)));
+        }
+    }
+    for depth in 1..=limits.depth.clamp(1, 96) {
+        let Some((lines, coverage)) = w.root_iteration(
+            b,
+            depth,
+            context,
+            options,
+            &mut moves,
+            RootHints {
+                prior: &last.coverage,
+                static_scores: &static_scores,
+            },
+        ) else {
+            break;
+        };
+        if lines.is_empty() {
+            break;
+        }
+        last = ResultLine {
+            depth,
+            score: lines[0].score,
+            pv: lines[0].pv.clone(),
+            nodes: w.nodes,
+            elapsed: start.elapsed(),
+            lines,
+            coverage,
+        };
+        report(&last);
+        if options.multipv <= 1
+            && last.score.abs() >= MATE_RANGE
+            && MATE - last.score.abs() <= i32::from(depth)
+        {
             break;
         }
     }
@@ -673,6 +1017,8 @@ mod tests {
             killers: [[None; 2]; MAX],
             quiet: [[[0; 64]; 64]; 2],
             in_null: false,
+            trace_root: false,
+            trace: vec![],
             #[cfg(feature = "nnue")]
             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
         };

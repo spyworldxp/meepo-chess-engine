@@ -1,0 +1,59 @@
+   Compiling meepo-chess-engine v0.2.0 (<workspace>/.meepo-tools/v7-root-src)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.49s
+     Running unittests src/lib.rs (target/debug/deps/meepo_chess_engine-34f2128c5191ae8b)
+
+running 11 tests
+test eval::tests::bare_king_guidance_never_scores_unwinnable_knight_material_as_mate ... ok
+test eval::tests::bare_king_conversion_prefers_edge_and_friendly_king_proximity ... ok
+test tuned::tests::relative_feature_map_is_color_symmetric ... ok
+test nnue::tests::exact_color_symmetry ... ok
+test search::tests::hypothetical_pass_cannot_claim_real_game_draws_or_write_bounds ... ok
+test nnue::tests::all_special_move_deltas_match_refresh ... ok
+test nnue::tests::quantized_export_matches_python_parity_fixture ... ok
+test search::tests::static_cache_respects_hash_budget_matches_uncached_and_clears ... ok
+test pretrained::tests::output_kernel_matches_scalar_and_weights_fit ... ok
+test nnue::tests::thousands_of_incremental_transitions_match_refresh ... ok
+test pretrained::tests::cache_across_moves_and_unrelated_positions_matches_fresh ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+
+     Running unittests src/main.rs (target/debug/deps/meepo-4f3dcbdaab49a6f2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-e922ed5618eedf59)
+
+running 11 tests
+test castle_uses_standard_coordinates ... ok
+test all_promotions_and_rejections ... ok
+test en_passant_pins_and_position_identity ... ok
+test public_game_status_and_from_fen_clock_policy ... ok
+test hash_and_fen_roundtrip_without_mutating_parent ... ok
+test repetition_and_one_reversible_cycle_are_distinct ... ok
+test draw_and_mate_precedence ... ok
+test start_perft ... ok
+test finds_forced_mate_and_winning_capture ... ok
+test bounded_search_and_evaluation ... ok
+test special_position_perfts ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests/protocol.rs (target/debug/deps/protocol-3d7444481cb6c406)
+
+running 6 tests
+test terminal_client_plays_a_reply ... ok
+test budgets_malformed_position_and_reuse ... ok
+test restricted_analysis_honors_legal_root_moves_and_multipv ... ok
+test ready_during_search_and_stop_returns_one_bestmove ... ok
+test ranked_and_review_keep_node_budget_and_stop ... ok
+test classic_trace_does_not_switch_root_policy ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+   Doc-tests meepo_chess_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

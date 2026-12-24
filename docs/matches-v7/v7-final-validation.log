@@ -1,0 +1,75 @@
+19 classic 20000 d2b4 6
+19 classic 100000 d1c1 8
+19 ranked 20000 d1c1 7
+19 ranked 100000 e1e2 9
+19 review 20000 d1c1 7
+19 review 100000 e1e2 10
+19 challenge 20000 d1c1 6
+19 challenge 100000 d1c1 9
+32 classic 20000 f7f5 8
+32 classic 100000 f7f5 11
+32 ranked 20000 f7f5 7
+32 ranked 100000 f7f5 10
+32 review 20000 f7f5 7
+32 review 100000 f7f5 11
+32 challenge 20000 h7h5 6
+32 challenge 100000 f7f5 9
+32 classic 500000 c4d6 14
+32 ranked 500000 f7f5 13
+32 review 500000 f7f5 12
+32 challenge 500000 f7f5 12
+22 classic 20000 b3a5 6
+22 classic 100000 a4a5 9
+22 ranked 20000 g2g3 6
+22 ranked 100000 g2g3 9
+22 review 20000 g2g3 6
+22 review 100000 g2g3 8
+22 challenge 20000 g2g3 5
+22 challenge 100000 g2g3 8
+28 classic 20000 e2f3 11
+28 classic 100000 e2f3 14
+28 ranked 20000 e2f3 11
+28 ranked 100000 e2f3 14
+28 review 20000 e2f3 11
+28 review 100000 e2f3 14
+28 challenge 20000 e2f3 7
+28 challenge 100000 e2f3 8
+20 classic 20000 c4c3 6
+20 classic 100000 h7h6 10
+20 ranked 20000 c4c3 5
+20 ranked 100000 h7h6 9
+20 review 20000 c8d7 6
+20 review 100000 c8a6 9
+20 challenge 20000 a8b8 6
+20 challenge 100000 h7h6 9
+15 classic 20000 b1b2 6
+15 classic 100000 b1b2 9
+15 ranked 20000 b1b2 5
+15 ranked 100000 b1b2 8
+15 review 20000 b1b2 5
+15 review 100000 b1b2 8
+15 challenge 20000 b1b2 4
+15 challenge 100000 b1b2 7
+13 classic 20000 f6e4 8
+13 classic 100000 f6e4 12
+13 ranked 20000 e8g8 8
+13 ranked 100000 f6e4 12
+13 review 20000 e8g8 8
+13 review 100000 f6e4 12
+13 challenge 20000 f6e4 7
+13 challenge 100000 f6e4 10
+Matched 64 seeded legal positions, 334046 leaf nodes
+PASS 8/8/8/1Q6/8/8/3K4/k7 w - - 0 1 got d2c1 expected d2c3,d2c2,d2c1
+PASS 8/8/8/q7/4k3/8/8/3K4 b - - 0 1 got e4d3 expected e4d3
+PASS k7/8/8/2K2Q2/8/8/8/8 w - - 0 1 got c5b6 expected c5b6
+PASS 8/8/8/8/8/3k2q1/8/5K2 b - - 0 1 got g3h2 expected g3h2
+PASS 8/8/8/2Q5/8/8/5K2/3k4 w - - 0 1 got f2e3 expected f2e3
+PASS 3K4/8/5k2/8/8/8/8/1q6 b - - 0 1 got b1b7 expected b1b7
+PASS 2k5/8/3R4/K7/8/8/8/8 w - - 0 1 got a5b6 expected a5b6
+PASS 8/8/8/4k3/8/7K/1r6/8 b - - 0 1 got e5f4 expected e5f4
+PASS 8/8/3R4/8/8/5K2/8/4k3 w - - 0 1 got d6d3 expected d6d8,d6d7,d6d5,d6d4,d6d3
+PASS 8/8/8/8/8/8/7K/3r1k2 b - - 0 1 got d1d3 expected d1d3
+PASS 2R5/7k/8/6K1/8/8/8/8 w - - 0 1 got g5f6 expected g5f6
+PASS 8/8/2r5/K7/8/3k4/8/8 b - - 0 1 got d3c4 expected d3c4
+Mate-in-two 12/12
+perft depth 5 nodes 4865609 time 0.096s

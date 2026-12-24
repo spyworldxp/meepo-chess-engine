@@ -7,13 +7,13 @@ from pathlib import Path
 from verify_reference import matches
 
 def run_shard(data):
-    a, b, ms, cpu, starts, root, shard = data
+    a, b, ms, cpu, starts, root, shard, ca, re = data
     if cpu is not None:
         os.sched_setaffinity(0, {cpu})
     opening = root / f"openings-{shard}.txt"
     out = root / f"shard-{shard}.json"
     opening.write_text("\n".join(starts) + "\n")
-    matches(a, b, None, ms, opening, out)
+    matches(a, b, None, ms, opening, out,ca,re)
     return json.loads(out.read_text())
 
 def main():
@@ -21,13 +21,16 @@ def main():
     for key in ["candidate","reference","openings","output"]: p.add_argument(key)
     p.add_argument("--ms", type=int, default=50)
     p.add_argument("--cpus", help="pin one independent match process per CPU, e.g. 0,1,2")
+    p.add_argument("--candidate-root-policy",choices=("classic","ranked","review","challenge"))
+    p.add_argument("--reference-root-policy",choices=("classic","ranked","review","challenge"))
     a = p.parse_args()
+    ca={"Root Policy":a.candidate_root_policy} if a.candidate_root_policy else {};re={"Root Policy":a.reference_root_policy} if a.reference_root_policy else {}
     starts = [s.strip() for s in Path(a.openings).read_text().splitlines() if s.strip() and not s.startswith("#")]
     cpus = [int(s) for s in a.cpus.split(",")] if a.cpus else [None]
     if not starts or a.ms <= 0 or len(set(cpus))!=len(cpus) or Path(a.output).exists():
         p.error("use fresh output, positive time, distinct CPUs and a nonempty set")
     with tempfile.TemporaryDirectory() as tmp:
-        tasks = [(str(Path(a.candidate).resolve()), str(Path(a.reference).resolve()), a.ms, cpu, starts[i::len(cpus)], Path(tmp), i)
+        tasks = [(str(Path(a.candidate).resolve()), str(Path(a.reference).resolve()), a.ms, cpu, starts[i::len(cpus)], Path(tmp), i,ca,re)
                  for i, cpu in enumerate(cpus) if starts[i::len(cpus)]]
         with concurrent.futures.ProcessPoolExecutor(max_workers=len(tasks)) as pool:
             via = list(pool.map(run_shard, tasks))

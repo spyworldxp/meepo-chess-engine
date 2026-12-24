@@ -50,7 +50,7 @@ def digest(binary):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def matches(binary, reference, nodes, movetime_ms, openings, report=None):
+def matches(binary, reference, nodes, movetime_ms, openings, report=None, candidate_options=None, reference_options=None):
     # Four games are a sanity test, not enough to infer Elo or strength parity.
     starts = ["e2e4 e7e5 g1f3 b8c6", "d2d4 d7d5 c2c4 e7e6"]
     if openings:
@@ -73,6 +73,12 @@ def matches(binary, reference, nodes, movetime_ms, openings, report=None):
         for eng in (meepo, other):
             options = {k: v for k, v in (("Threads", 1), ("Hash", 16), ("Move Overhead", 0), ("Skill Level", 20), ("UCI_LimitStrength", False)) if k in eng.options}
             eng.configure(options)
+        # Only allow policy variations here: thread/hash/skill/time fairness
+        # are invariant, and no weaker Stockfish setting can be inserted.
+        for eng,extra in ((meepo,candidate_options),(other,reference_options)):
+            if extra:
+                assert set(extra)<= {"Root Policy"}, "unsupported experimental option"
+                eng.configure(extra)
         for opening in starts:
             for meepo_color in (chess.WHITE, chess.BLACK):
                 board = chess.Board()
@@ -122,7 +128,8 @@ def matches(binary, reference, nodes, movetime_ms, openings, report=None):
         payload = {"candidate_sha256": digest(binary), "reference_sha256": digest(reference),
                    "nodes_per_move": None if movetime_ms else nodes, "ms_per_move": movetime_ms,
                    "thread_setting": 1, "hash_mib": 16, "wins": wins, "draws": draws,
-                   "losses": losses, "unfinished": unfinished, "games": records}
+                   "losses": losses, "unfinished": unfinished, "games": records,
+                   "candidate_options":candidate_options or {},"reference_options":reference_options or {}}
         with open(report, "x", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
     print(f"Meepo W/D/L: {wins}/{draws}/{losses}; unfinished: {unfinished}", flush=True)
