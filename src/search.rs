@@ -4,7 +4,7 @@ use crate::{
     eval::{evaluate, ORDER_VALUE},
     game,
 };
-use cozy_chess::{Board, Move};
+use cozy_chess::{Board, Move, Piece};
 use std::{
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -132,6 +132,7 @@ struct Worker<'a> {
     history: Vec<u64>,
     killers: [[Option<Move>; 2]; MAX],
     quiet: [[[i32; 64]; 64]; 2],
+    in_null: bool,
 }
 impl Worker<'_> {
     fn tick(&mut self) -> Option<()> {
@@ -145,7 +146,8 @@ impl Worker<'_> {
         Some(())
     }
     fn drawn(&self, b: &Board) -> bool {
-        b.halfmove_clock() >= 100 || game::insufficient(b) || game::repeated(b, &self.history)
+        game::insufficient(b)
+            || (!self.in_null && (b.halfmove_clock() >= 100 || game::repeated(b, &self.history)))
     }
     fn order(&self, b: &Board, m: Move, p: usize, tt: Option<Move>) -> i32 {
         if Some(m) == tt {
@@ -268,7 +270,7 @@ impl Worker<'_> {
         let entry = self.table.get(k);
         let first = entry.and_then(|e| e.best);
         if let Some(e) = entry {
-            if e.depth as i32 >= d && e.context == sig && p != 0 {
+            if !self.in_null && e.depth as i32 >= d && e.context == sig && p != 0 {
                 let v = unpack(e.score, p);
                 if e.bound == 1 || (e.bound == 2 && v >= beta) || (e.bound == 3 && v <= alpha) {
                     return Some(v);
@@ -278,6 +280,33 @@ impl Worker<'_> {
         let mut moves = game::legal_moves(b);
         if moves.is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
+        }
+        // Null move is only a fail-high heuristic. Do not attempt it in a
+        // principal variation, at root, in check, near a draw threshold or
+        // mate bound, or in material-sparse positions prone to zugzwang.
+        let pieces = b.colors(b.side_to_move()) & !(b.pieces(Piece::King) | b.pieces(Piece::Pawn));
+        if !self.in_null
+            && p > 0
+            && d >= 4
+            && beta == alpha + 1
+            && beta.abs() < MATE_RANGE
+            && !check
+            && b.halfmove_clock() < 80
+            && pieces.len() >= 2
+            && evaluate(b) >= beta
+        {
+            if let Some(pass) = b.null_move() {
+                self.in_null = true;
+                self.history.push(game::key(&pass));
+                let reduction = 2 + d / 5;
+                let result = self.node(&pass, d - 1 - reduction, -beta, -beta + 1, p + 1, 0);
+                self.history.pop();
+                self.in_null = false;
+                let score = -result?;
+                if score >= beta && score.abs() < MATE_RANGE {
+                    return Some(score);
+                }
+            }
         }
         self.sort(b, &mut moves, p, first);
         let orig = alpha;
@@ -323,20 +352,22 @@ impl Worker<'_> {
                 break;
             }
         }
-        self.table.put(Entry {
-            key: k,
-            context: sig,
-            best: bestmove,
-            score: packed(best, p),
-            depth: d as u8,
-            bound: if best <= orig {
-                3
-            } else if best >= beta {
-                2
-            } else {
-                1
-            },
-        });
+        if !self.in_null {
+            self.table.put(Entry {
+                key: k,
+                context: sig,
+                best: bestmove,
+                score: packed(best, p),
+                depth: d as u8,
+                bound: if best <= orig {
+                    3
+                } else if best >= beta {
+                    2
+                } else {
+                    1
+                },
+            });
+        }
         Some(best)
     }
     fn line(&self, b: &Board, depth: u8) -> Vec<Move> {
@@ -379,6 +410,7 @@ pub fn search(
         history,
         killers: [[None; 2]; MAX],
         quiet: [[[0; 64]; 64]; 2],
+        in_null: false,
     };
     let mut last = ResultLine {
         depth: 0,
@@ -425,4 +457,43 @@ pub fn search(
     last.nodes = w.nodes;
     last.elapsed = start.elapsed();
     last
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hypothetical_pass_cannot_claim_real_game_draws_or_write_bounds() {
+        let (b, h) =
+            game::position("startpos moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8").unwrap();
+        let key = game::key(&b);
+        let mut table = Table::new(1);
+        let mut w = Worker {
+            table: &mut table,
+            stop: Arc::new(AtomicBool::new(false)),
+            begin: Instant::now(),
+            limits: Limits {
+                depth: 2,
+                ..Default::default()
+            },
+            nodes: 0,
+            history: h,
+            killers: [[None; 2]; MAX],
+            quiet: [[[0; 64]; 64]; 2],
+            in_null: false,
+        };
+        assert!(w.drawn(&b));
+        w.in_null = true;
+        assert!(!w.drawn(&b));
+        let n = w.history.len();
+        assert!(w.node(&b, 1, -INF, INF, 1, 0).is_some());
+        assert_eq!(w.history.len(), n);
+        assert!(
+            w.table.get(key).is_none(),
+            "hypothetical positions must not write TT scores"
+        );
+        w.in_null = false;
+        assert!(w.drawn(&b));
+    }
 }

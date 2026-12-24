@@ -2,7 +2,7 @@
 //! between middlegame and ending; no network or external assets are required.
 use cozy_chess::{
     get_bishop_moves, get_king_moves, get_knight_moves, get_pawn_attacks, get_rook_moves, BitBoard,
-    Board, Color, Piece,
+    Board, Color, Piece, Square,
 };
 
 const MG: [i32; 6] = [100, 326, 344, 514, 990, 0];
@@ -10,7 +10,78 @@ const EG: [i32; 6] = [122, 310, 344, 540, 938, 0];
 const PHASE: [i32; 6] = [0, 1, 1, 2, 4, 0];
 pub(crate) const ORDER_VALUE: [i32; 6] = [100, 320, 340, 515, 970, 20000];
 
+fn distance(a: Square, b: Square) -> i32 {
+    (a.file() as i32 - b.file() as i32)
+        .abs()
+        .max((a.rank() as i32 - b.rank() as i32).abs())
+}
+/// Conversion terms only for elementary, theoretically winning bare-king
+/// endings. This is guidance, not a tablebase or a fabricated mate score.
+fn conversion(b: &Board) -> Option<i32> {
+    if !b.pieces(Piece::Pawn).is_empty() {
+        return None;
+    }
+    let strong = if b.colors(Color::Black).len() == 1 {
+        Color::White
+    } else if b.colors(Color::White).len() == 1 {
+        Color::Black
+    } else {
+        return None;
+    };
+    let bishops = b.colored_pieces(strong, Piece::Bishop);
+    let knights = b.colored_pieces(strong, Piece::Knight);
+    let rooks = b.colored_pieces(strong, Piece::Rook);
+    let queens = b.colored_pieces(strong, Piece::Queen);
+    let dark = BitBoard(0xaa55aa55aa55aa55);
+    let bishop_pair = !(bishops & dark).is_empty() && !(bishops & !dark).is_empty();
+    let major = !(rooks | queens).is_empty();
+    let bn = !bishops.is_empty() && !knights.is_empty();
+    if !major && !bishop_pair && !bn {
+        return None;
+    }
+    let defender = b.king(!strong);
+    let attacker = b.king(strong);
+    let file = defender.file() as i32;
+    let rank = defender.rank() as i32;
+    let edge = file.min(7 - file).min(rank.min(7 - rank));
+    let drive = if bn && !major && !bishop_pair {
+        let bishop = bishops.into_iter().next().unwrap();
+        let parity = (bishop.file() as i32 + bishop.rank() as i32) % 2;
+        let corners = if parity == 0 {
+            [Square::A1, Square::H8]
+        } else {
+            [Square::H1, Square::A8]
+        };
+        32 * (7 - corners
+            .into_iter()
+            .map(|c| distance(c, defender))
+            .min()
+            .unwrap())
+    } else {
+        42 * (3 - edge)
+            + 8 * (7 - [Square::A1, Square::H1, Square::A8, Square::H8]
+                .into_iter()
+                .map(|c| distance(c, defender))
+                .min()
+                .unwrap())
+    };
+    let material = EG[Piece::Queen as usize] * queens.len() as i32
+        + EG[Piece::Rook as usize] * rooks.len() as i32
+        + EG[Piece::Bishop as usize] * bishops.len() as i32
+        + EG[Piece::Knight as usize] * knights.len() as i32;
+    let score = material + drive + 16 * (7 - distance(attacker, defender));
+    Some(if strong == b.side_to_move() {
+        score + 9
+    } else {
+        -score + 9
+    })
+}
+
 pub fn evaluate(b: &Board) -> i32 {
+    if let Some(s) = conversion(b) {
+        return s;
+    }
+
     let occupied = b.occupied();
     let mut mg = 0;
     let mut eg = 0;
@@ -129,4 +200,28 @@ pub fn evaluate(b: &Board) -> i32 {
     }
     let p = phase.min(24);
     (mg * p + eg * (24 - p)) / 24 + 9
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bare_king_conversion_prefers_edge_and_friendly_king_proximity() {
+        let b = |f: &str| Board::from_fen(f, false).unwrap();
+        let middle = b("8/8/8/4k3/8/8/R7/K7 w - - 0 1");
+        let edge = b("7k/8/8/8/8/8/R7/K7 w - - 0 1");
+        let close = b("7k/8/5K2/8/8/8/R7/8 w - - 0 1");
+        assert!(conversion(&edge).unwrap() > conversion(&middle).unwrap());
+        assert!(conversion(&close).unwrap() > conversion(&edge).unwrap());
+        assert!(conversion(&Board::default()).is_none());
+    }
+
+    #[test]
+    fn bare_king_guidance_never_scores_unwinnable_knight_material_as_mate() {
+        let b = Board::from_fen("7k/8/8/8/8/8/1N6/1N5K w - - 0 1", false).unwrap();
+        assert!(conversion(&b).is_none());
+        let b = Board::from_fen("7k/8/8/8/8/8/R7/K7 w - - 0 1", false).unwrap();
+        assert!(conversion(&b).unwrap().abs() < crate::search::MATE_RANGE);
+    }
 }
