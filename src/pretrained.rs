@@ -27,6 +27,20 @@ fn weights() -> &'static Weights {
             })
             .collect::<Vec<Row>>()
             .into_boxed_slice();
+        #[cfg(feature = "teacher-head")]
+        let rows = {
+            let mut rows = rows;
+            #[cfg(not(feature = "teacher-head-uncapped"))]
+            let d = include_bytes!("teacher-head.bin");
+            #[cfg(feature = "teacher-head-uncapped")]
+            let d = include_bytes!("teacher-head-uncapped.bin");
+            assert_eq!(&d[..8], b"MHEAD001");
+            assert_eq!(d.len(), 8 + WIDTH * 2);
+            for i in 0..WIDTH * 2 {
+                rows[INPUT + 1 + i / WIDTH][i % WIDTH] += (d[8 + i] as i8) as i16;
+            }
+            rows
+        };
         assert!(
             rows[INPUT + 1..]
                 .iter()
@@ -68,6 +82,46 @@ impl Default for Cache {
 
 impl Cache {
     pub fn score(&mut self, b: &Board) -> i32 {
+        let base = self.base_score(b);
+        #[cfg(all(feature = "threat-residual", not(feature = "teacher-head")))]
+        {
+            crate::threat::corrected(b, base)
+        }
+        #[cfg(any(not(feature = "threat-residual"), feature = "teacher-head"))]
+        {
+            base
+        }
+    }
+    /// Reproducible developer-only export of frozen, quantized hidden activations.
+    /// No extra operations in the ordinary score/search path.
+    #[cfg(feature = "head-export")]
+    pub fn export_head(&mut self, b: &Board) -> (i32, i32, i16, u16, [u8; WIDTH * 2]) {
+        let base = self.base_score(b);
+        let w = weights();
+        let mut x = [0u8; WIDTH * 2];
+        let mut sum = 0i32;
+        for side in Color::ALL {
+            let king = b.king(side) as usize ^ (56 * side as usize);
+            let wing = usize::from(king % 8 >= 4);
+            let file = (king % 8) ^ (wing * 7);
+            let bucket = match king / 8 {
+                0 => usize::from(file >= 2),
+                1 => 2,
+                _ => 3,
+            };
+            let c = &self.cells[8 * side as usize + wing * 4 + bucket];
+            let half = usize::from(side != b.side_to_move());
+            sum = sum.wrapping_add(dot(&c.acc, &w.rows[INPUT + 1 + half]));
+            for (i, &v) in c.acc.iter().enumerate() {
+                x[half * WIDTH + i] = v.clamp(0, 255) as u8;
+            }
+        }
+        let mat = 450 * (b.pieces(Piece::Knight) | b.pieces(Piece::Bishop)).len()
+            + 650 * b.pieces(Piece::Rook).len()
+            + 1250 * b.pieces(Piece::Queen).len();
+        (base, sum, w.offset, (700 + mat / 32) as u16, x)
+    }
+    pub fn base_score(&mut self, b: &Board) -> i32 {
         let w = weights();
         let mut halves = [0; 2];
         for side in Color::ALL {

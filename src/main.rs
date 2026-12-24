@@ -103,6 +103,14 @@ fn uci() {
                     "Meepo research NNUE"
                 } else if cfg!(feature = "fitted") {
                     "fitted"
+                } else if cfg!(feature = "teacher-head-uncapped") {
+                    "Akimbo + Meepo unrestricted-calibration output head"
+                } else if cfg!(feature = "teacher-head") {
+                    "Akimbo + Meepo supervised output head"
+                } else if cfg!(feature = "threat-conditioned") {
+                    "Akimbo + Meepo conditioned threat residual"
+                } else if cfg!(feature = "threat-residual") {
+                    "Akimbo + Meepo threat residual"
                 } else if cfg!(feature = "pretrained") {
                     "Akimbo v1.0.0 eval"
                 } else {
@@ -279,6 +287,42 @@ fn run() -> Result<(), String> {
                 let (b, _) = game::position(&format!("fen {fen}"))?;
                 println!("{}", cache.score(&b));
             }
+        }
+        #[cfg(feature = "threat-residual")]
+        Some("threat-features") => {
+            let mut cache = meepo_chess_engine::pretrained::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let base = cache.base_score(&b);
+                let f = meepo_chess_engine::threat::features(&b, base);
+                let delta = meepo_chess_engine::threat::delta(&f);
+                println!(
+                    "{base} {delta} {}",
+                    f.iter()
+                        .map(|x| x.to_string())
+                        .collect::<Vec<_>>()
+                        .join(" ")
+                );
+            }
+        }
+        #[cfg(feature = "head-export")]
+        Some("head-export") => {
+            use std::io::Write;
+            let mut buf = std::io::BufWriter::new(io::stdout().lock());
+            let mut cache = meepo_chess_engine::pretrained::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let (base, sum, offset, mat, x) = cache.export_head(&b);
+                buf.write_all(&base.to_le_bytes())
+                    .and_then(|_| buf.write_all(&sum.to_le_bytes()))
+                    .and_then(|_| buf.write_all(&offset.to_le_bytes()))
+                    .and_then(|_| buf.write_all(&mat.to_le_bytes()))
+                    .and_then(|_| buf.write_all(&x))
+                    .map_err(|e| e.to_string())?;
+            }
+            buf.flush().map_err(|e| e.to_string())?;
         }
         Some("features") => {
             use meepo_chess_engine::{eval, tuned};

@@ -8,6 +8,11 @@ description = "A portable UCI engine with native search and a licensed neural ev
 [features]
 default = ["pretrained"]
 pretrained = []
+threat-residual = ["pretrained"]
+threat-conditioned = ["threat-residual"]
+head-export = ["pretrained"]
+teacher-head = ["pretrained"]
+teacher-head-uncapped = ["teacher-head"]
 fitted = []
 nnue = []
 
