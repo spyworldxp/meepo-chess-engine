@@ -1,0 +1,59 @@
+{
+  "benchmark_exact_fen_overlap": 0,
+  "blocked_benchmark_roots": 24,
+  "cohort_counts": {
+    "original-generated:test:ranking": 28,
+    "original-generated:test:static": 112,
+    "original-generated:train:ranking": 189,
+    "original-generated:train:static": 769,
+    "original-generated:validation:ranking": 28,
+    "original-generated:validation:static": 112,
+    "original-meepo-v11-labels:test:ranking": 563,
+    "original-meepo-v11-labels:test:static": 8565,
+    "original-meepo-v11-labels:train:ranking": 4273,
+    "original-meepo-v11-labels:train:static": 43781,
+    "original-meepo-v11-labels:validation:ranking": 541,
+    "original-meepo-v11-labels:validation:static": 11248
+  },
+  "cross_split_exact_fen_overlap": 0,
+  "dataset_sha256": "8c481c924da63e6d6351942b98ddedd71b5dbb21c64d952a42acf952f1fcf394",
+  "model_or_optimizer_loaded": false,
+  "stats": {
+    "test": {
+      "actual_wdl_positions": 201,
+      "candidate_leaves": 1889,
+      "encoded_positions": 10566,
+      "known_outcome_positions": 112,
+      "ranking": 591,
+      "static": 8677
+    },
+    "train": {
+      "actual_wdl_positions": 1381,
+      "candidate_leaves": 14274,
+      "encoded_positions": 58824,
+      "known_outcome_positions": 686,
+      "ranking": 4462,
+      "static": 44550
+    },
+    "validation": {
+      "actual_wdl_positions": 204,
+      "candidate_leaves": 1812,
+      "encoded_positions": 13172,
+      "known_outcome_positions": 112,
+      "ranking": 569,
+      "static": 11360
+    }
+  },
+  "training_loader_first_batch_positions": 152,
+  "unique_canonical_fens": {
+    "test": 11089,
+    "train": 62850,
+    "validation": 13677
+  },
+  "unique_games": {
+    "test": 291,
+    "train": 1739,
+    "validation": 336
+  },
+  "whole_game_overlap": 0
+}

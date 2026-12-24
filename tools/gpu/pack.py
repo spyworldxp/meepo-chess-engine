@@ -7,6 +7,7 @@ import argparse,collections,json,os,sqlite3,struct,subprocess
 from pathlib import Path
 import chess,numpy as np
 from .common import *
+from .import_legacy import SOURCE as LEGACY, IDENTITY as LEGACY_ID, LABEL_SHA as LEGACY_LABELS
 
 def key(b):return ' '.join(b.fen().split()[:4])
 def board(f):
@@ -19,19 +20,25 @@ def verify_record(r,manifest):
  source=manifest['source'];assert r['source']==source
  if source=='original-generated':
   assert r['split']==split_for(r['gid']) and r['game']==f"{manifest['fingerprint'][:20]}:{r['gid']}" and str(r['gid']) in manifest['games']
+ elif source==LEGACY:
+  if not (manifest['source_provenance']['label_sha256']==LEGACY_LABELS and r['game'].startswith(LEGACY_ID) and manifest['games'][r['game']]==r['split'] and r['split'] in SPLITS):
+   raise ValueError('legacy source/game disposition mismatch')
  else:
   assert source=='public-lichess-cc0' and r['split']=='train' and r['group_unknown'] and r['kind']=='static' and r['source_id']==manifest['source_id'] and r.get('outcome')is None
  if r['kind']=='static':
   b=board(r['fen']);assert isinstance(r['cp'],int)and abs(r['cp'])<=2000 and valid_wdl(r.get('wdl'))and r.get('outcome')in (None,0,.5,1)
   if source=='original-generated':assert r['nodes']>=manifest['settings']['nodes']*.95
+  if source==LEGACY and not (r['nodes'] is None and r.get('wdl') is None and r.get('outcome') is None and r['cp']==r['white_cp']*(1 if b.turn else -1)):
+   raise ValueError('legacy static evidence mismatch')
   return key(b),[key(b)]
- assert r['kind']=='ranking'and source=='original-generated'
+ assert r['kind']=='ranking'and source in ('original-generated',LEGACY)
  b=board(r['root']);keys=[key(b)];assert len(r['candidates'])>=2 and len({c['move']for c in r['candidates']})==len(r['candidates'])
  for c in r['candidates']:
   x=b.copy(stack=False);x.push_uci(c['move'])
   for m in c['pv']:x.push_uci(m)
   assert x.fen(en_passant='fen')==c['fen'] and c['sign']==(1 if x.turn==b.turn else -1)
-  assert abs(c['teacher_cp'])<=2000 and valid_wdl(c.get('teacher_wdl')) and c['nodes']>=manifest['settings']['deep_nodes']*.95
+  budget=(manifest['settings']['ranking_deep_nodes' if r['deep'] else 'ranking_nodes'] if source==LEGACY else manifest['settings']['deep_nodes'])
+  assert abs(c['teacher_cp'])<=2000 and valid_wdl(c.get('teacher_wdl')) and c['nodes']>=budget*.95
   keys.append(key(x))
  return keys[0],keys
 
@@ -77,11 +84,17 @@ def main():
  out=Path(a.out);out.mkdir(parents=True,exist_ok=True);inputs=[]
  for raw in a.raw:
   for f in sorted(Path(raw).glob('*.manifest.json')):
-   m=read_json(f);assert m['schema']==SCHEMA and m['source']in ('original-generated','public-lichess-cc0')
+   m=read_json(f);assert m['schema']==SCHEMA and m['source']in ('original-generated','public-lichess-cc0',LEGACY)
    file=safe_relative(m['file'],Path(raw));assert digest(file)==m['sha256'];inputs.append((digest(f),m,file))
+ # Check game assignments across raw shards before deduplication can hide a conflict.
+ legacy_groups={}
+ for _,m,_ in inputs:
+  if m['source']==LEGACY:
+   for game,split in m['games'].items():
+    if split not in SPLITS or legacy_groups.setdefault(game,split)!=split:raise ValueError('cross-split legacy game')
  assert inputs and len({h for h,m,f in inputs})==len(inputs)
  assert len({m['sha256']for h,m,f in inputs})==len(inputs)
- inputs.sort(key=lambda q:(q[1]['source']!='original-generated',q[0]))
+ inputs.sort(key=lambda q:(q[1]['source']=='public-lichess-cc0',q[0]))
  settings=dict(schema=ENCODED,encoder_sha256=digest(a.encoder),raw_manifest_sha256=[q[0]for q in inputs],books_sha256=[digest(p)for p in a.books],max_records=a.max_records,architecture=dict(maps=MAPS,buckets=BUCKETS,input=INPUT))
  fingerprint=hash_json(settings)
  db=sqlite3.connect(out/'state.sqlite',isolation_level=None)

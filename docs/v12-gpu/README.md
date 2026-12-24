@@ -2,6 +2,8 @@
 
 **Research, not a default upgrade.** This branch adds a standalone original NNUE training and inference path, separate from the existing v5/v11 evaluators. The small checked-in `smoke-model.bin` proves the plumbing, **not competitive chess strength**. It does not beat Stockfish 19 or meet a 90% win target. No GPU was exposed to the validation machine; CPU PyTorch was actually tested, accelerator paths are implemented but not hardware-qualified.
 
+For a ready-to-train width-512 desktop dataset instead of the small smoke fixture, see the [GPU starter and two-step qualification](STARTER.md).
+
 ## Architecture
 
 * 42 original v11 feature maps per normalized perspective (piece placement, pawn interactions and local tactical geometry), 64 squares, eight own-king buckets; 21,504 bucketed input features. Shared geometry is in `src/body_features.rs`.
