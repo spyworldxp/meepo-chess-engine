@@ -1,0 +1,170 @@
+{
+  "evidence_sha256": "01e2490a5cd83ac47492e8f50cb7bde595e2ad7a20e6d85cf1a5e130ef11a678",
+  "games": 160,
+  "matches": {
+    "rank-sf19-100": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 16,
+      "unfinished": 0,
+      "ms_per_move": 100,
+      "nodes_per_move": null,
+      "candidate_sha256": "e100c261a79901d74fcb0e7b05cc460319cb4b5199f27cf1a0f2930110471689",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "cpu_affinity": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "opening_file": "openings-confirmation.txt"
+    },
+    "rank-sf19-50": {
+      "wins": 1,
+      "draws": 2,
+      "losses": 13,
+      "unfinished": 0,
+      "ms_per_move": 50,
+      "nodes_per_move": null,
+      "candidate_sha256": "e100c261a79901d74fcb0e7b05cc460319cb4b5199f27cf1a0f2930110471689",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "cpu_affinity": [
+        6,
+        7,
+        8
+      ],
+      "opening_file": "openings-neural.txt"
+    },
+    "rank-v5-100": {
+      "wins": 4,
+      "draws": 7,
+      "losses": 5,
+      "unfinished": 0,
+      "ms_per_move": 100,
+      "nodes_per_move": null,
+      "candidate_sha256": "e100c261a79901d74fcb0e7b05cc460319cb4b5199f27cf1a0f2930110471689",
+      "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "cpu_affinity": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "opening_file": "openings-confirmation.txt"
+    },
+    "rank-v5-50": {
+      "wins": 4,
+      "draws": 11,
+      "losses": 1,
+      "unfinished": 0,
+      "ms_per_move": 50,
+      "nodes_per_move": null,
+      "candidate_sha256": "e100c261a79901d74fcb0e7b05cc460319cb4b5199f27cf1a0f2930110471689",
+      "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "cpu_affinity": [
+        6,
+        7,
+        8
+      ],
+      "opening_file": "openings-holdout.txt"
+    },
+    "rank-v5-8000": {
+      "wins": 4,
+      "draws": 9,
+      "losses": 3,
+      "unfinished": 0,
+      "ms_per_move": null,
+      "nodes_per_move": 8000,
+      "candidate_sha256": "e100c261a79901d74fcb0e7b05cc460319cb4b5199f27cf1a0f2930110471689",
+      "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "cpu_affinity": [
+        6,
+        7,
+        8
+      ],
+      "opening_file": "openings-holdout.txt"
+    },
+    "rankq-sf19-100": {
+      "wins": 0,
+      "draws": 3,
+      "losses": 13,
+      "unfinished": 0,
+      "ms_per_move": 100,
+      "nodes_per_move": null,
+      "candidate_sha256": "51082109752312a6cfe4b4f032c58869294c1d879735d8761c46f3f04cd3c09e",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "cpu_affinity": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "opening_file": "openings-confirmation.txt"
+    },
+    "rankq-sf19-50": {
+      "wins": 1,
+      "draws": 3,
+      "losses": 12,
+      "unfinished": 0,
+      "ms_per_move": 50,
+      "nodes_per_move": null,
+      "candidate_sha256": "51082109752312a6cfe4b4f032c58869294c1d879735d8761c46f3f04cd3c09e",
+      "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "cpu_affinity": [
+        6,
+        7,
+        8
+      ],
+      "opening_file": "openings-neural.txt"
+    },
+    "rankq-v5-100": {
+      "wins": 4,
+      "draws": 6,
+      "losses": 6,
+      "unfinished": 0,
+      "ms_per_move": 100,
+      "nodes_per_move": null,
+      "candidate_sha256": "51082109752312a6cfe4b4f032c58869294c1d879735d8761c46f3f04cd3c09e",
+      "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "cpu_affinity": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "opening_file": "openings-confirmation.txt"
+    },
+    "rankq-v5-50": {
+      "wins": 6,
+      "draws": 6,
+      "losses": 4,
+      "unfinished": 0,
+      "ms_per_move": 50,
+      "nodes_per_move": null,
+      "candidate_sha256": "51082109752312a6cfe4b4f032c58869294c1d879735d8761c46f3f04cd3c09e",
+      "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "cpu_affinity": [
+        6,
+        7,
+        8
+      ],
+      "opening_file": "openings-holdout.txt"
+    },
+    "rankq-v5-8000": {
+      "wins": 4,
+      "draws": 9,
+      "losses": 2,
+      "unfinished": 1,
+      "ms_per_move": null,
+      "nodes_per_move": 8000,
+      "candidate_sha256": "51082109752312a6cfe4b4f032c58869294c1d879735d8761c46f3f04cd3c09e",
+      "reference_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "cpu_affinity": [
+        6,
+        7,
+        8
+      ],
+      "opening_file": "openings-holdout.txt"
+    }
+  }
+}

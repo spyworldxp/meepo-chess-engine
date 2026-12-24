@@ -25,7 +25,7 @@ These are fixed-tree, shortlisted-move estimates. The model changes the actual s
 
 ## Complete head-to-head tests
 
-All rows use paired, reversed colors, one thread and 16 MiB hash. Full-strength Stockfish 19 uses skill 20, strength limit disabled. Both players of a pair use the same CPU and time or node budget. Game records are replayed to legal terminal outcomes, including claimable draws, without score adjudication. A 100-ms Stockfish test is run for both models; a positive 50-ms base-engine screen additionally triggers a held-out 100-ms confirmation against base. Equal-node games are an auxiliary, not a substitute for equal-clock strength.
+All rows use paired, reversed colors, one thread and 16 MiB hash. Full-strength Stockfish 19 uses skill 20, strength limit disabled. Both players of a pair use the same CPU and time or node budget. Every record is replayed legally without score adjudication. Claimable draws are allowed; any position still ongoing at 300 plies is labeled incomplete, not a draw. A 100-ms Stockfish test is run for both models; a positive 50-ms base-engine screen additionally triggers a held-out 100-ms confirmation against base. Equal-node games are an auxiliary, not a substitute for equal-clock strength.
 
 | Candidate / opponent | Budget | Opening set | W | D | L | Incomplete |
 |---|---|---|---:|---:|---:|---:|
@@ -34,6 +34,17 @@ All rows use paired, reversed colors, one thread and 16 MiB hash. Full-strength 
 | rank-v5-100 | 100 ms/move | openings-confirmation.txt | 4 | 7 | 5 | 0 |
 | rank-v5-50 | 50 ms/move | openings-holdout.txt | 4 | 11 | 1 | 0 |
 | rank-v5-8000 | 8,000 nodes/move | openings-holdout.txt | 4 | 9 | 3 | 0 |
+| rankq-sf19-100 | 100 ms/move | openings-confirmation.txt | 0 | 3 | 13 | 0 |
+| rankq-sf19-50 | 50 ms/move | openings-neural.txt | 1 | 3 | 12 | 0 |
+| rankq-v5-100 | 100 ms/move | openings-confirmation.txt | 4 | 6 | 6 | 0 |
+| rankq-v5-50 | 50 ms/move | openings-holdout.txt | 6 | 6 | 4 | 0 |
+| rankq-v5-8000 | 8,000 nodes/move | openings-holdout.txt | 4 | 9 | 2 | 1 |
+
+## Decision
+
+Across distinct SF19 screens this run observed 2 wins, 8 draws and 54 losses. The whole-step candidate checkmated as White with [42.Qh7# in the Slav](verified-slav-win.pgn); the fractional candidate checkmated as Black with [61...Rg2# in the French](verified-french-win.pgn). Both wins were in 50-ms screening and neither variant won in the separate 100-ms SF19 confirmation. These are honest board wins, not a general strength claim or the requested 90% outright-win rate. Neither changes the default. Include wider opening diversity and much larger validation sets before promotion.
+
+[Generated pilot, balanced and combined paired-move datasets](generated-data.zip). Tests with quarter-unit or native-unit weights each passed 256/256 independent Python/Rust score checks. The frozen fractional checkpoint was reproduced byte for byte before any games were evaluated.
 
 [Machine-readable match manifest](manifest.json) · [PGNs, telemetry, training/validation metrics and parity cases](evidence.zip)
 
