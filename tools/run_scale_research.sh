@@ -9,8 +9,8 @@ py="$1"; export_engine="$2"; v5="$3"; sf="$4"; corpus="$5"; out="$6"; cpus="$7"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p "$out"
 stage="${SCALE_STAGE:-all}"
-case "$stage" in all|fit|matches) ;; *) echo "Unknown SCALE_STAGE" >&2; exit 2;; esac
-if [ "$stage" != matches ]; then
+case "$stage" in all|fit|matches|nodes|time) ;; *) echo "Unknown SCALE_STAGE" >&2; exit 2;; esac
+if [ "$stage" = all ] || [ "$stage" = fit ]; then
 for m in global phase; do
   f=(); if [ "$m" = phase ]; then f+=(--phase); fi
   "$py" tools/train_scale_ranking.py "$export_engine" "$corpus" "src/scale-ranking-$m.bin" "$out/$m-report.json" "${f[@]}"
@@ -34,6 +34,7 @@ if [ "$stage" = fit ]; then exit 0; fi
 # Both candidates and binary hashes are frozen before any game outcome.
 sha256sum -c "$out/frozen.sha256"
 for m in global phase; do
+  if [ "$stage" != nodes ]; then
   for pair in v5 sf19; do
     if [ "$pair" = v5 ]; then opp="$v5"; title="Meepo v0.2.0"; else opp="$sf"; title="Stockfish 19"; fi
     for ms in 50 100; do
@@ -44,6 +45,9 @@ for m in global phase; do
       "$py" tools/export_matches.py "$out/$m-$pair-$ms.json" "$out/$m-$pair-$ms.pgn" "Meepo scale $m" "$title"
     done
   done
+  fi
+  if [ "$stage" != time ]; then
   "$py" tools/benchmark_equal_nodes.py "$out/meepo-$m" "$v5" tools/openings-scale-screen.txt "$out/$m-v5-8000.json" --nodes 8000 --cpus "$cpus"
   "$py" tools/export_matches.py "$out/$m-v5-8000.json" "$out/$m-v5-8000.pgn" "Meepo scale $m" "Meepo v0.2.0"
+  fi
 done
