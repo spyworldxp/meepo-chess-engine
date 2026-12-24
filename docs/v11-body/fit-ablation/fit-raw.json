@@ -1,0 +1,566 @@
+{
+  "architecture": "original 128-wide sparse factorized piece/interaction/8 king bucket embeddings, two tapered nonlinear heads and frozen MIT Akimbo anchor",
+  "trainable_params": 3096962,
+  "exported_params": 2752898,
+  "nonzero_embedding_weights": 1409849,
+  "nonzero_output_weights": 223,
+  "selection": "validation pair CE plus 0.05-scaled calibrated residual MAE; zero baseline competitor",
+  "target_mode": "raw",
+  "rank_weight": 0.6,
+  "validation_only": true,
+  "validation_eligible": true,
+  "best_epoch": 4,
+  "best_gain": 0.25,
+  "best_loss": -0.00030092542466756013,
+  "static": {
+    "train": {
+      "rows": 43781,
+      "base": {
+        "mae": 379.5793837509422,
+        "rmse": 612.3636401436954
+      },
+      "calibration_only": {
+        "mae": 85.47579956054688,
+        "rmse": 130.41893005371094
+      },
+      "body_only": {
+        "mae": 377.8860464585094,
+        "rmse": 611.8986639497333
+      },
+      "calibrated_body": {
+        "mae": 84.50940916585309,
+        "rmse": 129.2943019049843
+      }
+    },
+    "validation": {
+      "rows": 11248,
+      "base": {
+        "mae": 379.56143314367,
+        "rmse": 617.1054991666392
+      },
+      "calibration_only": {
+        "mae": 85.55937194824219,
+        "rmse": 131.54629516601562
+      },
+      "body_only": {
+        "mae": 379.31072190611667,
+        "rmse": 617.050101956912
+      },
+      "calibrated_body": {
+        "mae": 85.53853142861814,
+        "rmse": 131.57486028402795
+      }
+    }
+  },
+  "ranking": {
+    "train": {
+      "baseline": {
+        "roots": 4273,
+        "pairs": 12226,
+        "best_fraction": 0.5867072314533115,
+        "teacher_regret_cp": 22.44184413760824,
+        "pair_accuracy": 0.6968346147554392,
+        "pair_cross_entropy": 0.5647286889215432
+      },
+      "candidate": {
+        "roots": 4273,
+        "pairs": 12226,
+        "best_fraction": 0.5897495904516733,
+        "teacher_regret_cp": 21.42124970746548,
+        "pair_accuracy": 0.703705218387044,
+        "pair_cross_entropy": 0.5547097003452415
+      }
+    },
+    "validation": {
+      "baseline": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5600739371534196,
+        "teacher_regret_cp": 22.360443622920517,
+        "pair_accuracy": 0.700197889182058,
+        "pair_cross_entropy": 0.6088390698477617
+      },
+      "candidate": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5619223659889094,
+        "teacher_regret_cp": 22.510166358595193,
+        "pair_accuracy": 0.6978891820580475,
+        "pair_cross_entropy": 0.6085407494880472
+      }
+    }
+  },
+  "calibration": {
+    "knots": [
+      -1800,
+      -1760,
+      -1720,
+      -1680,
+      -1640,
+      -1600,
+      -1560,
+      -1520,
+      -1480,
+      -1440,
+      -1400,
+      -1360,
+      -1320,
+      -1280,
+      -1240,
+      -1200,
+      -1160,
+      -1120,
+      -1080,
+      -1040,
+      -1000,
+      -960,
+      -920,
+      -880,
+      -840,
+      -800,
+      -760,
+      -720,
+      -680,
+      -640,
+      -600,
+      -560,
+      -520,
+      -480,
+      -440,
+      -400,
+      -360,
+      -320,
+      -280,
+      -240,
+      -200,
+      -160,
+      -120,
+      -80,
+      -40,
+      0,
+      40,
+      80,
+      120,
+      160,
+      200,
+      240,
+      280,
+      320,
+      360,
+      400,
+      440,
+      480,
+      520,
+      560,
+      600,
+      640,
+      680,
+      720,
+      760,
+      800,
+      840,
+      880,
+      920,
+      960,
+      1000,
+      1040,
+      1080,
+      1120,
+      1160,
+      1200,
+      1240,
+      1280,
+      1320,
+      1360,
+      1400,
+      1440,
+      1480,
+      1520,
+      1560,
+      1600,
+      1640,
+      1680,
+      1720,
+      1760,
+      1800
+    ],
+    "centers": [
+      -851.3162231445312,
+      -851.1680297851562,
+      -850.2527465820312,
+      -846.0726318359375,
+      -838.13671875,
+      -830.515380859375,
+      -824.41455078125,
+      -818.1700439453125,
+      -811.5704345703125,
+      -804.6185913085938,
+      -797.9036254882812,
+      -792.251953125,
+      -786.2192993164062,
+      -777.1943969726562,
+      -764.7068481445312,
+      -751.7761840820312,
+      -742.7578125,
+      -736.1832885742188,
+      -724.9957885742188,
+      -709.2025756835938,
+      -694.4334716796875,
+      -681.72216796875,
+      -667.987548828125,
+      -649.9646606445312,
+      -629.0887451171875,
+      -607.9700317382812,
+      -587.4113159179688,
+      -567.166015625,
+      -546.5414428710938,
+      -524.20751953125,
+      -498.64886474609375,
+      -468.1498718261719,
+      -430.944580078125,
+      -388.5858459472656,
+      -344.5393981933594,
+      -300.3878479003906,
+      -258.3126525878906,
+      -218.3711700439453,
+      -181.12185668945312,
+      -147.4517059326172,
+      -117.5324935913086,
+      -90.44132232666016,
+      -65.52232360839844,
+      -41.60637664794922,
+      -19.511329650878906,
+      0.530052125453949,
+      21.615737915039062,
+      45.07895278930664,
+      69.08931732177734,
+      94.0947036743164,
+      120.75682830810547,
+      148.57765197753906,
+      179.5715789794922,
+      214.87208557128906,
+      252.00535583496094,
+      291.2247314453125,
+      334.9862976074219,
+      379.90606689453125,
+      419.9643859863281,
+      454.21478271484375,
+      485.8090515136719,
+      515.0912475585938,
+      539.8450927734375,
+      562.6236572265625,
+      586.4234008789062,
+      608.6517333984375,
+      627.5887451171875,
+      645.799072265625,
+      665.4590454101562,
+      685.2605590820312,
+      703.2540283203125,
+      719.2179565429688,
+      733.1113891601562,
+      743.714599609375,
+      750.96142578125,
+      758.7665405273438,
+      770.3735961914062,
+      783.5880737304688,
+      794.5689697265625,
+      804.0888061523438,
+      813.3541259765625,
+      819.98486328125,
+      824.411376953125,
+      831.2785034179688,
+      841.0877075195312,
+      849.1537475585938,
+      853.8619384765625,
+      857.246826171875,
+      861.6336669921875,
+      868.1482543945312,
+      874.2011108398438
+    ]
+  },
+  "data_manifest": {
+    "counts": {
+      "test": 8565,
+      "dropped_test": 1,
+      "validation": 11248,
+      "dropped_validation": 5,
+      "train": 43781,
+      "dropped_train": 26
+    },
+    "static_games": {
+      "train": 945,
+      "validation": 236,
+      "test": 190
+    },
+    "ranking_roots": 5377,
+    "ranking_split_counts": {
+      "test": 563,
+      "validation": 541,
+      "train": 4273
+    },
+    "static_ranking_exact_overlap": 0,
+    "benchmark_positions_excluded": 24,
+    "input_sha256": {
+      "body-runs/frozen-body-export": "ab5a1efb165c3fc523a73cbc3abd9beff3bab5e5ce8e760da878f020e3cfbdd0",
+      "../.meepo-tools/nnue-independent-holdout.jsonl": "62e7249932cfc9086a6270cca5ebdb5d51394d1d2c49901320cf73dbfd22164f",
+      "../.meepo-tools/teacher-sf19-seed8412.jsonl": "c4b0fc12e4ecd09324be7403c1ea1cecb535dace3c2797382e6b1bf630550aef",
+      "../meepo-v7-threat/threat-runs/fresh.jsonl": "1b81d928d60ce9e48d091f4a3c0530e7ed8aa26a17f3f13652817cf91b3326ad",
+      "../meepo-v10-scale-ranking/scale-runs/final-480.jsonl": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842",
+      "tools/openings-scale-screen.txt": "9c3812ea865a0b2b95e7ea7764ca73196322109c925f7c66ffbde39bd34ec5f3",
+      "tools/openings-scale-confirmation.txt": "050c2bd48f249c0e05fc09e0797855610e3100be155bb7856431e7f3e2ed2eff"
+    },
+    "static_sha256": "f256561cbb17a1e3ab60d0c1ee79239adc5975a8898da7c55ff8cbd32a064b98",
+    "ranking_sha256": "73f37cf5a8809e52acffdf1d541244ee56ca45e04c9db924e06cad4426f4e842",
+    "static_features_sha256": "d4b77f8ee2aa84b951e360ce8d4174a5ac81d619e2b365167d59f83111f72747",
+    "ranking_features_sha256": "bc0f67450f271cf7894212690401eb02cc672282291ef286242a1f93a5011c71",
+    "architecture": {
+      "hidden": 128,
+      "maps": 42,
+      "buckets": 8
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "joint": false,
+      "qat": false,
+      "gain": 0.25,
+      "score": 0.0035742115039214166,
+      "calibrated_static": {
+        "mae": 85.81270734023235,
+        "rmse": 132.03458587517184
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5471349353049908,
+        "teacher_regret_cp": 22.67837338262477,
+        "pair_accuracy": 0.691622691292876,
+        "pair_cross_entropy": 0.6123816144276844
+      },
+      "seconds": 1.9
+    },
+    {
+      "epoch": 2,
+      "joint": false,
+      "qat": false,
+      "gain": 0.25,
+      "score": 0.005371051026188778,
+      "calibrated_static": {
+        "mae": 85.79542661138335,
+        "rmse": 132.02304200032293
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5471349353049908,
+        "teacher_regret_cp": 22.88354898336414,
+        "pair_accuracy": 0.6922823218997362,
+        "pair_cross_entropy": 0.6141806140410578
+      },
+      "seconds": 1.8
+    },
+    {
+      "epoch": 3,
+      "joint": false,
+      "qat": false,
+      "gain": 0.25,
+      "score": 0.0028314285214040965,
+      "calibrated_static": {
+        "mae": 85.79938411627778,
+        "rmse": 131.9080951786835
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5471349353049908,
+        "teacher_regret_cp": 22.835489833641404,
+        "pair_accuracy": 0.6926121372031662,
+        "pair_cross_entropy": 0.6116404968481614
+      },
+      "seconds": 1.7
+    },
+    {
+      "epoch": 4,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": -0.00030092542466756013,
+      "calibrated_static": {
+        "mae": 85.53853142861814,
+        "rmse": 131.57486028402795
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5619223659889094,
+        "teacher_regret_cp": 22.510166358595193,
+        "pair_accuracy": 0.6978891820580475,
+        "pair_cross_entropy": 0.6085407494880472
+      },
+      "seconds": 2.4
+    },
+    {
+      "epoch": 5,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.0017473823031966375,
+      "calibrated_static": {
+        "mae": 85.86348677186675,
+        "rmse": 132.0396645779085
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.55637707948244,
+        "teacher_regret_cp": 22.155268022181147,
+        "pair_accuracy": 0.6942612137203167,
+        "pair_cross_entropy": 0.6105484377980053
+      },
+      "seconds": 7.3
+    },
+    {
+      "epoch": 6,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.003796455212317323,
+      "calibrated_static": {
+        "mae": 86.00994426710912,
+        "rmse": 132.26729567708722
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5471349353049908,
+        "teacher_regret_cp": 23.175600739371536,
+        "pair_accuracy": 0.6879947229551451,
+        "pair_cross_entropy": 0.6125792035202207
+      },
+      "seconds": 5.0
+    },
+    {
+      "epoch": 7,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.0032727429063569256,
+      "calibrated_static": {
+        "mae": 86.04353207935779,
+        "rmse": 132.34057079209035
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5508317929759704,
+        "teacher_regret_cp": 23.21441774491682,
+        "pair_accuracy": 0.6883245382585752,
+        "pair_cross_entropy": 0.6120512927377292
+      },
+      "seconds": 9.7
+    },
+    {
+      "epoch": 8,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.0045219244258486654,
+      "calibrated_static": {
+        "mae": 86.04350335940445,
+        "rmse": 132.31935578725776
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5508317929759704,
+        "teacher_regret_cp": 22.902033271719038,
+        "pair_accuracy": 0.6870052770448549,
+        "pair_cross_entropy": 0.6133004778472151
+      },
+      "seconds": 7.9
+    },
+    {
+      "epoch": 9,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.003414951421033611,
+      "calibrated_static": {
+        "mae": 86.1093562140302,
+        "rmse": 132.3892068456794
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5471349353049908,
+        "teacher_regret_cp": 22.99260628465804,
+        "pair_accuracy": 0.6896437994722956,
+        "pair_cross_entropy": 0.6121852732355718
+      },
+      "seconds": 6.7
+    },
+    {
+      "epoch": 10,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.0048560275114101605,
+      "calibrated_static": {
+        "mae": 86.0916765178509,
+        "rmse": 132.36020585378938
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5360443622920518,
+        "teacher_regret_cp": 23.752310536044362,
+        "pair_accuracy": 0.6860158311345647,
+        "pair_cross_entropy": 0.6136285592879708
+      },
+      "seconds": 3.1
+    },
+    {
+      "epoch": 11,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.005561980580731872,
+      "calibrated_static": {
+        "mae": 86.04031747746646,
+        "rmse": 132.3466031808621
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5508317929759704,
+        "teacher_regret_cp": 23.91682070240296,
+        "pair_accuracy": 0.6856860158311346,
+        "pair_cross_entropy": 0.6143409322373405
+      },
+      "seconds": 2.4
+    },
+    {
+      "epoch": 12,
+      "joint": true,
+      "qat": true,
+      "gain": 0.25,
+      "score": 0.00467545140785008,
+      "calibrated_static": {
+        "mae": 86.14105371193604,
+        "rmse": 132.41528001911396
+      },
+      "preference": {
+        "roots": 541,
+        "pairs": 1516,
+        "best_fraction": 0.5471349353049908,
+        "teacher_regret_cp": 23.43807763401109,
+        "pair_accuracy": 0.6863456464379947,
+        "pair_cross_entropy": 0.61344181103515
+      },
+      "seconds": 27.2
+    }
+  ],
+  "model_sha256": "49333e7e9cf64deb79866eb81d20ae975843d62ae3dffa4e67ba8bceccc8af54",
+  "fingerprint": "9e09dbeaaa573f9cb004e3a3aca1473776d613fe72f08547e1e836874ebf4cb4"
+}

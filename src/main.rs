@@ -340,6 +340,48 @@ fn run() -> Result<(), String> {
             buf.flush().map_err(|e| e.to_string())?;
         }
         #[cfg(feature = "body-export")]
+        Some("body-bench") => {
+            use meepo_chess_engine::body;
+            use std::hint::black_box;
+            let steps = args
+                .get(1)
+                .and_then(|s| s.parse::<usize>().ok())
+                .unwrap_or(10000)
+                .max(1);
+            let mut b = Board::default();
+            let mut rng = 741293u64;
+            let mut anchor = meepo_chess_engine::pretrained::Cache::default();
+            let mut items = Vec::with_capacity(steps);
+            for i in 0..steps {
+                let mut moves = game::legal_moves(&b);
+                if moves.is_empty() || i % 101 == 100 {
+                    b = Board::default();
+                    moves = game::legal_moves(&b);
+                }
+                let base = anchor.base_score(&b).clamp(-1000, 1000);
+                items.push((b.clone(), base));
+                rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1);
+                b = game::after(&b, moves[((rng >> 32) as usize) % moves.len()]);
+            }
+            let mut c = body::Cache::default();
+            let time = Instant::now();
+            let mut incremental = 0i64;
+            for (b, base) in &items {
+                incremental += i64::from(black_box(c.correction(black_box(b), *base)));
+            }
+            let inc = time.elapsed().as_nanos();
+            let time = Instant::now();
+            let mut full = 0i64;
+            for (b, base) in &items {
+                full += i64::from(black_box(body::full_correction(black_box(b), *base)));
+            }
+            let plain = time.elapsed().as_nanos();
+            if full != incremental {
+                return Err("body benchmark checksum mismatch".into());
+            }
+            println!("positions {steps} incremental_ns {:.2} full_ns {:.2} speedup {:.2} checksum {full}",inc as f64/steps as f64,plain as f64/steps as f64,plain as f64/inc as f64);
+        }
+        #[cfg(feature = "body-export")]
         Some("body-score") => {
             use meepo_chess_engine::body;
             let mut anchor = meepo_chess_engine::pretrained::Cache::default();

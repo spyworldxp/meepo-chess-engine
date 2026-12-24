@@ -259,16 +259,59 @@ impl Cache {
         correction(&self.cells[own].acc, &self.cells[other].acc, phase(b), base)
     }
 }
-fn correction(own: &Row, other: &Row, p: i32, base: i32) -> i32 {
-    let w = weights();
+#[inline]
+fn heads_scalar(own: &Row, other: &Row, output: &[Row; 2]) -> [i32; 2] {
     let mut sum = [0i32; 2];
     for i in 0..H {
         let a = i32::from(own[i].clamp(0, QA as i16));
         let b = i32::from(other[i].clamp(0, QA as i16));
         let d = a * a - b * b;
-        sum[0] += d * i32::from(w.output[0][i]);
-        sum[1] += d * i32::from(w.output[1][i]);
+        sum[0] += d * i32::from(output[0][i]);
+        sum[1] += d * i32::from(output[1][i]);
     }
+    sum
+}
+#[inline]
+fn heads(own: &Row, other: &Row, output: &[Row; 2]) -> [i32; 2] {
+    #[cfg(target_arch = "x86_64")]
+    if std::is_x86_feature_detected!("avx2") {
+        // SAFETY: AVX2 detected. 128 i16 lanes; squared clipped values fit
+        // i16 (QA=64), differences fit, and every full dot fits i32.
+        return unsafe { heads_avx2(own, other, output) };
+    }
+    heads_scalar(own, other, output)
+}
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn heads_avx2(own: &Row, other: &Row, output: &[Row; 2]) -> [i32; 2] {
+    use std::arch::x86_64::*;
+    let z = _mm256_setzero_si256();
+    let max = _mm256_set1_epi16(QA as i16);
+    let mut sum = [z; 2];
+    for i in (0..H).step_by(16) {
+        let a = _mm256_max_epi16(
+            z,
+            _mm256_min_epi16(max, _mm256_loadu_si256(own.as_ptr().add(i).cast())),
+        );
+        let b = _mm256_max_epi16(
+            z,
+            _mm256_min_epi16(max, _mm256_loadu_si256(other.as_ptr().add(i).cast())),
+        );
+        let diff = _mm256_sub_epi16(_mm256_mullo_epi16(a, a), _mm256_mullo_epi16(b, b));
+        for (k, s) in sum.iter_mut().enumerate() {
+            let o = _mm256_loadu_si256(output[k].as_ptr().add(i).cast());
+            *s = _mm256_add_epi32(*s, _mm256_madd_epi16(diff, o));
+        }
+    }
+    sum.map(|v| {
+        let mut lanes = [0i32; 8];
+        _mm256_storeu_si256(lanes.as_mut_ptr().cast(), v);
+        lanes.iter().sum()
+    })
+}
+fn correction(own: &Row, other: &Row, p: i32, base: i32) -> i32 {
+    let w = weights();
+    let mut sum = heads(own, other, &w.output);
     for (i, s) in sum.iter_mut().enumerate() {
         *s += QA * QA * i32::from(w.tempo[i]);
     }
@@ -301,6 +344,17 @@ mod tests {
     fn knight_bitboard_matches_reference() {
         for s in Square::ALL {
             assert_eq!(knight_attacks(1u64 << (s as usize)), get_knight_moves(s).0);
+        }
+    }
+    #[test]
+    fn vectorized_head_matches_scalar() {
+        for k in [1, 7, 29, 63, 127, 511] {
+            let a = std::array::from_fn(|i| ((i * k) % 155) as i16 - 45);
+            let b = std::array::from_fn(|i| ((i * (k + 3)) % 257) as i16 - 100);
+            let o = std::array::from_fn(|p| {
+                std::array::from_fn(|i| ((i * (k + p + 1)) % 1025) as i16 - 512)
+            });
+            assert_eq!(heads(&a, &b, &o), heads_scalar(&a, &b, &o));
         }
     }
     #[test]
