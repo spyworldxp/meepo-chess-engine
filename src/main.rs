@@ -1,0 +1,287 @@
+mod play;
+use cozy_chess::Board;
+use meepo_chess_engine::{
+    game,
+    search::{search, uci_score, Limits, ResultLine, Table},
+};
+use std::{
+    io::{self, BufRead, Write},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc, Mutex,
+    },
+    thread::{self, JoinHandle},
+    time::{Duration, Instant},
+};
+
+fn say(line: &str) {
+    let mut out = io::stdout().lock();
+    let _ = writeln!(out, "{line}");
+    let _ = out.flush();
+}
+fn pv_string(b: &Board, result: &ResultLine) -> String {
+    let mut b = b.clone();
+    result
+        .pv
+        .iter()
+        .map(|&m| {
+            let s = game::coordinate(&b, m);
+            b.play_unchecked(m);
+            s
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+fn go_limits(s: &str, b: &Board, overhead: u64) -> Result<(Limits, bool), String> {
+    let mut l = Limits::default();
+    let mut infinite = false;
+    let mut time = None;
+    let mut clocks = [None; 2];
+    let mut inc = [0; 2];
+    let mut to_go = 28;
+    let mut it = s.split_whitespace();
+    while let Some(k) = it.next() {
+        if k == "infinite" {
+            infinite = true;
+            continue;
+        }
+        let n = it
+            .next()
+            .ok_or_else(|| format!("missing value for {k}"))?
+            .parse::<u64>()
+            .map_err(|_| format!("invalid value for {k}"))?;
+        match k {
+            "depth" => l.depth = n.clamp(1, 96) as u8,
+            "nodes" => l.nodes = n,
+            "movetime" => time = Some(n),
+            "wtime" => clocks[0] = Some(n),
+            "btime" => clocks[1] = Some(n),
+            "winc" => inc[0] = n,
+            "binc" => inc[1] = n,
+            "movestogo" => to_go = n.clamp(1, 1000),
+            _ => return Err(format!("unsupported go parameter: {k}")),
+        }
+    }
+    let side = b.side_to_move() as usize;
+    if !infinite {
+        let budget = time
+            .map(|n| n.saturating_sub(overhead.min(n / 10)))
+            .or_else(|| {
+                clocks[side].map(|ms: u64| {
+                    let left = ms.saturating_sub(overhead);
+                    (left / to_go)
+                        .saturating_add(inc[side].saturating_mul(3) / 4)
+                        .min(left / 2)
+                })
+            });
+        l.time = budget.map(|n| Duration::from_millis(n.max(1)));
+    }
+    Ok((l, infinite))
+}
+struct Job {
+    stop: Arc<AtomicBool>,
+    thread: JoinHandle<()>,
+}
+fn join(job: &mut Option<Job>) {
+    if let Some(j) = job.take() {
+        j.stop.store(true, Ordering::Relaxed);
+        let _ = j.thread.join();
+    }
+}
+fn uci() {
+    let (mut board, mut hist) = game::position("startpos").unwrap();
+    let mut table = Arc::new(Mutex::new(Table::new(16)));
+    let mut job = None;
+    let mut overhead = 20u64;
+    for line in io::stdin().lock().lines().map_while(Result::ok) {
+        let txt = line.trim();
+        let (cmd, tail) = txt.split_once(char::is_whitespace).unwrap_or((txt, ""));
+        let tail = tail.trim();
+        match cmd {
+            "uci" => {
+                say("id name Meepo 0.1.0");
+                say("id author Meepo Chess Engine contributors");
+                say("option name Hash type spin default 16 min 1 max 256");
+                say("option name Move Overhead type spin default 20 min 0 max 5000");
+                say("option name Clear Hash type button");
+                say("uciok");
+            }
+            "isready" => say("readyok"),
+            "ucinewgame" => {
+                join(&mut job);
+                table.lock().unwrap().clear();
+                (board, hist) = game::position("startpos").unwrap();
+            }
+            "setoption" => {
+                join(&mut job);
+                let (name, value) = tail
+                    .strip_prefix("name ")
+                    .unwrap_or(tail)
+                    .split_once(" value ")
+                    .unwrap_or((tail.strip_prefix("name ").unwrap_or(tail), ""));
+                match name.to_ascii_lowercase().as_str() {
+                    "hash" => {
+                        if let Ok(n) = value.parse() {
+                            table = Arc::new(Mutex::new(Table::new(n)));
+                        } else {
+                            say("info string invalid Hash value");
+                        }
+                    }
+                    "clear hash" => table.lock().unwrap().clear(),
+                    "move overhead" => {
+                        if let Ok(n) = value.parse::<u64>() {
+                            overhead = n.min(5000)
+                        } else {
+                            say("info string invalid Move Overhead value")
+                        }
+                    }
+                    _ => say("info string unknown option"),
+                }
+            }
+            "position" => {
+                join(&mut job);
+                match game::position(tail) {
+                    Ok(pair) => (board, hist) = pair,
+                    Err(e) => say(&format!("info string {e}")),
+                }
+            }
+            "go" => {
+                join(&mut job);
+                match go_limits(tail, &board, overhead) {
+                    Err(e) => say(&format!("info string {e}")),
+                    Ok((limits, infinite)) => {
+                        let (b, h, t) = (board.clone(), hist.clone(), table.clone());
+                        let stop = Arc::new(AtomicBool::new(false));
+                        let signal = stop.clone();
+                        let thread = thread::spawn(move || {
+                            let r = search(
+                                &b,
+                                h,
+                                &mut t.lock().unwrap(),
+                                limits,
+                                signal.clone(),
+                                |r| {
+                                    let ms = r.elapsed.as_millis() as u64;
+                                    say(&format!(
+                                        "info depth {} score {} nodes {} time {} nps {} pv {}",
+                                        r.depth,
+                                        uci_score(r.score),
+                                        r.nodes,
+                                        ms,
+                                        r.nodes.saturating_mul(1000) / ms.max(1),
+                                        pv_string(&b, r)
+                                    ));
+                                },
+                            );
+                            while infinite && !signal.load(Ordering::Relaxed) {
+                                thread::sleep(Duration::from_millis(2));
+                            }
+                            say(&format!(
+                                "bestmove {}",
+                                r.pv.first()
+                                    .map_or_else(|| "0000".into(), |&m| game::coordinate(&b, m))
+                            ));
+                        });
+                        job = Some(Job { stop, thread });
+                    }
+                }
+            }
+            "stop" => join(&mut job),
+            "quit" => break,
+            "" => {}
+            _ => say(&format!("info string unsupported command: {cmd}")),
+        }
+    }
+    join(&mut job);
+}
+const BENCH: &[&str] = &[
+    "startpos",
+    "fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+    "fen 8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+    "fen r4rk1/1pp1qppp/p1np1n2/8/2B1P1b1/2N2N2/PPP2PPP/R2QR1K1 w - - 0 14",
+];
+fn run() -> Result<(), String> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        None | Some("uci") => uci(),
+        Some("play") => {
+            let depth = args
+                .get(1)
+                .map_or(Ok(5), |s| s.parse::<u8>())
+                .map_err(|_| "invalid depth")?;
+            play::run(depth)?;
+        }
+        Some("perft") => {
+            let d = args
+                .get(1)
+                .ok_or("usage: meepo perft DEPTH [six FEN fields]")?
+                .parse::<u8>()
+                .map_err(|_| "invalid depth")?;
+            if d > 8 {
+                return Err("perft supports depths 0..8".into());
+            }
+            let b = if args.len() > 2 {
+                game::position(&format!("fen {}", args[2..].join(" ")))?.0
+            } else {
+                Board::default()
+            };
+            let t = Instant::now();
+            let nodes = game::perft(&b, d);
+            println!(
+                "perft depth {d} nodes {nodes} time {:.3}s",
+                t.elapsed().as_secs_f64()
+            );
+        }
+        Some("bench") => {
+            let d = args
+                .get(1)
+                .map_or(Ok(5), |v| v.parse::<u8>())
+                .map_err(|_| "invalid depth")?;
+            if !(1..=16).contains(&d) {
+                return Err("bench supports depths 1..16".into());
+            }
+            let clock = Instant::now();
+            let mut total = 0;
+            for (idx, pos) in BENCH.iter().enumerate() {
+                let (b, h) = game::position(pos)?;
+                let r = search(
+                    &b,
+                    h,
+                    &mut Table::new(16),
+                    Limits {
+                        depth: d,
+                        ..Default::default()
+                    },
+                    Arc::new(AtomicBool::new(false)),
+                    |_| {},
+                );
+                println!(
+                    "position {} depth {} score {} nodes {} pv {}",
+                    idx + 1,
+                    r.depth,
+                    uci_score(r.score),
+                    r.nodes,
+                    pv_string(&b, &r)
+                );
+                total += r.nodes;
+            }
+            let s = clock.elapsed().as_secs_f64();
+            println!(
+                "bench nodes {total} elapsed {s:.3}s nps {:.0}",
+                total as f64 / s
+            );
+        }
+        _ => {
+            return Err(
+                "usage: meepo [uci | play [DEPTH] | perft DEPTH [FEN] | bench [DEPTH]]".into(),
+            )
+        }
+    }
+    Ok(())
+}
+fn main() {
+    if let Err(e) = run() {
+        eprintln!("{e}");
+        std::process::exit(2);
+    }
+}

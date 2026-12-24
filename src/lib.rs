@@ -1,0 +1,6 @@
+//! Standard-chess rules adapters, position evaluator, and interruptible search.
+//! Applications can own separate Boards and search Tables for independent games.
+pub mod eval;
+pub mod game;
+pub mod search;
+pub use cozy_chess::{Board, Color, Move, Piece, Square};

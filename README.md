@@ -1,0 +1,77 @@
+# Meepo Chess Engine
+
+Meepo is a playable, headless Rust chess engine. It uses its own search and handcrafted evaluation on top of the MIT-licensed `cozy-chess` legal move generator. Use the terminal board to play a game, connect the UCI executable to a chess GUI, or call the Rust library from a server. No opening book, downloaded model, network service, or GPU is needed at runtime.
+
+**Strength:** this is an initial, single-search-thread engine, not a Stockfish replacement. Perft measures rules correctness; nodes per second measures throughput. Neither measures Elo.
+
+## Build and play
+
+Install a Rust toolchain and a native linker (e.g., Visual Studio C++ Build Tools on Windows). From the clone:
+
+```sh
+cargo build --release --locked
+cargo run --release --locked -- play 5
+```
+
+You play White. Enter `e2e4` and Meepo prints its reply and the new board. Castling is `e1g1` or `e1c1`; promotions need a suffix, e.g. `a7a8q`. Type `quit` to exit. The number after `play` sets the search depth in plies. For faster replies, try 3.
+
+To use a GUI, register **target/release/meepo** (Windows: **target\release\meepo.exe**) as a UCI engine. Run it without arguments for UCI over stdin/stdout. Example interactive session, one command per line:
+
+```text
+uci
+isready
+position startpos moves e2e4 e7e5
+go movetime 1000
+```
+
+After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, MultiPV, Chess960, tablebases, neural evaluation, or parallel search.
+
+## Inside
+
+- **Rules** (`src/game.rs`): legal bitboard generation from cozy-chess, standard castling translation, en passant including pinned-pawn cases, all four promotions, checkmate/stalemate, common dead-material positions, and threefold/fifty-move draw handling. For search and the terminal client, claimable draws are taken immediately. A bare FEN cannot encode past repetitions: pass the move history. Boards are copied before search moves; no mutable undo stack is shared.
+- **Search** (`src/search.rs`): iterative deepening, principal-variation alpha-beta search, aspiration windows, quiescence with all legal check evasions, conservative late-move reductions with verification on alpha raises, TT-first ordering, capture/promotion priority, killers and quiet history. Zobrist board keys normalize uncapturable en-passant rights. TT score reuse also checks reversible history/clock context; near-mate scores are normalized across ply. If interrupted, return the last complete iteration or a legal fallback.
+- **Evaluation** (`src/eval.rs`): tapered opening/endgame material and formula-based piece-square terms; passed, doubled, isolated and supported pawns; mobility, bishop pair, open rook files, king shelter, threats near the king and endgame centralization.
+- **Integration**: `game::position`, `game::status`, `game::parse_move` and `search::search` are public. A UCI process owns one active game analysis. For concurrent web games, use a bounded process pool, send each job its position and move history, and enforce time/node/memory limits. This repo does **not** ship a hosted game, authentication or matchmaking.
+
+## Verify
+
+```sh
+cargo fmt --all --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo run --release --locked -- perft 5
+cargo run --release --locked -- bench 6
+```
+
+Known checks: opening depth 5 = **4,865,609** legal leaves; Kiwipete depth 4 = **4,085,603**. Tests include four special-move perft positions; castling through check, pinned en passant, underpromotion, hash/FEN round trips, draw/mate precedence, tactics, node limits, live UCI cancellation and terminal play.
+
+Optional independent verification uses `python-chess` only as a test referee. Install it in an isolated virtual environment. Supply your own separately installed reference executable:
+
+```sh
+python -m pip install python-chess==1.999
+python tools/verify_reference.py ./target/release/meepo --positions 64
+python tools/verify_reference.py ./target/release/meepo --reference /path/to/stockfish --nodes 1500
+```
+
+Use `--movetime-ms 100` instead of `--nodes` for equal fixed time. `--openings path.txt` supplies a larger set, one UCI move sequence per line. Each opening is played twice at swapped colors; games that reach the 300-ply cap without a rules result are reported unfinished, not scored as draws. Other engines may count search nodes differently.
+
+**Measured baseline** (x86-64 Linux, Rust 1.88 release): independent perft matched 64 seeded positions, 334,046 leaves. Four depth-6 search positions visited 516,058 nodes. A stable stack-based move-ordering fast path preserved those nodes; five interleaved single-core runs reduced median elapsed time from 462 to 387 ms on the test host. This is a runtime measurement, not a playing-strength gain. A four-game smoke match vs Stockfish 15.1, one thread/16 MiB each and 1,500 nodes/move, scored **0 wins, 1 draw, 3 losses**. Four games do not establish an Elo rating.
+
+## Path to a stronger engine
+
+1. **Freeze a baseline.** Record both commits, exact compiler flags, hardware, settings, seeded openings and color pairs. Use a held-out tactical/endgame suite plus node and wall-clock budgets. Aggregate W/D/L and paired outcomes over hundreds or thousands of games; predeclare an Elo interval and statistical stopping rule before promoting changes.
+2. **Improve search in isolated experiments.** Try static exchange evaluation for capture ordering, verified null-move pruning with endgame safeguards, staged move generation and tuned reductions. Gate on mate/evasion and zugzwang regressions, then the match suite. Never infer Elo from lower node counts.
+3. **Train an original NNUE.** Generate diverse legal self-play positions with provenance, split by whole games/opening families, and train a small king-aware sparse network. Keep the classical evaluator as baseline. Compare full vs incremental accumulators on special moves, check integer inference against training outputs, measure CPU throughput, and accept only after held-out matches. No trained network is included today.
+4. **Scale after single-thread strength is measured.** Compare optional shared-TT parallel search at 1/2/4 workers under equal wall time and memory; test safe publication, cancellation, and oversubscription. Run web games as isolated bounded jobs rather than assigning all available cores to each game.
+
+## References and licensing
+
+These projects informed the design comparisons, not the source code:
+
+- [Stockfish](https://github.com/official-stockfish/Stockfish): UCI separation, NNUE and the Fishtest validation model.
+- [Triumviratus](https://github.com/Tors3/Triumviratus): bitboard alpha-beta engine, bench and profile-guided builds.
+- [Reckless](https://github.com/codedeliveryservice/Reckless): Rust UCI engine, configurable hash, bench/perft and OpenBench testing.
+- [Pawnocchio](https://github.com/JonathanHallstrom/pawnocchio): comparison point for alpha-beta with a trained neural evaluator.
+- [GaiaChess](https://github.com/jromang/gaiachess): Rust PVS, aspiration windows, late-move reductions, and parallel-search design.
+
+No reference engine code, opening book, binary or neural weights are bundled. Runtime dependencies are [cozy-chess and cozy-chess-types](https://github.com/analog-hors/cozy-chess), pinned in Cargo.lock; see [their MIT notice](THIRD-PARTY-LICENSE-cozy-chess.txt). That notice applies to those dependencies, not to Meepo's original sources.

@@ -1,0 +1,17 @@
+[package]
+name = "meepo-chess-engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A portable UCI engine with original search and evaluation"
+
+[dependencies]
+cozy-chess = "=0.3.4"
+
+[[bin]]
+name = "meepo"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
