@@ -13,6 +13,8 @@ threat-conditioned = ["threat-residual"]
 head-export = ["pretrained"]
 teacher-head = ["pretrained"]
 teacher-head-uncapped = ["teacher-head"]
+ranking-head = ["teacher-head"]
+ranking-q4 = ["pretrained"]
 fitted = []
 nnue = []
 

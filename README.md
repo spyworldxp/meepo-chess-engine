@@ -99,3 +99,7 @@ No reference engine search, opening book or upstream executable is bundled. The 
 ## Research branch: threat-aware evaluation
 
 The default remains Meepo 0.2.0. See [the v7 experiment report](docs/strength-v7-threat.md) for the original threat-conditioned models, fused output-head candidates, reproduction, and match outcomes. The four variants are opt-in, not claims of a stronger release.
+
+## Research branch: move-ranking supervision
+
+The opt-in `ranking-head` and `ranking-q4` features test learning relative move preferences from independent Stockfish searches, rather than regressing absolute evaluations. See [data and evidence](docs/v8-ranking/README.md). They leave the default 0.2.0 engine unchanged.

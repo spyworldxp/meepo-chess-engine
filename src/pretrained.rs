@@ -12,6 +12,10 @@ type Row = [i16; WIDTH];
 struct Weights {
     rows: Box<[Row]>,
     offset: i16,
+    #[cfg(feature = "ranking-q4")]
+    wide: Box<[Row; 2]>,
+    #[cfg(feature = "ranking-q4")]
+    center: [i64; 2],
 }
 
 fn weights() -> &'static Weights {
@@ -27,13 +31,15 @@ fn weights() -> &'static Weights {
             })
             .collect::<Vec<Row>>()
             .into_boxed_slice();
-        #[cfg(feature = "teacher-head")]
+        #[cfg(all(feature = "teacher-head", not(feature = "ranking-q4")))]
         let rows = {
             let mut rows = rows;
-            #[cfg(not(feature = "teacher-head-uncapped"))]
+            #[cfg(not(any(feature = "teacher-head-uncapped", feature = "ranking-head")))]
             let d = include_bytes!("teacher-head.bin");
-            #[cfg(feature = "teacher-head-uncapped")]
+            #[cfg(all(feature = "teacher-head-uncapped", not(feature = "ranking-head")))]
             let d = include_bytes!("teacher-head-uncapped.bin");
+            #[cfg(feature = "ranking-head")]
+            let d = include_bytes!("ranking-head.bin");
             assert_eq!(&d[..8], b"MHEAD001");
             assert_eq!(d.len(), 8 + WIDTH * 2);
             for i in 0..WIDTH * 2 {
@@ -48,7 +54,24 @@ fn weights() -> &'static Weights {
                 .all(|&v| (-128..=128).contains(&v)),
             "output weights exceed SIMD range"
         );
+        #[cfg(feature = "ranking-q4")]
+        let wide = {
+            let delta = include_bytes!("ranking-q4.bin");
+            assert_eq!(&delta[..8], b"MHQ40001");
+            assert_eq!(delta.len(), 8 + 2 * WIDTH);
+            Box::new(std::array::from_fn(|k| {
+                std::array::from_fn(|i| {
+                    4 * rows[INPUT + 1 + k][i] + i16::from(delta[8 + k * WIDTH + i] as i8)
+                })
+            }))
+        };
+        #[cfg(feature = "ranking-q4")]
+        let center = std::array::from_fn(|k| wide[k].iter().map(|&w| i64::from(w) * 32768).sum());
         Weights {
+            #[cfg(feature = "ranking-q4")]
+            wide,
+            #[cfg(feature = "ranking-q4")]
+            center,
             rows,
             offset: i16::from_le_bytes([BYTES[end], BYTES[end + 1]]),
         }
@@ -123,7 +146,10 @@ impl Cache {
     }
     pub fn base_score(&mut self, b: &Board) -> i32 {
         let w = weights();
+        #[cfg(not(feature = "ranking-q4"))]
         let mut halves = [0; 2];
+        #[cfg(feature = "ranking-q4")]
+        let mut wide_sum = 0i64;
         for side in Color::ALL {
             let king = b.king(side) as usize ^ (56 * side as usize);
             let wing = usize::from(king % 8 >= 4);
@@ -159,10 +185,20 @@ impl Cache {
                     }
                 }
             }
-            let out = &w.rows[INPUT + 1 + usize::from(side != b.side_to_move())];
-            halves[side as usize] = dot(&cell.acc, out);
+            let k = usize::from(side != b.side_to_move());
+            #[cfg(not(feature = "ranking-q4"))]
+            {
+                halves[side as usize] = dot(&cell.acc, &w.rows[INPUT + 1 + k]);
+            }
+            #[cfg(feature = "ranking-q4")]
+            {
+                wide_sum += wide_dot(&cell.acc, &w.wide[k], w.center[k]);
+            }
         }
+        #[cfg(not(feature = "ranking-q4"))]
         let sum = i64::from(halves[0].wrapping_add(halves[1]));
+        #[cfg(feature = "ranking-q4")]
+        let sum = i64::from((wide_sum / 4) as i32);
         let raw = ((sum / 255 + i64::from(w.offset)) * 400) / (255 * 64);
         let mat = 450 * (b.pieces(Piece::Knight) | b.pieces(Piece::Bishop)).len()
             + 650 * b.pieces(Piece::Rook).len()
@@ -171,6 +207,62 @@ impl Cache {
     }
 }
 
+#[cfg(feature = "ranking-q4")]
+fn wide_scalar(acc: &Row, w: &Row) -> i64 {
+    acc.iter()
+        .zip(w)
+        .map(|(&a, &b)| {
+            let x = i64::from(a.clamp(0, 255));
+            x * x * i64::from(b)
+        })
+        .sum()
+}
+#[cfg(feature = "ranking-q4")]
+fn wide_dot(acc: &Row, w: &Row, center: i64) -> i64 {
+    #[cfg(target_arch = "x86_64")]
+    if std::is_x86_feature_detected!("avx2") {
+        // SAFETY: AVX2 is detected, WIDTH is 1024; original |weight|<=128
+        // plus at most 127 quarter-units bounds every 512-feature partial.
+        return unsafe { wide_avx2(acc, w, center) };
+    }
+    let _ = center;
+    wide_scalar(acc, w)
+}
+#[cfg(all(feature = "ranking-q4", target_arch = "x86_64"))]
+#[target_feature(enable = "avx2")]
+unsafe fn wide_avx2(acc: &Row, w: &Row, center: i64) -> i64 {
+    use std::arch::x86_64::*;
+    let mut total = center;
+    for start in [0, 512] {
+        let mut sum = _mm256_setzero_si256();
+        for i in (start..start + 512).step_by(16) {
+            let v = _mm256_loadu_si256(acc.as_ptr().add(i).cast());
+            let v = _mm256_max_epi16(
+                _mm256_setzero_si256(),
+                _mm256_min_epi16(v, _mm256_set1_epi16(255)),
+            );
+            let x = _mm256_xor_si256(_mm256_mullo_epi16(v, v), _mm256_set1_epi16(i16::MIN));
+            let r = _mm256_loadu_si256(w.as_ptr().add(i).cast());
+            sum = _mm256_add_epi32(sum, _mm256_madd_epi16(x, r));
+        }
+        let mut lanes = [0i32; 8];
+        _mm256_storeu_si256(lanes.as_mut_ptr().cast(), sum);
+        total += lanes.into_iter().map(i64::from).sum::<i64>();
+    }
+    total
+}
+#[cfg(all(test, feature = "ranking-q4"))]
+#[test]
+fn quarter_kernel_agrees_with_wide_oracle() {
+    for b in [0, 1, 4, 8, 31, 255, 377] {
+        let a = std::array::from_fn(|i| ((i * b) % 700) as i16 - 150);
+        let w = std::array::from_fn(|i| if i % 7 == 0 { -636 } else { 633 });
+        let center = w.iter().map(|&x| i64::from(x) * 32768).sum();
+        assert_eq!(wide_dot(&a, &w, center), wide_scalar(&a, &w));
+    }
+}
+
+#[cfg(any(not(feature = "ranking-q4"), test, feature = "head-export"))]
 #[inline]
 fn scalar_dot(acc: &Row, out: &Row) -> i32 {
     acc.iter()
@@ -182,6 +274,7 @@ fn scalar_dot(acc: &Row, out: &Row) -> i32 {
         .fold(0, i32::wrapping_add)
 }
 
+#[cfg(any(not(feature = "ranking-q4"), test, feature = "head-export"))]
 #[inline]
 fn dot(acc: &Row, out: &Row) -> i32 {
     #[cfg(target_arch = "x86_64")]
@@ -192,7 +285,10 @@ fn dot(acc: &Row, out: &Row) -> i32 {
     scalar_dot(acc, out)
 }
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(all(
+    target_arch = "x86_64",
+    any(not(feature = "ranking-q4"), test, feature = "head-export")
+))]
 #[target_feature(enable = "avx2")]
 unsafe fn avx2_dot(acc: &Row, out: &Row) -> i32 {
     use std::arch::x86_64::*;

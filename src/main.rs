@@ -103,6 +103,10 @@ fn uci() {
                     "Meepo research NNUE"
                 } else if cfg!(feature = "fitted") {
                     "fitted"
+                } else if cfg!(feature = "ranking-q4") {
+                    "Akimbo + Meepo quarter-unit PV-leaf ranking head"
+                } else if cfg!(feature = "ranking-head") {
+                    "Akimbo + Meepo PV-leaf ranking head"
                 } else if cfg!(feature = "teacher-head-uncapped") {
                     "Akimbo + Meepo unrestricted-calibration output head"
                 } else if cfg!(feature = "teacher-head") {

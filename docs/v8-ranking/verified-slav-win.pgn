@@ -1,0 +1,14 @@
+[Event "Meepo controlled match: openings-neural.txt"]
+[Site "Cloud test host"]
+[Date "2026.12.24"]
+[Round "11"]
+[White "Meepo rank PV-leaf"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "e100c261a79901d74fcb0e7b05cc460319cb4b5199f27cf1a0f2930110471689"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 { End of predetermined opening; colors reversed for the paired game. } 4. Bf4 Nc6 5. e3 Qb6 6. Nc3 Nf6 7. Bd3 a6 8. Rb1 Nb4 9. Nf3 Nxd3+ 10. Qxd3 e6 11. O-O Bd7 12. Rfc1 Be7 13. Ne5 O-O 14. h3 Rfc8 15. Nxd7 Nxd7 16. Bg3 Rc6 17. Na4 Rac8 18. Nxb6 Rxc1+ 19. Kh2 Nxb6 20. Rxc1 Rxc1 21. Qb3 Rc6 22. a4 h5 23. a5 h4 24. Bf4 f6 25. axb6 g5 26. Bc7 Rc1 27. e4 Kg7 28. exd5 f5 29. d6 Bxd6+ 30. Bxd6 Kf7 31. Qf3 Kg6 32. Qxb7 Re1 33. Be5 Rxe5 34. dxe5 g4 35. Qxa6 g3+ 36. fxg3 Kf7 37. gxh4 Kg6 38. b7 Kf7 39. b8=Q f4 40. Qbb7+ Kg6 41. Qxe6+ Kh5 42. Qh7# 1-0
