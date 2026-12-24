@@ -1,0 +1,41 @@
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -443,7 +443,9 @@
+         let mut best = -INF;
+         let mut bestmove = None;
+         let mut quiet_count = 0;
+-        for (i, &m) in moves.iter().enumerate() {
++        let mut searched_quiet = 0;
++        for i in 0..moves.len() {
++            let m = moves[i];
+             let quiet = game::capture(b, m).is_none() && m.promotion.is_none();
+             let n = game::after(b, m);
+             if quiet {
+@@ -504,16 +506,20 @@
+                 if quiet {
+                     self.reward(b, m, p, d);
+                     // Reduce history values for previous quiets that failed to cut.
+-                    for &failed in &moves[..i] {
+-                        if failed.promotion.is_none() && game::capture(b, failed).is_none() {
+-                            let h = &mut self.quiet[b.side_to_move() as usize]
+-                                [failed.from as usize][failed.to as usize];
+-                            let penalty = (8 * d * d).min(1024);
+-                            *h -= penalty + *h * penalty / 16000;
+-                        }
++                    for &failed in &moves[..searched_quiet] {
++                        let h = &mut self.quiet[b.side_to_move() as usize][failed.from as usize]
++                            [failed.to as usize];
++                        let penalty = (8 * d * d).min(1024);
++                        *h -= penalty + *h * penalty / 16000;
+                     }
+                 }
+                 break;
++            }
++            // Compact only actually searched quiets in the already-consumed
++            // prefix. This cannot overwrite a future move: searched_quiet <= i.
++            if quiet {
++                moves[searched_quiet] = m;
++                searched_quiet += 1;
+             }
+         }
+         if !self.in_null {

@@ -1,0 +1,709 @@
+diff --git a/src/exchange.rs b/src/exchange.rs
+new file mode 100644
+index 0000000..6acd175
+--- /dev/null
++++ b/src/exchange.rs
+@@ -0,0 +1,93 @@
++//! A deliberately conservative static-exchange ordering heuristic.
++//! This isn't a legal tactical solver: absolute pins are ignored. Therefore
++//! its scores are used to order moves, never to discard a legal capture.
++use crate::{eval::ORDER_VALUE, game};
++use cozy_chess::{
++    get_bishop_moves, get_king_moves, get_knight_moves, get_pawn_attacks, get_rook_moves, BitBoard,
++    Board, Color, Move, Piece, Rank, Square,
++};
++
++fn attackers(b: &Board, sq: Square, side: Color, occupied: BitBoard) -> BitBoard {
++    let diagonal =
++        get_bishop_moves(sq, occupied) & (b.pieces(Piece::Bishop) | b.pieces(Piece::Queen));
++    let straight = get_rook_moves(sq, occupied) & (b.pieces(Piece::Rook) | b.pieces(Piece::Queen));
++    (diagonal
++        | straight
++        | (get_pawn_attacks(sq, !side) & b.pieces(Piece::Pawn))
++        | (get_knight_moves(sq) & b.pieces(Piece::Knight))
++        | (get_king_moves(sq) & b.pieces(Piece::King)))
++        & b.colors(side)
++        & occupied
++}
++
++/// Estimate net material from alternating least-valuable recaptures on the
++/// destination. Recompute rays after each removal to uncover x-ray attackers.
++pub fn score(b: &Board, m: Move) -> i32 {
++    let Some(victim) = game::capture(b, m) else {
++        return 0;
++    };
++    let moving = b.piece_on(m.from).unwrap();
++    let value = |pc: Piece| ORDER_VALUE[pc as usize];
++    let mut occupied = b.occupied() & !m.from.bitboard();
++    if moving == Piece::Pawn && !b.occupied().has(m.to) {
++        occupied &= !Square::new(m.to.file(), m.from.rank()).bitboard();
++    }
++    let mut occupant = m.promotion.unwrap_or(moving);
++    let mut gains = [0; 32];
++    gains[0] = value(victim) + value(occupant) - value(moving);
++    let mut n = 0;
++    let mut side = !b.side_to_move();
++    while n < 31 {
++        let candidates = attackers(b, m.to, side, occupied);
++        let Some((pc, from)) = Piece::ALL.into_iter().find_map(|pc| {
++            (candidates & b.pieces(pc))
++                .into_iter()
++                .next()
++                .map(|sq| (pc, sq))
++        }) else {
++            break;
++        };
++        // A king cannot make a recapture onto a still-attacked target.
++        let next = occupied & !from.bitboard();
++        if pc == Piece::King && !attackers(b, m.to, !side, next).is_empty() {
++            break;
++        }
++        let promoted = if pc == Piece::Pawn && m.to.rank() == Rank::Eighth.relative_to(side) {
++            Piece::Queen
++        } else {
++            pc
++        };
++        n += 1;
++        gains[n] = value(occupant) + value(promoted) - value(pc) - gains[n - 1];
++        occupant = promoted;
++        occupied = next;
++        side = !side;
++        if pc == Piece::King {
++            break;
++        }
++    }
++    while n > 0 {
++        gains[n - 1] = gains[n - 1].min(-gains[n]);
++        n -= 1;
++    }
++    gains[0]
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn estimate(fen: &str, m: &str) -> i32 {
++        let b = game::position(&format!("fen {fen}")).unwrap().0;
++        score(&b, game::parse_move(&b, m).unwrap())
++    }
++    #[test]
++    fn winning_and_poisoned_captures() {
++        assert_eq!(estimate("7k/8/8/8/3q4/8/3R4/7K w - - 0 1", "d2d4"), 970);
++        assert!(estimate("7k/8/4p3/3p4/8/8/3R4/7K w - - 0 1", "d2d5") < 0);
++    }
++    #[test]
++    fn recapture_xray_and_en_passant() {
++        assert_eq!(estimate("7k/3r4/8/3r4/8/3Q4/3R4/7K w - - 0 1", "d3d5"), 60);
++        assert_eq!(estimate("7k/8/8/3pP3/8/8/8/7K w - d6 0 1", "e5d6"), 100);
++    }
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index 0cd066d..acdb7de 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,7 +1,9 @@
+ //! Standard-chess rules adapters, position evaluator, and interruptible search.
+ //! Applications can own separate Boards and search Tables for independent games.
+ pub mod eval;
++mod exchange;
+ pub mod game;
++mod picker;
+ pub mod search;
+ pub mod tuned;
+ pub use cozy_chess::{Board, Color, Move, Piece, Square};
+diff --git a/src/main.rs b/src/main.rs
+index 6803b5c..80c80f4 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -339,7 +339,7 @@ fn run() -> Result<(), String> {
+                 t.elapsed().as_secs_f64()
+             );
+         }
+-        Some("bench") => {
++        Some("bench" | "bench-stats") => {
+             let d = args
+                 .get(1)
+                 .map_or(Ok(5), |v| v.parse::<u8>())
+@@ -370,6 +370,9 @@ fn run() -> Result<(), String> {
+                     r.nodes,
+                     pv_string(&b, &r)
+                 );
++                if args.first().is_some_and(|a| a == "bench-stats") {
++                    println!("{:?}", r.stats);
++                }
+                 total += r.nodes;
+             }
+             let s = clock.elapsed().as_secs_f64();
+diff --git a/src/picker.rs b/src/picker.rs
+new file mode 100644
+index 0000000..eba6f25
+--- /dev/null
++++ b/src/picker.rs
+@@ -0,0 +1,276 @@
++//! Lazy legal move ordering. The TT hint is returned before expanding any
++//! move batches. Promotions and promising exchanges precede quiet moves;
++//! unfavourable exchanges remain available after quiets. SEE is never a
++//! legality or pruning gate.
++use crate::{eval::ORDER_VALUE, exchange, game};
++use cozy_chess::{BitBoard, Board, Move, Piece, Rank, Square};
++const LOCAL: usize = 256;
++pub(crate) const EMPTY_MOVE: Move = Move {
++    from: Square::A1,
++    to: Square::A1,
++    promotion: None,
++};
++
++#[derive(Clone, Copy)]
++struct Rated {
++    mv: Move,
++    score: i32,
++    sequence: u16,
++}
++const EMPTY: Rated = Rated {
++    mv: EMPTY_MOVE,
++    score: 0,
++    sequence: 0,
++};
++
++#[derive(Clone, Copy, Default, Debug)]
++pub struct PickerStats {
++    pub generation_passes: u64,
++    pub generated_moves: u64,
++    pub yielded_moves: u64,
++    pub hint_yields: u64,
++    pub overflow_allocations: u64,
++}
++
++struct Buffer {
++    local: [Rated; LOCAL],
++    len: usize,
++    overflow: Option<Vec<Rated>>,
++}
++
++impl Buffer {
++    fn new() -> Self {
++        Self {
++            local: [EMPTY; LOCAL],
++            len: 0,
++            overflow: None,
++        }
++    }
++    fn add(&mut self, mv: Move, score: i32, stats: &mut PickerStats) {
++        let item = Rated {
++            mv,
++            score,
++            sequence: self.len as u16,
++        };
++        if let Some(v) = &mut self.overflow {
++            v.push(item)
++        } else if self.len < LOCAL {
++            self.local[self.len] = item
++        } else {
++            // Accept even unusual synthetic FEN positions without panicking
++            // or dropping their legal moves.
++            let mut v = Vec::with_capacity(LOCAL * 2);
++            v.extend_from_slice(&self.local);
++            v.push(item);
++            self.overflow = Some(v);
++            stats.overflow_allocations += 1;
++        }
++        self.len += 1;
++    }
++    fn slice(&mut self) -> &mut [Rated] {
++        if let Some(v) = &mut self.overflow {
++            v.as_mut_slice()
++        } else {
++            &mut self.local[..self.len]
++        }
++    }
++    fn best(&mut self, minimum: i32) -> Option<Move> {
++        let items = self.slice();
++        let ix = items
++            .iter()
++            .enumerate()
++            .filter(|(_, x)| x.score >= minimum)
++            .max_by_key(|(_, x)| (x.score, std::cmp::Reverse(x.sequence)))
++            .map(|(i, _)| i)?;
++        // Do not move the tail: marking a consumed slot preserves generation
++        // order for tie scores across the two stages.
++        items[ix].score = i32::MIN;
++        Some(items[ix].mv)
++    }
++}
++
++const GOOD: i32 = 1_000_000;
++const BAD: i32 = -1_000_000;
++const MIN: i32 = i32::MIN + 1;
++
++pub(crate) struct Picker {
++    hint: Option<Move>,
++    stage: u8,
++    tactical_only: bool,
++    buffer: Buffer,
++}
++
++fn tactical_mask(b: &Board, piece: Piece) -> BitBoard {
++    let enemies = b.colors(!b.side_to_move());
++    if piece != Piece::Pawn {
++        return enemies;
++    }
++    let ep = b.en_passant().map_or(BitBoard::EMPTY, |file| {
++        Square::new(file, Rank::Sixth.relative_to(b.side_to_move())).bitboard()
++    });
++    enemies | ep | Rank::Eighth.relative_to(b.side_to_move()).bitboard()
++}
++
++fn tactical(b: &Board, m: Move) -> bool {
++    m.promotion.is_some() || game::capture(b, m).is_some()
++}
++
++impl Picker {
++    pub(crate) fn new(b: &Board, hint: Option<Move>, qsearch: bool) -> Self {
++        let tactical_only = qsearch && b.checkers().is_empty();
++        Self {
++            hint: hint.filter(|&m| b.is_legal(m) && (!tactical_only || tactical(b, m))),
++            stage: 0,
++            tactical_only,
++            buffer: Buffer::new(),
++        }
++    }
++    pub(crate) fn next(
++        &mut self,
++        b: &Board,
++        stats: &mut PickerStats,
++        quiet_score: impl Fn(Move) -> i32,
++    ) -> Option<Move> {
++        loop {
++            let mv = match self.stage {
++                0 => {
++                    self.stage = 1;
++                    if self.hint.is_some() {
++                        stats.hint_yields += 1;
++                    }
++                    self.hint
++                }
++                1 => {
++                    stats.generation_passes += 1;
++                    b.generate_moves(|mut group| {
++                        group.to &= tactical_mask(b, group.piece);
++                        for m in group {
++                            if Some(m) == self.hint {
++                                continue;
++                            }
++                            let v = game::capture(b, m).map_or(0, |p| ORDER_VALUE[p as usize]);
++                            let a = ORDER_VALUE[b.piece_on(m.from).unwrap() as usize];
++                            let promotion =
++                                m.promotion.map_or(0, |p| ORDER_VALUE[p as usize] + 2000);
++                            let sound =
++                                m.promotion.is_some() || v >= a || exchange::score(b, m) >= 0;
++                            let score = if sound { GOOD } else { BAD } + 16 * v - a / 8 + promotion;
++                            self.buffer.add(m, score, stats);
++                            stats.generated_moves += 1;
++                        }
++                        false
++                    });
++                    self.stage = 2;
++                    None
++                }
++                2 => {
++                    if let Some(m) = self.buffer.best(GOOD - 5000) {
++                        Some(m)
++                    } else {
++                        self.stage = 3;
++                        None
++                    }
++                }
++                3 => {
++                    if !self.tactical_only {
++                        stats.generation_passes += 1;
++                        b.generate_moves(|mut group| {
++                            group.to &= !tactical_mask(b, group.piece);
++                            for m in group {
++                                if Some(m) == self.hint {
++                                    continue;
++                                }
++                                self.buffer.add(m, quiet_score(m), stats);
++                                stats.generated_moves += 1;
++                            }
++                            false
++                        });
++                    }
++                    self.stage = 4;
++                    None
++                }
++                _ => {
++                    if let Some(m) = self.buffer.best(MIN) {
++                        Some(m)
++                    } else {
++                        return None;
++                    }
++                }
++            };
++            if mv.is_some() {
++                stats.yielded_moves += 1;
++                return mv;
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn verify(b: &Board, q: bool, tt: Option<Move>) {
++        let mut expected = game::legal_moves(b);
++        if q && b.checkers().is_empty() {
++            expected.retain(|&m| tactical(b, m));
++        }
++        let mut pick = Picker::new(b, tt, q);
++        let mut stats = PickerStats::default();
++        let mut got = Vec::new();
++        while let Some(m) = pick.next(b, &mut stats, |_| 0) {
++            got.push(m);
++        }
++        expected.sort_by_key(|m| m.to_string());
++        got.sort_by_key(|m| m.to_string());
++        assert_eq!(got, expected, "{b}");
++    }
++    #[test]
++    fn exhaustive_picker_matches_generator_across_special_moves() {
++        for fen in [
++            "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
++            "7k/8/8/3pP3/8/8/8/7K w - d6 0 1",
++            "7k/P7/8/8/8/8/8/7K w - - 0 1",
++            "4k3/8/8/8/8/8/4R3/4K3 b - - 0 1",
++            "k7/8/8/r4pPK/8/8/8/8 w - f6 0 1",
++        ] {
++            let b = Board::from_fen(fen, false).unwrap();
++            let tt = game::legal_moves(&b).first().copied();
++            verify(&b, false, tt);
++            verify(&b, true, tt);
++        }
++        let mut b = Board::default();
++        for i in 0..512 {
++            let m = game::legal_moves(&b);
++            let hint = m.get(i % m.len().max(1)).copied();
++            verify(&b, false, hint);
++            verify(&b, true, hint);
++            if i % 50 == 49 || m.is_empty() {
++                b = Board::default()
++            } else {
++                b.play_unchecked(m[(i * 37 + 11) % m.len()]);
++            }
++        }
++    }
++    #[test]
++    fn a_valid_hash_move_requires_no_generated_list() {
++        let b = Board::default();
++        let m = game::parse_move(&b, "e2e4").unwrap();
++        let mut p = Picker::new(&b, Some(m), false);
++        let mut st = PickerStats::default();
++        assert_eq!(p.next(&b, &mut st, |_| 0), Some(m));
++        assert_eq!(st.generation_passes, 0);
++        assert_eq!(st.generated_moves, 0);
++    }
++    #[test]
++    fn sound_exchange_precedes_quiets_and_bad_exchange_follows() {
++        let b = Board::from_fen("7k/8/4p3/3p3q/3R4/8/7N/K7 w - - 0 1", false).unwrap();
++        let mut p = Picker::new(&b, None, false);
++        let mut st = PickerStats::default();
++        let mut got = Vec::new();
++        while let Some(m) = p.next(&b, &mut st, |_| 0) {
++            got.push(m);
++        }
++        let good = game::parse_move(&b, "h2f3").unwrap();
++        let bad = game::parse_move(&b, "d4d5").unwrap();
++        assert!(got.iter().position(|&m| m == good) < got.iter().position(|&m| m == bad));
++    }
++}
+diff --git a/src/search.rs b/src/search.rs
+index 7533ae0..0c6c638 100644
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -1,6 +1,10 @@
+ //! Single-worker iterative deepening. A separate reader can stop the worker at
+ //! any node; interrupted iterations never replace the last completed result.
+-use crate::{eval::ORDER_VALUE, game};
++use crate::{
++    eval::ORDER_VALUE,
++    game,
++    picker::{Picker, PickerStats},
++};
+ use cozy_chess::{Board, Move, Piece};
+ use std::{
+     sync::{
+@@ -123,12 +127,38 @@ impl Default for Limits {
+     }
+ }
+ #[derive(Clone, Debug)]
++pub struct SearchStats {
++    pub picker: PickerStats,
++    pub qnodes: u64,
++    pub main_cutoffs: u64,
++    pub first_cutoffs: u64,
++    pub cutoff_searches: u64,
++    pub main_searched: u64,
++    pub quiet_penalties: u64,
++    pub researches: u64,
++}
++impl Default for SearchStats {
++    fn default() -> Self {
++        Self {
++            picker: PickerStats::default(),
++            qnodes: 0,
++            main_cutoffs: 0,
++            first_cutoffs: 0,
++            cutoff_searches: 0,
++            main_searched: 0,
++            quiet_penalties: 0,
++            researches: 0,
++        }
++    }
++}
++#[derive(Clone, Debug)]
+ pub struct ResultLine {
+     pub depth: u8,
+     pub score: i32,
+     pub nodes: u64,
+     pub elapsed: Duration,
+     pub pv: Vec<Move>,
++    pub stats: SearchStats,
+ }
+ pub fn uci_score(score: i32) -> String {
+     if score.abs() >= MATE_RANGE {
+@@ -188,6 +218,7 @@ struct Worker<'a> {
+     killers: [[Option<Move>; 2]; MAX],
+     quiet: [[[i32; 64]; 64]; 2],
+     in_null: bool,
++    stats: SearchStats,
+     #[cfg(feature = "nnue")]
+     accumulators: [crate::nnue::Accumulator; MAX],
+ }
+@@ -233,49 +264,18 @@ impl Worker<'_> {
+         game::insufficient(b)
+             || (!self.in_null && (b.halfmove_clock() >= 100 || game::repeated(b, &self.history)))
+     }
+-    fn order(&self, b: &Board, m: Move, p: usize, tt: Option<Move>) -> i32 {
+-        if Some(m) == tt {
+-            return 1000000;
+-        }
+-        let mut val = m.promotion.map_or(0, |pc| 90000 + ORDER_VALUE[pc as usize]);
+-        if let Some(v) = game::capture(b, m) {
+-            val += 100000 + 16 * ORDER_VALUE[v as usize]
+-                - ORDER_VALUE[b.piece_on(m.from).unwrap() as usize] / 8;
+-        }
+-        if val != 0 {
+-            return val;
+-        }
+-        if Some(m) == self.killers[p][0] {
+-            return 80000;
+-        }
+-        if Some(m) == self.killers[p][1] {
+-            return 79000;
+-        }
+-        self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize]
+-    }
+-    fn sort(&self, b: &Board, moves: &mut [Move], ply: usize, tt: Option<Move>) {
+-        if moves.len() < 2 {
+-            return;
+-        }
+-        // Short tactical lists dominate quiescence. Stable insertion sorting
+-        // caches each move's priority on the stack and preserves tied order.
+-        if moves.len() <= 48 {
+-            let mut keys = [0; 48];
+-            for i in 0..moves.len() {
+-                let mv = moves[i];
+-                let value = self.order(b, mv, ply, tt);
+-                let mut j = i;
+-                while j > 0 && keys[j - 1] < value {
+-                    moves[j] = moves[j - 1];
+-                    keys[j] = keys[j - 1];
+-                    j -= 1;
+-                }
+-                moves[j] = mv;
+-                keys[j] = value;
++    fn next_move(&mut self, picker: &mut Picker, b: &Board, p: usize) -> Option<Move> {
++        let killers = self.killers[p];
++        let history = &self.quiet[b.side_to_move() as usize];
++        picker.next(b, &mut self.stats.picker, |m| {
++            if Some(m) == killers[0] {
++                80000
++            } else if Some(m) == killers[1] {
++                79000
++            } else {
++                history[m.from as usize][m.to as usize]
+             }
+-        } else {
+-            moves.sort_by_cached_key(|&m| std::cmp::Reverse(self.order(b, m, ply, tt)));
+-        }
++        })
+     }
+     fn reward(&mut self, b: &Board, m: Move, ply: usize, depth: i32) {
+         if self.killers[ply][0] != Some(m) {
+@@ -288,6 +288,7 @@ impl Worker<'_> {
+     }
+     fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize) -> Option<i32> {
+         self.tick()?;
++        self.stats.qnodes += 1;
+         let check = !b.checkers().is_empty();
+         if !game::has_legal(b) {
+             return Some(if check { -MATE + p as i32 } else { 0 });
+@@ -308,28 +309,8 @@ impl Worker<'_> {
+         } else {
+             None
+         };
+-        let captures = b.colors(!b.side_to_move());
+-        let promotion = cozy_chess::Rank::Eighth
+-            .relative_to(b.side_to_move())
+-            .bitboard();
+-        let ep = b.en_passant().map_or(cozy_chess::BitBoard::EMPTY, |f| {
+-            cozy_chess::Square::new(f, cozy_chess::Rank::Sixth.relative_to(b.side_to_move()))
+-                .bitboard()
+-        });
+-        let mut moves = Vec::with_capacity(if check { 16 } else { 8 });
+-        b.generate_moves(|mut group| {
+-            if !check {
+-                group.to &= if group.piece == Piece::Pawn {
+-                    captures | promotion | ep
+-                } else {
+-                    captures
+-                };
+-            }
+-            moves.extend(group);
+-            false
+-        });
+-        self.sort(b, &mut moves, p, None);
+-        for m in moves {
++        let mut picker = Picker::new(b, None, true);
++        while let Some(m) = self.next_move(&mut picker, b, p) {
+             let n = game::after(b, m);
+             // Delta pruning only in material-rich, non-check quiescence.
+             // Leave checking captures, promotions, evasions and endgames intact.
+@@ -388,8 +369,8 @@ impl Worker<'_> {
+                 }
+             }
+         }
+-        let mut moves = game::legal_moves(b);
+-        if moves.is_empty() {
++        let first = first.filter(|&m| b.is_legal(m));
++        if first.is_none() && !game::has_legal(b) {
+             return Some(if check { -MATE + p as i32 } else { 0 });
+         }
+         let can_prune = p > 0
+@@ -438,12 +419,17 @@ impl Worker<'_> {
+                 }
+             }
+         }
+-        self.sort(b, &mut moves, p, first);
++        let mut picker = Picker::new(b, first, false);
+         let orig = alpha;
+         let mut best = -INF;
+         let mut bestmove = None;
+         let mut quiet_count = 0;
+-        for (i, &m) in moves.iter().enumerate() {
++        let mut searched_quiet = [0u64; 64];
++        let mut index = 0;
++        let mut searched = 0;
++        while let Some(m) = self.next_move(&mut picker, b, p) {
++            let i = index;
++            index += 1;
+             let quiet = game::capture(b, m).is_none() && m.promotion.is_none();
+             let n = game::after(b, m);
+             if quiet {
+@@ -466,6 +452,8 @@ impl Worker<'_> {
+             {
+                 continue;
+             }
++            self.stats.main_searched += 1;
++            searched += 1;
+             self.transition_move(b, &n, m, p);
+             let nk = game::key(&n);
+             let ctx = next_context(context, &n, nk);
+@@ -486,9 +474,11 @@ impl Worker<'_> {
+                 let mut score =
+                     -self.node(&n, d - 1 - reduction, -alpha - 1, -alpha, p + 1, ctx)?;
+                 if reduction > 0 && score > alpha {
++                    self.stats.researches += 1;
+                     score = -self.node(&n, d - 1, -alpha - 1, -alpha, p + 1, ctx)?;
+                 }
+                 if score > alpha && score < beta {
++                    self.stats.researches += 1;
+                     score = -self.node(&n, d - 1, -beta, -alpha, p + 1, ctx)?;
+                 }
+                 Some(score)
+@@ -501,20 +491,31 @@ impl Worker<'_> {
+             }
+             alpha = alpha.max(score);
+             if alpha >= beta {
++                self.stats.main_cutoffs += 1;
++                self.stats.first_cutoffs += u64::from(searched == 1);
++                self.stats.cutoff_searches += searched;
+                 if quiet {
+                     self.reward(b, m, p, d);
+                     // Reduce history values for previous quiets that failed to cut.
+-                    for &failed in &moves[..i] {
+-                        if failed.promotion.is_none() && game::capture(b, failed).is_none() {
+-                            let h = &mut self.quiet[b.side_to_move() as usize]
+-                                [failed.from as usize][failed.to as usize];
++                    for (from, mask) in searched_quiet.iter().enumerate() {
++                        let mut remaining = *mask;
++                        while remaining != 0 {
++                            let to = remaining.trailing_zeros() as usize;
++                            remaining &= remaining - 1;
++                            let h = &mut self.quiet[b.side_to_move() as usize][from][to];
+                             let penalty = (8 * d * d).min(1024);
+                             *h -= penalty + *h * penalty / 16000;
++                            self.stats.quiet_penalties += 1;
+                         }
+                     }
+                 }
+                 break;
+             }
++            // A bit is set only after a completed quiet search that failed
++            // to cut. Skipped/unsearched quiets are never penalized.
++            if quiet {
++                searched_quiet[m.from as usize] |= 1u64 << (m.to as usize);
++            }
+         }
+         if !self.in_null {
+             self.table.put(Entry {
+@@ -575,6 +576,7 @@ pub fn search(
+         killers: [[None; 2]; MAX],
+         quiet: [[[0; 64]; 64]; 2],
+         in_null: false,
++        stats: SearchStats::default(),
+         #[cfg(feature = "nnue")]
+         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
+     };
+@@ -583,6 +585,7 @@ pub fn search(
+         score: 0,
+         nodes: 0,
+         elapsed: Duration::ZERO,
++        stats: SearchStats::default(),
+         pv: game::legal_moves(b).into_iter().take(1).collect(),
+     };
+     if last.pv.is_empty() {
+@@ -613,6 +616,7 @@ pub fn search(
+                 pv,
+                 nodes: w.nodes,
+                 elapsed: start.elapsed(),
++                stats: w.stats.clone(),
+             };
+             report(&last);
+         }
+@@ -621,6 +625,7 @@ pub fn search(
+         }
+     }
+     last.nodes = w.nodes;
++    last.stats = w.stats;
+     last.elapsed = start.elapsed();
+     last
+ }
+@@ -673,6 +678,7 @@ mod tests {
+             killers: [[None; 2]; MAX],
+             quiet: [[[0; 64]; 64]; 2],
+             in_null: false,
++            stats: SearchStats::default(),
+             #[cfg(feature = "nnue")]
+             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
+         };

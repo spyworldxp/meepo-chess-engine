@@ -1,0 +1,9 @@
+position 1 depth 7 score cp 55 nodes 7766 pv e2e4 c7c5 g1f3 b8c6 f1e2 e7e6 e1g1
+SearchStats { picker: PickerStats { generation_passes: 4106, generated_moves: 30276, yielded_moves: 18389, hint_yields: 599, overflow_allocations: 0 }, qnodes: 4394, main_cutoffs: 981, first_cutoffs: 841, cutoff_searches: 1333, main_searched: 6291, quiet_penalties: 326, researches: 116 }
+position 2 depth 7 score cp -235 nodes 22970 pv e2a6 b4c3 d2c3 e6d5 e4d5 h3g2 h1g1
+SearchStats { picker: PickerStats { generation_passes: 12172, generated_moves: 75577, yielded_moves: 55912, hint_yields: 1126, overflow_allocations: 0 }, qnodes: 16931, main_cutoffs: 1395, first_cutoffs: 1338, cutoff_searches: 1527, main_searched: 10067, quiet_penalties: 38, researches: 19 }
+position 3 depth 7 score cp 270 nodes 4553 pv b4f4 h4g3 f4c4 h5h7 a5a6 g3g2 e2e3
+SearchStats { picker: PickerStats { generation_passes: 2759, generated_moves: 9097, yielded_moves: 4812, hint_yields: 418, overflow_allocations: 0 }, qnodes: 3345, main_cutoffs: 769, first_cutoffs: 747, cutoff_searches: 861, main_searched: 3346, quiet_penalties: 87, researches: 18 }
+position 4 depth 7 score cp -79 nodes 11736 pv c3d5 f6d5 e4d5 c6e5 c4e2 g4f3 e2f3
+SearchStats { picker: PickerStats { generation_passes: 6850, generated_moves: 44930, yielded_moves: 32042, hint_yields: 754, overflow_allocations: 0 }, qnodes: 7413, main_cutoffs: 1306, first_cutoffs: 1087, cutoff_searches: 1946, main_searched: 7435, quiet_penalties: 250, researches: 54 }
+bench nodes 47025 elapsed 0.125s nps 375511

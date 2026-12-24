@@ -95,3 +95,7 @@ These projects informed the design comparisons, not the source code:
 - [GaiaChess](https://github.com/jromang/gaiachess): Rust PVS, aspiration windows, late-move reductions, and parallel-search design.
 
 No reference engine search, opening book or upstream executable is bundled. The explicitly attributed Akimbo v1.0.0 model is the only third-party neural weight file. Runtime dependencies are [cozy-chess and cozy-chess-types](https://github.com/analog-hors/cozy-chess), pinned in Cargo.lock; see [their MIT notice](THIRD-PARTY-LICENSE-cozy-chess.txt). That notice applies to those dependencies, not to Meepo's original sources.
+
+## v6 research branch
+
+See [independent source-informed trials](research/v6/README.md). Each variant has a separate patch against the v5 engine, not a production change.

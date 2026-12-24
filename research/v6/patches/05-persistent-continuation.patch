@@ -1,0 +1,217 @@
+diff --git a/src/search.rs b/src/search.rs
+index 7533ae0..ff56131 100644
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -1,7 +1,7 @@
+ //! Single-worker iterative deepening. A separate reader can stop the worker at
+ //! any node; interrupted iterations never replace the last completed result.
+ use crate::{eval::ORDER_VALUE, game};
+-use cozy_chess::{Board, Move, Piece};
++use cozy_chess::{Board, Move, Piece, Square};
+ use std::{
+     sync::{
+         atomic::{AtomicBool, Ordering},
+@@ -33,6 +33,8 @@ struct EvalEntry {
+ pub struct Table {
+     slots: Vec<Entry>,
+     evaluations: Vec<EvalEntry>,
++    quiet: [[[i32; 64]; 64]; 2],
++    context_history: Vec<i16>,
+     #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+     net: crate::pretrained::Cache,
+ }
+@@ -51,12 +53,16 @@ impl Table {
+             #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+             net: crate::pretrained::Cache::default(),
+             slots: vec![Entry::default(); count],
++            quiet: [[[0; 64]; 64]; 2],
++            context_history: vec![0; 2 * 64 * 6 * 64],
+             evaluations: vec![EvalEntry::default(); cache_count],
+         }
+     }
+     pub fn clear(&mut self) {
+         self.slots.fill(Entry::default());
+         self.evaluations.fill(EvalEntry::default());
++        self.quiet = [[[0; 64]; 64]; 2];
++        self.context_history.fill(0);
+     }
+     #[cfg(any(not(feature = "nnue"), test))]
+     fn static_eval(&mut self, b: &Board) -> i32 {
+@@ -186,7 +192,7 @@ struct Worker<'a> {
+     nodes: u64,
+     history: Vec<u64>,
+     killers: [[Option<Move>; 2]; MAX],
+-    quiet: [[[i32; 64]; 64]; 2],
++    prev: [Option<Square>; MAX],
+     in_null: bool,
+     #[cfg(feature = "nnue")]
+     accumulators: [crate::nnue::Accumulator; MAX],
+@@ -251,7 +257,10 @@ impl Worker<'_> {
+         if Some(m) == self.killers[p][1] {
+             return 79000;
+         }
+-        self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize]
++        self.table.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize]
++            + self
++                .context_index(b, m, p)
++                .map_or(0, |i| i32::from(self.table.context_history[i]))
+     }
+     fn sort(&self, b: &Board, moves: &mut [Move], ply: usize, tt: Option<Move>) {
+         if moves.len() < 2 {
+@@ -277,14 +286,26 @@ impl Worker<'_> {
+             moves.sort_by_cached_key(|&m| std::cmp::Reverse(self.order(b, m, ply, tt)));
+         }
+     }
++    fn context_index(&self, b: &Board, m: Move, ply: usize) -> Option<usize> {
++        let previous = self.prev[ply]? as usize;
++        let piece = b.piece_on(m.from)? as usize;
++        Some(((b.side_to_move() as usize * 64 + previous) * 6 + piece) * 64 + m.to as usize)
++    }
++    fn learn(&mut self, b: &Board, m: Move, ply: usize, amount: i32) {
++        let x = &mut self.table.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize];
++        *x += amount - *x * amount.abs() / 16000;
++        if let Some(i) = self.context_index(b, m, ply) {
++            let x = &mut self.table.context_history[i];
++            let v = i32::from(*x);
++            *x = (v + amount - v * amount.abs() / 16000) as i16;
++        }
++    }
+     fn reward(&mut self, b: &Board, m: Move, ply: usize, depth: i32) {
+         if self.killers[ply][0] != Some(m) {
+             self.killers[ply][1] = self.killers[ply][0];
+             self.killers[ply][0] = Some(m);
+         }
+-        let h = &mut self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize];
+-        let bonus = (16 * depth * depth).min(2048);
+-        *h += bonus - *h * bonus / 16000;
++        self.learn(b, m, ply, (16 * depth * depth).min(2048));
+     }
+     fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize) -> Option<i32> {
+         self.tick()?;
+@@ -343,6 +364,7 @@ impl Worker<'_> {
+                     continue;
+                 }
+             }
++            self.prev[p + 1] = Some(m.to);
+             self.transition_move(b, &n, m, p);
+             self.history.push(game::key(&n));
+             let value = self.q(&n, -beta, -alpha, p + 1);
+@@ -426,6 +448,7 @@ impl Worker<'_> {
+         {
+             if let Some(pass) = b.null_move() {
+                 self.in_null = true;
++                self.prev[p + 1] = None;
+                 self.transition_pass(p);
+                 self.history.push(game::key(&pass));
+                 let reduction = 2 + d / 5;
+@@ -443,7 +466,9 @@ impl Worker<'_> {
+         let mut best = -INF;
+         let mut bestmove = None;
+         let mut quiet_count = 0;
+-        for (i, &m) in moves.iter().enumerate() {
++        let mut searched_quiet = 0;
++        for i in 0..moves.len() {
++            let m = moves[i];
+             let quiet = game::capture(b, m).is_none() && m.promotion.is_none();
+             let n = game::after(b, m);
+             if quiet {
+@@ -466,6 +491,7 @@ impl Worker<'_> {
+             {
+                 continue;
+             }
++            self.prev[p + 1] = Some(m.to);
+             self.transition_move(b, &n, m, p);
+             let nk = game::key(&n);
+             let ctx = next_context(context, &n, nk);
+@@ -504,17 +530,18 @@ impl Worker<'_> {
+                 if quiet {
+                     self.reward(b, m, p, d);
+                     // Reduce history values for previous quiets that failed to cut.
+-                    for &failed in &moves[..i] {
+-                        if failed.promotion.is_none() && game::capture(b, failed).is_none() {
+-                            let h = &mut self.quiet[b.side_to_move() as usize]
+-                                [failed.from as usize][failed.to as usize];
+-                            let penalty = (8 * d * d).min(1024);
+-                            *h -= penalty + *h * penalty / 16000;
+-                        }
++                    for &failed in &moves[..searched_quiet] {
++                        self.learn(b,failed,p,-(8*d*d).min(1024));
+                     }
+                 }
+                 break;
+             }
++            // Compact only actually searched quiets in the already-consumed
++            // prefix. This cannot overwrite a future move: searched_quiet <= i.
++            if quiet {
++                moves[searched_quiet] = m;
++                searched_quiet += 1;
++            }
+         }
+         if !self.in_null {
+             self.table.put(Entry {
+@@ -560,6 +587,17 @@ pub fn search(
+     mut report: impl FnMut(&ResultLine),
+ ) -> ResultLine {
+     let start = Instant::now();
++    // Decay persistent histories at each new root while preserving their shape.
++    for side in &mut table.quiet {
++        for from in side {
++            for h in from {
++                *h = *h * 7 / 8;
++            }
++        }
++    }
++    for h in &mut table.context_history {
++        *h = ((i32::from(*h) * 7) / 8) as i16;
++    }
+     let k = game::key(b);
+     if history.last() != Some(&k) {
+         history.push(k);
+@@ -573,7 +611,7 @@ pub fn search(
+         nodes: 0,
+         history,
+         killers: [[None; 2]; MAX],
+-        quiet: [[[0; 64]; 64]; 2],
++        prev: [None; MAX],
+         in_null: false,
+         #[cfg(feature = "nnue")]
+         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
+@@ -629,6 +667,29 @@ pub fn search(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn history_reset_and_retention() {
++        let mut t = Table::new(1);
++        t.quiet[0][1][2] = 16000;
++        t.context_history[55] = 16000;
++        let b = Board::default();
++        search(
++            &b,
++            vec![],
++            &mut t,
++            Limits {
++                nodes: 0,
++                ..Default::default()
++            },
++            Arc::new(AtomicBool::new(false)),
++            |_| {},
++        );
++        assert_eq!(t.quiet[0][1][2], 14000);
++        assert_eq!(t.context_history[55], 14000);
++        t.clear();
++        assert_eq!(t.quiet[0][1][2], 0);
++        assert_eq!(t.context_history[55], 0);
++    }
+     #[test]
+     fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
+         for mb in [1, 16] {
+@@ -671,7 +732,7 @@ mod tests {
+             nodes: 0,
+             history: h,
+             killers: [[None; 2]; MAX],
+-            quiet: [[[0; 64]; 64]; 2],
++            prev: [None; MAX],
+             in_null: false,
+             #[cfg(feature = "nnue")]
+             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],

@@ -1,0 +1,5 @@
+position 1 depth 7 score cp 54 nodes 4604 pv e2e4 c7c5 c2c3 b8c6 g1f3 g8f6 e4e5
+position 2 depth 7 score cp -235 nodes 19670 pv e2a6 b4c3 d2c3 e6d5 e4d5 h3g2 h1g1
+position 3 depth 7 score cp 270 nodes 4929 pv b4f4 h4g3 f4c4 h5h7 a5a6 g3g2 e2e3
+position 4 depth 7 score cp -79 nodes 7501 pv c3d5 f6d5 e4d5 c6e5 c4e2 g4f3 e2f3
+bench nodes 36704 elapsed 0.095s nps 386641

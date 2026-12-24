@@ -1,0 +1,106 @@
+{
+  "fen": "r5k1/1p3p1p/6p1/p2p4/P1nP2P1/1PP2Pnq/2Q3N1/2B1R1K1 b - - 0 32",
+  "static_from_black": {
+    "c4d6": -1,
+    "f7f5": -108,
+    "c4b6": -121
+  },
+  "searches": [
+    {
+      "engine": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "root_move": "c4d6",
+      "nodes": 100000,
+      "depth": 11,
+      "score_black": "-82",
+      "continuation": "33. Bf4 Rd8 34. Kf2 Nh1+ 35. Kg1 Ng3"
+    },
+    {
+      "engine": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "root_move": "c4d6",
+      "nodes": 500000,
+      "depth": 13,
+      "score_black": "-210",
+      "continuation": "33. Bf4 Rd8 34. Kf2 Nh1+ 35. Kg1 Ng3"
+    },
+    {
+      "engine": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "root_move": "f7f5",
+      "nodes": 100000,
+      "depth": 11,
+      "score_black": "-157",
+      "continuation": "33. gxf5 Nd6 34. fxg6 Nde4 35. fxe4 Qh1+"
+    },
+    {
+      "engine": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "root_move": "f7f5",
+      "nodes": 500000,
+      "depth": 14,
+      "score_black": "-237",
+      "continuation": "33. gxf5 Nd6 34. fxg6 Rf8 35. Bf4 Ndf5"
+    },
+    {
+      "engine": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "root_move": "c4b6",
+      "nodes": 100000,
+      "depth": 11,
+      "score_black": "-167",
+      "continuation": "33. Bf4 Rc8 34. Re3 h5 35. Bxg3 Qxg3"
+    },
+    {
+      "engine": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "root_move": "c4b6",
+      "nodes": 500000,
+      "depth": 13,
+      "score_black": "-205",
+      "continuation": "33. Bf4 h6 34. Qd3 Nd7 35. Qb5 Nf6"
+    },
+    {
+      "engine": "Stockfish 19",
+      "root_move": "c4d6",
+      "nodes": 100000,
+      "depth": 13,
+      "score_black": "-72",
+      "continuation": "33. Bf4 Rd8"
+    },
+    {
+      "engine": "Stockfish 19",
+      "root_move": "c4d6",
+      "nodes": 500000,
+      "depth": 19,
+      "score_black": "-36",
+      "continuation": "33. Bf4 Re8"
+    },
+    {
+      "engine": "Stockfish 19",
+      "root_move": "f7f5",
+      "nodes": 100000,
+      "depth": 13,
+      "score_black": "-152",
+      "continuation": "33. gxf5 Nd6"
+    },
+    {
+      "engine": "Stockfish 19",
+      "root_move": "f7f5",
+      "nodes": 500000,
+      "depth": 18,
+      "score_black": "-379",
+      "continuation": "33. Bf4 fxg4 34. fxg4 Nd2 35. Qxd2 Qh1+"
+    },
+    {
+      "engine": "Stockfish 19",
+      "root_move": "c4b6",
+      "nodes": 100000,
+      "depth": 16,
+      "score_black": "-122",
+      "continuation": "33. Bf4 Nd7"
+    },
+    {
+      "engine": "Stockfish 19",
+      "root_move": "c4b6",
+      "nodes": 500000,
+      "depth": 20,
+      "score_black": "-122",
+      "continuation": "33. Bf4 Nd7 34. Qc1 h5 35. Bxg3 Qxg3"
+    }
+  ]
+}

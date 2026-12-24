@@ -1,0 +1,127 @@
+diff --git a/src/pretrained.rs b/src/pretrained.rs
+index 4fd20d7..da5bc92 100644
+--- a/src/pretrained.rs
++++ b/src/pretrained.rs
+@@ -81,6 +81,9 @@ impl Cache {
+             };
+             let cell = &mut self.cells[8 * side as usize + wing * 4 + bucket];
+             let flip = (wing * 7) ^ (side as usize * 56);
++            let mut add = [0usize; 64];
++            let mut sub = [0usize; 64];
++            let (mut na, mut ns) = (0, 0);
+             for col in Color::ALL {
+                 for pc in Piece::ALL {
+                     let slot = col as usize * 6 + pc as usize;
+@@ -89,22 +92,19 @@ impl Cache {
+                     let base = bucket * 768 + usize::from(side != col) * 384 + pc as usize * 64;
+                     let mut gone = old & !new;
+                     while gone != 0 {
+-                        let row = &w.rows[base + (gone.trailing_zeros() as usize ^ flip)];
++                        sub[ns] = base + (gone.trailing_zeros() as usize ^ flip);
++                        ns += 1;
+                         gone &= gone - 1;
+-                        for (a, &v) in cell.acc.iter_mut().zip(row) {
+-                            *a = a.wrapping_sub(v);
+-                        }
+                     }
+                     let mut added = new & !old;
+                     while added != 0 {
+-                        let row = &w.rows[base + (added.trailing_zeros() as usize ^ flip)];
++                        add[na] = base + (added.trailing_zeros() as usize ^ flip);
++                        na += 1;
+                         added &= added - 1;
+-                        for (a, &v) in cell.acc.iter_mut().zip(row) {
+-                            *a = a.wrapping_add(v);
+-                        }
+                     }
+                 }
+             }
++            refresh(&mut cell.acc, &w.rows, &add[..na], &sub[..ns]);
+             let out = &w.rows[INPUT + 1 + usize::from(side != b.side_to_move())];
+             halves[side as usize] = dot(&cell.acc, out);
+         }
+@@ -117,6 +117,55 @@ impl Cache {
+     }
+ }
+ 
++// Fuse sparse feature changes, storing each accumulator stripe just once.
++fn refresh(acc: &mut Row, rows: &[Row], add: &[usize], sub: &[usize]) {
++    if add.is_empty() && sub.is_empty() {
++        return;
++    }
++    #[cfg(target_arch = "x86_64")]
++    if std::is_x86_feature_detected!("avx2") {
++        // SAFETY: feature checked, all input row indices use safe indexing,
++        // and all fixed-width loads/stores are within a 1024-lane row.
++        unsafe { fused(acc, rows, add, sub) };
++        return;
++    }
++    for &k in sub {
++        for (a, &v) in acc.iter_mut().zip(&rows[k]) {
++            *a = a.wrapping_sub(v)
++        }
++    }
++    for &k in add {
++        for (a, &v) in acc.iter_mut().zip(&rows[k]) {
++            *a = a.wrapping_add(v)
++        }
++    }
++}
++#[cfg(target_arch = "x86_64")]
++#[target_feature(enable = "avx2")]
++unsafe fn fused(acc: &mut Row, rows: &[Row], add: &[usize], sub: &[usize]) {
++    use std::arch::x86_64::*;
++    for i in (0..WIDTH).step_by(64) {
++        let mut stripe = [_mm256_setzero_si256(); 4];
++        for (j, v) in stripe.iter_mut().enumerate() {
++            *v = _mm256_loadu_si256(acc.as_ptr().add(i + 16 * j).cast());
++        }
++        for &k in sub {
++            let r = rows[k].as_ptr().add(i);
++            for (j, v) in stripe.iter_mut().enumerate() {
++                *v = _mm256_sub_epi16(*v, _mm256_loadu_si256(r.add(j * 16).cast()));
++            }
++        }
++        for &k in add {
++            let r = rows[k].as_ptr().add(i);
++            for (j, v) in stripe.iter_mut().enumerate() {
++                *v = _mm256_add_epi16(*v, _mm256_loadu_si256(r.add(j * 16).cast()));
++            }
++        }
++        for (j, &v) in stripe.iter().enumerate() {
++            _mm256_storeu_si256(acc.as_mut_ptr().add(i + j * 16).cast(), v);
++        }
++    }
++}
+ #[inline]
+ fn scalar_dot(acc: &Row, out: &Row) -> i32 {
+     acc.iter()
+@@ -163,6 +212,28 @@ unsafe fn avx2_dot(acc: &Row, out: &Row) -> i32 {
+ mod tests {
+     use super::*;
+     #[test]
++    fn fused_matches_scalar_wrapping_reference() {
++        let w = weights();
++        let mut a = w.rows[INPUT];
++        let mut b = a;
++        for n in [0, 1, 2, 3, 5, 12, 32, 64] {
++            let add = (0..n).map(|i| (i * 71 + 13) % INPUT).collect::<Vec<_>>();
++            let sub = (0..n).map(|i| (i * 53 + 39) % INPUT).collect::<Vec<_>>();
++            refresh(&mut a, &w.rows, &add, &sub);
++            for &k in &add {
++                for (a, &v) in b.iter_mut().zip(&w.rows[k]) {
++                    *a = a.wrapping_add(v)
++                }
++            }
++            for &k in &sub {
++                for (a, &v) in b.iter_mut().zip(&w.rows[k]) {
++                    *a = a.wrapping_sub(v)
++                }
++            }
++            assert_eq!(a, b);
++        }
++    }
++    #[test]
+     fn output_kernel_matches_scalar_and_weights_fit() {
+         for output in &weights().rows[INPUT + 1..] {
+             assert!(output.iter().all(|&w| (-128..=128).contains(&w)));
