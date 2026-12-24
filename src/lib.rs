@@ -8,3 +8,6 @@ pub use cozy_chess::{Board, Color, Move, Piece, Square};
 
 #[cfg(feature = "nnue")]
 pub mod nnue;
+
+#[cfg(feature = "pretrained")]
+pub mod pretrained;

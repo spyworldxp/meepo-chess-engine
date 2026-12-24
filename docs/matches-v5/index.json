@@ -1,0 +1,252 @@
+[
+  {
+    "series": "v5-a-v4",
+    "candidate": "Evaluator only",
+    "reference": "Meepo v4",
+    "scope": "Development",
+    "wins": 16,
+    "draws": 0,
+    "losses": 0,
+    "unfinished": 0,
+    "outright_win_percentage": 100.0,
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "depth": [
+      5.0,
+      6.0
+    ],
+    "response_ms": [
+      51.75,
+      51.52
+    ],
+    "sha256": [
+      "5922be9eecf5a9cdb3b705538c1f0e44769b63b61aa2def773843dde99393fd0",
+      "3028bc1843c9c7df1d566f6d68c8d26cf508e2eec96aa55263aca2d607090483"
+    ]
+  },
+  {
+    "series": "v5-a-sf",
+    "candidate": "Evaluator only",
+    "reference": "Stockfish 19",
+    "scope": "Development",
+    "wins": 0,
+    "draws": 0,
+    "losses": 16,
+    "unfinished": 0,
+    "outright_win_percentage": 0.0,
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "depth": [
+      6,
+      14
+    ],
+    "response_ms": [
+      51.52,
+      52.74
+    ],
+    "sha256": [
+      "5922be9eecf5a9cdb3b705538c1f0e44769b63b61aa2def773843dde99393fd0",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    ]
+  },
+  {
+    "series": "v5-b-v5a",
+    "candidate": "Meepo candidate B",
+    "reference": "Evaluator only",
+    "scope": "Development",
+    "wins": 9,
+    "draws": 4,
+    "losses": 3,
+    "unfinished": 0,
+    "outright_win_percentage": 56.25,
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "depth": [
+      7.0,
+      5.0
+    ],
+    "response_ms": [
+      54.83,
+      54.24
+    ],
+    "sha256": [
+      "80d0345b661b1667505f2bd29680da4e8642943689a2030fa9af49bbc5c41a6c",
+      "5922be9eecf5a9cdb3b705538c1f0e44769b63b61aa2def773843dde99393fd0"
+    ]
+  },
+  {
+    "series": "v5-b-sf",
+    "candidate": "Meepo candidate B",
+    "reference": "Stockfish 19",
+    "scope": "Development",
+    "wins": 1,
+    "draws": 1,
+    "losses": 14,
+    "unfinished": 0,
+    "outright_win_percentage": 6.25,
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "depth": [
+      7.0,
+      12.0
+    ],
+    "response_ms": [
+      55.02,
+      58.9
+    ],
+    "sha256": [
+      "80d0345b661b1667505f2bd29680da4e8642943689a2030fa9af49bbc5c41a6c",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    ]
+  },
+  {
+    "series": "v5-b-v4-100",
+    "candidate": "Meepo candidate B",
+    "reference": "Meepo v4",
+    "scope": "Confirmation",
+    "wins": 14,
+    "draws": 0,
+    "losses": 2,
+    "unfinished": 0,
+    "outright_win_percentage": 87.5,
+    "ms": 100,
+    "openings": "openings-confirmation.txt",
+    "depth": [
+      8,
+      6
+    ],
+    "response_ms": [
+      104.25,
+      104.28
+    ],
+    "sha256": [
+      "80d0345b661b1667505f2bd29680da4e8642943689a2030fa9af49bbc5c41a6c",
+      "3028bc1843c9c7df1d566f6d68c8d26cf508e2eec96aa55263aca2d607090483"
+    ]
+  },
+  {
+    "series": "v5-b-sf-250",
+    "candidate": "Meepo candidate B",
+    "reference": "Stockfish 19",
+    "scope": "Confirmation",
+    "wins": 0,
+    "draws": 2,
+    "losses": 14,
+    "unfinished": 0,
+    "outright_win_percentage": 0.0,
+    "ms": 250,
+    "openings": "openings-confirmation.txt",
+    "depth": [
+      10,
+      15.0
+    ],
+    "response_ms": [
+      254.95,
+      257.2
+    ],
+    "sha256": [
+      "80d0345b661b1667505f2bd29680da4e8642943689a2030fa9af49bbc5c41a6c",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    ]
+  },
+  {
+    "series": "v5-release-sf-100",
+    "candidate": "Meepo 0.2.0",
+    "reference": "Stockfish 19",
+    "scope": "Packaged binary",
+    "wins": 0,
+    "draws": 0,
+    "losses": 16,
+    "unfinished": 0,
+    "outright_win_percentage": 0.0,
+    "ms": 100,
+    "openings": "openings-smoke.txt",
+    "depth": [
+      7.0,
+      13.0
+    ],
+    "response_ms": [
+      106.54,
+      110.27
+    ],
+    "sha256": [
+      "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    ]
+  },
+  {
+    "series": "v5-c-b",
+    "candidate": "Rejected candidate C",
+    "reference": "Meepo candidate B",
+    "scope": "Negative result",
+    "wins": 3,
+    "draws": 7,
+    "losses": 6,
+    "unfinished": 0,
+    "outright_win_percentage": 18.75,
+    "ms": 50,
+    "openings": "openings-holdout.txt",
+    "depth": [
+      7.0,
+      8.0
+    ],
+    "response_ms": [
+      52.99,
+      52.86
+    ],
+    "sha256": [
+      "87964fb6fbfe96c418f30de0376ea7ca66a0f50e7e4a17790c879342cdd5dcb9",
+      "80d0345b661b1667505f2bd29680da4e8642943689a2030fa9af49bbc5c41a6c"
+    ]
+  },
+  {
+    "series": "v5-comparator-sf",
+    "candidate": "Unchanged Akimbo v1.0.0",
+    "reference": "Stockfish 19",
+    "scope": "Upstream control",
+    "wins": 0,
+    "draws": 3,
+    "losses": 13,
+    "unfinished": 0,
+    "outright_win_percentage": 0.0,
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "depth": [
+      8.0,
+      13
+    ],
+    "response_ms": [
+      49.48,
+      55.33
+    ],
+    "sha256": [
+      "8aeb5fa3513c2b023fa70e55828591586255765c107e9c99521fa3868f4c3a89",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    ]
+  },
+  {
+    "series": "v5-reckless-sf",
+    "candidate": "Official Reckless 0.9.0",
+    "reference": "Stockfish 19",
+    "scope": "Upstream control",
+    "wins": 2,
+    "draws": 9,
+    "losses": 5,
+    "unfinished": 0,
+    "outright_win_percentage": 12.5,
+    "ms": 50,
+    "openings": "openings-neural.txt",
+    "depth": [
+      9.0,
+      13
+    ],
+    "response_ms": [
+      42.08,
+      53.31
+    ],
+    "sha256": [
+      "09ba1634faaffec55d237a7efecfb27d5152f6f1400f24dd63af9bde00a054f6",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    ]
+  }
+]

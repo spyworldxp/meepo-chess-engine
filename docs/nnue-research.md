@@ -1,6 +1,6 @@
 # Independent compact neural evaluation research (iteration 4)
 
-**Status:** working quantized neural evaluator and repeatable training pipeline; **experimental and opt-in only**. The default remains the validated classical evaluation/search from iteration 3. The target of 90% outright wins against full-strength Stockfish 19 is not met. The new network is weaker in current whole-game tests, and is not advertised as a strength upgrade.
+**Status:** working quantized neural evaluator and repeatable training pipeline; **experimental and opt-in only**. In iteration 4 the default was the classical evaluation/search from iteration 3; see the [current report](strength-iteration-5.md) for the later default. The target of 90% outright wins against full-strength Stockfish 19 is not met. The new network is weaker in current whole-game tests, and is not advertised as a strength upgrade.
 
 ## Architecture
 

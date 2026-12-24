@@ -33,6 +33,8 @@ struct EvalEntry {
 pub struct Table {
     slots: Vec<Entry>,
     evaluations: Vec<EvalEntry>,
+    #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+    net: crate::pretrained::Cache,
 }
 impl Table {
     pub fn new(mb: usize) -> Self {
@@ -46,6 +48,8 @@ impl Table {
             / std::mem::size_of::<Entry>())
         .max(1);
         Self {
+            #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+            net: crate::pretrained::Cache::default(),
             slots: vec![Entry::default(); count],
             evaluations: vec![EvalEntry::default(); cache_count],
         }
@@ -56,8 +60,26 @@ impl Table {
     }
     #[cfg(any(not(feature = "nnue"), test))]
     fn static_eval(&mut self, b: &Board) -> i32 {
+        #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
+        {
+            let key = b.hash();
+            let idx = key as usize & (self.evaluations.len() - 1);
+            let e = self.evaluations[idx];
+            if e.valid && e.key == key {
+                return i32::from(e.score);
+            }
+            let score = crate::eval::conversion(b).unwrap_or_else(|| self.net.score(b));
+            self.evaluations[idx] = EvalEntry {
+                key,
+                score: score as i16,
+                valid: true,
+            };
+            score
+        }
+        #[cfg(not(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))))]
         self.cached_eval(b, || crate::eval::evaluate(b))
     }
+    #[cfg(not(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted")))))]
     fn cached_eval(&mut self, b: &Board, compute: impl FnOnce() -> i32) -> i32 {
         let key = b.hash();
         let index = key as usize & (self.evaluations.len() - 1);
@@ -286,13 +308,24 @@ impl Worker<'_> {
         } else {
             None
         };
+        let captures = b.colors(!b.side_to_move());
+        let promotion = cozy_chess::Rank::Eighth
+            .relative_to(b.side_to_move())
+            .bitboard();
+        let ep = b.en_passant().map_or(cozy_chess::BitBoard::EMPTY, |f| {
+            cozy_chess::Square::new(f, cozy_chess::Rank::Sixth.relative_to(b.side_to_move()))
+                .bitboard()
+        });
         let mut moves = Vec::with_capacity(if check { 16 } else { 8 });
-        b.generate_moves(|g| {
-            for m in g {
-                if check || m.promotion.is_some() || game::capture(b, m).is_some() {
-                    moves.push(m);
-                }
+        b.generate_moves(|mut group| {
+            if !check {
+                group.to &= if group.piece == Piece::Pawn {
+                    captures | promotion | ep
+                } else {
+                    captures
+                };
             }
+            moves.extend(group);
             false
         });
         self.sort(b, &mut moves, p, None);
@@ -374,7 +407,7 @@ impl Worker<'_> {
         // Reverse futility at shallow non-PV nodes. A very high static margin
         // can establish a fail-high without a tactical probe; check and mate
         // windows are excluded.
-        if d <= 3 && static_eval.is_some_and(|v| v >= beta + 150 * d) {
+        if d <= 6 && static_eval.is_some_and(|v| v >= beta + 85 * d) {
             return static_eval;
         }
         // Null move is only a fail-high heuristic. Do not attempt it in a
@@ -388,7 +421,7 @@ impl Worker<'_> {
             && beta.abs() < MATE_RANGE
             && !check
             && b.halfmove_clock() < 80
-            && pieces.len() >= 2
+            && !pieces.is_empty()
             && static_eval.is_some_and(|v| v >= beta)
         {
             if let Some(pass) = b.null_move() {
@@ -409,9 +442,22 @@ impl Worker<'_> {
         let orig = alpha;
         let mut best = -INF;
         let mut bestmove = None;
-        for (i, m) in moves.into_iter().enumerate() {
+        let mut quiet_count = 0;
+        for (i, &m) in moves.iter().enumerate() {
             let quiet = game::capture(b, m).is_none() && m.promotion.is_none();
             let n = game::after(b, m);
+            if quiet {
+                quiet_count += 1;
+            }
+            if can_prune
+                && i != 0
+                && quiet
+                && n.checkers().is_empty()
+                && ((d <= 4 && quiet_count > 3 + d * d)
+                    || (d <= 3 && static_eval.is_some_and(|v| v + 100 + 100 * d <= alpha)))
+            {
+                continue;
+            }
             if d == 1
                 && i > 0
                 && quiet
@@ -428,12 +474,15 @@ impl Worker<'_> {
                 if i == 0 {
                     return self.node(&n, d - 1, -beta, -alpha, p + 1, ctx).map(|s| -s);
                 }
-                let reduction =
-                    if d >= 3 && i >= 4 && p != 0 && quiet && !check && n.checkers().is_empty() {
-                        1 + i32::from(d >= 7 && i >= 10)
-                    } else {
-                        0
-                    };
+                let reduction = if d >= 3 && i >= 3 && quiet && !check && n.checkers().is_empty() {
+                    (1 + i32::from(i >= 7)
+                        + i32::from(i >= 15 && d >= 5)
+                        + i32::from(d >= 7 && i >= 6)
+                        - i32::from(p == 0))
+                    .clamp(0, d - 2)
+                } else {
+                    0
+                };
                 let mut score =
                     -self.node(&n, d - 1 - reduction, -alpha - 1, -alpha, p + 1, ctx)?;
                 if reduction > 0 && score > alpha {
@@ -454,6 +503,15 @@ impl Worker<'_> {
             if alpha >= beta {
                 if quiet {
                     self.reward(b, m, p, d);
+                    // Reduce history values for previous quiets that failed to cut.
+                    for &failed in &moves[..i] {
+                        if failed.promotion.is_none() && game::capture(b, failed).is_none() {
+                            let h = &mut self.quiet[b.side_to_move() as usize]
+                                [failed.from as usize][failed.to as usize];
+                            let penalty = (8 * d * d).min(1024);
+                            *h -= penalty + *h * penalty / 16000;
+                        }
+                    }
                 }
                 break;
             }

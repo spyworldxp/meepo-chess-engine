@@ -1,6 +1,6 @@
 # Meepo Chess Engine
 
-Meepo is a playable, headless Rust chess engine. It uses its own search and handcrafted evaluation on top of the MIT-licensed `cozy-chess` legal move generator. Use the terminal board to play a game, connect the UCI executable to a chess GUI, or call the Rust library from a server. No opening book, downloaded model, network service, or GPU is needed at runtime.
+Meepo is a playable, headless Rust chess engine. It uses its own search and the MIT-licensed, pretrained Akimbo v1.0.0 evaluation network on top of the MIT-licensed `cozy-chess` legal move generator. Use the terminal board to play a game, connect the UCI executable to a chess GUI, or call the Rust library from a server. The binary embeds the weights. No opening book, runtime downloads, network service or GPU are needed.
 
 **Strength:** this is an initial, single-search-thread engine, not a Stockfish replacement. Perft measures rules correctness; nodes per second measures throughput. Neither measures Elo.
 
@@ -24,25 +24,31 @@ position startpos moves e2e4 e7e5
 go movetime 1000
 ```
 
-After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, MultiPV, Chess960, tablebases, neural evaluation, or parallel search.
+After `bestmove`, send a new position or `quit`. Supported: `ucinewgame`, `position startpos|fen … [moves …]`, `go depth|nodes|movetime|infinite`, clock controls `wtime/btime/winc/binc/movestogo`, `stop`, and `isready` while thinking. Options: `Hash` (1–256 MiB), `Clear Hash`, `Move Overhead` (ms). Not implemented: pondering, MultiPV, Chess960, tablebases, or parallel search.
 
-## Latest iteration: experimental neural research
+## Current version: 0.2.0
 
-A compact king-conditioned, quantized, incrementally updated neural model and CPU trainer now work end to end. The independent corpus grew to 44,280 positions; Rust inference matches 256/256 exported integer scores, and incremental evaluation is 3.25× faster than full neural refresh. **The trained model lost to current Meepo (0W/5D/11L at 50 ms), so classical remains the default.** Neural vs full Stockfish 19 was 0W/1D/15L; the requested 90% outright win rate remains unmet. To explore the research build use `cargo build --release --locked --features nnue`. See [architecture, training and evaluation evidence](docs/nnue-research.md) and [machine-readable results](docs/nnue-results.json).
+The default now embeds [Akimbo v1.0.0's MIT-licensed, self-play-trained evaluation network](third_party/akimbo/README.md) in Meepo's native Rust search. This is not a Stockfish wrapper and the network is **not** Meepo-trained. For the 50 ms and 250 ms color-paired results against Stockfish 19, including every game and the first recorded checkmate, see [match evidence](docs/strength-iteration-5.md). Meepo remains far short of 90% outright wins.
+
+Use `cargo build --release --locked --no-default-features` for the handcrafted evaluator. `--features nnue` selects the independently trained research network; `--features fitted` selects the fitted evaluator unless `nnue` is also selected.
+
+## Earlier iteration: experimental neural research
+
+A compact king-conditioned, quantized, incrementally updated neural model and CPU trainer now work end to end. The independent corpus grew to 44,280 positions; Rust inference matches 256/256 exported integer scores, and incremental evaluation is 3.25× faster than full neural refresh. **The trained model lost to current Meepo (0W/5D/11L at 50 ms), so classical remained the default in iteration 4.** Neural vs full Stockfish 19 was 0W/1D/15L; the requested 90% outright win rate remains unmet. To explore the research build use `cargo build --release --locked --features nnue`. See [architecture, training and evaluation evidence](docs/nnue-research.md) and [machine-readable results](docs/nnue-results.json).
 
 ### Previous validated search iteration
 
-The third iteration adds a hash-budgeted static-evaluation cache and guarded selective pruning. The default search now visits 72% fewer nodes at depths 6 and 7 on the fixed suite and median depth-6 elapsed time fell from 494 to 183 ms. It won 22, drew 16 and lost 10 comparisons against the previous Meepo over three sample budgets. **It still won zero of 32 paired games against Stockfish 19** at equal 25/50 ms. The 90% outright-winning goal is not met. See the [strength research report](docs/strength-iteration-3.md) for exact settings, results, independent supervision/fit methodology and limitations. The fitted evaluator is an optional experimental Cargo feature, not the default or a trained NNUE.
+The third iteration adds a hash-budgeted static-evaluation cache and guarded selective pruning. The iteration-3 search visited 72% fewer nodes at depths 6 and 7 on the fixed suite and median depth-6 elapsed time fell from 494 to 183 ms. It won 22, drew 16 and lost 10 comparisons against the previous Meepo over three sample budgets. **It still won zero of 32 paired games against Stockfish 19** at equal 25/50 ms. The 90% outright-winning goal is not met. See the [strength research report](docs/strength-iteration-3.md) for exact settings, results, independent supervision/fit methodology and limitations. The fitted evaluator is an optional experimental Cargo feature, not the default or a trained NNUE.
 
 ### Previous iteration
 
-The latest build adds guarded null-move search and elementary endgame conversion. Compared with the first published baseline, it reduced the four-position depth-6 search from 516,058 to 488,673 nodes with unchanged scores, and converted 13/24 seeded bare-king positions instead of 3/24. Whole-game paired matches were mixed (better in a 12 ms sample, worse at 16,000 nodes). See the [reproducible measurements and limitations](docs/strength-iteration-2.md) before drawing performance or Elo conclusions.
+The iteration-2 build added guarded null-move search and elementary endgame conversion. Compared with the first published baseline, it reduced the four-position depth-6 search from 516,058 to 488,673 nodes with unchanged scores, and converted 13/24 seeded bare-king positions instead of 3/24. Whole-game paired matches were mixed (better in a 12 ms sample, worse at 16,000 nodes). See the [reproducible measurements and limitations](docs/strength-iteration-2.md) before drawing performance or Elo conclusions.
 
 ## Inside
 
 - **Rules** (`src/game.rs`): legal bitboard generation from cozy-chess, standard castling translation, en passant including pinned-pawn cases, all four promotions, checkmate/stalemate, common dead-material positions, and threefold/fifty-move draw handling. For search and the terminal client, claimable draws are taken immediately. A bare FEN cannot encode past repetitions: pass the move history. Boards are copied before search moves; no mutable undo stack is shared.
 - **Search** (`src/search.rs`): iterative deepening, principal-variation alpha-beta search, aspiration windows, quiescence with all legal check evasions, conservative late-move reductions with verification on alpha raises, guarded shallow futility and quiescence delta pruning, hash-budgeted static-evaluation cache, guarded null-move fail-high probes isolated from legal repetition and TT score bounds, TT-first ordering, capture/promotion priority, killers and quiet history. Zobrist board keys normalize uncapturable en-passant rights. TT score reuse also checks reversible history/clock context; near-mate scores are normalized across ply. If interrupted, return the last complete iteration or a legal fallback.
-- **Evaluation** (`src/eval.rs`): tapered opening/endgame material and formula-based piece-square terms; passed, doubled, isolated and supported pawns; mobility, bishop pair, open rook files, king shelter, threats near the king, endgame centralization and bare-king conversion guidance (not tablebase-perfect play).
+- **Evaluation** (`src/pretrained.rs`): cached king-bucketed Akimbo inference, runtime AVX2 or portable scalar kernels. Optional handcrafted evaluation (`src/eval.rs`): tapered opening/endgame material and formula-based piece-square terms; passed, doubled, isolated and supported pawns; mobility, bishop pair, open rook files, king shelter, threats near the king, endgame centralization and bare-king conversion guidance (not tablebase-perfect play).
 - **Integration**: `game::position`, `game::status`, `game::parse_move` and `search::search` are public. A UCI process owns one active game analysis. For concurrent web games, use a bounded process pool, send each job its position and move history, and enforce time/node/memory limits. This repo does **not** ship a hosted game, authentication or matchmaking.
 
 ## Verify
@@ -75,7 +81,7 @@ Use `--movetime-ms 100` instead of `--nodes` for equal fixed time. `--openings p
 
 1. **Freeze a baseline.** Record both commits, exact compiler flags, hardware, settings, seeded openings and color pairs. Use a held-out tactical/endgame suite plus node and wall-clock budgets. Aggregate W/D/L and paired outcomes over hundreds or thousands of games; predeclare an Elo interval and statistical stopping rule before promoting changes.
 2. **Improve search in isolated experiments.** Test refined capture ordering, additional verification and guards for null-move pruning, staged move generation and tuned reductions. Gate on mate/evasion and zugzwang regressions, then the match suite. Never infer Elo from lower node counts.
-3. **Train an original NNUE.** Generate diverse legal self-play positions with provenance, split by whole games/opening families, and train a small king-aware sparse network. Keep the classical evaluator as baseline. Compare full vs incremental accumulators on special moves, check integer inference against training outputs, measure CPU throughput, and accept only after held-out matches. No trained network is included today.
+3. **Train an original NNUE.** Generate diverse legal self-play positions with provenance, split by whole games/opening families, and train a small king-aware sparse network. Keep the classical evaluator as baseline. Compare full vs incremental accumulators on special moves, check integer inference against training outputs, measure CPU throughput, and accept only after held-out matches. The experimental independent model and an attributed third-party default are now included.
 4. **Scale after single-thread strength is measured.** Compare optional shared-TT parallel search at 1/2/4 workers under equal wall time and memory; test safe publication, cancellation, and oversubscription. Run web games as isolated bounded jobs rather than assigning all available cores to each game.
 
 ## References and licensing
@@ -88,4 +94,4 @@ These projects informed the design comparisons, not the source code:
 - [Pawnocchio](https://github.com/JonathanHallstrom/pawnocchio): comparison point for alpha-beta with a trained neural evaluator.
 - [GaiaChess](https://github.com/jromang/gaiachess): Rust PVS, aspiration windows, late-move reductions, and parallel-search design.
 
-No reference engine code, opening book, binary or neural weights are bundled. Runtime dependencies are [cozy-chess and cozy-chess-types](https://github.com/analog-hors/cozy-chess), pinned in Cargo.lock; see [their MIT notice](THIRD-PARTY-LICENSE-cozy-chess.txt). That notice applies to those dependencies, not to Meepo's original sources.
+No reference engine search, opening book or upstream executable is bundled. The explicitly attributed Akimbo v1.0.0 model is the only third-party neural weight file. Runtime dependencies are [cozy-chess and cozy-chess-types](https://github.com/analog-hors/cozy-chess), pinned in Cargo.lock; see [their MIT notice](THIRD-PARTY-LICENSE-cozy-chess.txt). That notice applies to those dependencies, not to Meepo's original sources.

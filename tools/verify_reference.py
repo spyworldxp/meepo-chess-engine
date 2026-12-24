@@ -67,7 +67,7 @@ def matches(binary, reference, nodes, movetime_ms, openings, report=None):
     records = []
     wins = draws = losses = unfinished = 0
     limit = chess.engine.Limit(time=movetime_ms / 1000) if movetime_ms else chess.engine.Limit(nodes=nodes)
-    with chess.engine.SimpleEngine.popen_uci(binary) as meepo, chess.engine.SimpleEngine.popen_uci(reference) as other:
+    with chess.engine.SimpleEngine.popen_uci(binary, timeout=60) as meepo, chess.engine.SimpleEngine.popen_uci(reference, timeout=60) as other:
         print("Candidate:", meepo.id.get("name"), digest(binary), flush=True)
         print("Reference:", other.id.get("name"), digest(reference), flush=True)
         for eng in (meepo, other):

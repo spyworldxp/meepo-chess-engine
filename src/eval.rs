@@ -92,7 +92,11 @@ pub fn evaluate(b: &Board) -> i32 {
         }
         crate::tuned::score(b)
     }
-    #[cfg(not(any(feature = "fitted", feature = "nnue")))]
+    #[cfg(all(feature = "pretrained", not(any(feature = "fitted", feature = "nnue"))))]
+    {
+        conversion(b).unwrap_or_else(|| crate::pretrained::Cache::default().score(b))
+    }
+    #[cfg(not(any(feature = "fitted", feature = "nnue", feature = "pretrained")))]
     {
         evaluate_classical(b)
     }

@@ -99,7 +99,19 @@ fn uci() {
         let tail = tail.trim();
         match cmd {
             "uci" => {
-                say("id name Meepo 0.1.0");
+                let evaluation = if cfg!(feature = "nnue") {
+                    "Meepo research NNUE"
+                } else if cfg!(feature = "fitted") {
+                    "fitted"
+                } else if cfg!(feature = "pretrained") {
+                    "Akimbo v1.0.0 eval"
+                } else {
+                    "classical"
+                };
+                say(&format!(
+                    "id name Meepo {} ({evaluation})",
+                    env!("CARGO_PKG_VERSION")
+                ));
                 say("id author Meepo Chess Engine contributors");
                 say("option name Hash type spin default 16 min 1 max 256");
                 say("option name Move Overhead type spin default 20 min 0 max 5000");
@@ -258,6 +270,15 @@ fn run() -> Result<(), String> {
                 return Err("incremental checksum mismatch".into());
             }
             println!("transitions {steps} refresh_ns_per {:.1} incremental_ns_per {:.1} speedup {:.2} checksum {full}",full_ns as f64/steps as f64,delta_ns as f64/steps as f64,full_ns as f64/delta_ns as f64);
+        }
+        #[cfg(feature = "pretrained")]
+        Some("pretrained-score") => {
+            let mut cache = meepo_chess_engine::pretrained::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                println!("{}", cache.score(&b));
+            }
         }
         Some("features") => {
             use meepo_chess_engine::{eval, tuned};
