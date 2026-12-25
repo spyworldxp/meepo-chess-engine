@@ -1,0 +1,90 @@
+{
+  "teacher": {
+    "name": "Stockfish 19",
+    "author": "the Stockfish developers (see AUTHORS file)"
+  },
+  "teacher_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "threads": 1,
+  "hash_mib": 16,
+  "coarse_nodes": 24000,
+  "confirm_nodes": 180000,
+  "candidate_side_score_thresholds": {
+    "best_cp_at_least": -180,
+    "played_cp_at_most": -180,
+    "regret_cp_at_least": 120
+  },
+  "coarse_screen": {
+    "best_cp_at_least": -235,
+    "played_cp_at_most": -130,
+    "regret_cp_at_least": 80
+  },
+  "max_candidate_moves": 35,
+  "sources": {
+    "stable-100ms": {
+      "source": "engine-src/docs/matches-v5/v5-release-sf-100.json.gz",
+      "source_sha256": "4bf0db51689d2d4eae26253be53f7881a4b3293eaa2e976e6eeb79f964d23e1c",
+      "pgn": "engine-src/docs/matches-v5/v5-release-sf-100.pgn",
+      "pgn_sha256": "54537f72ebc29529a9348f62733d1b761ab5d18fcf167512829d4422c1c0d32c",
+      "candidate_sha256": "f9ce11b1e59f83691f70fc718d78a4ae56aca4c03733fe43c9d3a137a4044b28",
+      "total_games": 16,
+      "losses": 16,
+      "opening_groups": 8,
+      "heldout_groups": 2,
+      "selected_rule": "all candidate losses, deterministic opening-hash reserve"
+    },
+    "v15-50ms": {
+      "source": "scale-run/sf19-50ms.json",
+      "source_sha256": "3cd1c60cffe8e153aaea18688161890b005a16b0a4a831f67dc3f16d91ef2654",
+      "pgn": "scale-run/sf19-50ms.pgn",
+      "pgn_sha256": "4ec9096d267b73cac08636aa23f959e89e39438720920d063d4088674a7f73ec",
+      "candidate_sha256": "506571bfd4a8ccf1f58fc762a7df38fce5fdc3839b8641d4078f6e5a4a90df27",
+      "total_games": 32,
+      "losses": 31,
+      "opening_groups": 16,
+      "heldout_groups": 5,
+      "selected_rule": "all candidate losses, deterministic opening-hash reserve"
+    }
+  },
+  "total_game_losses": 47,
+  "teacher_calls": 1428,
+  "teacher_total_nodes": 49175900,
+  "elapsed_seconds": 64.46132708499863,
+  "group_split_summary": {
+    "stable-100ms/development": {
+      "losses": 12,
+      "confirmed": 5,
+      "categories": {
+        "nonforcing/positional-or-horizon": 4,
+        "mate/tactical": 1
+      },
+      "median_regret": 207
+    },
+    "stable-100ms/holdout": {
+      "losses": 4,
+      "confirmed": 2,
+      "categories": {
+        "nonforcing/positional-or-horizon": 1,
+        "mate/tactical": 1
+      },
+      "median_regret": 167
+    },
+    "v15-50ms/development": {
+      "losses": 21,
+      "confirmed": 11,
+      "categories": {
+        "nonforcing/positional-or-horizon": 6,
+        "mate/tactical": 5
+      },
+      "median_regret": 244
+    },
+    "v15-50ms/holdout": {
+      "losses": 10,
+      "confirmed": 8,
+      "categories": {
+        "nonforcing/positional-or-horizon": 7,
+        "mate/tactical": 1
+      },
+      "median_regret": 189
+    }
+  }
+}

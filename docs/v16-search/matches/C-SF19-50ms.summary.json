@@ -1,0 +1,150 @@
+{
+  "candidate_name": "Meepo V16 C",
+  "reference_name": "Stockfish 19",
+  "candidate_sha256": "0e11a8e1d27f89ffd9cea6c50938606e2a3d9d972641c72578a0ee40d747d7e0",
+  "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "book_sha256": "58c7d24e2a0e3adc6b053ecf62c60e2680c38221acde755ce1c0c7eee8d9a235",
+  "candidate_uci": {
+    "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+    "author": "Meepo Chess Engine contributors"
+  },
+  "reference_uci": {
+    "name": "Stockfish 19",
+    "author": "the Stockfish developers (see AUTHORS file)"
+  },
+  "ms": 50,
+  "nodes": null,
+  "thread_count": 1,
+  "hash_mib": 16,
+  "max_plies": 300,
+  "wins": 0,
+  "draws": 2,
+  "losses": 14,
+  "unfinished": 0,
+  "outright_win_fraction_all": 0.0,
+  "score_fraction_completed": 0.0625,
+  "pair_won_tied_lost": [
+    0,
+    0,
+    8
+  ],
+  "incomplete_pairs": 0,
+  "elapsed_seconds": 35.238697188000515,
+  "date_utc": "2026-12-25T18:54:13Z",
+  "lanes": [
+    {
+      "cpu": 18,
+      "start": {
+        "cpu_jiffies": [
+          151379,
+          14863,
+          61407,
+          2273635,
+          1948,
+          0,
+          296,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          3.76025390625,
+          2.55126953125,
+          2.7236328125
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          151379,
+          18346,
+          61433,
+          2273643,
+          1948,
+          0,
+          296,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          3.95068359375,
+          2.75439453125,
+          2.787109375
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Stockfish 19",
+          "author": "the Stockfish developers (see AUTHORS file)"
+        }
+      ]
+    },
+    {
+      "cpu": 19,
+      "start": {
+        "cpu_jiffies": [
+          133373,
+          17651,
+          57120,
+          2294804,
+          1981,
+          0,
+          259,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          3.76025390625,
+          2.55126953125,
+          2.7236328125
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          133373,
+          20559,
+          57149,
+          2294804,
+          1981,
+          0,
+          259,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          4.400390625,
+          2.7978515625,
+          2.80126953125
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Stockfish 19",
+          "author": "the Stockfish developers (see AUTHORS file)"
+        }
+      ]
+    }
+  ],
+  "candidate_medians": {
+    "depth": 10,
+    "nodes": 63324,
+    "engine_time_ms": 32.0,
+    "wall_ms": 50.594246
+  },
+  "reference_medians": {
+    "depth": 15.0,
+    "nodes": 48462.0,
+    "engine_time_ms": 50.0,
+    "wall_ms": 50.5404805
+  }
+}

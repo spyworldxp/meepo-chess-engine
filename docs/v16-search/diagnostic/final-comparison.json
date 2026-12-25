@@ -1,0 +1,168 @@
+{
+  "candidate_C_commit": "5a3aea5",
+  "candidate_B_commit": "529af57",
+  "exact_matched_rows": 30,
+  "all_row_fields_identical": true,
+  "comparison": {
+    "development": {
+      "rows": 10,
+      "exact_all_fields": true,
+      "stable_summary": {
+        "32000": {
+          "positions": 5,
+          "teacher_best_moves": 2,
+          "historical_move_repeats": 2,
+          "mean_regret_cp": 82.2,
+          "median_depth": 7,
+          "decisive_loss_persists": 2
+        },
+        "128000": {
+          "positions": 5,
+          "teacher_best_moves": 3,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 37,
+          "median_depth": 11,
+          "decisive_loss_persists": 1
+        }
+      },
+      "candidate_summary": {
+        "32000": {
+          "positions": 5,
+          "teacher_best_moves": 2,
+          "historical_move_repeats": 2,
+          "mean_regret_cp": 82.2,
+          "median_depth": 7,
+          "decisive_loss_persists": 2
+        },
+        "128000": {
+          "positions": 5,
+          "teacher_best_moves": 3,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 37,
+          "median_depth": 11,
+          "decisive_loss_persists": 1
+        }
+      },
+      "stable_sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+      "candidate_sha256": "0e11a8e1d27f89ffd9cea6c50938606e2a3d9d972641c72578a0ee40d747d7e0"
+    },
+    "stable-heldout": {
+      "rows": 4,
+      "exact_all_fields": true,
+      "stable_summary": {
+        "32000": {
+          "positions": 2,
+          "teacher_best_moves": 0,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 69,
+          "median_depth": 7.0,
+          "decisive_loss_persists": 1
+        },
+        "128000": {
+          "positions": 2,
+          "teacher_best_moves": 1,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 83.5,
+          "median_depth": 9.0,
+          "decisive_loss_persists": 1
+        }
+      },
+      "candidate_summary": {
+        "32000": {
+          "positions": 2,
+          "teacher_best_moves": 0,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 69,
+          "median_depth": 7.0,
+          "decisive_loss_persists": 1
+        },
+        "128000": {
+          "positions": 2,
+          "teacher_best_moves": 1,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 83.5,
+          "median_depth": 9.0,
+          "decisive_loss_persists": 1
+        }
+      },
+      "stable_sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+      "candidate_sha256": "0e11a8e1d27f89ffd9cea6c50938606e2a3d9d972641c72578a0ee40d747d7e0"
+    },
+    "v15-heldout": {
+      "rows": 16,
+      "exact_all_fields": true,
+      "stable_summary": {
+        "32000": {
+          "positions": 8,
+          "teacher_best_moves": 5,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 34.375,
+          "median_depth": 8.5,
+          "decisive_loss_persists": 1
+        },
+        "128000": {
+          "positions": 8,
+          "teacher_best_moves": 6,
+          "historical_move_repeats": 0,
+          "mean_regret_cp": 0.375,
+          "median_depth": 11.0,
+          "decisive_loss_persists": 0
+        }
+      },
+      "candidate_summary": {
+        "32000": {
+          "positions": 8,
+          "teacher_best_moves": 5,
+          "historical_move_repeats": 1,
+          "mean_regret_cp": 34.375,
+          "median_depth": 8.5,
+          "decisive_loss_persists": 1
+        },
+        "128000": {
+          "positions": 8,
+          "teacher_best_moves": 6,
+          "historical_move_repeats": 0,
+          "mean_regret_cp": 0.375,
+          "median_depth": 11.0,
+          "decisive_loss_persists": 0
+        }
+      },
+      "stable_sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+      "candidate_sha256": "0e11a8e1d27f89ffd9cea6c50938606e2a3d9d972641c72578a0ee40d747d7e0"
+    }
+  },
+  "rejected_B_development": {
+    "engine": {
+      "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+      "author": "Meepo Chess Engine contributors"
+    },
+    "engine_sha256": "1cfe1aaf77d9824761c6673310559199b3b8d4351d80f6f9eb4240e998b7108e",
+    "teacher": {
+      "name": "Stockfish 19",
+      "author": "the Stockfish developers (see AUTHORS file)"
+    },
+    "teacher_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "fixture_sha256": "14f8f7e033b0cdce78115cc5cfa9f36b992d539748c47ee74b32f1af8fdc49f7",
+    "source": "stable-100ms",
+    "events": 5,
+    "elapsed": 1.3421107059984934,
+    "summary": {
+      "32000": {
+        "positions": 5,
+        "teacher_best_moves": 1,
+        "historical_move_repeats": 3,
+        "mean_regret_cp": 112.8,
+        "median_depth": 7,
+        "decisive_loss_persists": 3
+      },
+      "128000": {
+        "positions": 5,
+        "teacher_best_moves": 2,
+        "historical_move_repeats": 2,
+        "mean_regret_cp": 67.6,
+        "median_depth": 9,
+        "decisive_loss_persists": 2
+      }
+    }
+  }
+}

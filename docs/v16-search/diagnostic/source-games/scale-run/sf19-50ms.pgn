@@ -1,0 +1,352 @@
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 cxd4 5. Nb3 Qxd5 6. Nxd4 Nc6 7. Ngf3 Nf6 8. Be2 Bc5 9. Be3 O-O 10. Nxc6 Qxc6 11. Qd3 Nd5 12. Ng5 f5 13. Bxc5 Qxc5 14. O-O-O Qxf2 15. Rhf1 Qxg2 16. h4 Qh2 17. Nf3 Qf4+ 18. Rd2 Bd7 19. Nd4 Qxh4 20. Nxf5 Qg5 21. Qe4 Rxf5 22. Rxf5 Qxf5 23. Qxf5 exf5 24. Rxd5 Be6 25. Re5 Kf7 26. Bf3 Kf6 27. Re3 Rd8 28. Ra3 g5 29. Rxa7 g4 30. Bd1 g3 31. Bf3 Bd5 32. Bxd5 Rxd5 33. Ra8 Kg7 34. Re8 g2 35. Re7+ Kf6 36. Re1 f4 37. b3 f3 38. Kb2 f2 39. Re8 g1=Q 40. Rf8+ Ke6 41. Rf3 Rf5 42. Rxf2 Qxf2 43. Kb1 Qd4 44. c3 Qd2 45. a4 Rf1# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 cxd4 5. Nb3 Qxd5 6. Nxd4 Nc6 7. Ngf3 Nf6 8. Be2 Bc5 9. Be3 O-O 10. Nxc6 Qxc6 11. Qd3 Nd5 12. Ng5 g6 13. Bd2 Nb4 14. Qb3 a5 15. O-O Nxc2 16. Qh3 h5 17. Bxh5 Bxf2+ 18. Rxf2 Qc7 19. Bd1 f6 20. Bxc2 fxg5 21. Rxf8+ Kxf8 22. Qh8+ Ke7 23. Bxg5+ Kd6 24. Qd4+ Kc6 25. Be4+ Kb5 26. Bd3+ Qc4 27. Qxc4+ Kb6 28. Be3# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Bf4 Nh5 5. Bd2 Nf6 6. h4 c5 7. d5 exd5 8. cxd5 Bb7 9. e4 Nxe4 10. Be3 Be7 11. Qd3 f5 12. Nc3 Na6 13. Nxe4 Nb4 14. Nd6+ Bxd6 15. Qxf5 Qf6 16. Qxf6 gxf6 17. O-O-O Nxa2+ 18. Kb1 Nb4 19. Bc4 O-O-O 20. b3 a6 21. Bd2 Rhg8 22. Bxb4 cxb4 23. g3 Kb8 24. h5 b5 25. Bd3 Bxd5 26. Bxh7 Bxf3 27. Bxg8 Rxg8 28. Rxd6 Bxh1 29. Rxd7 Rg5 30. h6 Rh5 31. Rd6 Rxh6 32. Rxa6 Kc7 33. Re6 Bd5 34. Re3 Rh2 35. f4 Rg2 36. f5 Kd6 37. Ka1 Kc5 38. Rd3 Be4 39. Rd1 Bc2 40. Rd8 Bxb3 41. Rf8 Kd4 42. Re8 Bc4 43. Rd8+ Kc3 44. Rd1 Bd3 45. g4 b3 46. Rc1+ Kb4 47. Rc2 Bxc2 48. g5 Bd3 49. gxf6 Ra2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Bf4 Nh5 5. Bd2 Nf6 6. h4 c5 7. d5 exd5 8. cxd5 Bb7 9. e4 Nxe4 10. Be3 Be7 11. Qd3 Nd6 12. Nc3 Na6 13. Bf4 h5 14. O-O-O Nb4 15. Qe2 O-O 16. Ne5 b5 17. a3 Na6 18. Qxh5 c4 19. Rh3 Rc8 20. Rg3 Nc5 21. Ng4 Nb3+ 22. Kb1 g6 23. Ne5 Re8 24. Nxg6 Nd2+ 25. Rxd2 Bf6 26. Nf8+ Kxf8 27. Qh6+ Ke7 28. Re3+ Ne4 29. Rxe4+ Be5 30. Rxe5# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. Nf3 d5 2. c4 d4 3. e3 e5 4. Nxe5 c5 5. Qa4+ Nd7 6. Nf3 Ne7 7. d3 g6 8. Be2 Bg7 9. O-O O-O 10. e4 a5 11. Rd1 Ra6 12. Nbd2 f5 13. b3 f4 14. Bb2 Nc6 15. Rac1 g5 16. Qa3 g4 17. Ne1 Nce5 18. h3 f3 19. gxf3 Qh4 20. Ng2 Qxh3 21. fxg4 Rh6 22. f4 Rxf4 23. Nxf4 Qg3+ 24. Ng2 Rh2 25. Bf1 Nxg4 26. Qxa5 Qf2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. Nf3 d5 2. c4 d4 3. e3 e5 4. Nxe5 c5 5. Qa4+ Nd7 6. Nf3 Ne7 7. d3 g6 8. Be2 Bg7 9. O-O O-O 10. e4 Nc6 11. Qd1 f5 12. exf5 Rxf5 13. Nbd2 Nde5 14. Nxe5 Nxe5 15. f4 Nc6 16. Ne4 Qe7 17. Bd2 Rf8 18. a3 Bf5 19. Bf3 a5 20. Qe2 Ra6 21. g4 Bd7 22. Qg2 Rb6 23. Ng5 Qf6 24. Bd5+ Kh8 25. Qh3 h5 26. f5 Rxb2 27. Ne4 Qd8 28. Bg5 Qb6 29. f6 Bxg4 30. fxg7+ Kxg7 31. Rxf8 Kxf8 32. Rf1+ Ke8 33. Nd6+ Kd7 34. Rf7+ Kxd6 35. Qg3+ Ne5 36. Qxe5+ Kxe5 37. Bf4# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bb4+ 4. Nd2 Nc6 5. Nf3 a6 6. Bb3 d6 7. h3 Bxd2+ 8. Bxd2 O-O 9. Qe2 Be6 10. Bxe6 fxe6 11. O-O-O a5 12. g4 a4 13. a3 b5 14. Rhg1 b4 15. axb4 Qb8 16. g5 Nh5 17. Nxe5 Nxe5 18. Qxh5 a3 19. bxa3 Rxa3 20. Kb2 Qa7 21. Bc3 Ra2+ 22. Kb1 Qa3 23. g6 h6 24. Bd4 Rb8 25. Qxh6 Rxb4+ 26. Bb2 Qxb2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bb4+ 4. Nd2 Nc6 5. Nf3 a6 6. Bb3 d6 7. h3 Bxd2+ 8. Bxd2 O-O 9. Qe2 h5 10. g4 hxg4 11. hxg4 Bxg4 12. Qe3 Rc8 13. O-O-O d5 14. Rdg1 dxe4 15. Rxg4 Nxg4 16. Qxe4 Re8 17. Qxg4 Qf6 18. Bg5 Qe6 19. Bxe6 Rxe6 20. Bf6 Rxf6 21. Qxc8+ Nd8 22. Qxd8# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Be2 Rb8 6. Be3 a6 7. f4 d6 8. c4 Bd7 9. h3 Bg7 10. Qd2 Nf6 11. Nc3 O-O 12. Nc2 b5 13. cxb5 axb5 14. b4 Rc8 15. Rc1 e5 16. O-O Re8 17. f5 gxf5 18. exf5 Ne7 19. g4 d5 20. Ba7 d4 21. Nxb5 Ne4 22. Qd3 Bxb5 23. Qxb5 Nd5 24. Qb7 Nec3 25. Bd3 Qh4 26. Kh2 e4 27. Bxd4 exd3 28. Rf3 d2 29. Rcf1 d1=Q 30. Rxd1 Nxd1 31. Bc5 Re2+ 32. Kh1 Rd8 33. a3 Rxc2 34. Qa6 N5e3 35. Bd6 Nf2+ 36. Kg1 Rc1+ 37. Qf1 Rxf1+ 38. Kh2 Nfxg4# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Be2 Rb8 6. Be3 a6 7. f4 d6 8. c4 Bd7 9. h3 Bg7 10. Qd2 Nxd4 11. Bxd4 e5 12. fxe5 dxe5 13. Bf2 Bc6 14. Qc2 Qg5 15. O-O Nf6 16. Nc3 Rd8 17. Rad1 Rxd1 18. Rxd1 O-O 19. b4 a5 20. b5 Bd7 21. Qd3 Rd8 22. c5 h5 23. h4 Qf4 24. c6 bxc6 25. bxc6 Kh7 26. Nd5 Bxc6 27. Nxf4 Rxd3 28. Nxd3 Nxe4 29. Nc5 Nc3 30. Re1 Bd5 31. Bd1 Nxa2 32. Bf3 Bxf3 33. gxf3 Nb4 34. Rd1 Bf8 35. Kg2 Nc6 36. Rd7 Bxc5 37. Bxc5 Kg7 38. Kf2 a4 39. Rd5 e4 40. fxe4 Kg8 41. Rd6 Ne5 42. Bd4 Ng4+ 43. Kg3 Kf8 44. Rd8+ Ke7 45. Ra8 f6 46. Rxa4 Kf7 47. Ra7+ Kg8 48. Kf3 Kf8 49. Kf4 Kg8 50. e5 fxe5+ 51. Bxe5 Nxe5 52. Kxe5 Kf8 53. Ke6 g5 54. hxg5 h4 55. g6 h3 56. Kf6 Ke8 57. g7 h2 58. g8=Q# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. dxc5 Nf6 5. exd5 Bxc5 6. Bb5+ Bd7 7. Bxd7+ Qxd7 8. dxe6 Qd5 9. Qf3 Qxe6+ 10. Ne2 Nbd7 11. O-O O-O 12. Nf4 Qd6 13. Nc4 Qa6 14. Ne3 Ne5 15. Qh3 Rfe8 16. b3 Bd4 17. Rb1 Qxa2 18. Bd2 Bxe3 19. Bxe3 Qxc2 20. Rfc1 Qe4 21. Ra1 Neg4 22. Ra4 Qf5 23. Nh5 Nxe3 24. Nxf6+ Qxf6 25. fxe3 Qb2 26. Rac4 Qxb3 27. R4c3 Qd5 28. Rc5 Qd2 29. R5c3 h6 30. Qf3 Re7 31. Qf1 Rae8 32. Rd3 Qa5 33. Rcc3 b5 34. Rc6 b4 35. Qc1 Qb5 36. Rcd6 b3 37. R6d5 b2 38. Qb1 Qb8 39. Kf2 Qb6 40. Rd6 Qc5 41. Kf1 Rxe3 42. Rxe3 Qxe3 43. Rd1 Qe2+ 44. Kg1 Rc8 45. g3 Rc2 46. Rd8+ Kh7 47. Qxc2+ Qxc2 48. Rb8 b1=R+ 49. Rxb1 Qxb1+ 50. Kf2 a5 51. g4 a4 52. h4 a3 53. g5 a2 54. gxh6 a1=Q 55. hxg7 Qf1+ 56. Ke3 Qc3+ 57. Ke4 Qff3# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. dxc5 Nf6 5. exd5 Bxc5 6. Bb5+ Bd7 7. Bxd7+ Qxd7 8. dxe6 Qd5 9. Qf3 Qxe6+ 10. Ne2 Nbd7 11. Nb3 Bb6 12. Bf4 O-O 13. O-O-O Rae8 14. Ned4 Bxd4 15. Rxd4 Ne5 16. Bxe5 Qxe5 17. Qxb7 Ne4 18. Qd5 Qxd5 19. Rxd5 Nxf2 20. Rg1 Re7 21. h3 Rc7 22. Re1 Rc4 23. Re7 Rfc8 24. c3 Rf4 25. Rxa7 Re4 26. Kc2 Rf8 27. Rd2 Rf4 28. Nc5 Kh8 29. Rad7 g6 30. a4 Rg8 31. a5 h5 32. b4 h4 33. Rd8 Ne4 34. Nxe4 Rxe4 35. a6 Ree8 36. Rxe8 Rxe8 37. b5 Rg8 38. b6 Kg7 39. a7 Ra8 40. Rd1 g5 41. Ra1 Re8 42. b7 Rg8 43. a8=Q f6 44. Ra7 Rxa8 45. bxa8=Q+ Kg6 46. Qe4+ f5 47. Qe6+ Kh5 48. Rh7# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Bf4 Nc6 5. Nf3 Qb6 6. Bd2 Bf5 7. Nc3 e6 8. Nh4 Bg4 9. h3 Bh5 10. g4 Be7 11. Nf3 Bg6 12. Na4 Qc7 13. Rc1 h5 14. g5 Bd6 15. b4 a6 16. e3 Nge7 17. h4 O-O 18. Nc5 Nf5 19. Bd3 Bxc5 20. Rxc5 Ng3 21. Rh3 Bxd3 22. Rxg3 b6 23. Rc1 Qd7 24. Bc3 Bg6 25. a4 Rfc8 26. Qd2 Rc7 27. Qb2 Rac8 28. b5 axb5 29. axb5 Na7 30. Ne5 Qxb5 31. Qa3 Qe8 32. Qb2 Nb5 33. Bd2 Rxc1+ 34. Bxc1 Rc2 35. Qa1 Nc3 36. Nxg6 fxg6 37. Rf3 Qb5 38. Qa8+ Kh7 39. Qg8+ Kxg8 40. Rf8+ Kh7 41. Rh8+ Kxh8 42. Ba3 Qe2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Bf4 Nc6 5. Nf3 Qb6 6. Bd2 Bf5 7. Nc3 e6 8. Nh4 Bg4 9. h3 Bh5 10. g4 Be7 11. gxh5 Bxh4 12. e3 Rc8 13. Qg4 Qxb2 14. Rb1 Bxf2+ 15. Kd1 Nf6 16. Rxb2 Nxg4 17. hxg4 e5 18. Nxd5 exd4 19. h6 g6 20. Rxb7 dxe3 21. Nf6+ Kf8 22. Bc4 e2+ 23. Kxe2 Ne5 24. Bb5 Bc5 25. Rc1 Nc6 26. Rxc5 Nd4+ 27. Kd1 Rxc5 28. Be8 Rc1+ 29. Bxc1 Nc2 30. Rxf7# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 Bb7 6. Bg2 c5 7. Ba3 d6 8. Bb2 cxd4 9. Qxd4 h6 10. Qf4 Nbd7 11. Nc3 a6 12. O-O Be7 13. h4 Qc7 14. Rac1 Rd8 15. b4 O-O 16. Rfd1 Qb8 17. Qe3 Rc8 18. Nd5 exd5 19. Ne1 Rfe8 20. cxd5 Bf8 21. Qd3 Ne5 22. Rxc8 Bxc8 23. Qd4 b5 24. e3 Bg4 25. Rc1 Be7 26. Bc3 Rc8 27. Bb2 Rxc1 28. Bxc1 Qc8 29. Bb2 Ne8 30. f3 Bd7 31. Qd1 Bf6 32. Qb3 Nc4 33. Bxf6 Nxf6 34. e4 a5 35. bxa5 Qc5+ 36. Kh2 Nxa5 37. Qc2 Qd4 38. Qc7 Nc4 39. f4 Qd2 40. Nf3 Qf2 41. f5 Ne3 42. Qb8+ Kh7 43. Ne1 Nfg4+ 44. Kh3 Qg1 45. Qg8+ Kxg8 46. e5 Nf2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 Bb7 6. Bg2 c5 7. Ba3 d6 8. Bb2 cxd4 9. Qxd4 h6 10. Qf4 Nbd7 11. O-O g5 12. Qe3 Bg7 13. Nc3 g4 14. Nh4 Bxg2 15. Nxg2 Nc5 16. b4 Na6 17. Rad1 Nc7 18. Ne4 Nxe4 19. Bxg7 Rg8 20. Be5 Qe7 21. Qxe4 dxe5 22. Qc6+ Kf8 23. Rd7 Qf6 24. f3 Rc8 25. fxg4 Qg6 26. Nh4 Rg7 27. Nxg6+ Rxg6 28. Rfxf7+ Kg8 29. Qe4 Rg7 30. Rxg7+ Kf8 31. Qf3+ Ke8 32. Qf7# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bb4+ 4. Bd2 a5 5. Nc3 c6 6. f4 d5 7. exd5 Bg4 8. Nf3 cxd5 9. Bb5+ Nc6 10. fxe5 Nd7 11. a3 Be7 12. h3 Bh4+ 13. Kf1 Bxf3 14. Qxf3 d4 15. Bxc6 bxc6 16. Na4 O-O 17. Qf4 c5 18. c3 h6 19. Rd1 Re8 20. Rh2 g5 21. Qf5 Rxe5 22. Qf3 Ra6 23. Kg1 Rf6 24. Qg4 Bf2+ 25. Kh1 Be1 26. g3 h5 27. Qxh5 Rf1+ 28. Kg2 Qf6 29. Bf4 gxf4 30. Qg4+ Kf8 31. Kxf1 fxg3+ 32. Kg1 gxh2+ 33. Kxh2 Qf1 34. Ra1 Re2+ 35. Qxe2 Qxe2+ 36. Kh1 Bg3 37. Kg1 Qh2+ 38. Kf1 Qf2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bb4+ 4. Bd2 a5 5. Nc3 c6 6. f4 d5 7. exd5 Bg4 8. Nf3 cxd5 9. Bb5+ Nc6 10. fxe5 Nd7 11. h3 Bxf3 12. Qxf3 Nd4 13. Qxd5 Nxc2+ 14. Kd1 Nxa1 15. e6 fxe6 16. Qxe6+ Kf8 17. Bxd7 Qf6 18. Qe2 Nb3 19. axb3 Rd8 20. Bb5 Kg8 21. Rf1 Qxf1+ 22. Qxf1 Rd4 23. Be8 Rf4 24. Qxf4 h5 25. Qf7+ Kh7 26. Qg6+ Kg8 27. Qe6+ Kf8 28. Qf7# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 cxd4 5. Nb3 Qxd5 6. Nxd4 Nc6 7. Ngf3 Nf6 8. Be2 Nxd4 9. Nxd4 Be7 10. O-O Qa5 11. Qd2 Qb6 12. a4 a6 13. a5 Qc7 14. b4 e5 15. Nf3 O-O 16. Ra3 Rd8 17. Rc3 Qb8 18. Rd3 Rxd3 19. cxd3 Nd5 20. Ba3 Be6 21. g3 f6 22. Ne1 Qc7 23. Bf3 Rc8 24. Qa2 Qd7 25. Qd2 Nc3 26. Bd1 Nxd1 27. Qxd1 Rc3 28. Qa1 Rb3 29. Nc2 Qxd3 30. Rc1 Qe4 31. Ne3 Rxe3 32. fxe3 Qxe3+ 33. Kg2 Bd5+ 34. Kf1 Qf3+ 35. Ke1 Bc4 36. Rxc4 Qh1+ 37. Kd2 Qxa1 38. Rc3 Bxb4 39. Bxb4 Qb2+ 40. Ke3 Qxb4 41. Rc8+ Kf7 42. Rb8 Qxa5 43. Kf2 Qd2+ 44. Kg1 e4 45. Rxb7+ Kg6 46. h4 e3 47. Ra7 e2 48. Re7 e1=B 49. h5+ Kf5 50. Rxg7 Qf2+ 51. Kh1 Qf1+ 52. Kh2 Bf2 53. Rg5+ fxg5 54. h6 Qg1+ 55. Kh3 Qxg3# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 cxd4 5. Nb3 Qxd5 6. Nxd4 Nc6 7. Ngf3 Nf6 8. Be2 Nxd4 9. Nxd4 Be7 10. O-O Qa5 11. Qd2 Qb6 12. a4 O-O 13. a5 Qd6 14. Rd1 e5 15. Nb5 Qc6 16. Qc3 Qxc3 17. Nxc3 Bf5 18. Nd5 Nxd5 19. Rxd5 Bf6 20. c4 Be6 21. Rb5 Rfc8 22. Rxb7 Bxc4 23. Bxc4 Rxc4 24. a6 Rd8 25. Kf1 Rd1+ 26. Ke2 Rd8 27. Be3 Rh4 28. Rxa7 Rxh2 29. Rb7 g5 30. a7 Rxg2 31. Rb8 Rxb8 32. axb8=Q+ Kg7 33. Ra8 Kh6 34. Qg8 Bd8 35. Qxf7 Bb6 36. Ra6 Rxf2+ 37. Bxf2 g4 38. Be3# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 6. Bf4 Qb6 7. a3 Bf5 8. Ra2 Ne4 9. Na4 Qd8 10. e3 Rc8 11. h3 g5 12. Bxg5 Qa5+ 13. b4 Nxb4 14. axb4 Qxb4+ 15. Nd2 Nxg5 16. Rb2 Qa3 17. Bb5+ Kd8 18. O-O a6 19. Rb3 Qd6 20. Nc5 Rxc5 21. dxc5 Nxh3+ 22. Kh1 Qh6 23. Qa1 Rg8 24. Qa5+ Kc8 25. Qb6 axb5 26. Qxh6 Bxh6 27. gxh3 Kc7 28. Kh2 d4 29. Nf3 dxe3 30. fxe3 Be6 31. Ra3 Bd5 32. h4 b4 33. Ra5 Bxe3 34. Ne5 Rg2+ 35. Kh3 Rd2 36. Kg4 f6 37. Nf3 Rg2+ 38. Kh3 Rc2 39. Kg4 b3 40. Ne1 Rc1 41. Rb5 Bc4 42. Rxb3 Bxb3 43. Kg3 Be6 44. h5 Bxc5 45. Rh1 Rc3+ 46. Kf4 Bd5 47. Ng2 Bxg2 48. Re1 Bd6+ 49. Kf5 Kd7 50. Rxe7+ Kxe7 51. h6 b5 52. Kg4 Rc4+ 53. Kh5 Bf3# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1/2-1/2"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 6. Bf4 Qb6 7. a3 Bf5 8. Ra2 Ne4 9. Na4 Qd8 10. e3 Rc8 11. h3 g5 12. Bxg5 Rg8 13. Bd3 h6 14. g4 Nxf2 15. Kxf2 Bxd3 16. Qxd3 hxg5 17. Kg2 e6 18. b4 a6 19. Rc2 Rg6 20. b5 axb5 21. Qxb5 Bd6 22. Qxb7 Na7 23. Nc5 Rc7 24. Qa6 Kf8 25. Rhc1 Rg7 26. Nb7 Rxb7 27. Qxb7 f6 28. Qa6 Qd7 29. Rb2 Kg8 30. Rb6 Bf8 31. Rxe6 Bxa3 32. Rb1 Qc7 33. Re8+ Bf8 34. Qxf6 Qf7 35. Qxf7+ Kxf7 36. Ra8 Nc6 37. Rc1 Rg6 38. Rxc6 Rxc6 39. Ne5+ Ke6 40. Nxc6 Bd6 41. Ra7 Bf8 42. Ra8 Bd6 43. Ra7 Bf8 1/2-1/2
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Bf4 Nh5 5. Bd2 Nf6 6. h4 c5 7. d5 exd5 8. cxd5 Bb7 9. e4 Nxe4 10. Bf4 Bd6 11. Bg5 Nxg5 12. hxg5 Qe7+ 13. Be2 Na6 14. O-O Nc7 15. Bc4 O-O-O 16. Nc3 g6 17. Qd3 h6 18. Rae1 Qf8 19. Ne4 hxg5 20. b4 cxb4 21. Rc1 g4 22. Nfg5 Bh2+ 23. Kh1 f5 24. Nd2 Kb8 25. a3 bxa3 26. Ba2 Qf6 27. Ndf3 gxf3 28. Nh3 Bd6 29. Qxf3 g5 30. Qc3 Qh6 31. Rfd1 Rc8 32. Qa1 g4 33. Rd3 Qf4 34. Kg1 Qh2+ 35. Kf1 gxh3 36. gxh3 Qh1+ 37. Ke2 Rhe8+ 38. Re3 Rxe3+ 39. fxe3 Ba6+ 40. Bc4 Bxc4+ 41. Rxc4 Qxa1 42. Rd4 Rg8 43. Rd1 Qa2+ 44. Kd3 Rg2 45. e4 Qb3+ 46. Kd4 Nb5# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Bf4 Nh5 5. Bd2 Nf6 6. h4 c5 7. d5 exd5 8. cxd5 Bb7 9. e4 Nxe4 10. Bf4 Bd6 11. Bg5 Nxg5 12. hxg5 Qe7+ 13. Be2 Na6 14. O-O Nc7 15. Re1 O-O-O 16. Qa4 Nxd5 17. Ba6 Bh2+ 18. Kxh2 Qd6+ 19. Kg1 Bxa6 20. Qxa6+ Kb8 21. Qd3 Qc6 22. Ne5 Qe6 23. Qg3 Nc7 24. Nc3 Qf5 25. a4 Rc8 26. Nb5 Nxb5 27. axb5 Rc7 28. Nc4 d6 29. Rad1 Qc2 30. Nxd6 Ka8 31. Ne8 Rc8 32. Qf3+ Kb8 33. Rd7 Qxf2+ 34. Kxf2 Rc6 35. Qxc6 Rf8 36. Qb7# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. Nf3 d5 2. c4 d4 3. e3 e5 4. Nxe5 c5 5. Qa4+ Nd7 6. Nf3 g5 7. h3 Bg7 8. exd4 cxd4 9. d3 h6 10. g3 Ne7 11. Bg2 Nc6 12. O-O Nc5 13. Re1+ Be6 14. Qa3 Qb6 15. Bd2 a5 16. b4 axb4 17. Qxa8+ Kd7 18. Qxh8 Bxh8 19. h4 Nxd3 20. Rd1 Nb2 21. c5 Qa5 22. Rf1 d3 23. a3 Nc4 24. Ra2 Qa8 25. hxg5 b3 26. Rb2 Bxb2 27. gxh6 Qh8 28. Bf4 Bd4 29. Rd1 Kc8 30. Rxd3 b2 31. Nxd4 Nxd4 32. Bf1 Bf5 33. Rd1 Bc2 34. Bxc4 Bxd1 35. Kg2 Bf3+ 36. Kh2 Be4 37. Ba2 Nf3+ 38. Kh3 Qd4 39. c6 bxc6 40. a4 Ng1+ 41. Kh4 Qf6+ 42. Bg5 Nf3+ 43. Kh3 Nxg5+ 44. Kh4 Nf3+ 45. Kh3 Ng1+ 46. Kg4 Bf3# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. Nf3 d5 2. c4 d4 3. e3 e5 4. Nxe5 c5 5. Qa4+ Nd7 6. Nf3 g5 7. h3 Bg7 8. exd4 cxd4 9. d3 h6 10. g3 Nf6 11. Bg2 O-O 12. O-O g4 13. hxg4 Nxg4 14. Bf4 Nc5 15. Qa3 Ne6 16. Bd6 Re8 17. Nbd2 Bd7 18. b4 a5 19. b5 Qb6 20. Rae1 Rad8 21. Ne4 f5 22. Ned2 Bf6 23. Rb1 a4 24. c5 Qa7 25. Nc4 h5 26. Rfe1 Bg7 27. Qb4 Bf6 28. Nb6 f4 29. gxf4 Ng7 30. Nd5 Nf5 31. Nxf6+ Nxf6 32. Qc4+ Kg7 33. Ng5 Nh6 34. Re7+ Kg6 35. Nf3 h4 36. Ne5+ Kh5 37. Bf3+ Bg4 38. Nxg4 Rxe7 39. Nxf6+ Kg6 40. Bxe7 Rh8 41. Qe6 Rd8 42. Be4+ Nf5 43. Qxf5+ Kf7 44. Qh7+ Ke6 45. Bf5# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bb4+ 4. Nd2 Nc6 5. Nf3 a6 6. Bb3 d6 7. O-O Bc5 8. a4 Ba7 9. Nc4 O-O 10. Be3 b5 11. Ncd2 Bxe3 12. fxe3 Bd7 13. Ng5 Na5 14. Ba2 bxa4 15. Qf3 Rb8 16. Rab1 h6 17. Nxf7 Rxf7 18. Bxf7+ Kxf7 19. b3 axb3 20. Ra1 c5 21. Nxb3 Nxb3 22. cxb3 Bb5 23. Rfd1 Qe7 24. Rac1 Kg8 25. Rc3 Be8 26. Ra1 Rb6 27. Ra3 d5 28. exd5 e4 29. dxe4 Nxe4 30. Rc1 Rf6 31. Qg4 Bd7 32. Qe2 Bb5 33. Qh5 Nf2 34. Rc3 Nh3+ 35. gxh3 Rf1+ 36. Kg2 Qe4+ 37. Kg3 Rg1+ 38. Kf2 Qg2# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Bc4 Nf6 3. d3 Bb4+ 4. Nd2 Nc6 5. Nf3 a6 6. Bb3 d6 7. O-O Bc5 8. a4 Ba7 9. Nc4 h6 10. Be3 b5 11. axb5 axb5 12. Na5 Nxa5 13. Rxa5 c5 14. Qa1 Qb6 15. Rxb5 Qc6 16. Ra5 Qb7 17. Qa2 Bg4 18. Nd2 Kf8 19. Ra1 Bc8 20. Rxa7 Rxa7 21. Qxa7 Ke7 22. Bxc5 dxc5 23. Qxc5+ Ke8 24. Nc4 Nd7 25. Nd6+ Kf8 26. Qc4 Nb6 27. Qb5 Qe7 28. Qxb6 g6 29. Nxc8 Qg5 30. Qb7 Qf6 31. Nd6 Kg7 32. Bxf7 Qxd6 33. Be6+ Kf6 34. Qf7+ Kg5 35. h4+ Kxh4 36. Qxg6 Qxe6 37. g3+ Kh3 38. Qxe6# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Be2 Rb8 6. Be3 a6 7. f4 d6 8. c4 Bg7 9. Nc3 Nf6 10. h3 O-O 11. Nc2 b5 12. cxb5 axb5 13. a3 Na5 14. O-O Bb7 15. b4 Nc4 16. Bd4 e5 17. Nxb5 exd4 18. Bxc4 Re8 19. f5 Rc8 20. Ba2 d3 21. fxg6 hxg6 22. Ncd4 Bxe4 23. Bb1 Nd5 24. Qd2 Bxg2 25. Qxg2 Ne3 26. Qf2 Qg5+ 27. Kh1 Nxf1 28. Ba2 Ng3+ 29. Kh2 d5 30. Nd6 Rc2 31. Nxc2 Re2 32. Qxe2 Nxe2 33. Ne4 Qf4+ 34. Kg2 Qxe4+ 35. Kf1 Qf4+ 36. Kg2 Qg3+ 37. Kf1 Qg1# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Be2 Rb8 6. Be3 a6 7. f4 d6 8. c4 Bg7 9. Nc3 Nf6 10. h3 O-O 11. O-O Qb6 12. Nf5 Qxb2 13. Na4 Qxa1 14. Nxe7+ Nxe7 15. Qxa1 Nxe4 16. Bd4 Bxd4+ 17. Qxd4 Ng3 18. Re1 Nef5 19. Qd2 Be6 20. Bg4 Rbc8 21. Bxf5 Nxf5 22. g4 Nh4 23. Qf2 Rxc4 24. Nb2 Rb4 25. Nd3 Rd4 26. Nc1 Rc8 27. Qxh4 Rxf4 28. Ne2 Rb4 29. a3 Re4 30. Nc3 Rxe1+ 31. Qxe1 h5 32. gxh5 gxh5 33. Qg3+ Kh7 34. Qd3+ Kg7 35. Qxd6 Kg8 36. Ne4 h4 37. Nf6+ Kg7 38. Qe5 Rc1+ 39. Kf2 Rc2+ 40. Ke3 Rc6 41. Nd5+ Kh7 42. Qe4+ Kg7 43. Qe5+ Kh7 44. Qe4+ Kh6 45. Qxh4+ Kg7 46. Qd4+ Kh7 47. Qh4+ Kg7 48. Qf6+ Kh7 49. Nf4 Bb3 50. Qd4 Be6 51. h4 Bc8 52. Qd5 Be6 53. Qh5+ Kg8 54. Qg5+ Kf8 55. Qd8+ Kg7 56. Nh5+ Kh7 57. Qf6 Rc3+ 58. Qxc3 f6 59. Qxf6 Bd7 60. Qg7# 1-0
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "Candidate"]
+[Black "Reference"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Bf4 Nc6 5. Nf3 Qb6 6. Bd2 a6 7. e3 e6 8. Bc3 Bd7 9. Bd3 Bd6 10. Ne5 Nxe5 11. dxe5 Bb4 12. Qg4 Bxc3+ 13. bxc3 Ne7 14. O-O Qb2 15. Na3 Qxa3 16. Qxg7 Rg8 17. Qf6 Ng6 18. Bxg6 Rxg6 19. Qh8+ Qf8 20. Qxh7 Bb5 21. Rfd1 Rh6 22. Qc2 Qh8 23. h3 Rg6 24. Rd4 Qxe5 25. Rc1 Qf6 26. Rg4 Rxg4 27. hxg4 O-O-O 28. Qh7 Rh8 29. Qb1 Qh6 30. f4 Qh2+ 31. Kf2 Rh3 32. c4 Qg3+ 33. Kf1 Rh1+ 34. Ke2 Qxg2+ 35. Kd3 Qe4+ 36. Kc3 Qxe3+ 37. Kb2 Qd4+ 38. Ka3 dxc4 39. Rxh1 Qc3+ 40. Qb3 cxb3 41. axb3 Bc6 42. Rh5 Qa1+ 43. Kb4 Qc1 44. Rh8+ Kc7 45. Rh5 b5 46. Rxb5 axb5 47. f5 Qd2+ 48. Kc5 Qc3# 0-1
+
+[Event "Meepo GPU-backbone controlled pair"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "Reference"]
+[Black "Candidate"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Bf4 Nc6 5. Nf3 Qb6 6. Bd2 a6 7. e3 e6 8. Bc3 Bd7 9. Bd3 Bd6 10. Ne5 Bxe5 11. dxe5 Qc7 12. O-O Nxe5 13. Qh5 Nxd3 14. Bxg7 Nf6 15. Bxf6 Rf8 16. Qxh7 Ne5 17. Qg7 Ng6 18. Nd2 Rh8 19. Nf3 Bc6 20. Ne5 Rh5 21. f4 Nf8 22. Rac1 Rh7 23. Qg5 Rc8 24. Ng4 Nd7 25. Qg8+ Nf8 26. Bd4 b6 27. Nf6+ Ke7 28. Qg5 Qb7 29. Nxh7+ Kd6 30. Be5+ Kd7 31. Nf6+ Kd8 32. Nxd5+ Ke8 33. Nf6+ Ke7 34. Ne4+ Ke8 35. Nd6+ Kd7 36. Qg8 Ng6 37. Qxf7+ Ne7 38. Rfd1 Bd5 39. Nxc8 Qxc8 40. Rxc8 Kxc8 41. Qxe7 Bxa2 42. Qc7# 1-0
+

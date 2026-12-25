@@ -1,0 +1,150 @@
+{
+  "candidate_name": "Meepo V16 C",
+  "reference_name": "Meepo stable",
+  "candidate_sha256": "0e11a8e1d27f89ffd9cea6c50938606e2a3d9d972641c72578a0ee40d747d7e0",
+  "reference_sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+  "book_sha256": "58c7d24e2a0e3adc6b053ecf62c60e2680c38221acde755ce1c0c7eee8d9a235",
+  "candidate_uci": {
+    "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+    "author": "Meepo Chess Engine contributors"
+  },
+  "reference_uci": {
+    "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+    "author": "Meepo Chess Engine contributors"
+  },
+  "ms": 50,
+  "nodes": null,
+  "thread_count": 1,
+  "hash_mib": 16,
+  "max_plies": 300,
+  "wins": 5,
+  "draws": 6,
+  "losses": 5,
+  "unfinished": 0,
+  "outright_win_fraction_all": 0.3125,
+  "score_fraction_completed": 0.5,
+  "pair_won_tied_lost": [
+    4,
+    1,
+    3
+  ],
+  "incomplete_pairs": 0,
+  "elapsed_seconds": 48.39629297400097,
+  "date_utc": "2026-12-25T18:53:30Z",
+  "lanes": [
+    {
+      "cpu": 18,
+      "start": {
+        "cpu_jiffies": [
+          151357,
+          9821,
+          61358,
+          2273174,
+          1948,
+          0,
+          296,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          1.81591796875,
+          2.09814453125,
+          2.60009765625
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          151357,
+          14155,
+          61382,
+          2273174,
+          1948,
+          0,
+          296,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          2.68603515625,
+          2.28857421875,
+          2.642578125
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+          "author": "Meepo Chess Engine contributors"
+        }
+      ]
+    },
+    {
+      "cpu": 19,
+      "start": {
+        "cpu_jiffies": [
+          133371,
+          12143,
+          57082,
+          2294774,
+          1981,
+          0,
+          259,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          1.81591796875,
+          2.09814453125,
+          2.60009765625
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          133371,
+          16956,
+          57105,
+          2294774,
+          1981,
+          0,
+          259,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          3.43212890625,
+          2.4501953125,
+          2.69287109375
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+          "author": "Meepo Chess Engine contributors"
+        }
+      ]
+    }
+  ],
+  "candidate_medians": {
+    "depth": 11.0,
+    "nodes": 73659.5,
+    "engine_time_ms": 31.5,
+    "wall_ms": 50.5762685
+  },
+  "reference_medians": {
+    "depth": 11.0,
+    "nodes": 69887.5,
+    "engine_time_ms": 32.0,
+    "wall_ms": 50.5741085
+  }
+}
