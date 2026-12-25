@@ -14,6 +14,66 @@ pub const MATE: i32 = 30000;
 pub const MATE_RANGE: i32 = MATE - 200;
 const INF: i32 = 31000;
 const MAX: usize = 128;
+
+// Most positions and all but unusual tactical lists fit inline. No heap
+// allocation on the common path; arbitrary legal move counts remain supported.
+const INLINE_MOVES: usize = 64;
+struct MoveList {
+    inline: [Move; INLINE_MOVES],
+    len: usize,
+    overflow: Vec<Move>,
+}
+impl MoveList {
+    fn new() -> Self {
+        Self {
+            inline: [Move {
+                from: cozy_chess::Square::A1,
+                to: cozy_chess::Square::A1,
+                promotion: None,
+            }; INLINE_MOVES],
+            len: 0,
+            overflow: Vec::new(),
+        }
+    }
+    fn push(&mut self, m: Move) {
+        if self.len < INLINE_MOVES {
+            self.inline[self.len] = m;
+        } else {
+            if self.len == INLINE_MOVES {
+                self.overflow.extend_from_slice(&self.inline);
+            }
+            self.overflow.push(m);
+        }
+        self.len += 1;
+    }
+    fn extend(&mut self, moves: impl IntoIterator<Item = Move>) {
+        for m in moves {
+            self.push(m);
+        }
+    }
+    fn legal(b: &Board) -> Self {
+        let mut moves = Self::new();
+        b.generate_moves(|group| {
+            moves.extend(group);
+            false
+        });
+        moves
+    }
+    fn as_slice(&self) -> &[Move] {
+        if self.len <= INLINE_MOVES {
+            &self.inline[..self.len]
+        } else {
+            &self.overflow
+        }
+    }
+    fn as_mut_slice(&mut self) -> &mut [Move] {
+        if self.len <= INLINE_MOVES {
+            &mut self.inline[..self.len]
+        } else {
+            &mut self.overflow
+        }
+    }
+}
 #[derive(Clone, Copy, Default)]
 struct Entry {
     key: u64,
@@ -289,19 +349,30 @@ impl Worker<'_> {
     fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize) -> Option<i32> {
         self.tick()?;
         let check = !b.checkers().is_empty();
-        if !game::has_legal(b) {
-            return Some(if check { -MATE + p as i32 } else { 0 });
-        }
+        // On the ordinary non-cutoff path a single move-generation pass
+        // both detects terminal nodes and gathers tactical moves. Draw,
+        // depth-limit and stand-pat shortcuts still give mate/stalemate
+        // precedence over heuristic scores.
         if self.drawn(b) {
-            return Some(0);
+            return Some(if check && !game::has_legal(b) {
+                -MATE + p as i32
+            } else {
+                0
+            });
         }
         if p >= MAX - 1 {
-            return Some(self.static_eval(b, p));
+            return Some(if game::has_legal(b) {
+                self.static_eval(b, p)
+            } else if check {
+                -MATE + p as i32
+            } else {
+                0
+            });
         }
         let stand = if !check {
             let score = self.static_eval(b, p);
             if score >= beta {
-                return Some(score);
+                return Some(if game::has_legal(b) { score } else { 0 });
             }
             alpha = alpha.max(score);
             Some(score)
@@ -316,8 +387,10 @@ impl Worker<'_> {
             cozy_chess::Square::new(f, cozy_chess::Rank::Sixth.relative_to(b.side_to_move()))
                 .bitboard()
         });
-        let mut moves = Vec::with_capacity(if check { 16 } else { 8 });
+        let mut moves = MoveList::new();
+        let mut has_legal = false;
         b.generate_moves(|mut group| {
+            has_legal |= !group.to.is_empty();
             if !check {
                 group.to &= if group.piece == Piece::Pawn {
                     captures | promotion | ep
@@ -328,8 +401,11 @@ impl Worker<'_> {
             moves.extend(group);
             false
         });
-        self.sort(b, &mut moves, p, None);
-        for m in moves {
+        if !has_legal {
+            return Some(if check { -MATE + p as i32 } else { 0 });
+        }
+        self.sort(b, moves.as_mut_slice(), p, None);
+        for &m in moves.as_slice() {
             let n = game::after(b, m);
             // Delta pruning only in material-rich, non-check quiescence.
             // Leave checking captures, promotions, evasions and endgames intact.
@@ -388,8 +464,8 @@ impl Worker<'_> {
                 }
             }
         }
-        let mut moves = game::legal_moves(b);
-        if moves.is_empty() {
+        let mut move_list = MoveList::legal(b);
+        if move_list.as_slice().is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
         let can_prune = p > 0
@@ -438,7 +514,8 @@ impl Worker<'_> {
                 }
             }
         }
-        self.sort(b, &mut moves, p, first);
+        self.sort(b, move_list.as_mut_slice(), p, first);
+        let moves = move_list.as_slice();
         let orig = alpha;
         let mut best = -INF;
         let mut bestmove = None;
@@ -628,6 +705,25 @@ pub fn search(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inline_move_list_order_and_overflow_are_lossless() {
+        let b = Board::default();
+        assert_eq!(MoveList::legal(&b).as_slice(), game::legal_moves(&b));
+        let expected: Vec<_> = game::legal_moves(&b)
+            .into_iter()
+            .cycle()
+            .take(193)
+            .collect();
+        let mut moves = MoveList::new();
+        moves.extend(expected.iter().copied());
+        assert_eq!(moves.as_slice(), expected);
+        moves.as_mut_slice().reverse();
+        assert_eq!(
+            moves.as_slice().iter().copied().rev().collect::<Vec<_>>(),
+            expected
+        );
+    }
 
     #[test]
     fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
