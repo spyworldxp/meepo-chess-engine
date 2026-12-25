@@ -1,0 +1,107 @@
+{
+  "seed": 161226,
+  "teacher_name": "Stockfish 19",
+  "teacher_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "teacher_selection": "8 trials per family, seeded choice among top-four 4k-node moves within 70cp of top, six plies; independent 32k-node assessment abs white cp<=100; choose first exact novel root, no candidate consulted",
+  "candidate_root_count": 57,
+  "prior_book_lines": 56,
+  "prior_book_exact_hits_excluded": 0,
+  "prior_pgn_games_scanned": 387,
+  "prior_pgn_exact_position_hits_excluded": 0,
+  "prior_text_fens_scanned": 193409,
+  "prior_text_fen_hits_excluded": 1,
+  "selected_exact_overlaps": 0,
+  "prior_book_hashes": [
+    {
+      "filename": "openings-confirmation.txt",
+      "sha256": "6599646ec19e2a89e63293192a745f6b71b980ce77694c999012de34172728cf"
+    },
+    {
+      "filename": "openings-holdout.txt",
+      "sha256": "5cb1984ac97c1747845cdd8e2cd6627fd572b481ae4f28e180b1c1080c342ebd"
+    },
+    {
+      "filename": "openings-neural.txt",
+      "sha256": "c09733e758a3b4d1fd05a117da09a48baa345faeaa9b34433984035c1e33a83b"
+    },
+    {
+      "filename": "openings-scale-confirmation.txt",
+      "sha256": "050c2bd48f249c0e05fc09e0797855610e3100be155bb7856431e7f3e2ed2eff"
+    },
+    {
+      "filename": "openings-scale-screen.txt",
+      "sha256": "9c3812ea865a0b2b95e7ea7764ca73196322109c925f7c66ffbde39bd34ec5f3"
+    },
+    {
+      "filename": "openings-smoke.txt",
+      "sha256": "7f7408c8e9cf31e4ccf94422cc08a538880cf748fb0a1f1d9badcb0a9f0d217b"
+    }
+  ],
+  "openings": [
+    {
+      "name": "Ruy Lopez",
+      "trial": 0,
+      "uci": "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 d2d3 c6a5 h2h3 h7h6",
+      "fen": "r1bqk2r/2p1bpp1/p2p1n1p/np2p3/4P3/1B1P1N1P/PPP2PP1/RNBQR1K1 w kq - 0 10",
+      "prefix_san": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5",
+      "teacher_white_cp": -5
+    },
+    {
+      "name": "Sicilian Najdorf",
+      "trial": 0,
+      "uci": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 c1e3 e7e5 d4f5 c8f5 e4f5 d6d5 f2f4 e5f4",
+      "fen": "rn1qkb1r/1p3ppp/p4n2/3p1P2/5p2/2N1B3/PPP3PP/R2QKB1R w KQkq - 0 10",
+      "prefix_san": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5",
+      "teacher_white_cp": -32
+    },
+    {
+      "name": "French Classical",
+      "trial": 0,
+      "uci": "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 e4e5 f6d7 g5e7 d8e7 c3b5 d7b6 b5c3 c7c5 d4c5 b6d7",
+      "fen": "rnb1k2r/pp1nqppp/4p3/2PpP3/8/2N5/PPP2PPP/R2QKBNR w KQkq - 1 10",
+      "prefix_san": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7",
+      "teacher_white_cp": 3
+    },
+    {
+      "name": "Caro-Kann Classical",
+      "trial": 0,
+      "uci": "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 g1f3 b8d7 f1d3 d8c7 d1e2 g6d3 e2d3 e7e6",
+      "fen": "r3kbnr/ppqn1ppp/2p1p3/8/3P4/3Q1NN1/PPP2PPP/R1B1K2R w KQkq - 0 10",
+      "prefix_san": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7",
+      "teacher_white_cp": 10
+    },
+    {
+      "name": "Queen's Gambit Declined",
+      "trial": 0,
+      "uci": "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5f4 c7c5 h2h3 b8c6 a1c1 d8b6",
+      "fen": "r1b2rk1/pp2bpp1/1qn1pn1p/2pp4/2PP1B2/2N1PN1P/PP3PP1/2RQKB1R w K - 3 10",
+      "prefix_san": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6",
+      "teacher_white_cp": -20
+    },
+    {
+      "name": "King's Indian",
+      "trial": 0,
+      "uci": "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 d4d5 b8a6 f3d2 g7h6 a1b1 a6b8",
+      "fen": "rnbq1rk1/ppp2p1p/3p1npb/3Pp3/2P1P3/2N5/PP1NBPPP/1RBQK2R w K - 5 10",
+      "prefix_san": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5",
+      "teacher_white_cp": 59
+    },
+    {
+      "name": "Catalan",
+      "trial": 0,
+      "uci": "d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 g1f3 e8g8 e1g1 c7c6 d1c2 b8d7 c1f4 h7h6 f1d1 f6e4",
+      "fen": "r1bq1rk1/pp1nbpp1/2p1p2p/3p4/2PPnB2/5NP1/PPQ1PPBP/RN1R2K1 w - - 2 10",
+      "prefix_san": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6",
+      "teacher_white_cp": 53
+    },
+    {
+      "name": "English Reversed Sicilian",
+      "trial": 1,
+      "uci": "c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6 g1f3 b8c6 a2a3 c8g4 d2d3 a7a5 c1g5 d8d7",
+      "fen": "r3kb1r/1ppq1ppp/1nn5/p3p1B1/6b1/P1NP1NP1/1P2PPBP/R2QK2R w KQkq - 2 10",
+      "prefix_san": "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6",
+      "teacher_white_cp": 39
+    }
+  ],
+  "limits": "Known local book, PGN and accessible JSONL exact position audit only; unknown upstream Akimbo training and encoded-only records cannot be audited."
+}
