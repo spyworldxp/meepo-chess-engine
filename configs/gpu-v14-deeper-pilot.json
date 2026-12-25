@@ -1,0 +1,18 @@
+{
+  "width": 512,
+  "epochs": 3,
+  "batch_positions": 128,
+  "seed": 912251,
+  "lr": 0.00015,
+  "weight_decay": 0.00005,
+  "clip_grad": 2,
+  "loss_weights": {
+    "cp": 0.25,
+    "wdl": 1,
+    "outcome": 0.15,
+    "ranking": 0.3
+  },
+  "save_every": 250,
+  "threads": 2,
+  "deterministic": false
+}
