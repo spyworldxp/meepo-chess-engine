@@ -27,7 +27,7 @@ def main():
    offset=len(fens);fens.extend(fs)
    if mdl is not None:want.extend(map(int,predict(mdl,batch)))
    if r['kind']=='static':
-    ph=int(batch['phase'][0]);grp='early'if ph>=18 else 'middle'if ph>=11 else 'late';nstatic+=1
+    ph=int(batch['phase'][0]);grp='early'if ph>=19 else 'middle'if ph>=9 else 'late';nstatic+=1
     groups.append((comp,grp,r['kind'],offset,len(fs),list(map(float,batch['cp'])),list(map(float,batch['sign']))))
    else:
     grp=r.get('phase_group','unknown');nrank+=1

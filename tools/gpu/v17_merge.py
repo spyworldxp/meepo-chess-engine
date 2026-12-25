@@ -27,7 +27,10 @@ def phase(r):
  if r.get('phase_group'):return r['phase_group']
  p=(r['fen'] if r['kind']=='static'else r['root']).split()[0].upper()
  n=min(24,p.count('N')+p.count('B')+2*p.count('R')+4*p.count('Q'))
- return 'early' if n>=18 else 'middle' if n>=11 else 'late'
+ bucket='early' if n>=19 else 'middle' if n>=9 else 'late'
+ if r.get('phase_bucket') is not None:
+  assert r['material_phase']==n and r['phase_bucket']==bucket
+ return bucket
 def link(src,dst):
  try:os.link(src,dst)
  except OSError:shutil.copyfile(src,dst)
