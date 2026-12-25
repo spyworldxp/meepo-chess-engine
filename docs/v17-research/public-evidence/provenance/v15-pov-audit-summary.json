@@ -1,0 +1,22 @@
+{
+  "rows_scanned": 7000,
+  "min_depth": 20,
+  "first_32_black_to_move_per_score_sign_between_100_700": true,
+  "tested": 64,
+  "white_pov_sign_agree": 64,
+  "raw_as_stm_sign_agree": 0,
+  "white_pov_normalized_mae_cp": 111.359375,
+  "raw_as_stm_mae_cp": 708.578125,
+  "pvs_non_tied_order": {
+    "white_pov": 7489
+  },
+  "eligible_sides": {
+    "black": 2451,
+    "white": 2569
+  },
+  "threshold": "at least 55/64 white-POV agreements and lower MAE",
+  "teacher_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "prefix_sha256": "447ab656c87861b4103de37a53e1da63a1f4900f5da24e7b2af87adf416da020",
+  "complete_original_sha256": "90640619d5fa2731bc1836523c69f3aa479624bf7b78b3d1069a56e41dc1da20",
+  "sample_FENs_omitted": true
+}

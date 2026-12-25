@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "test:scanned": 184,
+    "train:scanned": 152795,
+    "train:replay_records_over_protected": 540,
+    "train:existing_v16_reserved_eval_rows": 15,
+    "train:existing_v16_reserved_root_rows": 15,
+    "validation:scanned": 188
+  },
+  "v16_reserved_exact_keys": 498,
+  "prior_train_eval_exact_v16_reserved_keys": 15,
+  "prior_train_root_exact_v16_reserved_keys": 15,
+  "note": "Audit prior warm-start source only; remove protected replay groups in final merge; unknown historical exposure cannot be unlearned.",
+  "v16_reserved_decisive_root_count": 10,
+  "prior_train_exact_decisive_roots": 0,
+  "prior_train_exact_confirmed_decisive_pv_keys": 0,
+  "v16_reserved_confirmed_decisive_pv_keys": 150
+}

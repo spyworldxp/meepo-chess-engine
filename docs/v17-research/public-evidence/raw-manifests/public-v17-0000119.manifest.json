@@ -1,0 +1,47 @@
+{
+  "bytes": 1924468,
+  "counts": {
+    "test": 0,
+    "train": 4096,
+    "validation": 0
+  },
+  "file": "public-v17-0000119.jsonl",
+  "kinds": {
+    "ranking": 0,
+    "static": 4096
+  },
+  "license": "CC0-1.0",
+  "schema": "meepo-gpu-raw-v1",
+  "sha256": "2d609933df972748897936e44eca05709cff791fc8e22a0eba01ca34d24a46b8",
+  "source": "public-lichess-cc0",
+  "source_id": "78c029c382b76c610f93880fa802ea3e21666a1c7d31bb61155af4fda179828a",
+  "source_provenance": {
+    "cp_max_abs": 2000,
+    "cp_perspective": "white_to_stm",
+    "download": "https://database.lichess.org/lichess_db_eval.jsonl.zst",
+    "evaluation_choice": "deepest then highest knodes, first PV only",
+    "exclusion_audit_sha256": "7a59b88628ef59f96fbe6bf7ea5f4794b159f9a6b40c69b9c0470a1a0d7bf0d9",
+    "exclusions_sha256": "b9767d02b98079bb84892c046353ef4c3ebf3f25af1bf8b5ab694a2afad2c30c",
+    "game_identity": "unknown position-only corpus; game key is synthetic canonical position digest, not a game ID",
+    "goal_each_side": {
+      "early": 150000,
+      "late": 150000,
+      "middle": 200000
+    },
+    "http_etag": "\"6b0fc34a-54046f32a\"",
+    "http_last_modified": "Wed, 02 Dec 2026 07:05:46 GMT",
+    "license": "CC0-1.0",
+    "min_depth": 20,
+    "phase_definition": "N/B=1,R=2,Q=4 both sides; capped at 24; early 19-24, middle 9-18, late 0-8",
+    "prior_pov_audit_sha256": "90640619d5fa2731bc1836523c69f3aa479624bf7b78b3d1069a56e41dc1da20",
+    "public_web_page_advertised_date": "2026-12-24",
+    "source": "public-lichess-cc0",
+    "tactical_bounds": {
+      "max_quiet": 0.8,
+      "max_tactical": 0.55
+    },
+    "tactical_definition": "chosen first legal PV move is capture/promotion/check/evasion, otherwise quiet",
+    "training_only": true,
+    "url": "https://database.lichess.org/#evals"
+  }
+}

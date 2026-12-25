@@ -1,0 +1,75 @@
+{
+  "accepted": 1000000,
+  "accepted_fen4_sha256": "3df3b68a392165bdb81a3cd4ca9a60b4c199d1622b6303de5484b499b8453cda",
+  "archive_actual_last_modified": "Wed, 02 Dec 2026 07:05:46 GMT",
+  "archive_final_prefix_bytes": 274120650,
+  "archive_final_prefix_sha256": "ed0f5e18807261dca82dbe75102034e5174054c9713af9fba2ba64805354b92d",
+  "archive_source_http_etag": "\"6b0fc34a-54046f32a\"",
+  "decoded_compressed_fed_upper_bound": 220643274,
+  "decoded_rows": 2749108,
+  "decoded_sha256": "11483ee0907e71b6b263f757f5e70ae1027dde14793ca8ebbb702b163ef6b6f5",
+  "decoder_diagnostics": "",
+  "duplicate_rows": 0,
+  "encoded": 1000000,
+  "largest_exact_phase_target": {
+    "early": {
+      "b": 150000,
+      "w": 150000
+    },
+    "late": {
+      "b": 150000,
+      "w": 150000
+    },
+    "middle": {
+      "b": 200000,
+      "w": 200000
+    }
+  },
+  "manifest_sha256": "fd8a30033e705c10cb3257547989a112bc812e839e3dae5f2577260d6e89ce02",
+  "paired_exact_phase_balanced_possible": 1000000,
+  "phase": {
+    "early": 300000,
+    "late": 300000,
+    "middle": 400000
+  },
+  "phase_side": {
+    "early": {
+      "b": 150000,
+      "w": 150000
+    },
+    "late": {
+      "b": 150000,
+      "w": 150000
+    },
+    "middle": {
+      "b": 200000,
+      "w": 200000
+    }
+  },
+  "position_samples_replayed": 1003,
+  "prior_overlap": 0,
+  "public_train_only": true,
+  "shards": 245,
+  "side": {
+    "b": 500000,
+    "w": 500000
+  },
+  "source_scan_rejections": {
+    "accepted": 1000000,
+    "decoded": 2749108,
+    "depth_or_nodes": 345671,
+    "excluded_prior": 100388,
+    "invalid_or_terminal": 5648,
+    "mate_or_cp_bounds": 436143,
+    "phase_side_cap": 861258
+  },
+  "unique_against_prior": 234796,
+  "v17_late_reserved_overlaps": [],
+  "v17_late_reserved_roots_sha256": "b96bf29154573b988f161d580e571e76a4848b422c4b15d8b3db463c22d6206f",
+  "white_pov_order": {
+    "black_consistent": 2305972,
+    "black_inconsistent": 1917,
+    "white_consistent": 2423507,
+    "white_inconsistent": 1858
+  }
+}

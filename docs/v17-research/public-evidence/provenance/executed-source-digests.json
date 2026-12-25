@@ -1,0 +1,34 @@
+{
+  "encoder_source_commit": "7dbd6c77d6b457787d1427176c9ac0015a9e70f1",
+  "scripts": {
+    "extend_archive.py": {
+      "executed_original_sha256": "829f6633649afd56a20d58796046b4f1791cdc0e781ccc85400555c1a56c4db4",
+      "portable_source_sha256": "10aba0e410a4f07b6d1dcb341ffd98e1419f8a9b7b7cf0ea6d356416c6f59f46",
+      "adaptation": "environment-configurable input paths only"
+    },
+    "download_ranges.py": {
+      "executed_original_sha256": "1a8f09b111cad535579a30bca8d566b4451804f43c818a8aa7384f15ea39adaa",
+      "portable_source_sha256": "1a8f09b111cad535579a30bca8d566b4451804f43c818a8aa7384f15ea39adaa",
+      "adaptation": "byte-identical"
+    },
+    "scan_pack.py": {
+      "executed_original_sha256": "7b76a578ab5b26f99bcb8038bf69ace8aff1d9c290267a01d11cb45b87ddc429",
+      "portable_source_sha256": "1102bfe3e0c61ea261258c5d896bdda81b8316ba100399f8dd60ad81fc283a77",
+      "adaptation": "environment-configurable input paths only"
+    },
+    "audit_component.py": {
+      "executed_original_sha256": "c5f5e0199674553553c29805a66fabcda9ea24158a97079f18e6625fc7c00e5b",
+      "portable_source_sha256": "6f177908458826eaff278e23ef9dac1420b5239ef2bc39378c1b270734b3df51",
+      "adaptation": "environment-configurable input paths only"
+    }
+  },
+  "source_archive_url": "https://database.lichess.org/lichess_db_eval.jsonl.zst",
+  "source_license": "CC0-1.0",
+  "source_license_statement": "Official Lichess open database declares exports CC0 (https://database.lichess.org/#evals).",
+  "original_exclusion_audit_sha256": "7a59b88628ef59f96fbe6bf7ea5f4794b159f9a6b40c69b9c0470a1a0d7bf0d9",
+  "complete_exclusion_index_included": false,
+  "protected_root_fens_included": false,
+  "raw_label_jsonl_included": false,
+  "packed_npz_included": false,
+  "complete_prior_pov_audit_included": false
+}

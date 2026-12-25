@@ -1,0 +1,165 @@
+{
+  "url": "https://database.lichess.org/lichess_db_eval.jsonl.zst",
+  "license": "CC0-1.0",
+  "etag": "\"6b0fc34a-54046f32a\"",
+  "last_modified_http": "Wed, 02 Dec 2026 07:05:46 GMT",
+  "archive_size": 22553228074,
+  "max_compressed_bytes": 524288000,
+  "contiguous_prefix_bytes": 274120650,
+  "ranges": [
+    {
+      "start": 0,
+      "end": 33554431,
+      "bytes": 33554432,
+      "requested_end": 33554431,
+      "partial": false,
+      "file": "range-000000000000-000033554431.zst",
+      "headers": "range-000000000000-000033554431.headers",
+      "sha256": "447ab656c87861b4103de37a53e1da63a1f4900f5da24e7b2af87adf416da020"
+    },
+    {
+      "start": 33554432,
+      "end": 56016841,
+      "bytes": 22462410,
+      "requested_end": 100663295,
+      "partial": true,
+      "file": "range-000033554432-000100663295.part",
+      "headers": "range-000033554432-000100663295.headers",
+      "sha256": "7cca888efe806fa9875e3521d0e32afc2fdab7f5915fd707fa138cd68157a9ab"
+    },
+    {
+      "start": 56016842,
+      "end": 72794057,
+      "bytes": 16777216,
+      "requested_end": 72794057,
+      "partial": false,
+      "file": "received-000056016842-000072794057.zst",
+      "headers": "received-000056016842-000072794057.headers",
+      "sha256": "3735dfb86258d090a90ec7009a4865f6ff129902ddf433d92e2b7d4c64338cea"
+    },
+    {
+      "start": 72794058,
+      "end": 89571273,
+      "bytes": 16777216,
+      "requested_end": 89571273,
+      "partial": false,
+      "file": "received-000072794058-000089571273.zst",
+      "headers": "received-000072794058-000089571273.headers",
+      "sha256": "2ddbf2aa7f899c6671e323395b78f1797929b98a405e696859b1303f84382c26"
+    },
+    {
+      "start": 89571274,
+      "end": 106348489,
+      "bytes": 16777216,
+      "requested_end": 106348489,
+      "partial": false,
+      "file": "received-000089571274-000106348489.zst",
+      "headers": "received-000089571274-000106348489.headers",
+      "sha256": "6c4b754e816444097efb63f197f97c6a0fc6b030198399d1b2ff4bf2430bfb2a"
+    },
+    {
+      "start": 106348490,
+      "end": 123125705,
+      "bytes": 16777216,
+      "requested_end": 123125705,
+      "partial": false,
+      "file": "received-000106348490-000123125705.zst",
+      "headers": "received-000106348490-000123125705.headers",
+      "sha256": "9a35dc698b90ad62f9d50e4d218a72317ca0a81dd583b2b8eaae33c7c6934cba"
+    },
+    {
+      "start": 123125706,
+      "end": 139902921,
+      "bytes": 16777216,
+      "requested_end": 139902921,
+      "partial": false,
+      "file": "received-000123125706-000139902921.zst",
+      "headers": "received-000123125706-000139902921.headers",
+      "sha256": "c446c371ab29d59a97af57f866766a9902f729c03fe006c5457944e78d7ba236"
+    },
+    {
+      "start": 139902922,
+      "end": 156680137,
+      "bytes": 16777216,
+      "requested_end": 156680137,
+      "partial": false,
+      "file": "received-000139902922-000156680137.zst",
+      "headers": "received-000139902922-000156680137.headers",
+      "sha256": "b337824c8834ddee00cfe4a7e2b4786e2f1e9f66df91136796e60061fab483b7"
+    },
+    {
+      "start": 156680138,
+      "end": 173457353,
+      "bytes": 16777216,
+      "requested_end": 173457353,
+      "partial": false,
+      "file": "received-000156680138-000173457353.zst",
+      "headers": "received-000156680138-000173457353.headers",
+      "sha256": "83aa8ca4dacb8090672bdfcfae73bfafde9069e8007011a21843fdd2b9d1617d"
+    },
+    {
+      "start": 173457354,
+      "end": 190234569,
+      "bytes": 16777216,
+      "requested_end": 190234569,
+      "partial": false,
+      "file": "received-000173457354-000190234569.zst",
+      "headers": "received-000173457354-000190234569.headers",
+      "sha256": "eecd71bfb7e5fb91a39296708806059af715044ae82083d3376302c47d7d84ce"
+    },
+    {
+      "start": 190234570,
+      "end": 207011785,
+      "bytes": 16777216,
+      "requested_end": 207011785,
+      "partial": false,
+      "file": "received-000190234570-000207011785.zst",
+      "headers": "received-000190234570-000207011785.headers",
+      "sha256": "cc351a0d277e6b683db3c7bd26275bdab11d9baa98556af6745d958efe7689ff"
+    },
+    {
+      "start": 207011786,
+      "end": 223789001,
+      "bytes": 16777216,
+      "requested_end": 223789001,
+      "partial": false,
+      "file": "received-000207011786-000223789001.zst",
+      "headers": "received-000207011786-000223789001.headers",
+      "sha256": "ecdd248a8f5826a8bccd0a172be620bc84d2ae893ce7d06677945d54b67fd194"
+    },
+    {
+      "start": 223789002,
+      "end": 240566217,
+      "bytes": 16777216,
+      "requested_end": 240566217,
+      "partial": false,
+      "file": "received-000223789002-000240566217.zst",
+      "headers": "received-000223789002-000240566217.headers",
+      "sha256": "561ef1d1a79e49e23264c05ca7ddf205f739d10c23dad56fb8720c32dada9448"
+    },
+    {
+      "start": 240566218,
+      "end": 257343433,
+      "bytes": 16777216,
+      "requested_end": 257343433,
+      "partial": false,
+      "file": "received-000240566218-000257343433.zst",
+      "headers": "received-000240566218-000257343433.headers",
+      "sha256": "2c943059e85998c7eeff8b026d2ddbb311d873c8a9b61381e2390e0ac42ff348"
+    },
+    {
+      "start": 257343434,
+      "end": 274120649,
+      "bytes": 16777216,
+      "requested_end": 274120649,
+      "partial": false,
+      "file": "received-000257343434-000274120649.zst",
+      "headers": "received-000257343434-000274120649.headers",
+      "sha256": "2587c6a17c793b4359de78ef8668bd87a633b862bfd2d28a5d345e2658aa2d74"
+    }
+  ],
+  "prefix_sha256": "ed0f5e18807261dca82dbe75102034e5174054c9713af9fba2ba64805354b92d",
+  "complete_archive": false,
+  "download_done": true,
+  "error": null
+}

@@ -1,0 +1,11 @@
+HTTP/2 206 
+server: nginx
+date: Fri, 25 Dec 2026 19:21:40 GMT
+content-type: application/octet-stream
+content-length: 16777216
+last-modified: Wed, 02 Dec 2026 07:05:46 GMT
+etag: "6b0fc34a-54046f32a"
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-frame-options: DENY
+content-range: bytes 173457354-190234569/22553228074
+

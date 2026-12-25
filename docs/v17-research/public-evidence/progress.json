@@ -1,0 +1,236 @@
+{
+  "accepted": 1000000,
+  "archive_bytes_fed_upper_bound": 220643274,
+  "archive_prefix_available_bytes": 240566218,
+  "archive_prefix_sha256": "d2eeabd10edbd338c8e7371f3b3f37ae5a27cfc50e0012568630a07459758289",
+  "blocked_unique_fens": 234796,
+  "complete": true,
+  "counts": {
+    "accepted": 1000000,
+    "decoded": 2749108,
+    "depth_or_nodes": 345671,
+    "excluded_prior": 100388,
+    "invalid_or_terminal": 5648,
+    "mate_or_cp_bounds": 436143,
+    "phase_side_cap": 861258
+  },
+  "decoded_rows": 2749108,
+  "decoded_sha256": "11483ee0907e71b6b263f757f5e70ae1027dde14793ca8ebbb702b163ef6b6f5",
+  "depth": {
+    "100": 99,
+    "101": 1,
+    "102": 1,
+    "104": 1,
+    "105": 74,
+    "106": 1,
+    "107": 1,
+    "110": 45,
+    "115": 20,
+    "120": 23,
+    "125": 16,
+    "130": 9,
+    "135": 6,
+    "140": 6,
+    "150": 2,
+    "155": 3,
+    "160": 1,
+    "165": 1,
+    "170": 1,
+    "175": 2,
+    "180": 1,
+    "185": 4,
+    "190": 3,
+    "195": 1,
+    "20": 90010,
+    "200": 1,
+    "21": 82424,
+    "215": 1,
+    "22": 76329,
+    "220": 2,
+    "23": 76111,
+    "235": 1,
+    "24": 67999,
+    "245": 15,
+    "25": 59729,
+    "26": 52692,
+    "27": 47154,
+    "28": 43194,
+    "29": 40329,
+    "30": 49202,
+    "31": 20828,
+    "32": 41963,
+    "33": 15924,
+    "34": 32978,
+    "35": 12468,
+    "36": 23749,
+    "37": 9434,
+    "38": 17872,
+    "39": 7660,
+    "40": 14544,
+    "41": 6298,
+    "42": 11790,
+    "43": 5351,
+    "44": 10039,
+    "45": 4569,
+    "46": 8449,
+    "47": 3902,
+    "48": 7417,
+    "49": 3342,
+    "50": 10010,
+    "51": 2822,
+    "52": 2536,
+    "53": 2338,
+    "54": 2006,
+    "55": 6267,
+    "56": 1691,
+    "57": 1436,
+    "58": 1335,
+    "59": 1224,
+    "60": 4664,
+    "61": 995,
+    "62": 819,
+    "63": 756,
+    "64": 609,
+    "65": 3922,
+    "66": 553,
+    "67": 498,
+    "68": 417,
+    "69": 390,
+    "70": 3037,
+    "71": 326,
+    "72": 268,
+    "73": 252,
+    "74": 191,
+    "75": 2165,
+    "76": 186,
+    "77": 136,
+    "78": 141,
+    "79": 102,
+    "80": 1340,
+    "81": 105,
+    "82": 71,
+    "83": 57,
+    "84": 68,
+    "85": 854,
+    "86": 51,
+    "87": 38,
+    "88": 38,
+    "89": 27,
+    "90": 454,
+    "91": 37,
+    "92": 28,
+    "93": 26,
+    "94": 19,
+    "95": 336,
+    "96": 24,
+    "97": 37,
+    "98": 26,
+    "99": 180
+  },
+  "elapsed_seconds": 349.92,
+  "encoded": 1000000,
+  "encoder_sha256": "506571bfd4a8ccf1f58fc762a7df38fce5fdc3839b8641d4078f6e5a4a90df27",
+  "exclusion_index": "b9767d02b98079bb84892c046353ef4c3ebf3f25af1bf8b5ab694a2afad2c30c",
+  "feed_error": null,
+  "material_piece_count": {
+    "17-24": 359457,
+    "2-7": 76290,
+    "25-32": 320652,
+    "8-16": 243601
+  },
+  "multipv_white_pov_order": {
+    "black_consistent": 2305972,
+    "black_inconsistent": 1917,
+    "white_consistent": 2423507,
+    "white_inconsistent": 1858
+  },
+  "phase": {
+    "early": 300000,
+    "late": 300000,
+    "middle": 400000
+  },
+  "phase_side": {
+    "early": {
+      "b": 150000,
+      "w": 150000
+    },
+    "late": {
+      "b": 150000,
+      "w": 150000
+    },
+    "middle": {
+      "b": 200000,
+      "w": 200000
+    }
+  },
+  "phase_side_tactics": {
+    "early": {
+      "b": {
+        "quiet": 107576,
+        "tactical": 42424
+      },
+      "w": {
+        "quiet": 108371,
+        "tactical": 41629
+      }
+    },
+    "late": {
+      "b": {
+        "quiet": 96515,
+        "tactical": 53485
+      },
+      "w": {
+        "quiet": 96554,
+        "tactical": 53446
+      }
+    },
+    "middle": {
+      "b": {
+        "quiet": 123613,
+        "tactical": 76387
+      },
+      "w": {
+        "quiet": 124461,
+        "tactical": 75539
+      }
+    }
+  },
+  "shards": 245,
+  "side": {
+    "b": 500000,
+    "w": 500000
+  },
+  "source": {
+    "cp_max_abs": 2000,
+    "cp_perspective": "white_to_stm",
+    "download": "https://database.lichess.org/lichess_db_eval.jsonl.zst",
+    "evaluation_choice": "deepest then highest knodes, first PV only",
+    "exclusion_audit_sha256": "7a59b88628ef59f96fbe6bf7ea5f4794b159f9a6b40c69b9c0470a1a0d7bf0d9",
+    "exclusions_sha256": "b9767d02b98079bb84892c046353ef4c3ebf3f25af1bf8b5ab694a2afad2c30c",
+    "game_identity": "unknown position-only corpus; game key is synthetic canonical position digest, not a game ID",
+    "goal_each_side": {
+      "early": 150000,
+      "late": 150000,
+      "middle": 200000
+    },
+    "http_etag": "\"6b0fc34a-54046f32a\"",
+    "http_last_modified": "Wed, 02 Dec 2026 07:05:46 GMT",
+    "license": "CC0-1.0",
+    "min_depth": 20,
+    "phase_definition": "N/B=1,R=2,Q=4 both sides; capped at 24; early 19-24, middle 9-18, late 0-8",
+    "prior_pov_audit_sha256": "90640619d5fa2731bc1836523c69f3aa479624bf7b78b3d1069a56e41dc1da20",
+    "public_web_page_advertised_date": "2026-12-24",
+    "source": "public-lichess-cc0",
+    "tactical_bounds": {
+      "max_quiet": 0.8,
+      "max_tactical": 0.55
+    },
+    "tactical_definition": "chosen first legal PV move is capture/promotion/check/evasion, otherwise quiet",
+    "training_only": true,
+    "url": "https://database.lichess.org/#evals"
+  },
+  "source_id": "78c029c382b76c610f93880fa802ea3e21666a1c7d31bb61155af4fda179828a",
+  "stop_reason": "quota_target_met",
+  "training_only": true,
+  "unknown_game_groups": true
+}
