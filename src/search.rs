@@ -468,6 +468,9 @@ impl Worker<'_> {
         if move_list.as_slice().is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
+        // A wide search window carries principal-variation responsibility;
+        // late quiet alternatives there merit a less speculative reduction.
+        let pv_node = beta > alpha + 1;
         let can_prune = p > 0
             && !check
             && beta == alpha + 1
@@ -552,10 +555,18 @@ impl Worker<'_> {
                     return self.node(&n, d - 1, -beta, -alpha, p + 1, ctx).map(|s| -s);
                 }
                 let reduction = if d >= 3 && i >= 3 && quiet && !check && n.checkers().is_empty() {
+                    // History and killer evidence distinguish late ordering
+                    // from genuine low promise. Reduce one less ply on
+                    // non-root PV alternatives and on known useful quiets.
+                    // Every reduced alpha raise is still fully re-searched.
+                    let history =
+                        self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize];
+                    let supported = self.killers[p].contains(&Some(m)) || history >= 2048;
                     (1 + i32::from(i >= 7)
                         + i32::from(i >= 15 && d >= 5)
                         + i32::from(d >= 7 && i >= 6)
-                        - i32::from(p == 0))
+                        - i32::from(p == 0 || pv_node)
+                        - i32::from(supported))
                     .clamp(0, d - 2)
                 } else {
                     0
@@ -669,19 +680,33 @@ pub fn search(
     if w.drawn(b) {
         return last;
     }
-    for d in 1..=limits.depth.clamp(1, 96) {
+    'iteration: for d in 1..=limits.depth.clamp(1, 96) {
         let window = if d >= 4 { 32 } else { INF };
-        let lo = (last.score - window).max(-INF);
-        let hi = (last.score + window).min(INF);
-        let Some(mut score) = w.node(b, d as i32, lo, hi, 0, context) else {
-            break;
-        };
-        if score <= lo || score >= hi {
-            let Some(s) = w.node(b, d as i32, -INF, INF, 0, context) else {
-                break;
+        let mut lo = (last.score - window).max(-INF);
+        let mut hi = (last.score + window).min(INF);
+        let mut delta = 32;
+        let mut retries = 0;
+        // A failed aspiration search establishes a directional bound,
+        // not an exact root result. Widen just the failed edge before
+        // resorting to a full window. Never publish an incomplete retry.
+        let score = loop {
+            let Some(score) = w.node(b, d as i32, lo, hi, 0, context) else {
+                break 'iteration;
             };
-            score = s;
-        }
+            if (score > lo && score < hi) || (lo == -INF && hi == INF) {
+                break score;
+            }
+            retries += 1;
+            delta *= 2;
+            if retries >= 3 {
+                lo = -INF;
+                hi = INF;
+            } else if score <= lo {
+                lo = (score - delta).max(-INF);
+            } else {
+                hi = (score + delta).min(INF);
+            }
+        };
         let pv = w.line(b, d);
         if !pv.is_empty() {
             last = ResultLine {
