@@ -51,7 +51,7 @@ def main():
  code={name:digest(Path(__file__).parent/name)for name in ('train.py','model.py','stream.py','common.py')}
  fingerprint=hash_json(dict(data_sha256=data.sha256,settings=invariants,code_sha256=code))
  if a.resume and a.warm_start:raise ValueError('choose exact resume or warm-start, not both')
- if cfg['epochs']<1 or cfg['batch_positions']<4 or cfg['save_every']<1:raise ValueError('invalid training config')
+ if cfg['epochs']<1 or cfg['batch_positions']<4 or cfg['save_every']<1 or not 1<=cfg.get('deep_rank_repeats',1)<=32:raise ValueError('invalid training config')
  assert set(cfg['loss_weights'])=={'cp','wdl','outcome','ranking'} and all(x>=0 for x in cfg['loss_weights'].values())and sum(cfg['loss_weights'].values())>0
  torch.set_num_threads(cfg.get('threads',1))
  deterministic=bool(cfg.get('deterministic',d.type=='cpu'))
@@ -90,7 +90,7 @@ def main():
  print(json.dumps(dict(backend=backend,params=sum(x.numel()for x in model.parameters()),fingerprint=fingerprint)),flush=True)
  while ep<cfg['epochs']:
   model.train();st=time.monotonic()
-  for bi,raw in enumerate(data.batches('train',cfg['seed'],ep,cfg['batch_positions'])):
+  for bi,raw in enumerate(data.batches('train',cfg['seed'],ep,cfg['batch_positions'],deep_rank_repeats=cfg.get('deep_rank_repeats',1))):
    if bi<next_batch:continue
    b=to_torch(raw,d);opt.zero_grad(set_to_none=True)
    pred=model(b['ids'],b['offsets'],b['phase'],b['material'],precision)

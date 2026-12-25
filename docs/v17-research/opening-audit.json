@@ -1,0 +1,136 @@
+{
+  "seed": 171226,
+  "teacher_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "prior_exclusion_sha256": "b9767d02b98079bb84892c046353ef4c3ebf3f25af1bf8b5ab694a2afad2c30c",
+  "prior_unique_keys": 234796,
+  "teacher_config": "full-strength SF19 top-four within 70cp at 4000 nodes; six added plies and 32000-node +/-100 cp assessment; first novel candidate per family, no candidate evaluation",
+  "excluded": {
+    "terminal": 0,
+    "balance": 3,
+    "prior": 0,
+    "duplicate": 0
+  },
+  "roots": [
+    {
+      "role": "screen",
+      "name": "Berlin",
+      "trial": 1,
+      "prefix": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6",
+      "uci": "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 d2d4 e4d6 b5c6 d7c6 b1c3 f8e7 f3e5 c8f5 a2a4 a7a5",
+      "fen": "r2qk2r/1pp1bppp/2pn4/p3Nb2/P2P4/2N5/1PP2PPP/R1BQ1RK1 w kq - 0 10",
+      "key": "r2qk2r/1pp1bppp/2pn4/p3Nb2/P2P4/2N5/1PP2PPP/R1BQ1RK1 w kq -",
+      "teacher_white_cp": -21
+    },
+    {
+      "role": "screen",
+      "name": "Slav",
+      "trial": 0,
+      "prefix": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6",
+      "uci": "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5 e2e3 e7e6 c1d2 b8d7 h2h3 f8d6 d2c1 e6e5",
+      "fen": "r2qk2r/pp1n1ppp/2pb1n2/4pb2/P1pP4/2N1PN1P/1P3PP1/R1BQKB1R w KQkq - 0 10",
+      "key": "r2qk2r/pp1n1ppp/2pb1n2/4pb2/P1pP4/2N1PN1P/1P3PP1/R1BQKB1R w KQkq -",
+      "teacher_white_cp": -49
+    },
+    {
+      "role": "screen",
+      "name": "Pirc",
+      "trial": 0,
+      "prefix": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6",
+      "uci": "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1 c7c6 h2h3 b8d7 c1e3 a7a5 f1e1 d8c7",
+      "fen": "r1b2rk1/1pqnppbp/2pp1np1/p7/3PP3/2N1BN1P/PPP1BPP1/R2QR1K1 w - - 2 10",
+      "key": "r1b2rk1/1pqnppbp/2pp1np1/p7/3PP3/2N1BN1P/PPP1BPP1/R2QR1K1 w - -",
+      "teacher_white_cp": 89
+    },
+    {
+      "role": "screen",
+      "name": "Reti",
+      "trial": 0,
+      "prefix": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O d4 c6",
+      "uci": "g1f3 d7d5 c2c4 e7e6 g2g3 g8f6 f1g2 f8e7 e1g1 e8g8 d2d4 c7c6 d1b3 b7b6 f3e5 f6d7 f1d1 c8a6",
+      "fen": "rn1q1rk1/p2nbppp/bpp1p3/3pN3/2PP4/1Q4P1/PP2PPBP/RNBR2K1 w - - 4 10",
+      "key": "rn1q1rk1/p2nbppp/bpp1p3/3pN3/2PP4/1Q4P1/PP2PPBP/RNBR2K1 w - -",
+      "teacher_white_cp": 24
+    },
+    {
+      "role": "final",
+      "name": "Sveshnikov",
+      "trial": 1,
+      "prefix": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6",
+      "uci": "e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e5 d4b5 d7d6 c1g5 a7a6 b5a3 f8e7 a3c4 e8g8",
+      "fen": "r1bq1rk1/1p2bppp/p1np1n2/4p1B1/2N1P3/2N5/PPP2PPP/R2QKB1R w KQ - 4 10",
+      "key": "r1bq1rk1/1p2bppp/p1np1n2/4p1B1/2N1P3/2N5/PPP2PPP/R2QKB1R w KQ -",
+      "teacher_white_cp": 82
+    },
+    {
+      "role": "final",
+      "name": "Winawer",
+      "trial": 0,
+      "prefix": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7",
+      "uci": "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3 g8e7 h2h4 d8a5 g1f3 c8d7 d1d2 c5d4",
+      "fen": "rn2k2r/pp1bnppp/4p3/q2pP3/3p3P/P1P2N2/2PQ1PP1/R1B1KB1R w KQkq - 0 10",
+      "key": "rn2k2r/pp1bnppp/4p3/q2pP3/3p3P/P1P2N2/2PQ1PP1/R1B1KB1R w KQkq -",
+      "teacher_white_cp": 63
+    },
+    {
+      "role": "final",
+      "name": "Panov",
+      "trial": 1,
+      "prefix": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4",
+      "uci": "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 g8f6 b1c3 b8c6 g1f3 c8g4 c4d5 f6d5 h2h3 g4e6 c3a4 a8c8",
+      "fen": "2rqkb1r/pp2pppp/2n1b3/3n4/N2P4/5N1P/PP3PP1/R1BQKB1R w KQk - 3 10",
+      "key": "2rqkb1r/pp2pppp/2n1b3/3n4/N2P4/5N1P/PP3PP1/R1BQKB1R w KQk -",
+      "teacher_white_cp": 6
+    },
+    {
+      "role": "final",
+      "name": "Nimzo",
+      "trial": 0,
+      "prefix": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5",
+      "uci": "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 d5c4 d3e2 f6d5 c3e4 c5d4",
+      "fen": "rnbq1rk1/pp3ppp/4p3/3n4/1bppN3/4PN2/PP2BPPP/R1BQ1RK1 w - - 0 10",
+      "key": "rnbq1rk1/pp3ppp/4p3/3n4/1bppN3/4PN2/PP2BPPP/R1BQ1RK1 w - -",
+      "teacher_white_cp": -23
+    },
+    {
+      "role": "final",
+      "name": "Gruenfeld",
+      "trial": 0,
+      "prefix": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7",
+      "uci": "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 f1e2 e8g8 c1e3 c7c5 g1f3 c5d4",
+      "fen": "rnbq1rk1/pp2ppbp/6p1/8/3pP3/2P1BN2/P3BPPP/R2QK2R w KQ - 0 10",
+      "key": "rnbq1rk1/pp2ppbp/6p1/8/3pP3/2P1BN2/P3BPPP/R2QK2R w KQ -",
+      "teacher_white_cp": 39
+    },
+    {
+      "role": "final",
+      "name": "London",
+      "trial": 0,
+      "prefix": "d4 d5 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 O-O Bd3 c5",
+      "uci": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6 e2e3 f8d6 f4g3 e8g8 f1d3 c7c5 b1d2 c5c4 g3d6 d8d6 d3e2 h7h6",
+      "fen": "rnb2rk1/pp3pp1/3qpn1p/3p4/2pP4/4PN2/PPPNBPPP/R2QK2R w KQ - 0 10",
+      "key": "rnb2rk1/pp3pp1/3qpn1p/3p4/2pP4/4PN2/PPPNBPPP/R2QK2R w KQ -",
+      "teacher_white_cp": -8
+    },
+    {
+      "role": "final",
+      "name": "Scotch",
+      "trial": 0,
+      "prefix": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6",
+      "uci": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 c1d2 d7d6 a2a3 b4a5 h2h3 d8e7",
+      "fen": "r1b1k2r/p1p1qppp/2pp1n2/b7/4P3/P1N4P/1PPB1PP1/R2QKB1R w KQkq - 1 10",
+      "key": "r1b1k2r/p1p1qppp/2pp1n2/b7/4P3/P1N4P/1PPB1PP1/R2QKB1R w KQkq -",
+      "teacher_white_cp": 18
+    },
+    {
+      "role": "final",
+      "name": "Queen Gambit Accepted",
+      "trial": 0,
+      "prefix": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6",
+      "uci": "d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5 e1g1 a7a6 d1c2 c5d4 e3d4 f8e7 f1d1 b8c6",
+      "fen": "r1bqk2r/1p2bppp/p1n1pn2/8/2BP4/5N2/PPQ2PPP/RNBR2K1 w kq - 3 10",
+      "key": "r1bqk2r/1p2bppp/p1n1pn2/8/2BP4/5N2/PPQ2PPP/RNBR2K1 w kq -",
+      "teacher_white_cp": 33
+    }
+  ],
+  "selected_overlaps": 0
+}

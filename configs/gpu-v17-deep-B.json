@@ -1,0 +1,6 @@
+{
+  "width":512,"epochs":2,"batch_positions":512,"seed":171227,
+  "lr":0.00005,"weight_decay":0.00005,"clip_grad":2,
+  "loss_weights":{"cp":0.35,"wdl":1,"outcome":0.10,"ranking":0.8},
+  "deep_rank_repeats":12,"save_every":750,"threads":1,"deterministic":false
+}
