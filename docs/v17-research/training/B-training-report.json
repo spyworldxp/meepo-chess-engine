@@ -1,0 +1,93 @@
+{
+  "backend": {
+    "cuda": "13.0",
+    "deterministic": false,
+    "device": "cuda:0",
+    "hip": null,
+    "precision": "bf16",
+    "torch": "2.12.0+cu130"
+  },
+  "best_checkpoint_sha256": "d6a8c3f616a754553f7c3873b41d22b9947ac3e8957be50a10f8a9c8010aad26",
+  "best_validation_loss": 1.6073560734101815,
+  "checkpoint_sha256": "d6a8c3f616a754553f7c3873b41d22b9947ac3e8957be50a10f8a9c8010aad26",
+  "code_sha256": {
+    "common.py": "746600560d8248e0e3bba34d3d278fc8f0d6f04b5c869a9efb1fd38e38478cd2",
+    "model.py": "63ba373df19fc64b988796f7642a0ed27ab9a724685612bdffa491db8c62c121",
+    "stream.py": "893477b27f0311d3250813909ccec090728a6d3e842bc4943924f14caa23b86d",
+    "train.py": "55eed5f7699a5b060cb1559b2f6deda3f2be108d9f2954fa8191cdb88c1cdb87"
+  },
+  "config": {
+    "batch_positions": 512,
+    "clip_grad": 2,
+    "deep_rank_repeats": 12,
+    "deterministic": false,
+    "epochs": 2,
+    "loss_weights": {
+      "cp": 0.35,
+      "outcome": 0.1,
+      "ranking": 0.8,
+      "wdl": 1
+    },
+    "lr": 5e-05,
+    "save_every": 750,
+    "seed": 171227,
+    "threads": 1,
+    "weight_decay": 5e-05,
+    "width": 512
+  },
+  "data_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d",
+  "fingerprint": "2bf0cddc25c1cc0d94d434c31f2caf16f647c5db91d64874a68b486f836286cf",
+  "history": [
+    {
+      "batches": 82,
+      "best_choice_fraction": 0.4727272727272727,
+      "components": {
+        "cp": 0.2660086498546757,
+        "outcome": 0.9382185190916061,
+        "ranking": 0.5651037249401325,
+        "wdl": 0.9845417565421054
+      },
+      "counts": {
+        "cp": 152,
+        "outcome": 152,
+        "ranking": 262,
+        "wdl": 152
+      },
+      "epoch": 1,
+      "loss": 1.6235496158525085,
+      "rank_regret_cp": 34.18181818181818,
+      "ranking_roots": 110,
+      "split": "validation",
+      "static_mae_cp": 172.71516338147615,
+      "step": 2447,
+      "teacher_wdl_positions": 152
+    },
+    {
+      "batches": 82,
+      "best_choice_fraction": 0.4909090909090909,
+      "components": {
+        "cp": 0.2624059163867251,
+        "outcome": 0.9147856419807986,
+        "ranking": 0.5619482189871883,
+        "wdl": 0.9744768632869971
+      },
+      "counts": {
+        "cp": 152,
+        "outcome": 152,
+        "ranking": 262,
+        "wdl": 152
+      },
+      "epoch": 2,
+      "loss": 1.6073560734101815,
+      "rank_regret_cp": 27.727272727272727,
+      "ranking_roots": 110,
+      "split": "validation",
+      "static_mae_cp": 171.1306915283203,
+      "step": 4894,
+      "teacher_wdl_positions": 152
+    }
+  ],
+  "migrations": [],
+  "test_opened": false,
+  "warm_parent_checkpoint_sha256": "d7aaf20220f5db28651ffa8c73719acfbfa0dd2cc5c98891cd1caa79dd5a293b"
+}

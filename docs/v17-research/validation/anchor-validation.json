@@ -1,0 +1,93 @@
+{
+  "active_runtime": true,
+  "dataset_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d",
+  "encoded_positions": 484,
+  "engine_sha256": "dcfdf3cb39a11937e4b326d273dd7098318cdab8cdc333729ea6f8324ff7ab4c",
+  "exact_integer_parity": null,
+  "groups": {
+    "all": {
+      "ranking_best_fraction": 0.6090909090909091,
+      "ranking_regret_cp": 17.081818181818182,
+      "ranking_roots": 110,
+      "static_mae_cp": 201.98026315789474,
+      "static_positions": 152,
+      "static_sign_agreement": 0.8486842105263158
+    },
+    "deep": {
+      "ranking_best_fraction": 0.5540540540540541,
+      "ranking_regret_cp": 18.486486486486488,
+      "ranking_roots": 74,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "deep/endgame": {
+      "ranking_best_fraction": 0.6086956521739131,
+      "ranking_regret_cp": 18.217391304347824,
+      "ranking_roots": 23,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "deep/middle": {
+      "ranking_best_fraction": 0.47619047619047616,
+      "ranking_regret_cp": 24.476190476190474,
+      "ranking_roots": 21,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "deep/opening": {
+      "ranking_best_fraction": 0.5666666666666667,
+      "ranking_regret_cp": 14.5,
+      "ranking_roots": 30,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "replay": {
+      "ranking_best_fraction": 0.7222222222222222,
+      "ranking_regret_cp": 14.194444444444445,
+      "ranking_roots": 36,
+      "static_mae_cp": 201.98026315789474,
+      "static_positions": 152,
+      "static_sign_agreement": 0.8486842105263158
+    },
+    "replay/early": {
+      "ranking_best_fraction": null,
+      "ranking_regret_cp": null,
+      "ranking_roots": 0,
+      "static_mae_cp": 135.1627906976744,
+      "static_positions": 86,
+      "static_sign_agreement": 0.7906976744186046
+    },
+    "replay/late": {
+      "ranking_best_fraction": null,
+      "ranking_regret_cp": null,
+      "ranking_roots": 0,
+      "static_mae_cp": 175.53846153846155,
+      "static_positions": 13,
+      "static_sign_agreement": 0.9230769230769231
+    },
+    "replay/middle": {
+      "ranking_best_fraction": null,
+      "ranking_regret_cp": null,
+      "ranking_roots": 0,
+      "static_mae_cp": 316.8867924528302,
+      "static_positions": 53,
+      "static_sign_agreement": 0.9245283018867925
+    },
+    "replay/unknown": {
+      "ranking_best_fraction": 0.7222222222222222,
+      "ranking_regret_cp": 14.194444444444445,
+      "ranking_roots": 36,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    }
+  },
+  "model_sha256": null,
+  "ranking_roots": 110,
+  "split": "validation",
+  "static_positions": 152
+}

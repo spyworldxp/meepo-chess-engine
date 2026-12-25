@@ -1,0 +1,27 @@
+{
+  "anchor": {
+    "best_fraction": 0.5540540540540541,
+    "deep_roots": 74,
+    "prior_static": 152,
+    "prior_static_mae": 201.98026315789474,
+    "rank_regret": 18.486486486486488
+  },
+  "anchor_report_sha256": "d18d225d833abf612a1d78af787e3d4ff2636b0229d24902903281c1add5bec1",
+  "checks": {
+    "fixed_depth_time_within_120pct_anchor": false,
+    "rank_strictly_better_than_anchor": false,
+    "static_mae_within_105pct_anchor": true
+  },
+  "eligible_for_screen": false,
+  "hybrid": {
+    "best_fraction": 0.5405405405405406,
+    "deep_roots": 74,
+    "prior_static": 152,
+    "prior_static_mae": 189.7565789473684,
+    "rank_regret": 19.594594594594593
+  },
+  "hybrid_report_sha256": "af3c5ebb1ee202c001b10ee13301a5181785783b24edf601174123c4cd4a1467",
+  "test_used": false,
+  "timing_ratio": 1.4,
+  "timing_sha256": "5b6be992102f1c076879366cad8fd9a98fb7e65337570b2a5dfa61390df7f547"
+}

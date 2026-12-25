@@ -1,0 +1,122 @@
+{
+  "accepted_known_groups_and_unknown_public_ids": 1101065,
+  "accepted_unique_fen4_including_rank_pv": 1258819,
+  "benchmark_protected_unique_fen4": 41159,
+  "components": {
+    "deep": "29745eccb873344520340e7b58dcc1cad87fe3d38fd97aaa291c9d196902e597",
+    "public": "fd8a30033e705c10cb3257547989a112bc812e839e3dae5f2577260d6e89ce02",
+    "replay": "0eb94c7b1f9dad18a54b6dc5f91da6c88950ac7fcd1e57526f0f60f652b5a3ad"
+  },
+  "counts": {
+    "deep:test:accepted:ranking": 78,
+    "deep:test:encoded_positions": 234,
+    "deep:test:raw:ranking": 78,
+    "deep:train:accepted:ranking": 622,
+    "deep:train:encoded_positions": 1849,
+    "deep:train:raw:ranking": 622,
+    "deep:validation:accepted:ranking": 74,
+    "deep:validation:encoded_positions": 218,
+    "deep:validation:raw:ranking": 74,
+    "public:train:accepted:static": 999440,
+    "public:train:encoded_positions": 999440,
+    "public:train:raw:static": 1000000,
+    "replay:test:accepted:ranking": 34,
+    "replay:test:accepted:static": 150,
+    "replay:test:encoded_positions": 257,
+    "replay:test:raw:ranking": 34,
+    "replay:test:raw:static": 150,
+    "replay:train:accepted:ranking": 5196,
+    "replay:train:accepted:static": 146544,
+    "replay:train:encoded_positions": 163177,
+    "replay:train:raw:ranking": 5197,
+    "replay:train:raw:static": 147598,
+    "replay:validation:accepted:ranking": 36,
+    "replay:validation:accepted:static": 152,
+    "replay:validation:encoded_positions": 266,
+    "replay:validation:raw:ranking": 36,
+    "replay:validation:raw:static": 152
+  },
+  "cross_split_game_overlap": 0,
+  "cross_split_position_overlap": 0,
+  "deep_reserved_root_and_pv_fen4": 62273,
+  "note": "FEN4 root/leaf/PV audit; prior same-split overlapping different kinds retained only for replay; no repeated presentations counted in unique dataset.",
+  "phase_distribution": {
+    "deep:test:ranking:endgame": 24,
+    "deep:test:ranking:middle": 23,
+    "deep:test:ranking:opening": 31,
+    "deep:train:ranking:endgame": 171,
+    "deep:train:ranking:middle": 208,
+    "deep:train:ranking:opening": 243,
+    "deep:validation:ranking:endgame": 23,
+    "deep:validation:ranking:middle": 21,
+    "deep:validation:ranking:opening": 30,
+    "public:train:static:early": 299440,
+    "public:train:static:late": 300000,
+    "public:train:static:middle": 400000,
+    "replay:test:ranking:early": 14,
+    "replay:test:ranking:late": 8,
+    "replay:test:ranking:middle": 12,
+    "replay:test:static:early": 65,
+    "replay:test:static:late": 29,
+    "replay:test:static:middle": 56,
+    "replay:train:ranking:early": 2971,
+    "replay:train:ranking:late": 551,
+    "replay:train:ranking:middle": 1674,
+    "replay:train:static:early": 84570,
+    "replay:train:static:late": 28183,
+    "replay:train:static:middle": 33791,
+    "replay:validation:ranking:early": 19,
+    "replay:validation:ranking:late": 4,
+    "replay:validation:ranking:middle": 13,
+    "replay:validation:static:early": 86,
+    "replay:validation:static:late": 13,
+    "replay:validation:static:middle": 53
+  },
+  "rejected_records": {
+    "public:train:new_deep_reservation": 560,
+    "replay:train:benchmark_protection": 540,
+    "replay:train:new_deep_reservation": 515
+  },
+  "stage_A": {
+    "test": {
+      "positions": 257,
+      "ranking_records": 34,
+      "records": 184,
+      "static_records": 150
+    },
+    "train": {
+      "positions": 1162617,
+      "ranking_records": 5196,
+      "records": 1151180,
+      "static_records": 1145984
+    },
+    "validation": {
+      "positions": 266,
+      "ranking_records": 36,
+      "records": 188,
+      "static_records": 152
+    }
+  },
+  "stage_A_sha256": "137ccfc4ea5f1ae5a501350fba0026aa3f40ed6aa9875390ca3e9817a27839d3",
+  "stage_B": {
+    "test": {
+      "positions": 491,
+      "ranking_records": 112,
+      "records": 262,
+      "static_records": 150
+    },
+    "train": {
+      "positions": 1164466,
+      "ranking_records": 5818,
+      "records": 1151802,
+      "static_records": 1145984
+    },
+    "validation": {
+      "positions": 484,
+      "ranking_records": 110,
+      "records": 262,
+      "static_records": 152
+    }
+  },
+  "stage_B_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d"
+}

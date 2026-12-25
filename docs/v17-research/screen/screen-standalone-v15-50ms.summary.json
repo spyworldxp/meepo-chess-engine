@@ -1,0 +1,152 @@
+{
+  "candidate_name": "V17 B standalone",
+  "reference_name": "V15 evaluator same C-search runtime",
+  "candidate_sha256": "4136f2e4e9e5dce6520e5d52ec81a6d869d858b7e36d2c39ff21b81dd90cf933",
+  "reference_sha256": "4136f2e4e9e5dce6520e5d52ec81a6d869d858b7e36d2c39ff21b81dd90cf933",
+  "candidate_model_sha256": "166fd96cbb8d7f722a97b7816b0f1919fc47dd77d30a587816eb6c6709a45468",
+  "reference_model_sha256": "dc0d7c485743f06db3d1ab56e05c031ae0fed5c3ecbf35a98664ef0e86f4f270",
+  "book_sha256": "04b583179d6b57001366878ef6b40872682c95e0263c45e8b70506032aa6121c",
+  "candidate_uci": {
+    "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+    "author": "Meepo Chess Engine contributors"
+  },
+  "reference_uci": {
+    "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+    "author": "Meepo Chess Engine contributors"
+  },
+  "ms": 50,
+  "nodes": null,
+  "thread_count": 1,
+  "hash_mib": 16,
+  "max_plies": 300,
+  "wins": 4,
+  "draws": 3,
+  "losses": 1,
+  "unfinished": 0,
+  "outright_win_fraction_all": 0.5,
+  "score_fraction_completed": 0.6875,
+  "pair_won_tied_lost": [
+    3,
+    0,
+    1
+  ],
+  "incomplete_pairs": 0,
+  "elapsed_seconds": 21.495128070000646,
+  "date_utc": "2026-12-25T19:37:03Z",
+  "lanes": [
+    {
+      "cpu": 18,
+      "start": {
+        "cpu_jiffies": [
+          158985,
+          60145,
+          68639,
+          2469802,
+          3214,
+          0,
+          312,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          2.16943359375,
+          2.77099609375,
+          2.9013671875
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          158985,
+          62159,
+          68653,
+          2469802,
+          3214,
+          0,
+          312,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          2.55419921875,
+          2.81884765625,
+          2.91552734375
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+          "author": "Meepo Chess Engine contributors"
+        }
+      ]
+    },
+    {
+      "cpu": 19,
+      "start": {
+        "cpu_jiffies": [
+          138199,
+          121798,
+          60507,
+          2440253,
+          2128,
+          0,
+          268,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          2.16943359375,
+          2.77099609375,
+          2.9013671875
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          138199,
+          123928,
+          60522,
+          2440253,
+          2128,
+          0,
+          268,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          2.59033203125,
+          2.822265625,
+          2.916015625
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+          "author": "Meepo Chess Engine contributors"
+        }
+      ]
+    }
+  ],
+  "candidate_medians": {
+    "depth": 10.0,
+    "nodes": 65856.5,
+    "engine_time_ms": 33.0,
+    "wall_ms": 50.550148
+  },
+  "reference_medians": {
+    "depth": 10.0,
+    "nodes": 65487.0,
+    "engine_time_ms": 32.0,
+    "wall_ms": 50.557747500000005
+  }
+}

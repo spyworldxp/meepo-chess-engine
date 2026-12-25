@@ -1,0 +1,117 @@
+{
+  "backend": {
+    "cuda": "13.0",
+    "deterministic": false,
+    "device": "cuda:0",
+    "hip": null,
+    "precision": "bf16",
+    "torch": "2.12.0+cu130"
+  },
+  "best_checkpoint_sha256": "d7aaf20220f5db28651ffa8c73719acfbfa0dd2cc5c98891cd1caa79dd5a293b",
+  "best_validation_loss": 1.384504520928325,
+  "checkpoint_sha256": "546693d25d565d5f158f948c04c0eb4dc6f779493ecbd7a37ab5b73a999df9db",
+  "code_sha256": {
+    "common.py": "746600560d8248e0e3bba34d3d278fc8f0d6f04b5c869a9efb1fd38e38478cd2",
+    "model.py": "63ba373df19fc64b988796f7642a0ed27ab9a724685612bdffa491db8c62c121",
+    "stream.py": "893477b27f0311d3250813909ccec090728a6d3e842bc4943924f14caa23b86d",
+    "train.py": "55eed5f7699a5b060cb1559b2f6deda3f2be108d9f2954fa8191cdb88c1cdb87"
+  },
+  "config": {
+    "batch_positions": 512,
+    "clip_grad": 2,
+    "deep_rank_repeats": 1,
+    "deterministic": false,
+    "epochs": 3,
+    "loss_weights": {
+      "cp": 0.35,
+      "outcome": 0.1,
+      "ranking": 0.45,
+      "wdl": 1
+    },
+    "lr": 0.0001,
+    "save_every": 750,
+    "seed": 171226,
+    "threads": 1,
+    "weight_decay": 5e-05,
+    "width": 512
+  },
+  "data_sha256": "137ccfc4ea5f1ae5a501350fba0026aa3f40ed6aa9875390ca3e9817a27839d3",
+  "fingerprint": "b7211ffd3cc347a78fde0e8e148d1349167b04cf7c81ac2763af0c246ee9a804",
+  "history": [
+    {
+      "batches": 8,
+      "best_choice_fraction": 0.5,
+      "components": {
+        "cp": 0.2336297832233341,
+        "outcome": 0.9208468963441095,
+        "ranking": 0.5863170829888816,
+        "wdl": 0.9468067198207504
+      },
+      "counts": {
+        "cp": 152,
+        "outcome": 152,
+        "ranking": 107,
+        "wdl": 152
+      },
+      "epoch": 1,
+      "loss": 1.384504520928325,
+      "rank_regret_cp": 24.916666666666668,
+      "ranking_roots": 36,
+      "split": "validation",
+      "static_mae_cp": 161.05871903268914,
+      "step": 2348,
+      "teacher_wdl_positions": 152
+    },
+    {
+      "batches": 8,
+      "best_choice_fraction": 0.4722222222222222,
+      "components": {
+        "cp": 0.2621350225649382,
+        "outcome": 0.9088463316622534,
+        "ranking": 0.6178563348600797,
+        "wdl": 0.9795525266151679
+      },
+      "counts": {
+        "cp": 152,
+        "outcome": 152,
+        "ranking": 107,
+        "wdl": 152
+      },
+      "epoch": 2,
+      "loss": 1.4402197683661575,
+      "rank_regret_cp": 35.833333333333336,
+      "ranking_roots": 36,
+      "split": "validation",
+      "static_mae_cp": 174.07421875,
+      "step": 4695,
+      "teacher_wdl_positions": 152
+    },
+    {
+      "batches": 8,
+      "best_choice_fraction": 0.5,
+      "components": {
+        "cp": 0.2556475198974735,
+        "outcome": 0.9455086859433275,
+        "ranking": 0.5838820029084928,
+        "wdl": 0.9628698712116793
+      },
+      "counts": {
+        "cp": 152,
+        "outcome": 152,
+        "ranking": 107,
+        "wdl": 152
+      },
+      "epoch": 3,
+      "loss": 1.4096442730789496,
+      "rank_regret_cp": 28.166666666666668,
+      "ranking_roots": 36,
+      "split": "validation",
+      "static_mae_cp": 167.83018855044716,
+      "step": 7042,
+      "teacher_wdl_positions": 152
+    }
+  ],
+  "migrations": [],
+  "test_opened": false,
+  "warm_parent_checkpoint_sha256": "d0b30d15dd7da76bb01aa8b4503197f345e8a8ecdb102d159be51ac6c013f2f6"
+}

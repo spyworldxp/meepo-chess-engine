@@ -1,0 +1,13 @@
+{
+  "buckets": 8,
+  "bytes": 22023192,
+  "checkpoint_sha256": "d7aaf20220f5db28651ffa8c73719acfbfa0dd2cc5c98891cd1caa79dd5a293b",
+  "format": "MGPU0001",
+  "maps": 42,
+  "model_sha256": "87a98725c53f3c540c5181121d562b80f17103171922f69b6c81da822ea00395",
+  "qa": 64,
+  "qo": 256,
+  "training_fingerprint": "b7211ffd3cc347a78fde0e8e148d1349167b04cf7c81ac2763af0c246ee9a804",
+  "validation_loss": 1.384504520928325,
+  "width": 512
+}

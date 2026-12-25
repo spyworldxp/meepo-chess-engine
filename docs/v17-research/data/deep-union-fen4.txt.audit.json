@@ -1,0 +1,14 @@
+{
+  "reserved_unique_fen4": 62273,
+  "source_hashes": [
+    {
+      "filename": "deep-all-pv-fens.txt.gz",
+      "sha256": "ce216430c403e1b82da88b102379dd6f5bd6596785414ebe3d2e54ab74f25052"
+    },
+    {
+      "filename": "deep-all-origin-trajectory-fens.txt.gz",
+      "sha256": "753c52345bde5d2231f370c8d65e0c0d268e5a18f719dddde7fe1fdbc8523020"
+    }
+  ],
+  "union_sha256": "19e00a5f178227eb660418fa444ef16e0c2cfb1e43af37c49654a90bd02a0fe4"
+}

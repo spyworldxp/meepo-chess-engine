@@ -1,0 +1,29 @@
+{
+  "anchor_seconds": [
+    0.162,
+    0.168,
+    0.171,
+    0.165,
+    0.161
+  ],
+  "anchor_position_records": [
+    "position 1 depth 10 score cp 41 nodes 99587 pv e2e4 c7c5 b1c3 b8c6 g1f3 e7e6 f1b5 c6d4 b5a4 d4f3",
+    "position 2 depth 10 score cp -179 nodes 92652 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+    "position 3 depth 10 score cp 289 nodes 49874 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+    "position 4 depth 10 score cp -44 nodes 70361 pv c4f1 c6e5 f1e2 g4f3 e2f3 b7b5 f3e2 b5b4 c3a4 f6e4"
+  ],
+  "hybrid_seconds": [
+    0.242,
+    0.231,
+    0.231,
+    0.232,
+    0.229
+  ],
+  "hybrid_position_records": [
+    "position 1 depth 10 score cp 49 nodes 58027 pv e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8c5 e1g1 f6e4",
+    "position 2 depth 10 score cp -169 nodes 96869 pv e2a6 b4c3 d2c3 e6d5 e5g4 f6g4 c3g7 h8h4 g2g3 d5e4",
+    "position 3 depth 10 score cp 284 nodes 55441 pv b4f4 h4g3 f4c4 h5c5 a5b4 c5c4 b4c4 g3f2 c4d5 f2e2",
+    "position 4 depth 10 score cp 15 nodes 51671 pv h2h3 g4h5 c3d5 f6d5 e4d5 c6e5 g2g4 h5g6 f3e5 d6e5"
+  ],
+  "ratio": 1.4
+}

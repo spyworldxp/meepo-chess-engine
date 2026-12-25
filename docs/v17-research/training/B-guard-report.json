@@ -1,0 +1,11 @@
+{
+  "elapsed_seconds": 25.134996938002587,
+  "returncode": 0,
+  "stopped_reason": null,
+  "gpu_name": "NVIDIA GeForce RTX 5080",
+  "gpu_max_used_mib": 2057,
+  "gpu_max_temp_c": 42,
+  "gpu_max_util_pct": 45,
+  "ram_min_available_mib": 26419,
+  "disk_min_free_gib": 161.58196258544922
+}

@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "A": {
+      "best_fraction": 0.43243243243243246,
+      "dataset_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d",
+      "deep_roots": 74,
+      "model_sha256": "87a98725c53f3c540c5181121d562b80f17103171922f69b6c81da822ea00395",
+      "prior_static": 152,
+      "prior_static_mae": 161.56578947368422,
+      "rank_regret": 39.013513513513516,
+      "report_sha256": "4c106a1e096c9fc393504b810086f261092d3577310e0db367db4b1252884289"
+    },
+    "B": {
+      "best_fraction": 0.44594594594594594,
+      "dataset_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d",
+      "deep_roots": 74,
+      "model_sha256": "166fd96cbb8d7f722a97b7816b0f1919fc47dd77d30a587816eb6c6709a45468",
+      "prior_static": 152,
+      "prior_static_mae": 171.6578947368421,
+      "rank_regret": 30.16216216216216,
+      "report_sha256": "1fe683c28e8d99aedd8152e32edbd7244504659af06929c8aa2217464f91a71f"
+    },
+    "v15": {
+      "best_fraction": 0.3783783783783784,
+      "dataset_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d",
+      "deep_roots": 74,
+      "model_sha256": "dc0d7c485743f06db3d1ab56e05c031ae0fed5c3ecbf35a98664ef0e86f4f270",
+      "prior_static": 152,
+      "prior_static_mae": 187.56578947368422,
+      "rank_regret": 37.067567567567565,
+      "report_sha256": "b00d6d34f429a40085f05cdbd6e7c0bbd09f1e20721d67bafb2513668d68df7c"
+    }
+  },
+  "decision": "lower new deep validation regret among candidates passing prior static MAE <=1.10 V15; otherwise lowest-regret experimental failed-gate research variant; tie lower prior MAE then A",
+  "passed_static_guard": true,
+  "test_used": false,
+  "threshold": 206.32236842105266,
+  "variant": "B"
+}

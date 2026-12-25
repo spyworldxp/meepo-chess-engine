@@ -1,0 +1,88 @@
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "1.1"]
+[White "V17 B standalone"]
+[Black "Stable Meepo"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. Nc3 Be7 8. Nxe5 Bf5 9. a4 a5 10. Ng4 O-O 11. Ne3 Bg6 12. Ne2 Nf5 13. Nf4 Nxd4 14. Nxg6 hxg6 15. b3 Ne6 16. Bb2 Bf6 17. Qxd8 Rfxd8 18. Bxf6 gxf6 19. Rad1 f5 20. Rxd8+ Rxd8 21. Nc4 b6 22. f3 Kg7 23. h3 Rd4 24. Kf2 b5 25. Nxa5 Rd2+ 26. Ke1 Rxg2 27. Rf2 Rg1+ 28. Rf1 Rxf1+ 29. Kxf1 Nc5 30. Nxc6 bxa4 31. bxa4 Nxa4 32. Ke2 Nc3+ 33. Kd3 Nd5 34. Kd4 Nf4 35. Ke3 Nxh3 36. Nb4 Ng5 37. Kf4 f6 38. Ke3 Ne6 39. Kd3 g5 40. Nc6 Kf7 41. Ke3 Ng7 42. Kd4 Ke6 43. Nd8+ Kd7 44. Nb7 Ne6+ 45. Kd5 c6+ 46. Kc4 Kc7 47. Nc5 Nxc5 48. Kxc5 Kd7 49. c3 g4 50. fxg4 fxg4 51. Kd4 f5 52. Kd3 Kd6 53. Ke3 Ke5 54. Kf2 f4 55. Ke2 Ke4 56. Kf2 Kd3 57. c4 Kxc4 58. Ke1 Kd3 59. Kf1 Ke3 60. Kg1 f3 61. Kh1 Kf2 62. Kh2 c5 63. Kh1 c4 64. Kh2 c3 65. Kh1 Kg3 66. Kg1 c2 67. Kf1 c1=Q# 0-1
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "1.2"]
+[White "Stable Meepo"]
+[Black "V17 B standalone"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. Nc3 Be7 8. Nxe5 Bf5 9. a4 a5 10. Re1 O-O 11. d5 Qe8 12. dxc6 bxc6 13. Bf4 Be6 14. Nd3 h6 15. Nc5 Bf5 16. Qf3 Bxc2 17. Qe2 g5 18. Bg3 f5 19. Qxc2 f4 20. Ne6 fxg3 21. hxg3 Qf7 22. Nxf8 Rxf8 23. Rad1 Bd8 24. Re5 Bf6 25. Rc5 Qe8 26. Rxa5 Bg7 27. Rc5 g4 28. a5 Nb7 29. Rf5 Rxf5 30. Qxf5 Nd6 31. Qxg4 Qa8 32. Qb4 Qa7 33. Na4 h5 34. Nc5 Bxb2 35. Qxb2 Qxc5 36. Qb8+ Kg7 37. Qxc7+ Nf7 38. a6 Qc3 39. Qf4 c5 40. Rd7 Qe1+ 41. Kh2 Qe6 42. Rxf7+ Qxf7 43. Qxf7+ Kxf7 44. Kh3 h4 45. Kxh4 Ke6 46. a7 Kd5 47. a8=Q+ Kd4 48. Qa3 c4 49. Qe3+ Kd5 50. g4 Kc6 51. Kg5 Kb5 52. Qa3 Kc6 53. f4 Kd5 54. Qb2 Kc5 55. Kf6 Kd5 56. Qe5+ Kc6 57. g5 Kb6 58. g6 c3 59. Qxc3 Ka6 60. g7 Kb5 61. g8=Q Ka6 62. Qgb3 Ka7 63. Qa1# 1-0
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "2.1"]
+[White "V17 B standalone"]
+[Black "Stable Meepo"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bd2 Nbd7 8. h3 Bd6 9. Bc1 e5 10. g4 Be6 11. g5 Nd5 12. Ne4 Bb4+ 13. Bd2 O-O 14. Bxc4 Qe7 15. Qc2 exd4 16. Nxd4 Nxe3 17. fxe3 Bxd2+ 18. Nxd2 Qxg5 19. O-O-O Bd5 20. Rhg1 Qe5 21. Nf5 g6 22. Nh6+ Kh8 23. e4 Be6 24. Kb1 Rae8 25. Nf3 Qc7 26. Qc3+ f6 27. Bxe6 Rxe6 28. Ng5 Re7 29. Qa3 Rfe8 30. Ngf7+ Kg7 31. Nd6 Kxh6 32. Qg3 Qxd6 33. Rxd6 Kg7 34. Rc1 a6 35. Qc3 Rf7 36. Rcd1 Ne5 37. Qc5 h5 38. h4 g5 39. hxg5 fxg5 40. a5 h4 41. Qc1 Nf3 42. Qc3+ Kg8 43. Qc5 Re5 44. Qc4 Re7 45. Qc2 Ne5 46. Qc5 Kg7 47. Rg1 g4 48. Qe3 Kg8 49. Qg5+ Kf8 50. Rd8+ Re8 51. Qh6+ Rg7 52. Qh8+ Rg8 53. Qxe5 Kf7 54. Rd7+ Re7 55. Qxe7+ Kg6 56. Rxg4+ Kh5 57. Qxh4# 1-0
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "2.2"]
+[White "Stable Meepo"]
+[Black "V17 B standalone"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bd2 Nbd7 8. h3 Bd6 9. Bc1 e5 10. Bxc4 h5 11. e4 Nxe4 12. Nxe4 Bxe4 13. Bxf7+ Kxf7 14. Ng5+ Ke8 15. Nxe4 Bb4+ 16. Bd2 Bxd2+ 17. Nxd2 Qh4 18. dxe5 Nxe5 19. O-O Rd8 20. Re1 Qg5 21. Re3 Rh6 22. Qe2 Rxd2 23. Qxd2 Rg6 24. f4 Qxf4 25. Rae1 Kf7 26. Rf1 Qxf1+ 27. Kxf1 Re6 28. Qd4 c5 29. Qd5 Kf6 30. Qxc5 h4 31. Qxa7 b6 32. Qc7 g5 33. Qc3 Kf5 34. Qd4 Kf6 35. Rb3 Kf5 36. Qf2+ Kg6 37. Rxb6 Rxb6 38. Qxb6+ Kf5 39. Ke2 Nc4 40. Qc5+ Ne5 41. Ke3 Kf6 42. Kd4 Ng6 43. Qd6+ Kg7 44. a5 Nf4 45. a6 Ne2+ 46. Kc5 Ng3 47. Qd4+ Kh6 48. b4 Kg6 49. b5 Nh5 50. a7 Nf4 51. Qe4+ Kg7 52. a8=Q Nd3+ 53. Qxd3 g4 54. Qf5 g3 55. Qaf8# 1-0
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "3.1"]
+[White "V17 B standalone"]
+[Black "Stable Meepo"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 7. h3 Nbd7 8. Be3 a5 9. Re1 Qc7 10. Qd2 b5 11. a3 e5 12. d5 Nc5 13. Bxc5 dxc5 14. dxc6 c4 15. a4 b4 16. Nd5 Nxd5 17. exd5 Ba6 18. Rad1 e4 19. Nd4 Qd6 20. Nb5 Bxb5 21. axb5 c3 22. bxc3 Bxc3 23. Qg5 Bxe1 24. Rxe1 Qc5 25. Rc1 a4 26. Qf6 a3 27. d6 b3 28. d7 b2 29. Re1 Qxc2 30. g3 a2 31. Bd1 b1=Q 32. d8=Q Raxd8 33. Bxc2 Qxe1+ 34. Kg2 a1=Q 35. Qxa1 Qxa1 36. Bxe4 Qe1 37. Kf3 Rfe8 38. Bxg6 hxg6 39. g4 Qh1+ 40. Kg3 Qg1+ 41. Kf4 Qh2+ 42. Kg5 Rd5+ 43. Kh4 Qxf2# 0-1
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "3.2"]
+[White "Stable Meepo"]
+[Black "V17 B standalone"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 7. h3 Nbd7 8. Be3 a5 9. Re1 Qc7 10. a4 e5 11. Qd2 exd4 12. Bxd4 h5 13. Bc4 Ne5 14. Bxe5 dxe5 15. Qg5 Re8 16. Qxg6 b5 17. axb5 cxb5 18. Nd5 Nxd5 19. Bxd5 Be6 20. Qxh5 Bxd5 21. exd5 Ra6 22. Rad1 Rh6 23. Qg4 Rg6 24. Qe4 Qb6 25. Nh4 Rg5 26. d6 Rb8 27. Nf5 Qb7 28. Ne7+ Kf8 29. Qxb7 Rxb7 30. d7 Rxd7 31. Rxd7 e4 32. Rxe4 Bxb2 33. Rd8+ Kg7 34. Rf4 Be5 35. Rg8+ Kh6 36. Rxg5 Bxf4 37. Rxb5 Bd2 38. Kf1 a4 39. Ke2 Bc1 40. Ra5 a3 41. Kf3 Kg7 42. Nf5+ Kf6 43. Ne3 Kg6 44. Nc4 Kg7 45. Rxa3 Bxa3 46. Nxa3 Kf6 47. Kf4 Ke6 48. c3 Kf6 49. Nc2 Kg6 50. Ne3 Kf6 51. c4 Kg6 52. Ke5 Kg5 53. c5 Kg6 54. c6 Kg5 55. c7 f6+ 56. Ke6 f5 57. Nxf5 Kg6 58. c8=Q Kh7 59. g4 Kg6 60. Qg8# 1-0
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "4.1"]
+[White "V17 B standalone"]
+[Black "Stable Meepo"]
+[Result "0-1"]
+[Termination "CHECKMATE"]
+
+1. Nf3 d5 2. c4 e6 3. g3 Nf6 4. Bg2 Be7 5. O-O O-O 6. d4 c6 7. Qb3 b6 8. Ne5 Nfd7 9. Rd1 Ba6 10. cxd5 Nxe5 11. dxe6 Nc4 12. exf7+ Rxf7 13. Nc3 Na5 14. Qe6 Bc8 15. Qe4 Bf5 16. Qf3 Bc2 17. Bf4 Nd7 18. d5 Bxd1 19. Rxd1 Qe8 20. dxc6 Ne5 21. Qh5 Nexc6 22. Be4 g6 23. Qh6 Bf6 24. Bd5 Rd8 25. h4 Rxd5 26. Nxd5 Bg7 27. Qg5 Qxe2 28. Rd2 Qe1+ 29. Kg2 Nc4 30. Qg4 Nxd2 31. Ne3 Nd4 32. a4 N2f3 33. Nf1 Qxf1+ 34. Kxf1 Nh2+ 35. Ke1 Nxg4 36. a5 bxa5 37. f3 Nf6 38. h5 Re7+ 39. Kf1 gxh5 40. g4 Kf7 41. gxh5 Ke6 42. h6 Bh8 43. Bd2 a4 44. Bb4 Rd7 45. Kf2 Nd5 46. Ba3 Bf6 47. Kg3 Nf5+ 48. Kg4 Nxh6+ 49. Kh3 Rb7 50. Kg2 Bxb2 51. Bc5 Nf5 52. Kh3 Bd4 53. Bxd4 Nxd4 54. Kh4 a3 55. f4 a2 56. Kg5 a1=Q 57. f5+ Nxf5 58. Kg4 Qh1 59. Kg5 Rg7# 0-1
+
+[Event "Meepo V17 paired research"]
+[Site "Local synthetic match"]
+[Date "2026.12.26"]
+[Round "4.2"]
+[White "Stable Meepo"]
+[Black "V17 B standalone"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. Nf3 d5 2. c4 e6 3. g3 Nf6 4. Bg2 Be7 5. O-O O-O 6. d4 c6 7. Qb3 b6 8. Ne5 Nfd7 9. Rd1 Ba6 10. Nxd7 Bxc4 11. Qc2 Nxd7 12. e4 Bb4 13. Bd2 a5 14. b3 Ba6 15. Bxb4 axb4 16. Qxc6 Rc8 17. Qa4 Be2 18. Re1 Bg4 19. exd5 Rc2 20. Qxb4 Qf6 21. Nd2 exd5 22. Bxd5 Qg5 23. Bf3 b5 24. Ne4 Qh5 25. Bxg4 Qxg4 26. Qxb5 Rfc8 27. Qd5 Nb6 28. Qb5 Nd7 29. Qd5 Nb6 30. Qg5 Qf3 31. Qe3 Qh5 32. Nd6 Rf8 33. Qe4 Rd2 34. Nf5 g6 35. Qf4 Rb2 36. Ne7+ Kg7 37. d5 Rc2 38. Qd4+ f6 39. Qxb6 Qf3 40. Qe3 Qxe3 41. Rxe3 f5 42. Rf3 f4 43. Rxf4 Rxf4 44. gxf4 Rd2 45. Kg2 Kf8 46. Nc6 Rxd5 47. Kf3 Rd3+ 48. Ke4 Rh3 49. Rh1 Rh4 50. Nd4 Ke8 51. Nf3 Rg4 52. Rg1 Rxg1 53. Nxg1 Kd7 54. Nf3 Kd6 55. Ng5 h6 56. Nf3 Kc5 57. a3 g5 58. fxg5 hxg5 59. Nxg5 Kd6 60. f4 Kc6 61. Ke5 Kc7 62. Kd5 Kb6 63. Ne4 Ka6 64. f5 Kb7 65. f6 Ka7 66. f7 Ka6 67. Kc6 Ka7 68. f8=Q Ka6 69. Qa8# 1-0
+
