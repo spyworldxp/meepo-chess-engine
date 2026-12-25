@@ -69,10 +69,6 @@ impl Default for Cache {
 impl Cache {
     pub fn score(&mut self, b: &Board) -> i32 {
         let w = weights();
-        #[cfg(target_arch = "x86_64")]
-        let avx2 = std::is_x86_feature_detected!("avx2");
-        #[cfg(not(target_arch = "x86_64"))]
-        let avx2 = false;
         let mut halves = [0; 2];
         for side in Color::ALL {
             let king = b.king(side) as usize ^ (56 * side as usize);
@@ -95,13 +91,17 @@ impl Cache {
                     while gone != 0 {
                         let row = &w.rows[base + (gone.trailing_zeros() as usize ^ flip)];
                         gone &= gone - 1;
-                        row_delta::<true>(&mut cell.acc, row, avx2);
+                        for (a, &v) in cell.acc.iter_mut().zip(row) {
+                            *a = a.wrapping_sub(v);
+                        }
                     }
                     let mut added = new & !old;
                     while added != 0 {
                         let row = &w.rows[base + (added.trailing_zeros() as usize ^ flip)];
                         added &= added - 1;
-                        row_delta::<false>(&mut cell.acc, row, avx2);
+                        for (a, &v) in cell.acc.iter_mut().zip(row) {
+                            *a = a.wrapping_add(v);
+                        }
                     }
                 }
             }
@@ -114,43 +114,6 @@ impl Cache {
             + 650 * b.pieces(Piece::Rook).len()
             + 1250 * b.pieces(Piece::Queen).len();
         ((raw * i64::from(700 + mat / 32) / 1024) as i32).clamp(-29000, 29000)
-    }
-}
-
-// Exact wrapping i16 row updates, as before, with architecture dispatch
-// determined once per evaluation. Scalar remains available on all targets.
-#[inline]
-fn row_delta<const SUB: bool>(acc: &mut Row, row: &Row, avx2: bool) {
-    #[cfg(target_arch = "x86_64")]
-    if avx2 {
-        // SAFETY: caller detected AVX2; references contain WIDTH lanes and
-        // both loads/stores are unaligned operations within these arrays.
-        unsafe { avx2_row_delta::<SUB>(acc, row) };
-        return;
-    }
-    let _ = avx2;
-    for (a, &v) in acc.iter_mut().zip(row) {
-        *a = if SUB {
-            a.wrapping_sub(v)
-        } else {
-            a.wrapping_add(v)
-        };
-    }
-}
-
-#[cfg(target_arch = "x86_64")]
-#[target_feature(enable = "avx2")]
-unsafe fn avx2_row_delta<const SUB: bool>(acc: &mut Row, row: &Row) {
-    use std::arch::x86_64::*;
-    for i in (0..WIDTH).step_by(16) {
-        let a = _mm256_loadu_si256(acc.as_ptr().add(i).cast());
-        let v = _mm256_loadu_si256(row.as_ptr().add(i).cast());
-        let result = if SUB {
-            _mm256_sub_epi16(a, v)
-        } else {
-            _mm256_add_epi16(a, v)
-        };
-        _mm256_storeu_si256(acc.as_mut_ptr().add(i).cast(), result);
     }
 }
 
@@ -199,24 +162,6 @@ unsafe fn avx2_dot(acc: &Row, out: &Row) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[test]
-    fn arithmetic_row_kernel_matches_wrapping_scalar() {
-        let row = std::array::from_fn(|i| (i as i32 * 233 - 32768) as i16);
-        let input = std::array::from_fn(|i| (32767 - i as i32 * 179) as i16);
-        #[cfg(target_arch = "x86_64")]
-        let avx2 = std::is_x86_feature_detected!("avx2");
-        #[cfg(not(target_arch = "x86_64"))]
-        let avx2 = false;
-        let mut actual = input;
-        row_delta::<false>(&mut actual, &row, avx2);
-        assert_eq!(
-            actual,
-            std::array::from_fn(|i| input[i].wrapping_add(row[i]))
-        );
-        row_delta::<true>(&mut actual, &row, avx2);
-        assert_eq!(actual, input);
-    }
-
     #[test]
     fn output_kernel_matches_scalar_and_weights_fit() {
         for output in &weights().rows[INPUT + 1..] {
