@@ -1,0 +1,929 @@
+{
+  "fingerprint": "b3d932366ac28b034ffc86c00861f627f6e99ba4def179081505bec0a55ace96",
+  "completed_shards": 100,
+  "attempted_game_trajectories": 1000,
+  "actual_terminal_outcomes": {
+    "*": 917,
+    "1-0": 28,
+    "0-1": 24,
+    "1/2-1/2": 31
+  },
+  "attempted_phase": {
+    "middle": 334,
+    "endgame": 333,
+    "opening": 333
+  },
+  "attempted_split": {
+    "test": 100,
+    "validation": 100,
+    "train": 800
+  },
+  "accepted_rankings": 774,
+  "unique_encoded_candidate_leaves": 2301,
+  "unique_root_leaf_positions": 3075,
+  "unique_all_pv_keys": 35029,
+  "accepted_phase": {
+    "middle": 252,
+    "opening": 304,
+    "endgame": 218
+  },
+  "accepted_split": {
+    "test": 78,
+    "train": 622,
+    "validation": 74
+  },
+  "candidate_leaves_per_split": {
+    "test": 234,
+    "train": 1849,
+    "validation": 218
+  },
+  "phase_by_split": {
+    "test": {
+      "middle": 23,
+      "endgame": 24,
+      "opening": 31
+    },
+    "train": {
+      "opening": 243,
+      "middle": 208,
+      "endgame": 171
+    },
+    "validation": {
+      "endgame": 23,
+      "opening": 30,
+      "middle": 21
+    }
+  },
+  "source_mode": {
+    "mixed": 248,
+    "teacher-selfplay": 268,
+    "learner-selfplay": 258
+  },
+  "teacher_nodes": {
+    "min": 256000,
+    "median": 256148,
+    "max": 256479,
+    "count": 2301
+  },
+  "teacher_total_nodes": 589409900,
+  "teacher_depth": {
+    "min": 14,
+    "median": 18,
+    "max": 42,
+    "count": 2301
+  },
+  "root_ply": {
+    "min": 14,
+    "median": 39.0,
+    "max": 138,
+    "count": 774
+  },
+  "phase_count": {
+    "middle": {
+      "min": 11,
+      "median": 18.0,
+      "max": 24,
+      "count": 252
+    },
+    "opening": {
+      "min": 18,
+      "median": 24.0,
+      "max": 24,
+      "count": 304
+    },
+    "endgame": {
+      "min": 1,
+      "median": 8.0,
+      "max": 10,
+      "count": 218
+    }
+  },
+  "wall_seconds_sum": 901.6764436570193,
+  "attempted_trajectories_per_second": 1.1090452756469937,
+  "rejection_reasons": {
+    "not_quiet_or_not_balanced": 465,
+    "invalid_deep_label": 35,
+    "duplicate_or_protected_continuation": 28,
+    "too_few_legal": 2,
+    "fewer_two_quiet_moves": 6,
+    "no_play_pv": 16,
+    "terminal_leaf": 1
+  },
+  "old_exact_root_leaf_overlap": 0,
+  "old_exact_continuation_overlap": 0,
+  "whole_game_split_overlap": 0,
+  "new_exact_root_leaf_overlap": 0,
+  "cross_split_all_PV_overlap_nonencoded": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "exclusion_input_sha256": "b9767d02b98079bb84892c046353ef4c3ebf3f25af1bf8b5ab694a2afad2c30c",
+  "key_files_sha256": {
+    "new-all-pv-fens.txt.gz": "ce216430c403e1b82da88b102379dd6f5bd6596785414ebe3d2e54ab74f25052",
+    "new-encoded-root-leaf-fens.txt.gz": "a8691bd997856cf149dfc413b7eadaeac0cc944d4e1250f9ae30d2c86adf3880",
+    "new-ranking-roots.txt.gz": "bb7ad5b88e240d2857673f3fc33b67d10570add71d4fd964fef830e0510fdcfc"
+  },
+  "shards": [
+    {
+      "manifest": "raw-0000000.manifest.json",
+      "manifest_sha256": "5833f9f8a19607e7eb722db1f2f6a3c9df166fd014a4bff39a17376653afc763",
+      "records": "raw-0000000.jsonl",
+      "records_sha256": "64fda7dad12cd0aa5b928b89ae9ffc288b860ce73e347ecc3ee86df969f33844",
+      "trajectories": "games-0000000.jsonl",
+      "trajectories_sha256": "e9c98e0488ee9bc360dbe54b91bafa226bcdfdf40e2d5439d59096b52e6a11c4"
+    },
+    {
+      "manifest": "raw-0000001.manifest.json",
+      "manifest_sha256": "4879b6b876ab3d33f10d7606506c179876b2ee01abbb6f55f95f6ba792ef4d1e",
+      "records": "raw-0000001.jsonl",
+      "records_sha256": "acb9552ceecddea2343a36d130b1de6264d1866c2198c8258e2e0e0495043bcb",
+      "trajectories": "games-0000001.jsonl",
+      "trajectories_sha256": "9b1663b7a36f61612c4c6f737ba0d386a6839f3bf314ec0c9354a6b5e2ce3989"
+    },
+    {
+      "manifest": "raw-0000002.manifest.json",
+      "manifest_sha256": "c55d0728d94fdafd1cd5a6d7467d618a6715c68767607be767369282f9bfce88",
+      "records": "raw-0000002.jsonl",
+      "records_sha256": "d4a143b752f613c0d91cfda222a5ff8d08f659a3aa58854a5a129d577bcdcad3",
+      "trajectories": "games-0000002.jsonl",
+      "trajectories_sha256": "78d702d6cd0878933c57344495e6433447c828d4d747454510df3708156cd238"
+    },
+    {
+      "manifest": "raw-0000003.manifest.json",
+      "manifest_sha256": "665bb31fe2ca73dcd634dabad2b59935b66d5d3ccf872c924100a0625f0e0ee1",
+      "records": "raw-0000003.jsonl",
+      "records_sha256": "80d1f12d8cd848aa99554c74de178d1bc2f611621ba4a410fc45b6702f6c5779",
+      "trajectories": "games-0000003.jsonl",
+      "trajectories_sha256": "c2e1749a880c472b4539544fedf9852d1e59ddedd23a3877f74f8cfde16329ce"
+    },
+    {
+      "manifest": "raw-0000004.manifest.json",
+      "manifest_sha256": "4763d8f334a3be5a169db5922254fe3e246cbcadc836aeae8ca2bbd1887d3d42",
+      "records": "raw-0000004.jsonl",
+      "records_sha256": "2db4b73e5caa543529df9e9bc82d51d71c5c643af98a0622599b07f001996835",
+      "trajectories": "games-0000004.jsonl",
+      "trajectories_sha256": "04acc4723f0a4f780b0c2741c34386a8cf5323add2c846b75b77ac2ad26447e7"
+    },
+    {
+      "manifest": "raw-0000005.manifest.json",
+      "manifest_sha256": "f06ec0ed6aee6e8cdb3d4557a485cb8f33411f0fe1a6fc2ab3bec776c76b3ef4",
+      "records": "raw-0000005.jsonl",
+      "records_sha256": "0602b592dde36480c89b7836f8c547d53b3d44d8367163b3a82aec1ec93af458",
+      "trajectories": "games-0000005.jsonl",
+      "trajectories_sha256": "6846799d1bba8b6a03dbddffe5b84a10b992377184e87e0230b605ba259f4c75"
+    },
+    {
+      "manifest": "raw-0000006.manifest.json",
+      "manifest_sha256": "a41c68b105273cd13d43af639a3eddd3d2a5f4dbd9c48bbc3d3397825881151f",
+      "records": "raw-0000006.jsonl",
+      "records_sha256": "8740c982231544268905fccbb75881aa5d68aeef6f4db5d1614efc79a2de481d",
+      "trajectories": "games-0000006.jsonl",
+      "trajectories_sha256": "473fa9582da284bb80d603751ea005017634a6d8974694a3a1bbe6217e9fec17"
+    },
+    {
+      "manifest": "raw-0000007.manifest.json",
+      "manifest_sha256": "4ba6703527b32ba64220c4c71e49a4f1b87dedac092ceb70d5b3215f4778b781",
+      "records": "raw-0000007.jsonl",
+      "records_sha256": "cc8c2dec51740fee6fbf2b77ecda6ed6799fafa57b3c4f025416a0e7afa58a25",
+      "trajectories": "games-0000007.jsonl",
+      "trajectories_sha256": "0213e394169df3456c5fdb1fac2f60644afe42cb15ddcbdc357886e1dd3c2525"
+    },
+    {
+      "manifest": "raw-0000008.manifest.json",
+      "manifest_sha256": "a2fd23b60da19a6bcfdb57bbd645a451033b74e6159f420e935c64e40cc911c4",
+      "records": "raw-0000008.jsonl",
+      "records_sha256": "f89b88e5c0ad28871282704ffc1d3a7acd02056cb3c715c6ae1d3b0ee8ed06a0",
+      "trajectories": "games-0000008.jsonl",
+      "trajectories_sha256": "ee747bfa7e47a913c7c03e926f73135daa04a5a8f1e16c415a3062074e62844a"
+    },
+    {
+      "manifest": "raw-0000009.manifest.json",
+      "manifest_sha256": "55ec85412a73713228068d902a488b0a28bb4231fb8e71a6d1c63b0e4ca2d718",
+      "records": "raw-0000009.jsonl",
+      "records_sha256": "2afdea4f5f8810915c74461586af8f1fc0784aee24c8ea3808e86bff37496bee",
+      "trajectories": "games-0000009.jsonl",
+      "trajectories_sha256": "156f28ca6ba8ae09d6c7615748f3083675e453b635c6b46c3950bb4baec53291"
+    },
+    {
+      "manifest": "raw-0000010.manifest.json",
+      "manifest_sha256": "6798bc3b22ac33a0e0454694d2a9d3030efc44511c2fd5e7279bfc7c8969bbbe",
+      "records": "raw-0000010.jsonl",
+      "records_sha256": "f33835772f4d4806f0d54d1826da7f1ade511676622c6ec76679c4bc02f8c6f4",
+      "trajectories": "games-0000010.jsonl",
+      "trajectories_sha256": "4965308b4f902ee23df6d7432c355e30f4cc06277c12e7b9d2dc87d01842805c"
+    },
+    {
+      "manifest": "raw-0000011.manifest.json",
+      "manifest_sha256": "631c4351d78e54cf8f18e69213bac5ce45766dc24f5a65a9aebc1abd2389c7f6",
+      "records": "raw-0000011.jsonl",
+      "records_sha256": "8988f4418b72b09d65584d9c508dcec876b2eff08c4d6f9ed096ce0b6a940227",
+      "trajectories": "games-0000011.jsonl",
+      "trajectories_sha256": "227da3f000b7b79c97381d6468b94904d21c27b5db17c27e25983e64cb840e78"
+    },
+    {
+      "manifest": "raw-0000012.manifest.json",
+      "manifest_sha256": "372c12a25681e351c1ccdfa9944dd4a517e1d8c033b95841a97c161afab89fea",
+      "records": "raw-0000012.jsonl",
+      "records_sha256": "cb2a235dc9e8376a87d1fd9a990895ac5ff48fca0e4f5d129c72f7b829006701",
+      "trajectories": "games-0000012.jsonl",
+      "trajectories_sha256": "e2245ef07c5bdd1e86483a23e290160af569c46763323e46bcf2370a7ef6b934"
+    },
+    {
+      "manifest": "raw-0000013.manifest.json",
+      "manifest_sha256": "0671b4ed8479a0e362a083a4fa9ac58202f12560584adaaa6fa018ca3756e965",
+      "records": "raw-0000013.jsonl",
+      "records_sha256": "3036c63884207f40cd84ce50c3fde867d05b5b0a79a423a86976cdd25c3bb1ac",
+      "trajectories": "games-0000013.jsonl",
+      "trajectories_sha256": "900f34fc2daa9f7e5a38101beabce1f1afd95fbb005849c08b15e17acac35490"
+    },
+    {
+      "manifest": "raw-0000014.manifest.json",
+      "manifest_sha256": "7298854c8b76f062b66657d8396379eb8ae1838d1997f6fd82232ef4219dbdc0",
+      "records": "raw-0000014.jsonl",
+      "records_sha256": "276c10a3ef31004e75f8e7989d12551152ccfc197340a17cf21f504a48553911",
+      "trajectories": "games-0000014.jsonl",
+      "trajectories_sha256": "b258ee659df613ca2311e2070becd272c2d2a5510e581eb92b31783631929e7a"
+    },
+    {
+      "manifest": "raw-0000015.manifest.json",
+      "manifest_sha256": "aa15e224f68e33212a08be7ccab7f956d0840233d1ee9a5c098b5c66d558ea5a",
+      "records": "raw-0000015.jsonl",
+      "records_sha256": "2731eeba63f01c7f7e53e1dcd7b0fa073b4431f318724d8d0451dd73790a7f0b",
+      "trajectories": "games-0000015.jsonl",
+      "trajectories_sha256": "6dedeb3868f4709f33036d53d948729d6a1a8139f544ae3f60f110f175c6239b"
+    },
+    {
+      "manifest": "raw-0000016.manifest.json",
+      "manifest_sha256": "6ba8866f8c8de8a54a8c8d3c4df68374bfdf6731218cff853f86b8f4829bc5a1",
+      "records": "raw-0000016.jsonl",
+      "records_sha256": "2d8df7a9ca216a2ddeba4c326240f460a0d368e3f2fdf4b9c39b9f24fae6b1e2",
+      "trajectories": "games-0000016.jsonl",
+      "trajectories_sha256": "46aa07710ecbb861fb16a54f58d7b96e10fc7752623a312f30540e915cc6744b"
+    },
+    {
+      "manifest": "raw-0000017.manifest.json",
+      "manifest_sha256": "74ae2b1ffd2720e0effe9d406303f590a6e0beaf865fda5cac00f0cab8178720",
+      "records": "raw-0000017.jsonl",
+      "records_sha256": "496870c500d68d1482c93bf126fb78efa2220f9fc38031af7cccf2af9fcafa4b",
+      "trajectories": "games-0000017.jsonl",
+      "trajectories_sha256": "baad914e3d83b863c390f5ed9c76503cde6bcdca09dfdbc066471e608a734901"
+    },
+    {
+      "manifest": "raw-0000018.manifest.json",
+      "manifest_sha256": "96bac0af737d731fd0d9d3e1141439eedd4538198fa1a5f63e3d32c947f6c7ed",
+      "records": "raw-0000018.jsonl",
+      "records_sha256": "44e80ece8dc010e799acae624b49b054e1bec483c029b21488f357801cf8c31d",
+      "trajectories": "games-0000018.jsonl",
+      "trajectories_sha256": "63055b233f7ddeaeb79f840555d9bcbef53dba6a190ea18213764df24f72420e"
+    },
+    {
+      "manifest": "raw-0000019.manifest.json",
+      "manifest_sha256": "f9370ffa48e66aff72d47a7b338a83202e0be99f6f887bd3b1b1513a42fcbeee",
+      "records": "raw-0000019.jsonl",
+      "records_sha256": "de42cfd9f8d32499d10b999cc9229b39d151454dd614806e0eb3cdd24748bd2c",
+      "trajectories": "games-0000019.jsonl",
+      "trajectories_sha256": "d8ac6ae60d930beef4128eac3b549e20c4fe2f2469c9310db8b91d5452e5dcc9"
+    },
+    {
+      "manifest": "raw-0000020.manifest.json",
+      "manifest_sha256": "4ba42562924c909f0f244b22f90646167cebaf8d31367fd4937594ed4a6d1b9e",
+      "records": "raw-0000020.jsonl",
+      "records_sha256": "de53f3cffb59d75fbaa5fcd5e9e43eece7fe8e32a43bcab181a20de5c5173c1a",
+      "trajectories": "games-0000020.jsonl",
+      "trajectories_sha256": "f2012310c69f87ebaa109281208f757aea2d566eb8f8f5b6f1048224ea40f2b9"
+    },
+    {
+      "manifest": "raw-0000021.manifest.json",
+      "manifest_sha256": "5b596ee6eb9d05ef8215e7260c7409fa1166b32138ce51f2a68fb777ced6af26",
+      "records": "raw-0000021.jsonl",
+      "records_sha256": "c6774a18b4dec184c725c7104fccffe6b0b52c0200ded55c727200eead38a577",
+      "trajectories": "games-0000021.jsonl",
+      "trajectories_sha256": "1fae3033cf347c0e69f7f02d7cdf98c879eebadc383d738d69e2349ee2610940"
+    },
+    {
+      "manifest": "raw-0000022.manifest.json",
+      "manifest_sha256": "97f6582ec55f24c0b4128ba54a27a6246f16b5c012b8355d32b231452b88446e",
+      "records": "raw-0000022.jsonl",
+      "records_sha256": "ee68d705e68f86893c919b2c1450e2e506dfdae7b17a65b03a0b581fb8056972",
+      "trajectories": "games-0000022.jsonl",
+      "trajectories_sha256": "d5531c6fd4fac60e03b09ac425df5f4987e212d454352f0119b0ac641c3eba68"
+    },
+    {
+      "manifest": "raw-0000023.manifest.json",
+      "manifest_sha256": "23f17600c12c17e0f407a4c96aaa6fb96d67ee5f57524643698f32678ae0e5b8",
+      "records": "raw-0000023.jsonl",
+      "records_sha256": "59e2f312f639bc5472cfc23c5f8eee748b5499807cebae137231beddfba8176d",
+      "trajectories": "games-0000023.jsonl",
+      "trajectories_sha256": "c0f310a7a91421bc44b83beb0cfe04aaf19a982a56d32e7882376c7f39186146"
+    },
+    {
+      "manifest": "raw-0000024.manifest.json",
+      "manifest_sha256": "24819d01b3052d3b49952cf460de71b7eb667ce1905bcd2675f6a8a20a8b75ee",
+      "records": "raw-0000024.jsonl",
+      "records_sha256": "d36cf311b848bcd22f43e4de288ece317743b054a04d563a5c8a1e7bb64e9e98",
+      "trajectories": "games-0000024.jsonl",
+      "trajectories_sha256": "010ebc1e60211dc2ce6127bf41d002d59b36d34154d378b09f7d70663eb4bf3c"
+    },
+    {
+      "manifest": "raw-0000025.manifest.json",
+      "manifest_sha256": "534b8508e2e704067a7d3472ae5f0cc8abc344cdbe0efa6a2390f1add8216ebe",
+      "records": "raw-0000025.jsonl",
+      "records_sha256": "7675d7bfa945af57ae7dfaf342f84720b612e95f459ae4d1b25362f057f33ffc",
+      "trajectories": "games-0000025.jsonl",
+      "trajectories_sha256": "e59ad6eb53f0195fce84af75e7437053dd2980fa8edfd70609dc15a6ac6cd4f9"
+    },
+    {
+      "manifest": "raw-0000026.manifest.json",
+      "manifest_sha256": "a20291b11de0ff99d55897353f3e00db50fe52fff16e69efbeff7ddf92e675cc",
+      "records": "raw-0000026.jsonl",
+      "records_sha256": "bd38484a549519fc99b07d56ae5250e34a6da82fe5bb9f0c664350d3ce7b9a3c",
+      "trajectories": "games-0000026.jsonl",
+      "trajectories_sha256": "4996d39633b852005f998ccf8bedd334488e287614b2a7e8efb96a71429ec75b"
+    },
+    {
+      "manifest": "raw-0000027.manifest.json",
+      "manifest_sha256": "d8fdfbcfab4439f3212def8a3d3d762a9410703f484595a6f1ab8015a91dee72",
+      "records": "raw-0000027.jsonl",
+      "records_sha256": "38342f79d421811bc8ae874d6b5d12e63631fdc69d0cf18dc234ea7e58418959",
+      "trajectories": "games-0000027.jsonl",
+      "trajectories_sha256": "fa26d012288877a1187ef95d8a1d9c54ea5a0853147f3ed2cb84a4475792e273"
+    },
+    {
+      "manifest": "raw-0000028.manifest.json",
+      "manifest_sha256": "62b3aef9479b86c1f1e561edc207f00265dae2e634b28d63a826be3da7e4729f",
+      "records": "raw-0000028.jsonl",
+      "records_sha256": "5ace49dd3cae3c432e91ed3d527ece93c6551ffdaa7b28814f7ed81015c3f01c",
+      "trajectories": "games-0000028.jsonl",
+      "trajectories_sha256": "fe5a6e0f04fc48e2be6d046f98254ed7cc78574e8b252c2b45e531c044d6ee62"
+    },
+    {
+      "manifest": "raw-0000029.manifest.json",
+      "manifest_sha256": "09063da73dd761015d4743cb97533f09d1bd6d8191b1c450a1b6cf1622861513",
+      "records": "raw-0000029.jsonl",
+      "records_sha256": "6936d59c1378003f2ce8077f7a1ba33c0511dd9686d4c03315158a2cd5e29690",
+      "trajectories": "games-0000029.jsonl",
+      "trajectories_sha256": "e359fdf5a8e9e8b687fb86f228eb33ff8717e582e3e5c35eee0ff67213ec91a7"
+    },
+    {
+      "manifest": "raw-0000030.manifest.json",
+      "manifest_sha256": "884f05e1464e93c4addd491ccecab92e44d99e258e02e7aaba47269ebb10bbbf",
+      "records": "raw-0000030.jsonl",
+      "records_sha256": "77ede34162bd9e477386c503c864a253f5b6a2874db4da261d9f8034e8532de3",
+      "trajectories": "games-0000030.jsonl",
+      "trajectories_sha256": "de0f5b489a0e6909890b4ffc8ed5a5f28d733cb2a31dec0c4a9138a44d9c52c1"
+    },
+    {
+      "manifest": "raw-0000031.manifest.json",
+      "manifest_sha256": "8dd5f8063e1a0a2979ac2122482f3043369600fe720672c51b7485277a5182b4",
+      "records": "raw-0000031.jsonl",
+      "records_sha256": "4f1c796a8a6220635a741762b6b74b9c478335301804d0525125dce8050c59e3",
+      "trajectories": "games-0000031.jsonl",
+      "trajectories_sha256": "dd62ab26c7db03dbafbb6e500fef4224f29f3042fa437a9da676979f45229605"
+    },
+    {
+      "manifest": "raw-0000032.manifest.json",
+      "manifest_sha256": "fcc06d19fe00b3be127a2315696685cf73ddfcd55e4a5d121927108c6cf21d14",
+      "records": "raw-0000032.jsonl",
+      "records_sha256": "83472af5e2872cc0785b2aed55842ebcc6e365553a03b905013a67ffe7572621",
+      "trajectories": "games-0000032.jsonl",
+      "trajectories_sha256": "f9b1d457e5691573e2df8b056b2f21af1d5692597af45e315f1788519dd4cdd4"
+    },
+    {
+      "manifest": "raw-0000033.manifest.json",
+      "manifest_sha256": "a71346d5b520b21dfece624fcdcc3e249d0cd170ba3807a13467eac7a816d13c",
+      "records": "raw-0000033.jsonl",
+      "records_sha256": "9c6da5c6a25e54a2c58c9b9d60610c177766c63e874a334b5fcd56fabe59c92e",
+      "trajectories": "games-0000033.jsonl",
+      "trajectories_sha256": "06bf53e0ce58ba384d7d27c91c145084a1ca10027bafb235732ef213a62b9435"
+    },
+    {
+      "manifest": "raw-0000034.manifest.json",
+      "manifest_sha256": "ba6828f0e2ca6fa1479ba29f3082c8c25cae698c40d2e78163dcf1f068fb2edc",
+      "records": "raw-0000034.jsonl",
+      "records_sha256": "852b7db4caea17cd2f5cd88904d4d19481cf5c0f1c421ddc159de0cb6f309b2f",
+      "trajectories": "games-0000034.jsonl",
+      "trajectories_sha256": "493ec601c0f3b5a7525567427012758149faad476fc0638f6fed5363e3b47a93"
+    },
+    {
+      "manifest": "raw-0000035.manifest.json",
+      "manifest_sha256": "a94e631a2222c5b0a2c67f8d4396289c0677d200d1428987af9aec18a0a8b9b0",
+      "records": "raw-0000035.jsonl",
+      "records_sha256": "23a25ad6e9541cc3545adee893479232bad51f04c6f4f556f35f71fae2d17976",
+      "trajectories": "games-0000035.jsonl",
+      "trajectories_sha256": "2dde9587cb5c4c87388940f764d7ac82b83ff7ade37f955a563159af04f8cde8"
+    },
+    {
+      "manifest": "raw-0000036.manifest.json",
+      "manifest_sha256": "b677b1e3769eee9970a94e393e44cdd955623b292eb66cc96886219735dc0451",
+      "records": "raw-0000036.jsonl",
+      "records_sha256": "ded7afd639cb7ad87a24be13dcee3bbb02792b7c299b8b8beef5843491401679",
+      "trajectories": "games-0000036.jsonl",
+      "trajectories_sha256": "8dc60379f53f5dab3fe3bededfd094418ede907f6754094dd034828005fee7f5"
+    },
+    {
+      "manifest": "raw-0000037.manifest.json",
+      "manifest_sha256": "0d530c39136caa01c08155d172b8c9c4d23d599332fdc4d6c7eac74d605f67f8",
+      "records": "raw-0000037.jsonl",
+      "records_sha256": "55fd81641e3517d6cf9017260f1d8623aa30f8f1ae9fbbc1c2bb970e33d6945b",
+      "trajectories": "games-0000037.jsonl",
+      "trajectories_sha256": "a1c613d69fd644ab09bfbefa4279e44faac38da55ffcba8635f5771b8486589b"
+    },
+    {
+      "manifest": "raw-0000038.manifest.json",
+      "manifest_sha256": "68b9b1c56d0a41deff3bda7623867233426388f70bf586f8f1d34789b74e6992",
+      "records": "raw-0000038.jsonl",
+      "records_sha256": "2e76590b8150e4e52173737fe7cca2eb294b0262d37f8e0d68153e1673855b75",
+      "trajectories": "games-0000038.jsonl",
+      "trajectories_sha256": "7e79d0aee758888aecf4381e2e52054b245925feab879d07a5ce6911359ed1c2"
+    },
+    {
+      "manifest": "raw-0000039.manifest.json",
+      "manifest_sha256": "64f8d5d3dfff70bcdf156357789aefb62f2c5d3d383269c35b55cb1603cbbb25",
+      "records": "raw-0000039.jsonl",
+      "records_sha256": "7caabf49d61fe9bae2cf19bb36d51a34d9576a8da3af4c6027b07e8ce733a481",
+      "trajectories": "games-0000039.jsonl",
+      "trajectories_sha256": "f97766e87c13f022cbfb39d83571a9bd67173884e6c66221ea8f74ca045527c6"
+    },
+    {
+      "manifest": "raw-0000040.manifest.json",
+      "manifest_sha256": "8f0653f685c447e192c110738d24af212839ae6ba4f09d0ffd2219aab2b4e6d8",
+      "records": "raw-0000040.jsonl",
+      "records_sha256": "52438d815cd899fa957fdcc6871acf9a9ef64e27b59c580c04ffb4660e143ddf",
+      "trajectories": "games-0000040.jsonl",
+      "trajectories_sha256": "d429ecdb752d60e35a82501f5c5f9039ddf3a6b614d9e366b5983c250dd15c8c"
+    },
+    {
+      "manifest": "raw-0000041.manifest.json",
+      "manifest_sha256": "d1b956ec5dfeef279b4ba2b4cdd9143c300c338a7cd32d9f6c16e1c63c3b1cb4",
+      "records": "raw-0000041.jsonl",
+      "records_sha256": "6a4f2da258081beebd9219327917833e164177e84ec2621ae43d7e4d39e2b1ac",
+      "trajectories": "games-0000041.jsonl",
+      "trajectories_sha256": "29027fea05c720b70f1bd30e12771f8fc25d765228c9a07d2c20ce86a39944fd"
+    },
+    {
+      "manifest": "raw-0000042.manifest.json",
+      "manifest_sha256": "25b6464ae997088e40d6c9528ae0d5c320ecd6871df3510678e91faa0d71b81e",
+      "records": "raw-0000042.jsonl",
+      "records_sha256": "0d2960ab987288827dd40962664a921530af8196a7bde2cdb5aa7ecba74cc8ab",
+      "trajectories": "games-0000042.jsonl",
+      "trajectories_sha256": "9db3e5cf0bea327fbffb0a6e635062fcddc306ea53da07e4c9ea1b6934df5a90"
+    },
+    {
+      "manifest": "raw-0000043.manifest.json",
+      "manifest_sha256": "56b57151a8b8f9c401d55d2e09437b0fc1db46502aedc1ed6048a841a181283c",
+      "records": "raw-0000043.jsonl",
+      "records_sha256": "314cc4aa0c0c43500ee27ec5e5f91e6a331f2e811af8df94f0ef08dc09c3e396",
+      "trajectories": "games-0000043.jsonl",
+      "trajectories_sha256": "d850e909cc2409edd99c5dae6fd96945f2686442f407a85e17453fd1890751b1"
+    },
+    {
+      "manifest": "raw-0000044.manifest.json",
+      "manifest_sha256": "adb1ac9bb5dd22ecf549114220507da8c5c3ae39cb8ade38ecc1dff825d53bf7",
+      "records": "raw-0000044.jsonl",
+      "records_sha256": "ff41b886defa7778eb54e307ee3c61e9a931af7c2b57a2db2a7741ab16ea75b1",
+      "trajectories": "games-0000044.jsonl",
+      "trajectories_sha256": "0fb2a6d4ac2fc35c60108be84a0352e2ce45339dd8db38aa2b1f75131b4eb64b"
+    },
+    {
+      "manifest": "raw-0000045.manifest.json",
+      "manifest_sha256": "04a3205c6ff2a368bb42e2b889eef4d8c7a6fe7d87e5b861b8c70f68a7dac8df",
+      "records": "raw-0000045.jsonl",
+      "records_sha256": "d2ef33665f4641bb02d3951eee33a4ce41dcb7f333add241bf80d71f55f22bd9",
+      "trajectories": "games-0000045.jsonl",
+      "trajectories_sha256": "d281a73b816f8952819bf6864424a4aa403cadd87ca259e1fb4de71ebe841566"
+    },
+    {
+      "manifest": "raw-0000046.manifest.json",
+      "manifest_sha256": "9b436e07ac6acdd695299599e5d5123eca391a1fc6a5cebe9cd08953a999f070",
+      "records": "raw-0000046.jsonl",
+      "records_sha256": "4e0ee70b332f876ecbbc7033de8c3931e2136c251e6ff5fe0b68cf40c36805ad",
+      "trajectories": "games-0000046.jsonl",
+      "trajectories_sha256": "b2e64607a5a85fc85d3f8f97ff529d7e64d671dfdc04d1cd715164ffe4338fdf"
+    },
+    {
+      "manifest": "raw-0000047.manifest.json",
+      "manifest_sha256": "63bae1362340a2f4f1b6d41a53d12191adb26c1001742f7db0a4049b1fe6b7d3",
+      "records": "raw-0000047.jsonl",
+      "records_sha256": "7bd67aac6edae9c3efc681a7092fef7fc205441966b8d2229aa24d683a6aa534",
+      "trajectories": "games-0000047.jsonl",
+      "trajectories_sha256": "89831d91729fcd526cdcdd8a75d947b883e5dafafc4cc449d26355ddeb612799"
+    },
+    {
+      "manifest": "raw-0000048.manifest.json",
+      "manifest_sha256": "2b9109ba29f4326baf92f2eff0792d5df5a6c7b1190c3410a57e04687649d554",
+      "records": "raw-0000048.jsonl",
+      "records_sha256": "d4bb0f01aa6436fb2ad6448aba2db6f33a7c7c697bb1825bbeb903c3b5bdfdc2",
+      "trajectories": "games-0000048.jsonl",
+      "trajectories_sha256": "db87bbae3db60b2a3aebce156feea7841389cd53cd9508ac84cda2b444258f95"
+    },
+    {
+      "manifest": "raw-0000049.manifest.json",
+      "manifest_sha256": "3628f3f7a098a2d8147cbe1672c597ff2f5eeef0a6eeac67113f51b11f56ad60",
+      "records": "raw-0000049.jsonl",
+      "records_sha256": "684954a77eb01c224a515304ccc64183aa1ca45ad97bb07d9e9ba1fb7b23c597",
+      "trajectories": "games-0000049.jsonl",
+      "trajectories_sha256": "3ba3916f718959d82dac4b8bdde23a2a07f3c26d610afc059608669fb14dcf8d"
+    },
+    {
+      "manifest": "raw-0000050.manifest.json",
+      "manifest_sha256": "de45a8b52c8f8f1c53bf35ca93f1bcae3ddf1df0a3f04ae88aa97191f1cdcb6b",
+      "records": "raw-0000050.jsonl",
+      "records_sha256": "7e83debd4d1b2ebfdf482bf06bd36177ca1dd4130baf14929727b4cb701e0ce0",
+      "trajectories": "games-0000050.jsonl",
+      "trajectories_sha256": "9eb46bffa5de016698c09a218c07dc9a49b64ca6acece9a4462efe63b25de509"
+    },
+    {
+      "manifest": "raw-0000051.manifest.json",
+      "manifest_sha256": "aed2f864688fa19534c015af0b58f8515f4f9878b660c22128e164665d595ec8",
+      "records": "raw-0000051.jsonl",
+      "records_sha256": "f0acc5b9ae2ecf2e872aa1e37f8fd7c68acc09bb36d159008b868aab8c82c0f0",
+      "trajectories": "games-0000051.jsonl",
+      "trajectories_sha256": "1f32b264d86d132590239d4dbea53bb770d03c751ff963f8f78aef9f6a403c67"
+    },
+    {
+      "manifest": "raw-0000052.manifest.json",
+      "manifest_sha256": "2b482590bebc192a7e9e8bbeb13363c20ee3a8a5565a80c558c3ac2f7eb3464f",
+      "records": "raw-0000052.jsonl",
+      "records_sha256": "c583e0d54111bc9bd3dc40e1c60121ec9666494ef323275042face27cce5bc2a",
+      "trajectories": "games-0000052.jsonl",
+      "trajectories_sha256": "85c30a04e890dbe58cd45e9bb1499bf070b7350d684a5a3c20b901e41e3797ce"
+    },
+    {
+      "manifest": "raw-0000053.manifest.json",
+      "manifest_sha256": "794601c4547f351bcf614cb4e36b7211a4b72f0408d54497682b5612c9b959e7",
+      "records": "raw-0000053.jsonl",
+      "records_sha256": "ffad903ac7dd1cc750010683a3f84ce8d7f98458e6a2c189204ead1f7d968c02",
+      "trajectories": "games-0000053.jsonl",
+      "trajectories_sha256": "865ec7c2bcc6dee2b977a168b3757dd02e4c78820a6e729a426826c91c9a2e5b"
+    },
+    {
+      "manifest": "raw-0000054.manifest.json",
+      "manifest_sha256": "39ec7d3a97ff8757f3b3866df0c68219d4c43d2cf74b35c86864835bee7259f7",
+      "records": "raw-0000054.jsonl",
+      "records_sha256": "76ae54133210a13dc5ca92233f961fbf6f335ca1ad461d2eb1c79407de87cdca",
+      "trajectories": "games-0000054.jsonl",
+      "trajectories_sha256": "766a108d65afaf25b7c02332665c1003e008d98dcb63cc0cf47574cd3b2b1c55"
+    },
+    {
+      "manifest": "raw-0000055.manifest.json",
+      "manifest_sha256": "2edb4932709663bfbd7503fa623526f80460d558cf2b44f74c4c98c0c7233fd4",
+      "records": "raw-0000055.jsonl",
+      "records_sha256": "e194cf1551f6fe50cc96ab2cf8e06c46ed357fe0aa45df97ed8e100db1b062f1",
+      "trajectories": "games-0000055.jsonl",
+      "trajectories_sha256": "7f78365ea048a1cf4674cf5afc4a3b89ff1fa87e005540a169b57b37c6359da6"
+    },
+    {
+      "manifest": "raw-0000056.manifest.json",
+      "manifest_sha256": "159efd8cf5d17d83eb2beb10d903efd1f90358b03971319e6be8b4156505bcec",
+      "records": "raw-0000056.jsonl",
+      "records_sha256": "129f75d2fefd02d74133dcbe5dd13ac7cab9622cca700e38e3fa82c706c652b9",
+      "trajectories": "games-0000056.jsonl",
+      "trajectories_sha256": "3d354461b82114cce74ea66d7cdaad300821bdccec63fd400d736ded6abc9db6"
+    },
+    {
+      "manifest": "raw-0000057.manifest.json",
+      "manifest_sha256": "107dbb392822fa8d3ea7702096fe0cf96ce2b4ef0a202e145f046a15eb017197",
+      "records": "raw-0000057.jsonl",
+      "records_sha256": "b4e6cc82741e9b1641303ec13acdfd899e3ec09ea32b7118d3e5d13613ade6fc",
+      "trajectories": "games-0000057.jsonl",
+      "trajectories_sha256": "c70b87f167453eada57a5b9af50267a98c1d596e8cb8a2078b7f714af04e7f56"
+    },
+    {
+      "manifest": "raw-0000058.manifest.json",
+      "manifest_sha256": "fd03efb029bd15eb8ff6e03f96eaf4d09b596b917d36685208be769acb2723c2",
+      "records": "raw-0000058.jsonl",
+      "records_sha256": "c89c409b3fb3cedc9350d5b59c28253e05ce00453c58b0d994c7997ad6185043",
+      "trajectories": "games-0000058.jsonl",
+      "trajectories_sha256": "57f37dd174764cbcb28f86a23af2c524f94a0a2793ba955df08878378ea3ecfe"
+    },
+    {
+      "manifest": "raw-0000059.manifest.json",
+      "manifest_sha256": "1c9598ed24c89063208ecb9d30219a61ad1dc6c8d4144d72fbda587c9702a3c3",
+      "records": "raw-0000059.jsonl",
+      "records_sha256": "7193541e20636cdf3e7a241bcfad9e8cdff50a435234a8998aae90d205a8d682",
+      "trajectories": "games-0000059.jsonl",
+      "trajectories_sha256": "6fc86d83413a0150e6749deb84998001c1d9559beb050fea800948c0a4c0d832"
+    },
+    {
+      "manifest": "raw-0000060.manifest.json",
+      "manifest_sha256": "822b6f83773a971a72a41a64017907f21fbc360f881ffa22001fc5be248a28bd",
+      "records": "raw-0000060.jsonl",
+      "records_sha256": "26182b807f517748490a6e2c882a41fe427c54439497973c1b447a5dca25487a",
+      "trajectories": "games-0000060.jsonl",
+      "trajectories_sha256": "46e1fc9c7c82069ab605c8bdbdb769508e3ad2d3b40e03bace96bb0cd860ece9"
+    },
+    {
+      "manifest": "raw-0000061.manifest.json",
+      "manifest_sha256": "ce25a86e482117c7e19720730c4f903896e8408a9f5df1f8dc3e18e7230b79a5",
+      "records": "raw-0000061.jsonl",
+      "records_sha256": "690af94b7cbccad85e9c6c859c63a592a240bb76ae07dacef775ccb6ca5fec87",
+      "trajectories": "games-0000061.jsonl",
+      "trajectories_sha256": "dbef7bc692db6d765f837baef0ebf6835c044c2dee21c485dc1f7bd0e828796c"
+    },
+    {
+      "manifest": "raw-0000062.manifest.json",
+      "manifest_sha256": "e47a4c0d002c604b0f1673a01b66bd6c028b069f58dfd9e98bb7f013a0e83193",
+      "records": "raw-0000062.jsonl",
+      "records_sha256": "a52442f5af6d84a917601610ba23aafc67f69dcdf5f51487b44a71c305b1eb85",
+      "trajectories": "games-0000062.jsonl",
+      "trajectories_sha256": "cbd1930d3f24ea2e3354b1df0dd150a6466a5396c1a28a9b48631ff7d71da389"
+    },
+    {
+      "manifest": "raw-0000063.manifest.json",
+      "manifest_sha256": "f9fd61f8ace343da52687945721b137985e4f7aca02c7cd8d1edfc21a34cdb39",
+      "records": "raw-0000063.jsonl",
+      "records_sha256": "fd1373e8fbc87049a78bd42ad8f48187b47f2b3494613b5a2dd7c6c4d7bf9957",
+      "trajectories": "games-0000063.jsonl",
+      "trajectories_sha256": "6e6755bd4d26cacd1cb99625ab7d37f84ffcb5a0d62b603eb797a54c075599ca"
+    },
+    {
+      "manifest": "raw-0000064.manifest.json",
+      "manifest_sha256": "80f82dfc4f798116d6d3193e74aee2132ff2bd8ec0db2f1ddac3cb80ea5a3b11",
+      "records": "raw-0000064.jsonl",
+      "records_sha256": "f3fa27421a4baf9d05b7178c81654165a8b2d202fe837ab6c55bfbb59e813ed8",
+      "trajectories": "games-0000064.jsonl",
+      "trajectories_sha256": "52d88a8c9e40522c8babc5170d977c5bccef3ff323e0dfc45a802b3b1168d65a"
+    },
+    {
+      "manifest": "raw-0000065.manifest.json",
+      "manifest_sha256": "2fbba097ed00ca25b289cb8748b313517c163c27c97a652b9df7a302007295ab",
+      "records": "raw-0000065.jsonl",
+      "records_sha256": "f5f24ba2f812d062e4619f6bbd92d4d1f0253738b4b1eba681926431e82af8af",
+      "trajectories": "games-0000065.jsonl",
+      "trajectories_sha256": "5cd70afe4b30c1963ee035b69525d1b2e6dc317c689f6bb9681972838192044f"
+    },
+    {
+      "manifest": "raw-0000066.manifest.json",
+      "manifest_sha256": "f60304bb5f7ac2f29a2ea294302fa7ddfcae4481cadcfef7d9a6f872828c26ff",
+      "records": "raw-0000066.jsonl",
+      "records_sha256": "91955efd49a17112ea0d8ccd7b34f03542c42d16d3eb7917de8775e034136d37",
+      "trajectories": "games-0000066.jsonl",
+      "trajectories_sha256": "d78e941d84c53fb0f3d45b27ef228d6e6b72be9f0edb04677129ea9f146d9346"
+    },
+    {
+      "manifest": "raw-0000067.manifest.json",
+      "manifest_sha256": "57e580bfd1906a7a255ce194686351e2ab0b733b8b49b9de7017462c22ddbebf",
+      "records": "raw-0000067.jsonl",
+      "records_sha256": "802a844a218bf412f7e3416e547261dfd5b4f5a42204932153ed573e53db6763",
+      "trajectories": "games-0000067.jsonl",
+      "trajectories_sha256": "4f1a627547e661c41e407c001639bc364e89aa91078b9c97af5638b05186b7ae"
+    },
+    {
+      "manifest": "raw-0000068.manifest.json",
+      "manifest_sha256": "a4c51bd8fc04b2593cbcf5fda53266ab427f4306f60c54a274322953437f7a8c",
+      "records": "raw-0000068.jsonl",
+      "records_sha256": "024926f45acc9d755de2c22fa701b8123ff491dbeed3c18f5be25f12e14aee87",
+      "trajectories": "games-0000068.jsonl",
+      "trajectories_sha256": "a4c22cc9d2f62676adf9856b058504e55a425871f9bac7811b715f084e8a8586"
+    },
+    {
+      "manifest": "raw-0000069.manifest.json",
+      "manifest_sha256": "62e796bb638fe4a2d9863ffaa91dd0a40f08cf7985ff71be0b5482214fcfe58f",
+      "records": "raw-0000069.jsonl",
+      "records_sha256": "dec3274a4ffe6488d44e415c5e7ef76fbb4f0826388240c9b7e6a6d8b41e9f24",
+      "trajectories": "games-0000069.jsonl",
+      "trajectories_sha256": "d2bfab7718fe625d1643558910096c9232654ae9570270314b73641774cefa8b"
+    },
+    {
+      "manifest": "raw-0000070.manifest.json",
+      "manifest_sha256": "33a33e4183eb58712d855e4389f427186d6f2ef57ef8ee8958a11976a7755ab3",
+      "records": "raw-0000070.jsonl",
+      "records_sha256": "c0eb91ba1491b953654809da4b7cef86672315cc8ef9112165515e8ef53f66d6",
+      "trajectories": "games-0000070.jsonl",
+      "trajectories_sha256": "4c891c59eb00c7084ae4558ac8f4a207dd3ea0f5f9612038e7733eacf144fa1f"
+    },
+    {
+      "manifest": "raw-0000071.manifest.json",
+      "manifest_sha256": "a2146171bfdb68ca8d4c3aaa6bdb257546c1baea958b8fd0b7a4ec869fa32ad9",
+      "records": "raw-0000071.jsonl",
+      "records_sha256": "1705aed994bac70e2360f8710318a4a25cd342ad96d233d0826957102fd7a552",
+      "trajectories": "games-0000071.jsonl",
+      "trajectories_sha256": "fd591f9bdd95e34740b86c4cfaacca8c0a9cfeabf23cf29ded1a1cd76f6e85a9"
+    },
+    {
+      "manifest": "raw-0000072.manifest.json",
+      "manifest_sha256": "adf759b481137970cd810a312a0258a4d17ccb4676cb2aa2a78b19bfca52f63e",
+      "records": "raw-0000072.jsonl",
+      "records_sha256": "65c2eaf1da0f63de5fb48a5079d5cffa5db66edfe47bfdbf2fc0a8382d94adc6",
+      "trajectories": "games-0000072.jsonl",
+      "trajectories_sha256": "ec61c86c2e702c16d79102e531ff64ac54c89c5ec17824d4e22bbb85191a580a"
+    },
+    {
+      "manifest": "raw-0000073.manifest.json",
+      "manifest_sha256": "4ebfcc389d7c27fd5b03f3cefc158f910e88b20ad3b2be1a99c133b415840cc4",
+      "records": "raw-0000073.jsonl",
+      "records_sha256": "ed06d31324581edcc571c75c6c503e7eadb65a50d7fdf37a66d2cc328cc4fdc8",
+      "trajectories": "games-0000073.jsonl",
+      "trajectories_sha256": "6d3ada1b607dc3d996b5e3c754bb1eef41f21f3ecf60c5b92ea52bdc65848b33"
+    },
+    {
+      "manifest": "raw-0000074.manifest.json",
+      "manifest_sha256": "d27b5eee19f2ecb086f24901d59b4d403a694039b9fd7b671aa1ea5c9e4d7190",
+      "records": "raw-0000074.jsonl",
+      "records_sha256": "0fb70c505ea644e67aa23d04b5bc9a42d121e66911585873ade6283b3fb58b6d",
+      "trajectories": "games-0000074.jsonl",
+      "trajectories_sha256": "73ed50c9a4867638d48a34c63851f2a57e0d7bb2de8c75021ae2d6e46bf728e9"
+    },
+    {
+      "manifest": "raw-0000075.manifest.json",
+      "manifest_sha256": "78bb45acfd9c905d027c01104fb0c1d4d02a4e33883012a1d1343729241e8878",
+      "records": "raw-0000075.jsonl",
+      "records_sha256": "d8aa7325dca3af6ee5117e75ecb8b86d903298e921510698f5adfd08939e1547",
+      "trajectories": "games-0000075.jsonl",
+      "trajectories_sha256": "c36b33cf82cec9807eee07ecfa94e89da6d51e2a9e9da8f5d066922be7cbc226"
+    },
+    {
+      "manifest": "raw-0000076.manifest.json",
+      "manifest_sha256": "13b5f704acc288799721be3cbdfef6e55970776a590070bed15eb563ee87597e",
+      "records": "raw-0000076.jsonl",
+      "records_sha256": "c902d0b4840fc9156cad28523e70798a6b58704ae9caf0813fadda9e68ebdcff",
+      "trajectories": "games-0000076.jsonl",
+      "trajectories_sha256": "7e74467681f0ebfebc584e4427284226905d26544745a07d39507b699fe77504"
+    },
+    {
+      "manifest": "raw-0000077.manifest.json",
+      "manifest_sha256": "8e6aecc54ed8e9e30e7a64e5736303858f61f20af316bbaa5d436e27a4b315a9",
+      "records": "raw-0000077.jsonl",
+      "records_sha256": "d9afc7c6627ae4e12f7d1c749a3f10e08744b9256926d33edb68fe2633e0c228",
+      "trajectories": "games-0000077.jsonl",
+      "trajectories_sha256": "5f1e2c1cc361582872efe0ddf349f8af87202ae898e906d263c14dcdb751714d"
+    },
+    {
+      "manifest": "raw-0000078.manifest.json",
+      "manifest_sha256": "b722c486dec2cb765381569564fbf4172dbd5e747fe4a24bb96efd17f5596641",
+      "records": "raw-0000078.jsonl",
+      "records_sha256": "5b947530fcce59f9e91df5c74ba8b2478e41ed90be5f2b29e16749991c5d1e72",
+      "trajectories": "games-0000078.jsonl",
+      "trajectories_sha256": "7850f883fdfddedddf3542bd8957cdca460150e535b524aaa3854b9b9379e5e9"
+    },
+    {
+      "manifest": "raw-0000079.manifest.json",
+      "manifest_sha256": "95f467176fb4ea6585249ee402a1243b4d1cca5f52ff2ea6467cf871aa03da2e",
+      "records": "raw-0000079.jsonl",
+      "records_sha256": "4ead9c0a8be3baebe06129fa64e9fa3b2ce5a74def33a320d0c15e636e292864",
+      "trajectories": "games-0000079.jsonl",
+      "trajectories_sha256": "051173fceb06e654bf3a4547a4d6d2f543acb17014def261adc8524e73345e36"
+    },
+    {
+      "manifest": "raw-0000080.manifest.json",
+      "manifest_sha256": "7776f9ca9eb6c6cda12365a4e5bd8a803bf5934e7ccc4ebde89a31e13a36e3ff",
+      "records": "raw-0000080.jsonl",
+      "records_sha256": "dd09f8a777e842fb7e070da87410c10c2299803ab844f31d61b95c85e58f36ae",
+      "trajectories": "games-0000080.jsonl",
+      "trajectories_sha256": "3415bf05779e355ada61445c4bd70d0171f8c7ff5ac09de4db24c37fbc4c05fa"
+    },
+    {
+      "manifest": "raw-0000081.manifest.json",
+      "manifest_sha256": "da60b0d402cdfff0c3e10943fc8d464ba28029f121f0d3ecda56a423e26b750d",
+      "records": "raw-0000081.jsonl",
+      "records_sha256": "b44316fb3e7216293211fc418236f4c1a90fecbd9ed54f71f6be697c1b53a515",
+      "trajectories": "games-0000081.jsonl",
+      "trajectories_sha256": "7a5d06ed7d09d80fe256da5e612be65001d9c045c9da2065b98a34e60734f00c"
+    },
+    {
+      "manifest": "raw-0000082.manifest.json",
+      "manifest_sha256": "96b905b20995b84770e7468cd30b32dc5adeb8c6c75ae68cbd1742119c1fc6d1",
+      "records": "raw-0000082.jsonl",
+      "records_sha256": "930928e4a14137cc80ba59498c587202616a5215e22c41a608a0b6ef3ba3f270",
+      "trajectories": "games-0000082.jsonl",
+      "trajectories_sha256": "3245f00cc8f75d007447982191898325c2840c7a7a239a99cd019dd61da44fcd"
+    },
+    {
+      "manifest": "raw-0000083.manifest.json",
+      "manifest_sha256": "cc35b04931f55572a70625ab3c45afe74b26db396ae7fad6da742fde6be730d4",
+      "records": "raw-0000083.jsonl",
+      "records_sha256": "f82d5da244fdd788b3b3d6c836f2688e205e36236430935d76d6578818e6619f",
+      "trajectories": "games-0000083.jsonl",
+      "trajectories_sha256": "b46a8cece08bcd0e8ba9d2e004e42be44efdfd343a1f57d6a3e02635722e99eb"
+    },
+    {
+      "manifest": "raw-0000084.manifest.json",
+      "manifest_sha256": "b82e958db14818b1387d21d391a8c7b9c98ae2598753ea1a6328ef4de89696e1",
+      "records": "raw-0000084.jsonl",
+      "records_sha256": "cae018e1051d514a99b4c498af09e5de299f866996e693edfe73ee9d95348830",
+      "trajectories": "games-0000084.jsonl",
+      "trajectories_sha256": "d584671fa99691176744179589b78de7541152d96ff73bb6ff117fefb2c180ea"
+    },
+    {
+      "manifest": "raw-0000085.manifest.json",
+      "manifest_sha256": "7ea84c10a754d4598ac46e1ee64034e81ab9dd8c6a891f5103840f68103b0781",
+      "records": "raw-0000085.jsonl",
+      "records_sha256": "13bbcc85e6ec47461298c8caea3f357bc8c4850c08c984f920aca4963f2c8bef",
+      "trajectories": "games-0000085.jsonl",
+      "trajectories_sha256": "d5e597ae1c9f79f3d5e34d89f0dbcc5c5a4e9e0adcf8a17c59b4994355129c5e"
+    },
+    {
+      "manifest": "raw-0000086.manifest.json",
+      "manifest_sha256": "84dad52105984d7f9e75b6f22dd7cecdae77cc565c7462e17e7b56f6492b5243",
+      "records": "raw-0000086.jsonl",
+      "records_sha256": "498e06bcbd2a48a520c0c6ae267f2f199fecb03cdcf3786f7ff7827290e284a6",
+      "trajectories": "games-0000086.jsonl",
+      "trajectories_sha256": "911289569d71b60d700cefd00ba2b8dd28d4dd3502554917244fc39f08b3d1f7"
+    },
+    {
+      "manifest": "raw-0000087.manifest.json",
+      "manifest_sha256": "e48435837a274ead52f8f00f5a1239b5f4de7624ea4620b215ee85c45860677e",
+      "records": "raw-0000087.jsonl",
+      "records_sha256": "fd99958d1374776685ac0d0fe5f1c2e50a87f82c3e6f95b2667c0900354e5436",
+      "trajectories": "games-0000087.jsonl",
+      "trajectories_sha256": "4b23eb0b67fd8b9a38d1162c0d6025f1b085eed604e8f8585284b833cde72051"
+    },
+    {
+      "manifest": "raw-0000088.manifest.json",
+      "manifest_sha256": "cd943137098be1b207ccbe162aca5c2dcb08138d751d82bf100d5edcf2165d91",
+      "records": "raw-0000088.jsonl",
+      "records_sha256": "4ca770dd7503ddbe8f22b8becd5da4318b227459e5ae262c8d6cccde917f4e46",
+      "trajectories": "games-0000088.jsonl",
+      "trajectories_sha256": "518ace339acad66f4dafdd66f5bf81eeba7b990f25b826ccb58891ed8ecfb2cc"
+    },
+    {
+      "manifest": "raw-0000089.manifest.json",
+      "manifest_sha256": "10d796b041abaa935408fe57bd421d82145e186dd005a1d1ff8bc7bd6503ffb3",
+      "records": "raw-0000089.jsonl",
+      "records_sha256": "0612413048d3a1fc79b4911fd7d93a9e3345974f002ff524050ecf4a1d196149",
+      "trajectories": "games-0000089.jsonl",
+      "trajectories_sha256": "c29193c0e7da903173fc496ac17f9ed9b1545f50b8cdfd27850c63e4b3f0cbd2"
+    },
+    {
+      "manifest": "raw-0000090.manifest.json",
+      "manifest_sha256": "deb098397e64943e92d8c33bc5d300d6daa41b4427d71306045830bccc404e42",
+      "records": "raw-0000090.jsonl",
+      "records_sha256": "df1136872e8dd042b2b02ae1a1b5425e03a6cd578bc7e7d37917c3e8b59bb8cf",
+      "trajectories": "games-0000090.jsonl",
+      "trajectories_sha256": "c80a7f4c29f667ee7490e2b9d16f1b0e8b507604be3f993de50e8482a64577b7"
+    },
+    {
+      "manifest": "raw-0000091.manifest.json",
+      "manifest_sha256": "e435308d58bacc787f31cef7420cd5661b653ef681c1bf0fd5bcbe7211bb8cd6",
+      "records": "raw-0000091.jsonl",
+      "records_sha256": "5d0d373c8d6c9f6d981bf98477bb7fd92ce83e22046f137a53ab11b6e91ffd1b",
+      "trajectories": "games-0000091.jsonl",
+      "trajectories_sha256": "8ba8dac1c1d641ec6ef20b7b4b8d29cb8ab2269552bc5e15621d2c8ff265a200"
+    },
+    {
+      "manifest": "raw-0000092.manifest.json",
+      "manifest_sha256": "021069e37ce463d8b6798f9628d123a5aa9dc63aae97b05367202c799e240596",
+      "records": "raw-0000092.jsonl",
+      "records_sha256": "a54a034cfe81207da479620b6fdf2c1175ab830ec3132bc8d650a27f078430dd",
+      "trajectories": "games-0000092.jsonl",
+      "trajectories_sha256": "25508dca52f1c4eb9efc68874158406fffe7fd559e3c8f1a53936aa434ad3280"
+    },
+    {
+      "manifest": "raw-0000093.manifest.json",
+      "manifest_sha256": "444acb23a27d09a836ea324d81cef140a26b94999e2b8da23c7efa676f359610",
+      "records": "raw-0000093.jsonl",
+      "records_sha256": "a9c76fe9942cc31a9db024d2e904507b22e71ea10693bb755175812c5fbd2ece",
+      "trajectories": "games-0000093.jsonl",
+      "trajectories_sha256": "6f0012d369f660741a7321b22de0a52cc90a74c6210dcba4df3db57093c5c35e"
+    },
+    {
+      "manifest": "raw-0000094.manifest.json",
+      "manifest_sha256": "8f7e48e376c89fb0154c7353a95cb0801e109fe55632baf7493b399d26da342d",
+      "records": "raw-0000094.jsonl",
+      "records_sha256": "cacd68459b2b78ca8e521cd8e17869fc4e6cb726d08c47fea1550d07d7c98bae",
+      "trajectories": "games-0000094.jsonl",
+      "trajectories_sha256": "aa21dd86c5b6233e2c0b48ae1e341ecd6312959e9f1868f1aea7880157deaf34"
+    },
+    {
+      "manifest": "raw-0000095.manifest.json",
+      "manifest_sha256": "9c3e9b630531c73b064b9ef3afe1b38f274789dff0aecfa14d3af08a6f8cd9b1",
+      "records": "raw-0000095.jsonl",
+      "records_sha256": "2259859b0660df40679d4eb66117f91e9b8e403326904681f6e40224cafb4540",
+      "trajectories": "games-0000095.jsonl",
+      "trajectories_sha256": "3a0c7be5d3da32a6fc63803faa631dd0523b6cfd24e5e399c6b32cff9854f015"
+    },
+    {
+      "manifest": "raw-0000096.manifest.json",
+      "manifest_sha256": "c0802669538f95827f6e7f06877ed4d9483ace3009251a2c24e41432cff9bf4d",
+      "records": "raw-0000096.jsonl",
+      "records_sha256": "f41d955a611047f6d63a4fb94289a5196cf749eecf93fd4a0bd1048105eb1252",
+      "trajectories": "games-0000096.jsonl",
+      "trajectories_sha256": "dd8487c7a75bb3a1347a1bd351c8936d84c303fdb6cde626e0c864148e6e366d"
+    },
+    {
+      "manifest": "raw-0000097.manifest.json",
+      "manifest_sha256": "50ceeb579bc2a074daad3bf977fad3bbd0efe495139b7628df13e04d46193f79",
+      "records": "raw-0000097.jsonl",
+      "records_sha256": "49501ab64ae641b5bb2cd49bbe54c1366a8e8292522a5539fc98e0d7736c879f",
+      "trajectories": "games-0000097.jsonl",
+      "trajectories_sha256": "9d2f9263f4a4ff60f04f3a95640674d8f3d8d3c7bbd8f6d06f10b621f8a07150"
+    },
+    {
+      "manifest": "raw-0000098.manifest.json",
+      "manifest_sha256": "6597efd3c5afb6456f95c03d9e6d34c0f44233f1b092ef8c05c233df8c50227f",
+      "records": "raw-0000098.jsonl",
+      "records_sha256": "482e24cfa54e2e0abb7cc726c7ec34650d87c631adb6faf1f9630433e8b8dd11",
+      "trajectories": "games-0000098.jsonl",
+      "trajectories_sha256": "2287a72df8941b54e6a4a14ffbb1304733628b30e8ea2a149ccbbdb673c51600"
+    },
+    {
+      "manifest": "raw-0000099.manifest.json",
+      "manifest_sha256": "47fbcee6454fcd5c024164988a0d66aeefea4a0e208c735678e6a2b013ed4742",
+      "records": "raw-0000099.jsonl",
+      "records_sha256": "983f364b8d49614c98b6fcc34a8f357dedb61f2b5dc676a36728486502b74a7a",
+      "trajectories": "games-0000099.jsonl",
+      "trajectories_sha256": "179bf7f98a02f15fba1d6eebd859e18b9cd2a2e4a3942e12cf47851fd9996d81"
+    }
+  ]
+}

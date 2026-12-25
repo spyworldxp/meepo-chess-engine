@@ -1,0 +1,54 @@
+{
+  "fingerprint": "b3d932366ac28b034ffc86c00861f627f6e99ba4def179081505bec0a55ace96",
+  "settings": {
+    "code_sha256": "0c96c61008d4b0277e329d6b43f6ed391adb2d45de42e2af33b3318293f86092",
+    "deep_nodes": 256000,
+    "excluded_keys": "root plus candidate child, learner continuation, teacher continuation; uniqueness of encoded root and leaves global",
+    "game_offset": 17170000,
+    "games_per_shard": 10,
+    "inputs": {
+      "blocked_fens": "b9767d02b98079bb84892c046353ef4c3ebf3f25af1bf8b5ab694a2afad2c30c",
+      "blocked_games": "1d92d5fda71751618d30eaea9b5e1f750847299bb2c2777e16879c866e259aac",
+      "learner": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+      "teacher": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    },
+    "leaf_nodes": 4000,
+    "max_attempts": 1000,
+    "max_candidates": 3,
+    "max_cp": 1200,
+    "max_plies": 200,
+    "max_roots_per_game": 4,
+    "nodes": 256000,
+    "nomination_nodes": 48000,
+    "opening_nodes": 2200,
+    "phase_attempt_rule": "(gid//10+gid%10)%3",
+    "phase_buckets": {
+      "endgame": {
+        "phase_max": 10,
+        "ply_min": 44
+      },
+      "middle": {
+        "phase_min": 11,
+        "ply_min": 29
+      },
+      "opening": {
+        "phase_min": 18,
+        "ply_max": 28,
+        "ply_min": 14
+      }
+    },
+    "phase_weights": {
+      "bishop": 1,
+      "knight": 1,
+      "queen": 4,
+      "rook": 2
+    },
+    "play_nodes": 1200,
+    "quiet_definition": "noncapture, nonpromotion, noncheck, root not in check",
+    "ranking_only": true,
+    "schema": "meepo-gpu-raw-v1",
+    "seed": 17170261,
+    "source": "original-generated",
+    "split_rule": "gid%10: test 0, validation 1, train otherwise"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "active_runtime": false,
+  "dataset_sha256": "6e007a3270619bfcec8d80f2e7596aadd9a6242eecfd1d71595a3f48f4fb594d",
+  "encoded_positions": 491,
+  "engine_sha256": "4136f2e4e9e5dce6520e5d52ec81a6d869d858b7e36d2c39ff21b81dd90cf933",
+  "exact_integer_parity": 491,
+  "groups": {
+    "all": {
+      "ranking_best_fraction": 0.4642857142857143,
+      "ranking_regret_cp": 33.598214285714285,
+      "ranking_roots": 112,
+      "static_mae_cp": 228.81333333333333,
+      "static_positions": 150,
+      "static_sign_agreement": 0.7466666666666667
+    },
+    "deep": {
+      "ranking_best_fraction": 0.47435897435897434,
+      "ranking_regret_cp": 32.55128205128205,
+      "ranking_roots": 78,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "deep/endgame": {
+      "ranking_best_fraction": 0.5416666666666666,
+      "ranking_regret_cp": 43.375,
+      "ranking_roots": 24,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "deep/middle": {
+      "ranking_best_fraction": 0.34782608695652173,
+      "ranking_regret_cp": 43.0,
+      "ranking_roots": 23,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "deep/opening": {
+      "ranking_best_fraction": 0.5161290322580645,
+      "ranking_regret_cp": 16.419354838709676,
+      "ranking_roots": 31,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    },
+    "replay": {
+      "ranking_best_fraction": 0.4411764705882353,
+      "ranking_regret_cp": 36.0,
+      "ranking_roots": 34,
+      "static_mae_cp": 228.81333333333333,
+      "static_positions": 150,
+      "static_sign_agreement": 0.7466666666666667
+    },
+    "replay/early": {
+      "ranking_best_fraction": null,
+      "ranking_regret_cp": null,
+      "ranking_roots": 0,
+      "static_mae_cp": 195.98461538461538,
+      "static_positions": 65,
+      "static_sign_agreement": 0.7384615384615385
+    },
+    "replay/late": {
+      "ranking_best_fraction": null,
+      "ranking_regret_cp": null,
+      "ranking_roots": 0,
+      "static_mae_cp": 216.75862068965517,
+      "static_positions": 29,
+      "static_sign_agreement": 0.6896551724137931
+    },
+    "replay/middle": {
+      "ranking_best_fraction": null,
+      "ranking_regret_cp": null,
+      "ranking_roots": 0,
+      "static_mae_cp": 273.1607142857143,
+      "static_positions": 56,
+      "static_sign_agreement": 0.7857142857142857
+    },
+    "replay/unknown": {
+      "ranking_best_fraction": 0.4411764705882353,
+      "ranking_regret_cp": 36.0,
+      "ranking_roots": 34,
+      "static_mae_cp": null,
+      "static_positions": 0,
+      "static_sign_agreement": null
+    }
+  },
+  "model_sha256": "dc0d7c485743f06db3d1ab56e05c031ae0fed5c3ecbf35a98664ef0e86f4f270",
+  "ranking_roots": 112,
+  "split": "test",
+  "static_positions": 150
+}

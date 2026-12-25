@@ -1,0 +1,152 @@
+{
+  "candidate_name": "V17 B standalone",
+  "reference_name": "Stockfish 19",
+  "candidate_sha256": "4136f2e4e9e5dce6520e5d52ec81a6d869d858b7e36d2c39ff21b81dd90cf933",
+  "reference_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "candidate_model_sha256": "166fd96cbb8d7f722a97b7816b0f1919fc47dd77d30a587816eb6c6709a45468",
+  "reference_model_sha256": null,
+  "book_sha256": "1efa5a7cd277163fa60ce29db854847d408efa3c73ade110faea5369277724a5",
+  "candidate_uci": {
+    "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+    "author": "Meepo Chess Engine contributors"
+  },
+  "reference_uci": {
+    "name": "Stockfish 19",
+    "author": "the Stockfish developers (see AUTHORS file)"
+  },
+  "ms": null,
+  "nodes": 16000,
+  "thread_count": 1,
+  "hash_mib": 16,
+  "max_plies": 300,
+  "wins": 0,
+  "draws": 0,
+  "losses": 16,
+  "unfinished": 0,
+  "outright_win_fraction_all": 0.0,
+  "score_fraction_completed": 0.0,
+  "pair_won_tied_lost": [
+    0,
+    0,
+    8
+  ],
+  "incomplete_pairs": 0,
+  "elapsed_seconds": 9.867616319999797,
+  "date_utc": "2026-12-25T19:40:05Z",
+  "lanes": [
+    {
+      "cpu": 18,
+      "start": {
+        "cpu_jiffies": [
+          159056,
+          76702,
+          68972,
+          2472142,
+          3214,
+          0,
+          313,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          4.37060546875,
+          3.37744140625,
+          3.1064453125
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          159056,
+          77613,
+          68993,
+          2472150,
+          3214,
+          0,
+          313,
+          0,
+          202,
+          0
+        ],
+        "load_average": [
+          4.5283203125,
+          3.44677734375,
+          3.1318359375
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Stockfish 19",
+          "author": "the Stockfish developers (see AUTHORS file)"
+        }
+      ]
+    },
+    {
+      "cpu": 19,
+      "start": {
+        "cpu_jiffies": [
+          138278,
+          138812,
+          60706,
+          2442262,
+          2128,
+          0,
+          269,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          4.37060546875,
+          3.37744140625,
+          3.1064453125
+        ]
+      },
+      "end": {
+        "cpu_jiffies": [
+          138278,
+          139760,
+          60735,
+          2442262,
+          2128,
+          0,
+          269,
+          0,
+          149,
+          0
+        ],
+        "load_average": [
+          4.5283203125,
+          3.44677734375,
+          3.1318359375
+        ]
+      },
+      "identities": [
+        {
+          "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+          "author": "Meepo Chess Engine contributors"
+        },
+        {
+          "name": "Stockfish 19",
+          "author": "the Stockfish developers (see AUTHORS file)"
+        }
+      ]
+    }
+  ],
+  "candidate_medians": {
+    "depth": 7,
+    "nodes": 10846,
+    "engine_time_ms": 6.0,
+    "wall_ms": 10.231306
+  },
+  "reference_medians": {
+    "depth": 14,
+    "nodes": 16009,
+    "engine_time_ms": 16.0,
+    "wall_ms": 16.745591
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "summary": {
+    "engine": {
+      "name": "Meepo 0.2.0 (Independent Meepo GPU-trained NNUE backbone)",
+      "author": "Meepo Chess Engine contributors"
+    },
+    "engine_sha256": "4136f2e4e9e5dce6520e5d52ec81a6d869d858b7e36d2c39ff21b81dd90cf933",
+    "teacher": {
+      "name": "Stockfish 19",
+      "author": "the Stockfish developers (see AUTHORS file)"
+    },
+    "teacher_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "fixture_sha256": "0f48401116e8aed67a4a2d4eeb92ac21d24be4498bb73c49da88dc50cd48b34e",
+    "source": "stable-100ms",
+    "events": 2,
+    "elapsed": 1.5794303380025667,
+    "summary": {
+      "32000": {
+        "positions": 2,
+        "teacher_best_moves": 0,
+        "historical_move_repeats": 0,
+        "mean_regret_cp": 213,
+        "median_depth": 7.5,
+        "decisive_loss_persists": 2
+      },
+      "128000": {
+        "positions": 2,
+        "teacher_best_moves": 0,
+        "historical_move_repeats": 0,
+        "mean_regret_cp": 213,
+        "median_depth": 10.0,
+        "decisive_loss_persists": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "source_game_index": 10,
+      "opening_id": "126a4a5a91ad050fc4df0c385e45020c03b9192c74c30f22f754f6e7fab292e2",
+      "fen": "rnb1r1k1/5pbp/p2p2p1/q1pP2B1/P1p1PP2/2N4P/1PB3P1/1R1Q1RK1 b - - 1 19",
+      "historical_played": "g7d4",
+      "historical_regret_cp": 167,
+      "teacher_best": "h7h6",
+      "teacher_best_cp": -152,
+      "nodes_limit": 32000,
+      "engine_move": "g7c3",
+      "engine_move_san": "Bxc3",
+      "engine_depth": 9,
+      "engine_nodes_reported": 25477,
+      "engine_pv_uci": [
+        "g7c3",
+        "b2c3",
+        "a5c3",
+        "f4f5",
+        "c3d4",
+        "g1h1",
+        "d4d1",
+        "b1d1",
+        "b8d7"
+      ],
+      "engine_pv_san": [
+        "Bxc3",
+        "bxc3",
+        "Qxc3",
+        "f5",
+        "Qd4+",
+        "Kh1",
+        "Qxd1",
+        "Rbxd1",
+        "Nd7"
+      ],
+      "teacher_chosen_cp": -323,
+      "teacher_chosen_depth": 18,
+      "teacher_chosen_nodes": 180192,
+      "teacher_regret_cp": 171,
+      "teacher_rating": "confirmed decisive loss persists"
+    },
+    {
+      "source_game_index": 10,
+      "opening_id": "126a4a5a91ad050fc4df0c385e45020c03b9192c74c30f22f754f6e7fab292e2",
+      "fen": "rnb1r1k1/5pbp/p2p2p1/q1pP2B1/P1p1PP2/2N4P/1PB3P1/1R1Q1RK1 b - - 1 19",
+      "historical_played": "g7d4",
+      "historical_regret_cp": 167,
+      "teacher_best": "h7h6",
+      "teacher_best_cp": -152,
+      "nodes_limit": 128000,
+      "engine_move": "g7c3",
+      "engine_move_san": "Bxc3",
+      "engine_depth": 11,
+      "engine_nodes_reported": 99945,
+      "engine_pv_uci": [
+        "g7c3",
+        "b2c3",
+        "a5c3",
+        "b1b6",
+        "c3d4",
+        "g1h1",
+        "d4d1",
+        "f1d1",
+        "g8g7",
+        "b6d6",
+        "b8d7"
+      ],
+      "engine_pv_san": [
+        "Bxc3",
+        "bxc3",
+        "Qxc3",
+        "Rb6",
+        "Qd4+",
+        "Kh1",
+        "Qxd1",
+        "Rxd1",
+        "Kg7",
+        "Rxd6",
+        "Nd7"
+      ],
+      "teacher_chosen_cp": -323,
+      "teacher_chosen_depth": 18,
+      "teacher_chosen_nodes": 180192,
+      "teacher_regret_cp": 171,
+      "teacher_rating": "confirmed decisive loss persists"
+    },
+    {
+      "source_game_index": 14,
+      "opening_id": "42db8ee902b3dd421b0354b2778a90068c5ec36c7f94985b1626866191dcf1aa",
+      "fen": "r3kb1r/pp3pp1/2n1pn1p/2Pp3P/3NbBP1/q1R5/P1P1NP2/1R1QKB2 b kq - 5 15",
+      "historical_played": "a3a6",
+      "historical_regret_cp": 135,
+      "teacher_best": "a3a4",
+      "teacher_best_cp": -142,
+      "nodes_limit": 32000,
+      "engine_move": "a3a5",
+      "engine_move_san": "Qa5",
+      "engine_depth": 6,
+      "engine_nodes_reported": 18273,
+      "engine_pv_uci": [
+        "a3a5",
+        "f2f3",
+        "c6d4",
+        "d1d4",
+        "e4f3",
+        "e1d2"
+      ],
+      "engine_pv_san": [
+        "Qa5",
+        "f3",
+        "Nxd4",
+        "Qxd4",
+        "Bxf3",
+        "Kd2"
+      ],
+      "teacher_chosen_cp": -397,
+      "teacher_chosen_depth": 16,
+      "teacher_chosen_nodes": 180071,
+      "teacher_regret_cp": 255,
+      "teacher_rating": "confirmed decisive loss persists"
+    },
+    {
+      "source_game_index": 14,
+      "opening_id": "42db8ee902b3dd421b0354b2778a90068c5ec36c7f94985b1626866191dcf1aa",
+      "fen": "r3kb1r/pp3pp1/2n1pn1p/2Pp3P/3NbBP1/q1R5/P1P1NP2/1R1QKB2 b kq - 5 15",
+      "historical_played": "a3a6",
+      "historical_regret_cp": 135,
+      "teacher_best": "a3a4",
+      "teacher_best_cp": -142,
+      "nodes_limit": 128000,
+      "engine_move": "a3a5",
+      "engine_move_san": "Qa5",
+      "engine_depth": 9,
+      "engine_nodes_reported": 73131,
+      "engine_pv_uci": [
+        "a3a5",
+        "b1b7",
+        "c6d4",
+        "d1d4",
+        "a8c8",
+        "f1h3",
+        "f8c5",
+        "d4e5",
+        "e8g8"
+      ],
+      "engine_pv_san": [
+        "Qa5",
+        "Rxb7",
+        "Nxd4",
+        "Qxd4",
+        "Rc8",
+        "Bh3",
+        "Bxc5",
+        "Qe5",
+        "O-O"
+      ],
+      "teacher_chosen_cp": -397,
+      "teacher_chosen_depth": 16,
+      "teacher_chosen_nodes": 180071,
+      "teacher_regret_cp": 255,
+      "teacher_rating": "confirmed decisive loss persists"
+    }
+  ]
+}
