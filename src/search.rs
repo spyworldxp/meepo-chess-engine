@@ -45,6 +45,8 @@ pub struct Table {
     net: crate::pretrained::Cache,
     #[cfg(feature = "gpu-backbone")]
     net: crate::gpu_body::Cache,
+    #[cfg(feature = "gpu-hybrid")]
+    anchor: crate::pretrained::Cache,
 }
 impl Table {
     pub fn new(mb: usize) -> Self {
@@ -66,6 +68,8 @@ impl Table {
             net: crate::pretrained::Cache::default(),
             #[cfg(feature = "gpu-backbone")]
             net: crate::gpu_body::Cache::default(),
+            #[cfg(feature = "gpu-hybrid")]
+            anchor: crate::pretrained::Cache::default(),
             slots: vec![Entry::default(); count],
             #[cfg(target_pointer_width = "64")]
             slot_reciprocal: ((1u128 << 64) / count as u128) as u64,
@@ -89,7 +93,15 @@ impl Table {
             if e.valid && e.key == key {
                 return i32::from(e.score);
             }
-            let score = crate::eval::conversion(b).unwrap_or_else(|| self.net.score(b));
+            let score = crate::eval::conversion(b).unwrap_or_else(|| {
+                let v = self.net.score(b);
+                #[cfg(feature = "gpu-hybrid")]
+                {
+                    crate::eval::blend_gpu(self.anchor.score(b), v)
+                }
+                #[cfg(not(feature = "gpu-hybrid"))]
+                v
+            });
             self.evaluations[idx] = EvalEntry {
                 key,
                 score: score as i16,
@@ -702,6 +714,18 @@ pub fn search(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(feature = "gpu-hybrid")]
+    #[test]
+    fn fixed_blend_correction_is_bounded_and_antisymmetric() {
+        for base in [-1200, -80, 0, 80, 1200] {
+            for independent in [-29000, -170, 0, 170, 29000] {
+                let v = crate::eval::blend_gpu(base, independent);
+                assert!((v - base).abs() <= 64);
+                assert_eq!(-v, crate::eval::blend_gpu(-base, -independent));
+            }
+        }
+    }
 
     #[test]
     fn reciprocal_slot_index_matches_modulo_across_hash_sizes_and_keys() {

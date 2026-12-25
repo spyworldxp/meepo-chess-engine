@@ -99,7 +99,9 @@ fn uci() {
         let tail = tail.trim();
         match cmd {
             "uci" => {
-                let evaluation = if cfg!(feature = "gpu-backbone") {
+                let evaluation = if cfg!(feature = "gpu-hybrid") {
+                    "Experimental fixed bounded anchor/independent blend"
+                } else if cfg!(feature = "gpu-backbone") {
                     "Independent Meepo GPU-trained NNUE backbone"
                 } else if cfg!(feature = "nnue") {
                     "Meepo research NNUE"
@@ -233,7 +235,7 @@ fn run() -> Result<(), String> {
     #[cfg(feature = "gpu-backbone")]
     if matches!(
         args.first().map(String::as_str),
-        None | Some("uci" | "play" | "bench" | "gpu-score" | "gpu-info")
+        None | Some("uci" | "play" | "bench" | "gpu-score" | "gpu-info" | "v17-active-score")
     ) {
         meepo_chess_engine::gpu_body::model_width()?;
     }
@@ -360,6 +362,13 @@ fn run() -> Result<(), String> {
                     return Err(format!("Backbone cache/full mismatch: {fen}"));
                 }
                 println!("{val}");
+            }
+        }
+        Some("v17-active-score") => {
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                println!("{}", meepo_chess_engine::eval::evaluate(&b));
             }
         }
         #[cfg(feature = "gpu-export")]

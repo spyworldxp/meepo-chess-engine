@@ -22,6 +22,7 @@ body-export = ["pretrained", "body-geometry"]
 body-nnue = ["body-export"]
 gpu-export = ["body-geometry"]
 gpu-backbone = ["gpu-export"]
+gpu-hybrid = ["gpu-backbone", "pretrained"]
 fitted = []
 nnue = []
 

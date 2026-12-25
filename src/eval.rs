@@ -77,10 +77,25 @@ pub(crate) fn conversion(b: &Board) -> Option<i32> {
     })
 }
 
+/// Preregistered, non-default experimental blend. No learned anchor
+/// parameters or FEN-specific tuning. The correction is strictly bounded.
+#[cfg(feature = "gpu-hybrid")]
+pub(crate) fn blend_gpu(anchor: i32, independent: i32) -> i32 {
+    (anchor + ((independent - anchor) / 8).clamp(-64, 64)).clamp(-29000, 29000)
+}
+
 pub fn evaluate(b: &Board) -> i32 {
     #[cfg(feature = "gpu-backbone")]
     {
-        conversion(b).unwrap_or_else(|| crate::gpu_body::Cache::default().score(b))
+        conversion(b).unwrap_or_else(|| {
+            let independent = crate::gpu_body::Cache::default().score(b);
+            #[cfg(feature = "gpu-hybrid")]
+            {
+                blend_gpu(crate::pretrained::Cache::default().score(b), independent)
+            }
+            #[cfg(not(feature = "gpu-hybrid"))]
+            independent
+        })
     }
     #[cfg(all(not(feature = "gpu-backbone"), feature = "nnue"))]
     {
