@@ -32,6 +32,10 @@ struct EvalEntry {
 }
 pub struct Table {
     slots: Vec<Entry>,
+    // Exact reciprocal for the same arbitrary-length modulo table. Retains
+    // the configured memory budget, slot identity and collision behavior.
+    #[cfg(target_pointer_width = "64")]
+    slot_reciprocal: u64,
     evaluations: Vec<EvalEntry>,
     #[cfg(all(
         not(feature = "gpu-backbone"),
@@ -63,6 +67,8 @@ impl Table {
             #[cfg(feature = "gpu-backbone")]
             net: crate::gpu_body::Cache::default(),
             slots: vec![Entry::default(); count],
+            #[cfg(target_pointer_width = "64")]
+            slot_reciprocal: ((1u128 << 64) / count as u128) as u64,
             evaluations: vec![EvalEntry::default(); cache_count],
         }
     }
@@ -116,12 +122,32 @@ impl Table {
         };
         score
     }
+    #[inline(always)]
+    fn slot_index(&self, k: u64) -> usize {
+        #[cfg(target_pointer_width = "64")]
+        {
+            let n = self.slots.len() as u64;
+            // floor(2^64/n) underestimates quotient by at most one
+            // for k < 2^64. The product quotient*n is <= k.
+            let quotient = ((k as u128 * self.slot_reciprocal as u128) >> 64) as u64;
+            let remainder = k - quotient * n;
+            (if remainder >= n {
+                remainder - n
+            } else {
+                remainder
+            }) as usize
+        }
+        #[cfg(not(target_pointer_width = "64"))]
+        {
+            (k as usize) % self.slots.len()
+        }
+    }
     fn get(&self, k: u64) -> Option<Entry> {
-        let e = self.slots[(k as usize) % self.slots.len()];
+        let e = self.slots[self.slot_index(k)];
         (e.bound != 0 && e.key == k).then_some(e)
     }
     fn put(&mut self, e: Entry) {
-        let i = e.key as usize % self.slots.len();
+        let i = self.slot_index(e.key);
         let old = self.slots[i];
         if old.key != e.key || old.context != e.context || old.depth <= e.depth || e.bound == 1 {
             self.slots[i] = e;
@@ -310,19 +336,27 @@ impl Worker<'_> {
     fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize) -> Option<i32> {
         self.tick()?;
         let check = !b.checkers().is_empty();
-        if !game::has_legal(b) {
-            return Some(if check { -MATE + p as i32 } else { 0 });
-        }
         if self.drawn(b) {
-            return Some(0);
+            return Some(if check && !game::has_legal(b) {
+                -MATE + p as i32
+            } else {
+                0
+            });
         }
         if p >= MAX - 1 {
-            return Some(self.static_eval(b, p));
+            return Some(if game::has_legal(b) {
+                self.static_eval(b, p)
+            } else if check {
+                -MATE + p as i32
+            } else {
+                0
+            });
         }
         let stand = if !check {
             let score = self.static_eval(b, p);
             if score >= beta {
-                return Some(score);
+                // A stand-pat score cannot override stalemate.
+                return Some(if game::has_legal(b) { score } else { 0 });
             }
             alpha = alpha.max(score);
             Some(score)
@@ -338,7 +372,9 @@ impl Worker<'_> {
                 .bitboard()
         });
         let mut moves = Vec::with_capacity(if check { 16 } else { 8 });
+        let mut has_legal = false;
         b.generate_moves(|mut group| {
+            has_legal |= !group.to.is_empty();
             if !check {
                 group.to &= if group.piece == Piece::Pawn {
                     captures | promotion | ep
@@ -349,6 +385,11 @@ impl Worker<'_> {
             moves.extend(group);
             false
         });
+        // The unmasked groups already establish legal existence. The
+        // second full generation on a non-cutoff q-node is unnecessary.
+        if !has_legal {
+            return Some(if check { -MATE + p as i32 } else { 0 });
+        }
         self.sort(b, &mut moves, p, None);
         for m in moves {
             let n = game::after(b, m);
@@ -409,10 +450,6 @@ impl Worker<'_> {
                 }
             }
         }
-        let mut moves = game::legal_moves(b);
-        if moves.is_empty() {
-            return Some(if check { -MATE + p as i32 } else { 0 });
-        }
         let can_prune = p > 0
             && !check
             && beta == alpha + 1
@@ -429,7 +466,13 @@ impl Worker<'_> {
         // can establish a fail-high without a tactical probe; check and mate
         // windows are excluded.
         if d <= 6 && static_eval.is_some_and(|v| v >= beta + 85 * d) {
-            return static_eval;
+            // Short-circuit existence before a selective cutoff rather
+            // than allocating/sorting all possible legal moves.
+            return if game::has_legal(b) {
+                static_eval
+            } else {
+                Some(0)
+            };
         }
         // Null move is only a fail-high heuristic. Do not attempt it in a
         // principal variation, at root, in check, near a draw threshold or
@@ -445,6 +488,10 @@ impl Worker<'_> {
             && !pieces.is_empty()
             && static_eval.is_some_and(|v| v >= beta)
         {
+            // Null search is never legal in a terminal position.
+            if !game::has_legal(b) {
+                return Some(0);
+            }
             if let Some(pass) = b.null_move() {
                 self.in_null = true;
                 self.transition_pass(p);
@@ -458,6 +505,12 @@ impl Worker<'_> {
                     return Some(score);
                 }
             }
+        }
+        // Only allocate the full ordered move list when the node
+        // actually survives the same pre-existing pruning checks.
+        let mut moves = game::legal_moves(b);
+        if moves.is_empty() {
+            return Some(if check { -MATE + p as i32 } else { 0 });
         }
         self.sort(b, &mut moves, p, first);
         let orig = alpha;
@@ -649,6 +702,32 @@ pub fn search(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reciprocal_slot_index_matches_modulo_across_hash_sizes_and_keys() {
+        for mb in [1, 3, 7, 16, 31] {
+            let table = Table::new(mb);
+            let n = table.slots.len();
+            for k in [
+                0u64,
+                1,
+                n as u64 - 1,
+                n as u64,
+                n as u64 + 1,
+                u64::MAX - 1,
+                u64::MAX,
+            ] {
+                assert_eq!(table.slot_index(k), (k as usize) % n);
+            }
+            let mut state = 0xc28e169dbae77145u64;
+            for _ in 0..100_000 {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                assert_eq!(table.slot_index(state), (state as usize) % n);
+            }
+        }
+    }
 
     #[test]
     fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
