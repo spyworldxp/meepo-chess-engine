@@ -1,0 +1,958 @@
+{
+  "kpk_sha256": "63ad9e15cd0f5e91e42e6f669a9f6116ae9f9eabd85757e9fb28d2be6074aed9",
+  "python_chess": "1.11.2",
+  "roots": [
+    {
+      "answers": [
+        "e6f7"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "7k/8/2P1K3/4p3/3p2P1/6Q1/8/8 w - - 0 1",
+      "group": "quiet_attack",
+      "id": "quiet_attack-01",
+      "legal": 25
+    },
+    {
+      "answers": [
+        "e6c7"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "4R3/k7/2K1N3/1pb5/8/8/1P6/8 w - - 0 1",
+      "group": "quiet_attack",
+      "id": "quiet_attack-02",
+      "legal": 23
+    },
+    {
+      "answers": [
+        "g6g3"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/6k1/6q1/3pP3/4n2P/8/8/7K b - - 0 1",
+      "group": "quiet_attack",
+      "id": "quiet_attack-03",
+      "legal": 32
+    },
+    {
+      "answers": [
+        "f4g3"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/8/8/8/5k2/8/5N1p/4q1nK b - - 0 1",
+      "group": "quiet_attack",
+      "id": "quiet_attack-04",
+      "legal": 26
+    },
+    {
+      "answers": [
+        "d5d4",
+        "f3f2",
+        "g5g2",
+        "g5g3",
+        "g5g4",
+        "g5g7",
+        "g5g8"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/8/8/3r2rP/8/5k2/3P4/7K b - - 0 1",
+      "group": "quiet_attack",
+      "id": "quiet_attack-05",
+      "legal": 27
+    },
+    {
+      "answers": [
+        "c5g5"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/3r4/8/2q5/4P3/8/3P3K/1k6 b - - 0 1",
+      "group": "quiet_attack",
+      "id": "quiet_attack-06",
+      "legal": 43
+    },
+    {
+      "answers": [
+        "b8c7",
+        "b8c8",
+        "f6e4"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "1k6/p7/P4n2/K1N5/Q1p5/8/8/8 b - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-01",
+      "legal": 12
+    },
+    {
+      "answers": [
+        "f3g5"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "8/6k1/4Q3/4p2p/8/2R2n2/8/3K4 b - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-02",
+      "legal": 12
+    },
+    {
+      "answers": [
+        "h2g2",
+        "h2h1",
+        "h4f2"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "8/8/8/2q1Pk2/6pB/8/7K/6n1 w - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-03",
+      "legal": 11
+    },
+    {
+      "answers": [
+        "g5d5",
+        "g5g4"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "7k/8/5K2/6r1/3Q4/3B4/8/8 b - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-04",
+      "legal": 15
+    },
+    {
+      "answers": [
+        "e3g3"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "2Q5/5K1k/4N3/5P2/8/4r3/8/8 b - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-05",
+      "legal": 13
+    },
+    {
+      "answers": [
+        "d3f1"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "8/8/1p6/5q2/8/3B1Pk1/3p4/6K1 w - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-06",
+      "legal": 12
+    },
+    {
+      "answers": [
+        "d8c6"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "k2n4/2p1Q3/K3p3/3R4/8/8/8/8 b - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-07",
+      "legal": 8
+    },
+    {
+      "answers": [
+        "d5b4",
+        "d5e3"
+      ],
+      "evidence": "Only moves not conceding forced mate in <=2 opponent moves; all are noncapture, noncheck. Not proof they draw or win.",
+      "fen": "8/5k2/n2p4/3N4/8/8/2q5/K7 w - - 0 1",
+      "group": "quiet_defense",
+      "id": "quiet_defense-08",
+      "legal": 8
+    },
+    {
+      "answers": [
+        "e3c1"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/8/8/4P3/p2k4/2p1q3/8/K3B3 b - - 0 1",
+      "group": "checking_tactic",
+      "id": "checking_tactic-01",
+      "legal": 23
+    },
+    {
+      "answers": [
+        "c6g6",
+        "d7d8q"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "6k1/3P3r/K1Q4P/8/3p4/8/8/8 w - - 0 1",
+      "group": "checking_tactic",
+      "id": "checking_tactic-02",
+      "legal": 30
+    },
+    {
+      "answers": [
+        "b7b3"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/1q6/8/4P3/k7/1R6/1K1b4/8 b - - 0 1",
+      "group": "checking_tactic",
+      "id": "checking_tactic-03",
+      "legal": 31
+    },
+    {
+      "answers": [
+        "c6h1"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/8/2q5/8/1np5/1kP1P3/N7/K7 b - - 0 1",
+      "group": "checking_tactic",
+      "id": "checking_tactic-04",
+      "legal": 29
+    },
+    {
+      "answers": [
+        "g2a2",
+        "g2c2"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/8/8/8/8/1b2R3/6q1/1K5k b - - 0 1",
+      "group": "checking_tactic",
+      "id": "checking_tactic-05",
+      "legal": 33
+    },
+    {
+      "answers": [
+        "c1c2",
+        "e1e2"
+      ],
+      "evidence": "All legal moves forcing mate in two; no mate in one.",
+      "fen": "8/8/8/1k1N4/8/8/K7/2q1r3 b - - 0 1",
+      "group": "checking_tactic",
+      "id": "checking_tactic-06",
+      "legal": 34
+    },
+    {
+      "answers": [
+        "h4h5"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/8/8/2k5/7P/K7/8/8 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-01",
+      "legal": 5,
+      "wdl_by_move": {
+        "a3a2": 0,
+        "a3a4": 0,
+        "a3b2": 0,
+        "a3b3": 0,
+        "h4h5": 2
+      }
+    },
+    {
+      "answers": [
+        "f5e4",
+        "f5e5"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/8/8/4pK2/8/6k1/8/8 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-02",
+      "legal": 6,
+      "wdl_by_move": {
+        "f5e4": 0,
+        "f5e5": 0,
+        "f5e6": -2,
+        "f5f6": -2,
+        "f5g5": -2,
+        "f5g6": -2
+      }
+    },
+    {
+      "answers": [
+        "b3b4",
+        "c4c5"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/8/8/8/2P5/1K1k4/8/8 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-03",
+      "legal": 6,
+      "wdl_by_move": {
+        "b3a2": 0,
+        "b3a3": 0,
+        "b3a4": 0,
+        "b3b2": 0,
+        "b3b4": 2,
+        "c4c5": 2
+      }
+    },
+    {
+      "answers": [
+        "h7g6",
+        "h7g7"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/6pK/8/8/8/8/8/6k1 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-04",
+      "legal": 4,
+      "wdl_by_move": {
+        "h7g6": 0,
+        "h7g7": 0,
+        "h7g8": -2,
+        "h7h8": -2
+      }
+    },
+    {
+      "answers": [
+        "c7d7",
+        "f5f6"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/2K5/8/2k2P2/8/8/8/8 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-05",
+      "legal": 6,
+      "wdl_by_move": {
+        "c7b7": 0,
+        "c7b8": 0,
+        "c7c8": 0,
+        "c7d7": 2,
+        "c7d8": 0,
+        "f5f6": 2
+      }
+    },
+    {
+      "answers": [
+        "g6f5",
+        "g6f6"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/1p6/6K1/8/8/8/5k2/8 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-06",
+      "legal": 8,
+      "wdl_by_move": {
+        "g6f5": 0,
+        "g6f6": 0,
+        "g6f7": -2,
+        "g6g5": -2,
+        "g6g7": -2,
+        "g6h5": -2,
+        "g6h6": -2,
+        "g6h7": -2
+      }
+    },
+    {
+      "answers": [
+        "e2e3",
+        "e2e4"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "8/8/8/8/8/8/4P3/1K2k3 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-07",
+      "legal": 7,
+      "wdl_by_move": {
+        "b1a1": 0,
+        "b1a2": 0,
+        "b1b2": 0,
+        "b1c1": 0,
+        "b1c2": 0,
+        "e2e3": 2,
+        "e2e4": 2
+      }
+    },
+    {
+      "answers": [
+        "b8b7"
+      ],
+      "evidence": "All legal WDL-optimal moves from exact KPvK Syzygy (zeroing clock=0).",
+      "fen": "1K6/1p6/8/8/8/8/7k/8 w - - 0 1",
+      "group": "kpk",
+      "id": "kpk-08",
+      "legal": 5,
+      "wdl_by_move": {
+        "b8a7": -2,
+        "b8a8": -2,
+        "b8b7": 0,
+        "b8c7": -2,
+        "b8c8": -2
+      }
+    },
+    {
+      "answers": [
+        "c2c4"
+      ],
+      "child_cp": {
+        "a2a3": -3,
+        "a2a4": 21,
+        "b2a1": 11,
+        "b2a3": -12,
+        "b2c3": -93,
+        "b3b4": -165,
+        "c1a1": -55,
+        "c1b1": -52,
+        "c2c3": -5,
+        "c2c4": 117,
+        "d1d2": 16,
+        "d1d3": -1,
+        "d1e1": 0,
+        "d4b5": 1,
+        "d4c6": 59,
+        "d4e6": -623,
+        "d4f3": -2,
+        "d4f5": -637,
+        "e2c3": -30,
+        "e2f4": 22,
+        "e3e4": -134,
+        "f1e1": -2,
+        "f2f3": -97,
+        "f2f4": -32,
+        "g1h1": -64,
+        "g2d5": -228,
+        "g2e4": -822,
+        "g2f3": -36,
+        "g2h1": -42,
+        "g2h3": -788,
+        "g3g4": -145,
+        "h2h3": 10,
+        "h2h4": 5
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "r4rk1/ppqbppbp/2n2np1/3p4/3N4/1P2P1P1/PBP1NPBP/2RQ1RK1 w - - 7 13",
+      "group": "quiet_middlegame",
+      "id": "quiet_middlegame-01",
+      "legal": 33,
+      "playout": 23
+    },
+    {
+      "answers": [
+        "b7a6"
+      ],
+      "child_cp": {
+        "a1b1": -693,
+        "a1c1": -929,
+        "a1d1": -975,
+        "a1e1": -1000,
+        "a2a3": -985,
+        "a2a4": -954,
+        "b7a6": -178,
+        "b7a7": -356,
+        "b7a8": -934,
+        "b7b1": -766,
+        "b7b2": -966,
+        "b7b3": -682,
+        "b7b4": -1000,
+        "b7b5": -974,
+        "b7b6": -854,
+        "b7b8": -623,
+        "b7c6": -916,
+        "b7c7": -944,
+        "b7c8": -975,
+        "b7d5": -835,
+        "b7d7": -987,
+        "b7e7": -802,
+        "d2b1": -1000,
+        "d2b3": -952,
+        "d2c4": -839,
+        "d2e4": -865,
+        "d2f3": -995,
+        "d3d4": -1000,
+        "e3a7": -1000,
+        "e3b6": -633,
+        "e3c5": -971,
+        "e3d4": -1000,
+        "e3f4": -1000,
+        "e3g5": -1000,
+        "e3h6": -922,
+        "f1b1": -735,
+        "f1c1": -981,
+        "f1d1": -1000,
+        "f1e1": -965,
+        "f2f3": -1000,
+        "f2f4": -967,
+        "g1h1": -1000,
+        "g2d5": -569,
+        "g2e4": -1000,
+        "g2f3": -991,
+        "g2h1": -964,
+        "g2h3": -791,
+        "g3g4": -953,
+        "h2h3": -998,
+        "h2h4": -988
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "1r1qk2r/1Q2n1pp/3bbp2/p2pp3/8/3PB1P1/P2NPPBP/R4RK1 w - - 2 18",
+      "group": "quiet_middlegame",
+      "id": "quiet_middlegame-02",
+      "legal": 50,
+      "playout": 29
+    },
+    {
+      "answers": [
+        "d5d4"
+      ],
+      "child_cp": {
+        "a6b4": -929,
+        "a6b8": -953,
+        "a6c5": -955,
+        "a6c7": -1000,
+        "a8b8": -959,
+        "b7b5": -1000,
+        "b7b6": -996,
+        "c8d7": -940,
+        "c8e6": -1000,
+        "c8f5": -978,
+        "c8g4": -1000,
+        "c8h3": -994,
+        "d5a2": -973,
+        "d5b3": -988,
+        "d5c4": -963,
+        "d5c5": -92,
+        "d5c6": -730,
+        "d5d2": -990,
+        "d5d3": -983,
+        "d5d4": 16,
+        "d5d6": -1000,
+        "d5d7": -738,
+        "d5d8": -146,
+        "d5e4": -907,
+        "d5e6": -95,
+        "e8d7": -1000,
+        "e8d8": -1000,
+        "e8e7": -1000,
+        "f7f5": -974,
+        "f7f6": -952,
+        "f8c5": -921,
+        "f8d6": -1000,
+        "f8e7": -974,
+        "f8g7": -987,
+        "f8h6": -1000,
+        "g5g4": -994,
+        "h7h5": -998,
+        "h7h6": -975,
+        "h8g8": -980
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "r1b1kb1r/pp3p1p/n7/2Pqp1p1/P3P3/5PP1/3P3P/R1BQKBNR b KQkq - 0 10",
+      "group": "quiet_middlegame",
+      "id": "quiet_middlegame-03",
+      "legal": 39,
+      "playout": 36
+    },
+    {
+      "answers": [
+        "h3f4"
+      ],
+      "child_cp": {
+        "a1b1": -839,
+        "a3b1": -784,
+        "a3b5": -952,
+        "a3c4": -810,
+        "b3b4": -894,
+        "c1b2": -797,
+        "c1d2": -955,
+        "c2c3": -817,
+        "c2c4": -830,
+        "d1d2": -869,
+        "d1d3": -854,
+        "d1e1": -834,
+        "d1e2": -785,
+        "d1f3": -1000,
+        "d1g4": -1000,
+        "e3e4": -712,
+        "f1e1": -841,
+        "f2f3": -806,
+        "f2f4": -810,
+        "g1h1": -848,
+        "g1h2": -828,
+        "g2d5": -870,
+        "g2e4": -872,
+        "g2f3": -861,
+        "g2h1": -874,
+        "h3f4": -258,
+        "h3g5": -410,
+        "h4h5": -785
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "rn1qkb1r/p2b2pp/1pp1pn2/3p4/3P2pP/NP2P2N/P1P2PB1/R1BQ1RK1 w kq - 0 11",
+      "group": "quiet_middlegame",
+      "id": "quiet_middlegame-04",
+      "legal": 28,
+      "playout": 37
+    },
+    {
+      "answers": [
+        "g1f3",
+        "h3g2"
+      ],
+      "child_cp": {
+        "a1a2": -511,
+        "a1b1": -400,
+        "a3b1": -412,
+        "a3b5": -257,
+        "a3c2": -380,
+        "b2b3": -461,
+        "b2b4": -677,
+        "c1d2": -228,
+        "c1e3": -647,
+        "c4c5": -193,
+        "c4d5": -99,
+        "d1a4": -335,
+        "d1b3": -584,
+        "d1c2": -554,
+        "d1d2": -896,
+        "d3d4": -228,
+        "e1d2": -539,
+        "e1f1": -155,
+        "e1f2": -160,
+        "e2e3": -573,
+        "e2e4": -439,
+        "f4f5": -237,
+        "g1f3": -35,
+        "g3g4": -448,
+        "h3e6": -597,
+        "h3f1": -302,
+        "h3f5": -759,
+        "h3g2": -26,
+        "h3g4": -800
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "rn1qkb1r/1bp2ppp/4pn2/p2p4/2P2P2/N2P2PB/1P2P2P/R1BQK1NR w KQ - 1 11",
+      "group": "quiet_middlegame",
+      "id": "quiet_middlegame-05",
+      "legal": 29,
+      "playout": 62
+    },
+    {
+      "answers": [
+        "f1g2"
+      ],
+      "child_cp": {
+        "b2b3": -289,
+        "b2b4": -507,
+        "c1d2": -537,
+        "c4c5": -186,
+        "c4d5": -464,
+        "d1b3": -466,
+        "d1c2": -574,
+        "d1d2": -361,
+        "d1d3": -568,
+        "e1d2": -627,
+        "e1f2": -273,
+        "e2c3": -400,
+        "e2g1": -652,
+        "e3c2": -422,
+        "e3d5": -522,
+        "e3f5": -770,
+        "e3g2": -627,
+        "e3g4": -673,
+        "f1g2": -111,
+        "f1h3": -740,
+        "f4f5": -209,
+        "h1g1": -359,
+        "h1h2": -332,
+        "h1h3": -927
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "r2k3r/1ppq1b2/2n2b2/p2p3p/P1PP1PpP/4N1P1/1P2N3/2BQKB1R w K - 2 23",
+      "group": "quiet_middlegame",
+      "id": "quiet_middlegame-06",
+      "legal": 24,
+      "playout": 66
+    },
+    {
+      "answers": [
+        "b7a8"
+      ],
+      "child_cp": {
+        "b7a6": -898,
+        "b7a8": -11,
+        "b8a6": -1000,
+        "b8d7": -848,
+        "c5c4": -830,
+        "c8c7": -972,
+        "c8d7": -1000,
+        "c8d8": -990,
+        "c8e6": -1000,
+        "c8f5": -1000,
+        "c8g4": -1000,
+        "c8h3": -1000,
+        "d5d4": -861,
+        "d5e4": -753,
+        "e8d7": -992,
+        "e8d8": -942,
+        "e8e7": -1000,
+        "f6d7": -635,
+        "f6e4": -747,
+        "f6g4": -959,
+        "f6g8": -1000,
+        "f6h5": -1000,
+        "f8d6": -414,
+        "f8e7": -788,
+        "g7g5": -926,
+        "g7g6": -937,
+        "h7h5": -1000,
+        "h7h6": -1000,
+        "h8g8": -1000
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "Rnq1kb1r/1b3ppp/2r2n2/1Bpp4/4PB2/2N2NP1/2P2P1P/2Q1K2R b Kk - 1 16",
+      "group": "capture_middlegame",
+      "id": "capture_middlegame-01",
+      "legal": 29,
+      "playout": 17
+    },
+    {
+      "answers": [
+        "g4f3"
+      ],
+      "child_cp": {
+        "a6b4": -764,
+        "a6b8": -717,
+        "a6c5": -582,
+        "a8b8": -649,
+        "b7b5": -639,
+        "b7b6": -740,
+        "c7c5": -467,
+        "c7c6": -636,
+        "c8d7": -546,
+        "c8e6": -690,
+        "c8f5": -268,
+        "e5d4": -311,
+        "e5e4": -544,
+        "e5f4": -701,
+        "e8d7": -737,
+        "e8d8": -652,
+        "e8e7": -697,
+        "f6b6": -774,
+        "f6c6": -812,
+        "f6d6": -815,
+        "f6d8": -762,
+        "f6e6": -778,
+        "f6e7": -775,
+        "f6f4": -1000,
+        "f6f5": -707,
+        "f6g5": -1000,
+        "f6g6": -783,
+        "f6g7": -799,
+        "f6h4": -1000,
+        "f6h6": -823,
+        "f8a3": -786,
+        "f8b4": -801,
+        "f8c5": -690,
+        "f8d6": -511,
+        "f8e7": -561,
+        "f8g7": -702,
+        "f8h6": -738,
+        "g4f3": 85,
+        "h8g8": -631,
+        "h8h4": -828,
+        "h8h5": -494,
+        "h8h6": -590,
+        "h8h7": -719
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "r1b1kb1r/ppp2p2/n4q2/3pp3/3P1Pp1/2P1P1Pp/PPQ1N2P/RNBK1B1R b kq f3 0 14",
+      "group": "capture_middlegame",
+      "id": "capture_middlegame-02",
+      "legal": 43,
+      "playout": 77
+    },
+    {
+      "answers": [
+        "h5g4"
+      ],
+      "child_cp": {
+        "a6b5": -508,
+        "a6b7": -148,
+        "a6c4": -451,
+        "a6c8": -246,
+        "a6d3": -701,
+        "a6e2": -723,
+        "a8a7": -216,
+        "b6a5": -166,
+        "b6b5": -292,
+        "b8d7": -168,
+        "c6c5": -740,
+        "e7a3": -1000,
+        "e7a7": -842,
+        "e7b4": -778,
+        "e7b7": -806,
+        "e7c5": -655,
+        "e7c7": -768,
+        "e7d6": -162,
+        "e7d7": -821,
+        "e7d8": -386,
+        "e7e2": -934,
+        "e7e3": -986,
+        "e7e4": -953,
+        "e7e5": -1000,
+        "e7e6": -271,
+        "e8d7": -324,
+        "e8d8": -265,
+        "f6d5": -744,
+        "f6d7": -796,
+        "f6e4": -803,
+        "f6g4": -695,
+        "f6g8": -926,
+        "f6h7": -924,
+        "f8g7": -263,
+        "f8h6": -269,
+        "h5g4": -53,
+        "h5h4": -281,
+        "h8g8": -214,
+        "h8h6": -117,
+        "h8h7": -235
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "rn2kb1r/4qp2/bpp2n2/P5pp/6P1/8/PB1PPPBP/RN1Q1KNR b kq - 1 10",
+      "group": "capture_middlegame",
+      "id": "capture_middlegame-03",
+      "legal": 40,
+      "playout": 129
+    },
+    {
+      "answers": [
+        "b7c6"
+      ],
+      "child_cp": {
+        "a7a5": -763,
+        "a7a6": -805,
+        "a8b8": -765,
+        "a8c8": -903,
+        "b5a4": -762,
+        "b7a6": -783,
+        "b7c6": 21,
+        "b7c8": -745,
+        "d7b6": -993,
+        "d7b8": -1000,
+        "d7c5": -743,
+        "d7f8": -937,
+        "d8a5": -1000,
+        "d8b6": -774,
+        "d8b8": -750,
+        "d8c7": -730,
+        "d8c8": -774,
+        "d8e7": -928,
+        "e8e7": -918,
+        "e8f8": -923,
+        "e8g8": -841,
+        "f6d5": -971,
+        "f6e4": -940,
+        "f6g4": -861,
+        "f6g8": -934,
+        "f6h5": -869,
+        "f6h7": -904,
+        "g6g5": -863,
+        "g7f8": -914,
+        "h6h5": -854,
+        "h8f8": -952,
+        "h8g8": -941,
+        "h8h7": -952
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "r2qk2r/pb1n1pb1/2P2npp/1p2p3/PP2P3/2PB1N2/6PP/RNBQK2R b KQkq - 0 12",
+      "group": "capture_middlegame",
+      "id": "capture_middlegame-04",
+      "legal": 33,
+      "playout": 152
+    },
+    {
+      "answers": [
+        "f6d5"
+      ],
+      "child_cp": {
+        "a6b5": -722,
+        "a6b7": -694,
+        "a6c4": -552,
+        "a6c8": -744,
+        "b6b2": -827,
+        "b6b3": -638,
+        "b6b4": -795,
+        "b6b5": -917,
+        "b6b7": -842,
+        "b6b8": -847,
+        "b6c6": -853,
+        "b6d6": -682,
+        "b6e6": -872,
+        "d8a8": -838,
+        "d8b8": -841,
+        "d8c7": -879,
+        "d8c8": -802,
+        "e7d6": -864,
+        "e7f8": -846,
+        "e8f7": -754,
+        "e8f8": -625,
+        "f6d5": -52,
+        "f6e4": -650,
+        "f6g4": -391,
+        "f6g8": -580,
+        "f6h5": -588,
+        "g5f5": -494,
+        "g5g3": -751,
+        "g5g4": -625,
+        "g5g6": -657,
+        "g5g7": -358,
+        "g5g8": -327,
+        "g5h5": -196,
+        "h7h5": -903,
+        "h7h6": -345
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "3qk3/p2pb2p/br3n2/2pNpPr1/B1P1P3/3P1KP1/PP1QN3/1RB5 b - - 4 22",
+      "group": "capture_middlegame",
+      "id": "capture_middlegame-05",
+      "legal": 35,
+      "playout": 158
+    },
+    {
+      "answers": [
+        "d5b7"
+      ],
+      "child_cp": {
+        "a2a3": -791,
+        "a2a4": -767,
+        "b3b4": -784,
+        "c1b1": -760,
+        "c1b2": -820,
+        "c1d2": -838,
+        "c3a4": -863,
+        "c3b1": -791,
+        "c3b5": -875,
+        "c3e2": -813,
+        "c4a6": -755,
+        "c4b5": -843,
+        "c4d3": -801,
+        "c4e2": -783,
+        "c4f1": -788,
+        "d1d2": -834,
+        "d1d3": -809,
+        "d1d4": -853,
+        "d1e1": -726,
+        "d1f1": -785,
+        "d1g1": -889,
+        "d5b7": 0,
+        "d5c5": -834,
+        "d5c6": -858,
+        "d5d2": -115,
+        "d5d3": -485,
+        "d5d4": -919,
+        "d5d6": -908,
+        "d5d7": -900,
+        "d5d8": -415,
+        "d5e6": -843,
+        "d5f7": -568,
+        "e5c6": -644,
+        "e5d3": -647,
+        "e5d7": -565,
+        "e5f3": -713,
+        "e5f7": -753,
+        "e5g4": -692,
+        "e5g6": -477,
+        "f2f3": -740,
+        "f2f4": -589,
+        "h1e1": -655,
+        "h1f1": -788,
+        "h1g1": -760,
+        "h2h3": -740,
+        "h2h4": -777
+      },
+      "evidence": "SF19 independently assessed each legal child at 64000 nodes; gold within 25 cp of best observed, clipped at +/-1000. Not perfect play.",
+      "fen": "rn2bk1r/ppp1qp1p/5np1/2pQN3/2B1P3/1PN5/P1P2P1P/2KR3R w - - 6 15",
+      "group": "capture_middlegame",
+      "id": "capture_middlegame-06",
+      "legal": 46,
+      "playout": 177
+    }
+  ],
+  "seed": 584315701,
+  "stockfish_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+}
