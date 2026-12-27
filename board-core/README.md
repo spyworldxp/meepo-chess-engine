@@ -1,8 +1,40 @@
-# Meepo board core · Stage 1
+# Meepo native UCI engine · Stage 2
 
-An independent orthodox-chess core in Rust, based on the stable Meepo repository but **not linked into the stable playing engine**. This crate has no dependencies. It implements legal moves, reversible position updates and perft. It does not evaluate a position, choose a move, accept UCI game commands, or claim a gain in playing strength.
+This dependency-free Rust crate is the independent Meepo redesign. The Stage 2 playing binary is **`meepo-stage2`**; the top-level stable Meepo binary is different and unchanged. This research branch does not claim an Elo gain, and it has not been promoted to stable.
 
-## Reproduce
+## Play or test the Stage 2 engine
+
+From this directory:
+
+```sh
+cargo build --release --locked --offline --bin meepo-stage2
+./target/release/meepo-stage2                  # UCI stdin/stdout
+./target/release/meepo-stage2 bench 3          # fixed positions; search nodes and NPS
+```
+
+For example, send these commands to the running binary (or configure its path in a UCI GUI):
+
+```text
+uci
+isready
+position startpos moves e2e4 e7e5
+go depth 3
+```
+
+Wait for `bestmove` before sending `quit`. A GUI can send `stop` during search and `isready` without stopping it. `go depth`, `go nodes`, `go movetime`, side clocks/increments/`movestogo`, and `go infinite` are supported. Positions can be supplied as six-field FENs with optional legal move lists. An invalid position command leaves the previous board and history intact. Set `setoption name Quiescence value false` to compare plain fixed-depth alpha-beta with full minimax.
+
+### What is searched
+
+- One centipawn evaluation, `evaluate(&Position)`, positive for the side to move. Material and original color-relative piece-square tables are blended by remaining non-pawn material. No trained weights.
+- Single-threaded iterative deepening with full-width negamax alpha-beta in the Stage 1 move generator's order. The UCI input thread is separate so controls stay responsive; this is **not** parallel search.
+- At the horizon, quiescence includes captures (including en passant) and all promotions. In check there is no stand pat, so quiet blocks and escapes are included. Legal checkmate/stalemate takes precedence over rule draws. There is no post-search mate verification pass.
+- The draw policy treats a claimable threefold or 100 halfmoves as drawn. Repetition uses legally relevant position keys from game history plus the search path, not a count inferred from the FEN clock. A FEN contains no pre-FEN move history. Material draws include bare kings, a single bishop/knight, and bishops restricted to one square color. This is not a general solution for every locked dead position.
+- Main search is limited to 64 plies; a 96-ply absolute guard aborts an overly long quiescence branch and discards the incomplete iteration. Cancellation/time/node exhaustion never publishes the unfinished iteration. If depth one could not complete, use the first legal move (depth 0, no scored iteration reported via UCI); checkmate/stalemate instead returns `0000`. Limits are polled at node boundaries; setup, one move generation and protocol I/O are not hard real-time operations.
+- Once board lookup tables are initialized, search uses a bounded key path and fixed move lists per ply. I/O, command parsing and creation of a worker take place outside recursive search. Bench counts actual visited search nodes across all iterations (not perft leaves); NPS depends on hardware and load.
+
+See [exact Stage 2 verification](STAGE2-VALIDATION.md) for test and benchmark observations. No transposition table, PVS, move ordering heuristics, check extensions, null move, reductions, NNUE or Lazy SMP have been added.
+
+## Reproduce the board-core checks
 
 From this directory:
 
@@ -58,11 +90,11 @@ The independent Python oracle compares exact legal move lists, duplicates and al
 
 The runs reuse curated positions; their counts are not additive as unique positions. A further local Stockfish 19 perft comparison agreed on the three supplied deepest depths and two extra reference positions (422,333 and 2,103,487 at depth four). These are rule tests, **not matches**. Example warm release observations were 61.2M perft leaves/s (start d5), 58.4M (Kiwipete d4), and 41.4M (rook endgame d5). These are single-host observations, not search NPS or strength evidence.
 
-## Acceptance gates for later work (not implementation)
+## Original stage gates (Stage 1 & 2 built; later implementation requires approval)
 
-1. **Board and perft:** this stage. Stop for approval.
+1. **Board and perft:** delivered in Stage 1.
 2. **Plain search, evaluation and UCI:** one side-to-move `evaluate(position)` with material/PST; iterative deepening, plain negamax alpha-beta, basic quiescence and UCI. Establish a plain minimax comparator with TT, quiescence and selective features off. Implement history-aware draw logic (threefold, 50-move, insufficient material), distinguish mate from draw, and guarantee a legal timeout fallback and the last fully completed iteration. Add mate-in-1/2/3, stalemate, repetition, timeout, counting-allocator and deterministic fixed-depth search-bench tests. A TT key alone is not a draw detector. Stop for approval.
-3. **TT and ordering:** store depth, bound, score and best move. Normalize mate scores by ply on both store and probe, exercise different plies, and avoid history-dependent cutoffs. Order TT move, winning captures/promotions (SEE and MVV-LVA), killers, history, losing captures. Prepare a pinned fastchess SPRT two-build comparison with paired colors, fixed opening suite and equal resources. Stop for approval.
+3. **TT and ordering:** store depth, bound, score and best move. Normalize mate scores by ply on both store and probe, exercise different plies, and avoid history-dependent cutoffs. Order TT move, winning captures/promotions (SEE and MVV-LVA), killers, history, losing captures. Use the separate fastchess SPRT two-build comparison with paired colors, a fixed opening suite and equal resources. Stop for approval.
 4. **PVS and guarded selectivity:** separately commit and make switchable PVS and each of the four safety rules. (a) Extend checked nodes by one ply with a safe absolute ply limit. (b) No null move in check, in PV, twice consecutively or without non-pawn material; no unverified mate scores from null. (c) Reduce only quiet, non-checking moves outside check; smaller reductions in PV or when attacking the king zone; retry full depth if alpha is exceeded. (d) At checked qsearch nodes, forbid stand pat, search every legal evasion and detect mate; otherwise search captures and promotions. No post-search mate verifier. Test each toggle against the non-selective baseline and stop for approval.
 5. **NNUE:** ask the owner about the network, license and training data before starting. Incremental accumulators must agree with full rebuilds across special-move paths; keep the evaluation interface unchanged. Stop for approval.
 6. **Lazy SMP:** validate single-thread reproducibility, safe shared TT behavior and production resource constraints; compare strength using SPRT before any Elo claim. Stop for approval.

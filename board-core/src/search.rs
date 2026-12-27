@@ -1,0 +1,342 @@
+//! Stage 2 baseline. No hash table, move ordering, selective pruning or reductions.
+use crate::{evaluate, is_material_draw, Move, MoveList, Position, EMPTY, EN_PASSANT};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Instant;
+
+pub const MATE: i32 = 30_000;
+const INF: i32 = MATE + 1;
+const MAX_PLY: usize = 96;
+
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    /// Requested main-search plies; clamped to 64. Quiescence can go beyond that.
+    pub depth: u8,
+    pub nodes: Option<u64>,
+    pub deadline: Option<Instant>,
+    pub quiescence: bool,
+}
+
+impl Default for Limits {
+    fn default() -> Self {
+        Self {
+            depth: 4,
+            nodes: None,
+            deadline: None,
+            quiescence: true,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SearchResult {
+    pub best_move: Option<Move>,
+    /// From the root side's perspective. Mate is +/- (MATE - plies from root).
+    /// An interrupted iteration supplies no score or mate claim. With no completed
+    /// iteration the fallback score is zero, except for a verified terminal root.
+    pub score: i32,
+    /// Last *fully completed* iteration. Zero also denotes an emergency fallback.
+    pub depth: u8,
+    /// Cumulative over iterations; a horizon node entering quiescence counts once.
+    pub nodes: u64,
+}
+
+struct Context<'a> {
+    limits: Limits,
+    stop: &'a AtomicBool,
+    history: &'a [u64],
+    // For node ply N, [0..N] is precisely its ancestors, including the root.
+    path: [u64; MAX_PLY],
+    nodes: u64,
+}
+
+impl Context<'_> {
+    fn interrupted(&self) -> bool {
+        self.stop.load(Ordering::Relaxed)
+            || self.limits.deadline.is_some_and(|d| Instant::now() >= d)
+    }
+
+    fn enter(&mut self) -> Option<()> {
+        if self.interrupted() || self.limits.nodes.is_some_and(|n| self.nodes >= n) {
+            return None;
+        }
+        self.nodes += 1;
+        Some(())
+    }
+
+    fn drawn(&self, p: &Position, ply: usize) -> bool {
+        p.halfmove >= 100 || is_material_draw(p) || {
+            // Need two *earlier* occurrences. Exact position identity includes turn,
+            // castling rights and legally effective ep. Pawn moves/captures reset
+            // the window; a FEN's clock alone never invents any prior positions.
+            self.path[..ply]
+                .iter()
+                .rev()
+                .chain(self.history.iter().rev())
+                .take(p.halfmove as usize)
+                .filter(|&&key| key == p.key())
+                .nth(1)
+                .is_some()
+        }
+    }
+
+    /// None means interrupted (not a score or an alpha-beta cutoff).
+    fn visit(
+        &mut self,
+        p: &mut Position,
+        depth: u8,
+        ply: usize,
+        mut alpha: i32,
+        beta: i32,
+    ) -> Option<(i32, Option<Move>)> {
+        self.enter()?;
+        let moves = p.legal_moves();
+        if let Some(score) = terminal(p, &moves, ply) {
+            return Some((score, None));
+        }
+        if self.drawn(p, ply) {
+            return Some((0, None));
+        }
+
+        let horizon = depth == 0;
+        if horizon && !self.limits.quiescence {
+            // The explicit no-qsearch control is conventional fixed-depth minimax.
+            return Some((evaluate(p), None));
+        }
+        if ply == MAX_PLY {
+            // No invented score, including when there is a legal check evasion.
+            return None;
+        }
+        self.path[ply] = p.key();
+        let noisy_only = horizon && !p.in_check(p.side_to_move());
+        let mut best = -INF;
+        if noisy_only {
+            best = evaluate(p);
+            if best >= beta {
+                return Some((best, None));
+            }
+            alpha = alpha.max(best);
+        }
+
+        let mut best_move = None;
+        for &mv in moves.as_slice() {
+            if noisy_only && !tactical(p, mv) {
+                continue;
+            }
+            let undo = p.make(mv);
+            let child = self.visit(p, depth.saturating_sub(1), ply + 1, -beta, -alpha);
+            p.unmake(mv, undo); // On interruption too.
+            let score = -child?.0;
+            if score > best {
+                best = score;
+                best_move = Some(mv);
+            }
+            alpha = alpha.max(score);
+            if alpha >= beta {
+                break;
+            }
+        }
+        Some((best, best_move))
+    }
+}
+
+fn tactical(p: &Position, mv: Move) -> bool {
+    p.squares[mv.to() as usize] != EMPTY || mv.flag() == EN_PASSANT || mv.promoted().is_some()
+}
+
+fn terminal(p: &Position, moves: &MoveList, ply: usize) -> Option<i32> {
+    moves.as_slice().is_empty().then(|| {
+        if p.in_check(p.side_to_move()) {
+            -MATE + ply as i32
+        } else {
+            0
+        }
+    })
+}
+
+/// Search without mutating the supplied board. `history` contains preceding
+/// game position keys oldest first, excluding `p`. A draw with legal moves
+/// retains a legal UCI move; only checkmate/stalemate produces no move.
+pub fn search(
+    p: &mut Position,
+    history: &[u64],
+    limits: Limits,
+    stop: &AtomicBool,
+) -> SearchResult {
+    let mut ctx = Context {
+        limits,
+        stop,
+        history,
+        path: [0; MAX_PLY],
+        nodes: 0,
+    };
+    // Resolve genuine terminals, even for a zero budget. Preparing a legal
+    // fallback is administrative work, not a searched node.
+    let moves = p.legal_moves();
+    let mut result = SearchResult {
+        best_move: moves.as_slice().first().copied(),
+        score: 0,
+        depth: 0,
+        nodes: 0,
+    };
+    if let Some(score) = terminal(p, &moves, 0) {
+        result.score = score;
+        return result;
+    }
+    if ctx.drawn(p, 0) {
+        return result;
+    }
+
+    for depth in 1..=limits.depth.min(64) {
+        let Some((score, Some(mv))) = ctx.visit(p, depth, 0, -INF, INF) else {
+            break;
+        };
+        // A clock/stop can fire while evaluating the final leaf or unwinding.
+        // Equality to the node budget, unlike expiry, licenses the last node.
+        if ctx.interrupted() {
+            break;
+        }
+        result.best_move = Some(mv);
+        result.score = score;
+        result.depth = depth;
+    }
+    result.nodes = ctx.nodes;
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ctx(stop: &AtomicBool) -> Context<'_> {
+        Context {
+            limits: Limits::default(),
+            stop,
+            history: &[],
+            path: [0; MAX_PLY],
+            nodes: 0,
+        }
+    }
+
+    #[test]
+    fn quiet_promotion_and_en_passant_extend_the_horizon() {
+        let stop = AtomicBool::new(false);
+        for (fen, is_promotion) in [
+            ("8/P7/7k/8/8/8/8/7K w - - 0 1", true),
+            ("7k/8/8/3pP3/8/8/8/K7 w - d6 0 1", false),
+        ] {
+            let mut p = Position::from_fen(fen).unwrap();
+            let orig = p.clone();
+            let static_score = evaluate(&p);
+            let (score, mv) = ctx(&stop).visit(&mut p, 0, 0, -INF, INF).unwrap();
+            let mv = mv.expect("a tactical continuation beats stand pat");
+            assert!(score > static_score);
+            assert_eq!(mv.promoted().is_some(), is_promotion);
+            if !is_promotion {
+                assert_eq!(mv.flag(), EN_PASSANT);
+            }
+            assert_eq!(p, orig);
+        }
+    }
+
+    #[test]
+    fn checked_qnode_searches_quiet_evasions_instead_of_standing_pat() {
+        let stop = AtomicBool::new(false);
+        let mut p = Position::from_fen("4k3/8/8/8/8/8/8/K3R3 b - - 0 1").unwrap();
+        let orig = p.clone();
+        let moves = p.legal_moves();
+        assert!(p.in_check(p.side));
+        assert!(moves.as_slice().iter().all(|&mv| !tactical(&p, mv)));
+        let mut q = ctx(&stop);
+        let (_, best) = q.visit(&mut p, 0, 0, -INF, INF).unwrap();
+        assert!(moves.as_slice().contains(&best.unwrap()));
+        assert_eq!(q.nodes, 1 + moves.as_slice().len() as u64);
+        assert_eq!(p, orig);
+        assert!(q.visit(&mut p, 0, MAX_PLY, -INF, INF).is_none());
+        assert_eq!(p, orig);
+    }
+
+    #[test]
+    fn cancellation_and_partial_iterations_preserve_root_and_last_completed_move() {
+        let mut p = Position::from_fen(crate::START).unwrap();
+        let orig = p.clone();
+        let stop = AtomicBool::new(false);
+        let limits = Limits {
+            depth: 1,
+            quiescence: false,
+            ..Limits::default()
+        };
+        let full = search(&mut p, &[], limits, &stop);
+        assert_eq!((full.depth, full.nodes), (1, 21));
+        let cut = search(
+            &mut p,
+            &[],
+            Limits {
+                depth: 3,
+                nodes: Some(25),
+                ..limits
+            },
+            &stop,
+        );
+        assert_eq!(
+            (cut.best_move, cut.score, cut.depth, cut.nodes),
+            (full.best_move, full.score, 1, 25)
+        );
+        assert_eq!(p, orig);
+        let on_budget = search(
+            &mut p,
+            &[],
+            Limits {
+                nodes: Some(full.nodes),
+                ..limits
+            },
+            &stop,
+        );
+        assert_eq!(on_budget, full);
+        let expired = search(
+            &mut p,
+            &[],
+            Limits {
+                deadline: Some(Instant::now()),
+                ..limits
+            },
+            &stop,
+        );
+        assert_eq!((expired.depth, expired.nodes), (0, 0));
+        stop.store(true, Ordering::Relaxed);
+        let aborted = search(&mut p, &[], limits, &stop);
+        assert_eq!((aborted.depth, aborted.nodes), (0, 0));
+        assert!(p
+            .legal_moves()
+            .as_slice()
+            .contains(&aborted.best_move.unwrap()));
+        assert_eq!(p, orig);
+    }
+
+    #[test]
+    fn threefold_needs_two_prior_occurrences_even_across_the_history_boundary() {
+        let stop = AtomicBool::new(false);
+        let mut q = ctx(&stop);
+        let mut p = Position::from_fen("4k3/8/8/8/8/8/8/K3R3 b - - 10 10").unwrap();
+        let key = p.key();
+        let history = [key, 1, 2, 3];
+        q.history = &history;
+        q.path[..4].copy_from_slice(&[key, 1, 2, 3]);
+        assert!(!q.drawn(&p, 0));
+        assert!(q.drawn(&p, 4));
+        // The older occurrence is beyond a hypothetical pawn move/capture.
+        p.halfmove = 4;
+        assert!(!q.drawn(&p, 4));
+    }
+
+    #[test]
+    fn checkmate_precedes_rule_fifty_at_root_and_horizon() {
+        let stop = AtomicBool::new(false);
+        let mut p = Position::from_fen("7k/6Q1/5K2/8/8/8/8/8 b - - 100 99").unwrap();
+        let result = search(&mut p, &[], Limits::default(), &stop);
+        assert_eq!((result.best_move, result.score), (None, -MATE));
+        assert_eq!(
+            ctx(&stop).visit(&mut p, 0, 3, -INF, INF),
+            Some((-MATE + 3, None))
+        );
+    }
+}

@@ -1,5 +1,7 @@
 # Meepo Chess Engine
 
+**Research branch: [Stage 2 native UCI engine](board-core/README.md).** Build from `board-core/` for the independent Rust board, material/PST and plain alpha-beta search. See the [test report](board-core/STAGE2-VALIDATION.md). The build below targets the separate stable engine.
+
 Meepo is a playable, headless Rust chess engine. It uses its own search and the MIT-licensed, pretrained Akimbo v1.0.0 evaluation network on top of the MIT-licensed `cozy-chess` legal move generator. Use the terminal board to play a game, connect the UCI executable to a chess GUI, or call the Rust library from a server. The binary embeds the weights. No opening book, runtime downloads, network service or GPU are needed.
 
 **Strength:** this is an initial, single-search-thread engine, not a Stockfish replacement. Perft measures rules correctness; nodes per second measures throughput. Neither measures Elo.

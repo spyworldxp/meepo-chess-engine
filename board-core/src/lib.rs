@@ -1,8 +1,14 @@
-//! Stage 1 of the independent Meepo engine: orthodox board logic, not a playing engine.
+//! Independent orthodox chess board plus the Stage 2 single-threaded playing baseline.
 mod attacks;
+mod eval;
 mod fen;
 mod movegen;
 mod position;
+mod search;
+mod uci_move;
+
+pub use eval::{evaluate, is_material_draw};
+pub use search::{search, Limits, SearchResult, MATE};
 
 pub use fen::{FenError, START};
 pub use movegen::MoveList;
@@ -95,3 +101,6 @@ impl std::fmt::Display for Move {
 
 #[cfg(test)]
 mod stage1_tests;
+
+#[cfg(test)]
+mod stage2_tests;
