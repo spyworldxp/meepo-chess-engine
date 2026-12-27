@@ -1,5 +1,7 @@
 # Meepo Chess Engine
 
+**V22 research branch:** [What changed, what was tested, and how V22 actually scored against Stockfish 19](docs/v22/README.md). This branch does not replace stable main.
+
 Meepo is a playable, headless Rust chess engine. It uses its own search and the MIT-licensed, pretrained Akimbo v1.0.0 evaluation network on top of the MIT-licensed `cozy-chess` legal move generator. Use the terminal board to play a game, connect the UCI executable to a chess GUI, or call the Rust library from a server. The binary embeds the weights. No opening book, runtime downloads, network service or GPU are needed.
 
 **Strength:** this is an initial, single-search-thread engine, not a Stockfish replacement. Perft measures rules correctness; nodes per second measures throughput. Neither measures Elo.
