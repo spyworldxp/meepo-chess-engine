@@ -1,0 +1,2491 @@
+{
+  "candidate_source_commit": "8a683d327dfc03c66e5884489da932b304cc236e",
+  "cpu": 1,
+  "depth11_bench": {
+    "candidate": [
+      {
+        "nodes": 638250,
+        "seconds": 0.275
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.276
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.279
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.277
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.276
+      }
+    ],
+    "stable": [
+      {
+        "nodes": 638250,
+        "seconds": 0.276
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.279
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.275
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.27
+      },
+      {
+        "nodes": 638250,
+        "seconds": 0.275
+      }
+    ]
+  },
+  "development_proofs": {
+    "a8a7": {
+      "minimax_positions": 3399,
+      "permits_opponent_mate_le_3": true
+    },
+    "c5c4": {
+      "minimax_positions": 889,
+      "permits_opponent_mate_le_3": false
+    },
+    "e7f6": {
+      "minimax_positions": 4676,
+      "permits_opponent_mate_le_3": false
+    },
+    "e7g5": {
+      "minimax_positions": 3739,
+      "permits_opponent_mate_le_3": false
+    }
+  },
+  "engines": {
+    "candidate": {
+      "cases": {
+        "nodes": {
+          "capture_middlegame-01": {
+            "depth": 9,
+            "hit": true,
+            "move": "b7a8",
+            "nodes": 12830,
+            "regret_cp": 0,
+            "san": "Bxa8",
+            "time": 0.006,
+            "wall_seconds": 0.008458
+          },
+          "capture_middlegame-02": {
+            "depth": 9,
+            "hit": true,
+            "move": "g4f3",
+            "nodes": 12761,
+            "regret_cp": 0,
+            "san": "gxf3",
+            "time": 0.005,
+            "wall_seconds": 0.00744
+          },
+          "capture_middlegame-03": {
+            "depth": 5,
+            "hit": false,
+            "move": "h8h6",
+            "nodes": 12316,
+            "regret_cp": 64,
+            "san": "Rh6",
+            "time": 0.004,
+            "wall_seconds": 0.00614
+          },
+          "capture_middlegame-04": {
+            "depth": 10,
+            "hit": true,
+            "move": "b7c6",
+            "nodes": 13643,
+            "regret_cp": 0,
+            "san": "Bxc6",
+            "time": 0.006,
+            "wall_seconds": 0.008588
+          },
+          "capture_middlegame-05": {
+            "depth": 7,
+            "hit": true,
+            "move": "f6d5",
+            "nodes": 11583,
+            "regret_cp": 0,
+            "san": "Nxd5",
+            "time": 0.004,
+            "wall_seconds": 0.007273
+          },
+          "capture_middlegame-06": {
+            "depth": 9,
+            "hit": true,
+            "move": "d5b7",
+            "nodes": 9705,
+            "regret_cp": 0,
+            "san": "Qxb7",
+            "time": 0.004,
+            "wall_seconds": 0.007366
+          },
+          "checking_tactic-01": {
+            "depth": 3,
+            "hit": true,
+            "move": "e3c1",
+            "nodes": 810,
+            "san": "Qc1+",
+            "time": 0.0,
+            "wall_seconds": 0.001172
+          },
+          "checking_tactic-02": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6g6",
+            "nodes": 1612,
+            "san": "Qg6+",
+            "time": 0.0,
+            "wall_seconds": 0.001311
+          },
+          "checking_tactic-03": {
+            "depth": 3,
+            "hit": true,
+            "move": "b7b3",
+            "nodes": 329,
+            "san": "Qxb3+",
+            "time": 0.0,
+            "wall_seconds": 0.001
+          },
+          "checking_tactic-04": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6h1",
+            "nodes": 402,
+            "san": "Qh1+",
+            "time": 0.0,
+            "wall_seconds": 0.000926
+          },
+          "checking_tactic-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "g2a2",
+            "nodes": 618,
+            "san": "Qa2+",
+            "time": 0.0,
+            "wall_seconds": 0.001107
+          },
+          "checking_tactic-06": {
+            "depth": 3,
+            "hit": true,
+            "move": "e1e2",
+            "nodes": 800,
+            "san": "Re2+",
+            "time": 0.0,
+            "wall_seconds": 0.000991
+          },
+          "kpk-01": {
+            "depth": 9,
+            "hit": true,
+            "move": "h4h5",
+            "nodes": 14927,
+            "san": "h5",
+            "time": 0.001,
+            "wall_seconds": 0.003008
+          },
+          "kpk-02": {
+            "depth": 14,
+            "hit": true,
+            "move": "f5e5",
+            "nodes": 12491,
+            "san": "Kxe5",
+            "time": 0.001,
+            "wall_seconds": 0.002448
+          },
+          "kpk-03": {
+            "depth": 11,
+            "hit": true,
+            "move": "c4c5",
+            "nodes": 12192,
+            "san": "c5",
+            "time": 0.002,
+            "wall_seconds": 0.00357
+          },
+          "kpk-04": {
+            "depth": 13,
+            "hit": true,
+            "move": "h7g7",
+            "nodes": 10882,
+            "san": "Kxg7",
+            "time": 0.001,
+            "wall_seconds": 0.00249
+          },
+          "kpk-05": {
+            "depth": 8,
+            "hit": true,
+            "move": "f5f6",
+            "nodes": 13411,
+            "san": "f6",
+            "time": 0.001,
+            "wall_seconds": 0.003029
+          },
+          "kpk-06": {
+            "depth": 9,
+            "hit": true,
+            "move": "g6f6",
+            "nodes": 14329,
+            "san": "Kf6",
+            "time": 0.001,
+            "wall_seconds": 0.003135
+          },
+          "kpk-07": {
+            "depth": 13,
+            "hit": true,
+            "move": "e2e4",
+            "nodes": 15971,
+            "san": "e4",
+            "time": 0.002,
+            "wall_seconds": 0.003799
+          },
+          "kpk-08": {
+            "depth": 14,
+            "hit": true,
+            "move": "b8b7",
+            "nodes": 9368,
+            "san": "Kxb7",
+            "time": 0.001,
+            "wall_seconds": 0.002699
+          },
+          "quiet_attack-01": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6f7",
+            "nodes": 2447,
+            "san": "Kf7",
+            "time": 0.001,
+            "wall_seconds": 0.002614
+          },
+          "quiet_attack-02": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6c7",
+            "nodes": 1571,
+            "san": "Nc7",
+            "time": 0.0,
+            "wall_seconds": 0.002102
+          },
+          "quiet_attack-03": {
+            "depth": 4,
+            "hit": true,
+            "move": "g6g3",
+            "nodes": 2615,
+            "san": "Qg3",
+            "time": 0.0,
+            "wall_seconds": 0.001686
+          },
+          "quiet_attack-04": {
+            "depth": 4,
+            "hit": true,
+            "move": "f4g3",
+            "nodes": 1830,
+            "san": "Kg3",
+            "time": 0.0,
+            "wall_seconds": 0.001332
+          },
+          "quiet_attack-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 518,
+            "san": "Rd4",
+            "time": 0.0,
+            "wall_seconds": 0.001046
+          },
+          "quiet_attack-06": {
+            "depth": 4,
+            "hit": true,
+            "move": "c5g5",
+            "nodes": 5144,
+            "san": "Qg5",
+            "time": 0.001,
+            "wall_seconds": 0.002098
+          },
+          "quiet_defense-01": {
+            "depth": 7,
+            "hit": true,
+            "move": "b8c7",
+            "nodes": 9919,
+            "san": "Kc7",
+            "time": 0.002,
+            "wall_seconds": 0.004836
+          },
+          "quiet_defense-02": {
+            "depth": 5,
+            "hit": true,
+            "move": "f3g5",
+            "nodes": 14647,
+            "san": "Ng5",
+            "time": 0.003,
+            "wall_seconds": 0.004887
+          },
+          "quiet_defense-03": {
+            "depth": 6,
+            "hit": true,
+            "move": "h2g2",
+            "nodes": 6838,
+            "san": "Kg2",
+            "time": 0.002,
+            "wall_seconds": 0.0053
+          },
+          "quiet_defense-04": {
+            "depth": 6,
+            "hit": true,
+            "move": "g5g4",
+            "nodes": 5817,
+            "san": "Rg4",
+            "time": 0.001,
+            "wall_seconds": 0.00488
+          },
+          "quiet_defense-05": {
+            "depth": 6,
+            "hit": true,
+            "move": "e3g3",
+            "nodes": 5492,
+            "san": "Rg3",
+            "time": 0.001,
+            "wall_seconds": 0.003018
+          },
+          "quiet_defense-06": {
+            "depth": 6,
+            "hit": true,
+            "move": "d3f1",
+            "nodes": 6928,
+            "san": "Bf1",
+            "time": 0.001,
+            "wall_seconds": 0.002898
+          },
+          "quiet_defense-07": {
+            "depth": 6,
+            "hit": true,
+            "move": "d8c6",
+            "nodes": 4851,
+            "san": "Nc6",
+            "time": 0.001,
+            "wall_seconds": 0.00233
+          },
+          "quiet_defense-08": {
+            "depth": 6,
+            "hit": true,
+            "move": "d5b4",
+            "nodes": 10016,
+            "san": "Nb4",
+            "time": 0.002,
+            "wall_seconds": 0.004135
+          },
+          "quiet_middlegame-01": {
+            "depth": 8,
+            "hit": true,
+            "move": "c2c4",
+            "nodes": 11999,
+            "regret_cp": 0,
+            "san": "c4",
+            "time": 0.005,
+            "wall_seconds": 0.008601
+          },
+          "quiet_middlegame-02": {
+            "depth": 7,
+            "hit": true,
+            "move": "b7a6",
+            "nodes": 5502,
+            "regret_cp": 0,
+            "san": "Qa6",
+            "time": 0.003,
+            "wall_seconds": 0.01019
+          },
+          "quiet_middlegame-03": {
+            "depth": 8,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 8462,
+            "regret_cp": 0,
+            "san": "Qd4",
+            "time": 0.003,
+            "wall_seconds": 0.008867
+          },
+          "quiet_middlegame-04": {
+            "depth": 7,
+            "hit": true,
+            "move": "h3f4",
+            "nodes": 8295,
+            "regret_cp": 0,
+            "san": "Nf4",
+            "time": 0.003,
+            "wall_seconds": 0.008431
+          },
+          "quiet_middlegame-05": {
+            "depth": 6,
+            "hit": true,
+            "move": "h3g2",
+            "nodes": 13231,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.005,
+            "wall_seconds": 0.008076
+          },
+          "quiet_middlegame-06": {
+            "depth": 8,
+            "hit": false,
+            "move": "c4c5",
+            "nodes": 15968,
+            "regret_cp": 75,
+            "san": "c5",
+            "time": 0.006,
+            "wall_seconds": 0.008146
+          },
+          "v21_development": {
+            "depth": 4,
+            "move": "c5c4",
+            "nodes": 6807,
+            "san": "c4",
+            "time": 0.002,
+            "wall_seconds": 0.007271
+          }
+        },
+        "time": {
+          "capture_middlegame-01": {
+            "depth": 12,
+            "hit": true,
+            "move": "b7a8",
+            "nodes": 65341,
+            "regret_cp": 0,
+            "san": "Bxa8",
+            "time": 0.029,
+            "wall_seconds": 0.046493
+          },
+          "capture_middlegame-02": {
+            "depth": 12,
+            "hit": true,
+            "move": "g4f3",
+            "nodes": 68516,
+            "regret_cp": 0,
+            "san": "gxf3",
+            "time": 0.028,
+            "wall_seconds": 0.046483
+          },
+          "capture_middlegame-03": {
+            "depth": 10,
+            "hit": true,
+            "move": "h5g4",
+            "nodes": 121469,
+            "regret_cp": 0,
+            "san": "hxg4",
+            "time": 0.043,
+            "wall_seconds": 0.046555
+          },
+          "capture_middlegame-04": {
+            "depth": 13,
+            "hit": true,
+            "move": "b7c6",
+            "nodes": 77864,
+            "regret_cp": 0,
+            "san": "Bxc6",
+            "time": 0.034,
+            "wall_seconds": 0.046547
+          },
+          "capture_middlegame-05": {
+            "depth": 10,
+            "hit": true,
+            "move": "f6d5",
+            "nodes": 68469,
+            "regret_cp": 0,
+            "san": "Nxd5",
+            "time": 0.026,
+            "wall_seconds": 0.046633
+          },
+          "capture_middlegame-06": {
+            "depth": 13,
+            "hit": true,
+            "move": "d5b7",
+            "nodes": 79386,
+            "regret_cp": 0,
+            "san": "Qxb7",
+            "time": 0.032,
+            "wall_seconds": 0.046646
+          },
+          "checking_tactic-01": {
+            "depth": 3,
+            "hit": true,
+            "move": "e3c1",
+            "nodes": 810,
+            "san": "Qc1+",
+            "time": 0.0,
+            "wall_seconds": 0.002023
+          },
+          "checking_tactic-02": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6g6",
+            "nodes": 1612,
+            "san": "Qg6+",
+            "time": 0.0,
+            "wall_seconds": 0.001961
+          },
+          "checking_tactic-03": {
+            "depth": 3,
+            "hit": true,
+            "move": "b7b3",
+            "nodes": 329,
+            "san": "Qxb3+",
+            "time": 0.0,
+            "wall_seconds": 0.001063
+          },
+          "checking_tactic-04": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6h1",
+            "nodes": 402,
+            "san": "Qh1+",
+            "time": 0.0,
+            "wall_seconds": 0.000981
+          },
+          "checking_tactic-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "g2a2",
+            "nodes": 618,
+            "san": "Qa2+",
+            "time": 0.0,
+            "wall_seconds": 0.001041
+          },
+          "checking_tactic-06": {
+            "depth": 3,
+            "hit": true,
+            "move": "e1e2",
+            "nodes": 800,
+            "san": "Re2+",
+            "time": 0.0,
+            "wall_seconds": 0.001057
+          },
+          "kpk-01": {
+            "depth": 13,
+            "hit": true,
+            "move": "h4h5",
+            "nodes": 187196,
+            "san": "h5",
+            "time": 0.015,
+            "wall_seconds": 0.045759
+          },
+          "kpk-02": {
+            "depth": 20,
+            "hit": true,
+            "move": "f5e5",
+            "nodes": 332661,
+            "san": "Kxe5",
+            "time": 0.024,
+            "wall_seconds": 0.046408
+          },
+          "kpk-03": {
+            "depth": 14,
+            "hit": true,
+            "move": "c4c5",
+            "nodes": 376405,
+            "san": "c5",
+            "time": 0.035,
+            "wall_seconds": 0.046638
+          },
+          "kpk-04": {
+            "depth": 19,
+            "hit": true,
+            "move": "h7g7",
+            "nodes": 662230,
+            "san": "Kxg7",
+            "time": 0.034,
+            "wall_seconds": 0.046511
+          },
+          "kpk-05": {
+            "depth": 13,
+            "hit": true,
+            "move": "f5f6",
+            "nodes": 413739,
+            "san": "f6",
+            "time": 0.039,
+            "wall_seconds": 0.046588
+          },
+          "kpk-06": {
+            "depth": 17,
+            "hit": true,
+            "move": "g6f6",
+            "nodes": 623391,
+            "san": "Kf6",
+            "time": 0.044,
+            "wall_seconds": 0.046587
+          },
+          "kpk-07": {
+            "depth": 16,
+            "hit": true,
+            "move": "e2e4",
+            "nodes": 410815,
+            "san": "e4",
+            "time": 0.037,
+            "wall_seconds": 0.046616
+          },
+          "kpk-08": {
+            "depth": 19,
+            "hit": true,
+            "move": "b8b7",
+            "nodes": 502143,
+            "san": "Kxb7",
+            "time": 0.033,
+            "wall_seconds": 0.046601
+          },
+          "quiet_attack-01": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6f7",
+            "nodes": 2447,
+            "san": "Kf7",
+            "time": 0.0,
+            "wall_seconds": 0.002131
+          },
+          "quiet_attack-02": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6c7",
+            "nodes": 1571,
+            "san": "Nc7",
+            "time": 0.0,
+            "wall_seconds": 0.001708
+          },
+          "quiet_attack-03": {
+            "depth": 4,
+            "hit": true,
+            "move": "g6g3",
+            "nodes": 2615,
+            "san": "Qg3",
+            "time": 0.0,
+            "wall_seconds": 0.002094
+          },
+          "quiet_attack-04": {
+            "depth": 4,
+            "hit": true,
+            "move": "f4g3",
+            "nodes": 1830,
+            "san": "Kg3",
+            "time": 0.0,
+            "wall_seconds": 0.001641
+          },
+          "quiet_attack-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 518,
+            "san": "Rd4",
+            "time": 0.0,
+            "wall_seconds": 0.001045
+          },
+          "quiet_attack-06": {
+            "depth": 4,
+            "hit": true,
+            "move": "c5g5",
+            "nodes": 5144,
+            "san": "Qg5",
+            "time": 0.001,
+            "wall_seconds": 0.001971
+          },
+          "quiet_defense-01": {
+            "depth": 10,
+            "hit": true,
+            "move": "b8c7",
+            "nodes": 182119,
+            "san": "Kc7",
+            "time": 0.036,
+            "wall_seconds": 0.045806
+          },
+          "quiet_defense-02": {
+            "depth": 6,
+            "hit": true,
+            "move": "f3g5",
+            "nodes": 23936,
+            "san": "Ng5",
+            "time": 0.005,
+            "wall_seconds": 0.006716
+          },
+          "quiet_defense-03": {
+            "depth": 9,
+            "hit": true,
+            "move": "h2g2",
+            "nodes": 176131,
+            "san": "Kg2",
+            "time": 0.028,
+            "wall_seconds": 0.046506
+          },
+          "quiet_defense-04": {
+            "depth": 7,
+            "hit": true,
+            "move": "g5g4",
+            "nodes": 28295,
+            "san": "Rg4",
+            "time": 0.005,
+            "wall_seconds": 0.006979
+          },
+          "quiet_defense-05": {
+            "depth": 6,
+            "hit": true,
+            "move": "e3g3",
+            "nodes": 5492,
+            "san": "Rg3",
+            "time": 0.001,
+            "wall_seconds": 0.003119
+          },
+          "quiet_defense-06": {
+            "depth": 6,
+            "hit": true,
+            "move": "d3f1",
+            "nodes": 6928,
+            "san": "Bf1",
+            "time": 0.001,
+            "wall_seconds": 0.002941
+          },
+          "quiet_defense-07": {
+            "depth": 6,
+            "hit": true,
+            "move": "d8c6",
+            "nodes": 4851,
+            "san": "Nc6",
+            "time": 0.001,
+            "wall_seconds": 0.002501
+          },
+          "quiet_defense-08": {
+            "depth": 9,
+            "hit": true,
+            "move": "d5b4",
+            "nodes": 98494,
+            "san": "Nb4",
+            "time": 0.014,
+            "wall_seconds": 0.046025
+          },
+          "quiet_middlegame-01": {
+            "depth": 11,
+            "hit": true,
+            "move": "c2c4",
+            "nodes": 52982,
+            "regret_cp": 0,
+            "san": "c4",
+            "time": 0.025,
+            "wall_seconds": 0.046621
+          },
+          "quiet_middlegame-02": {
+            "depth": 11,
+            "hit": true,
+            "move": "b7a6",
+            "nodes": 82967,
+            "regret_cp": 0,
+            "san": "Qa6",
+            "time": 0.042,
+            "wall_seconds": 0.046491
+          },
+          "quiet_middlegame-03": {
+            "depth": 12,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 90977,
+            "regret_cp": 0,
+            "san": "Qd4",
+            "time": 0.043,
+            "wall_seconds": 0.046624
+          },
+          "quiet_middlegame-04": {
+            "depth": 12,
+            "hit": true,
+            "move": "h3f4",
+            "nodes": 60100,
+            "regret_cp": 0,
+            "san": "Nf4",
+            "time": 0.028,
+            "wall_seconds": 0.046677
+          },
+          "quiet_middlegame-05": {
+            "depth": 9,
+            "hit": true,
+            "move": "h3g2",
+            "nodes": 76892,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.031,
+            "wall_seconds": 0.046588
+          },
+          "quiet_middlegame-06": {
+            "depth": 12,
+            "hit": false,
+            "move": "c4c5",
+            "nodes": 79030,
+            "regret_cp": 75,
+            "san": "c5",
+            "time": 0.032,
+            "wall_seconds": 0.046459
+          },
+          "v21_development": {
+            "depth": 9,
+            "move": "e7f6",
+            "nodes": 76563,
+            "san": "Bf6",
+            "time": 0.03,
+            "wall_seconds": 0.046683
+          }
+        }
+      },
+      "id": {
+        "author": "Meepo Chess Engine contributors",
+        "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)"
+      },
+      "sha256": "09435a6b56da944f156e137aab5782505233ce09a0fd05c9cb3f909520eed3a0",
+      "uci_settings": {
+        "Hash": 16
+      }
+    },
+    "stable": {
+      "cases": {
+        "nodes": {
+          "capture_middlegame-01": {
+            "depth": 9,
+            "hit": true,
+            "move": "b7a8",
+            "nodes": 12830,
+            "regret_cp": 0,
+            "san": "Bxa8",
+            "time": 0.006,
+            "wall_seconds": 0.009675
+          },
+          "capture_middlegame-02": {
+            "depth": 9,
+            "hit": true,
+            "move": "g4f3",
+            "nodes": 12761,
+            "regret_cp": 0,
+            "san": "gxf3",
+            "time": 0.005,
+            "wall_seconds": 0.008485
+          },
+          "capture_middlegame-03": {
+            "depth": 5,
+            "hit": false,
+            "move": "h8h6",
+            "nodes": 12316,
+            "regret_cp": 64,
+            "san": "Rh6",
+            "time": 0.004,
+            "wall_seconds": 0.00691
+          },
+          "capture_middlegame-04": {
+            "depth": 10,
+            "hit": true,
+            "move": "b7c6",
+            "nodes": 13643,
+            "regret_cp": 0,
+            "san": "Bxc6",
+            "time": 0.006,
+            "wall_seconds": 0.009174
+          },
+          "capture_middlegame-05": {
+            "depth": 7,
+            "hit": true,
+            "move": "f6d5",
+            "nodes": 11583,
+            "regret_cp": 0,
+            "san": "Nxd5",
+            "time": 0.004,
+            "wall_seconds": 0.007874
+          },
+          "capture_middlegame-06": {
+            "depth": 9,
+            "hit": true,
+            "move": "d5b7",
+            "nodes": 9705,
+            "regret_cp": 0,
+            "san": "Qxb7",
+            "time": 0.004,
+            "wall_seconds": 0.007955
+          },
+          "checking_tactic-01": {
+            "depth": 3,
+            "hit": true,
+            "move": "e3c1",
+            "nodes": 810,
+            "san": "Qc1+",
+            "time": 0.0,
+            "wall_seconds": 0.001867
+          },
+          "checking_tactic-02": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6g6",
+            "nodes": 1612,
+            "san": "Qg6+",
+            "time": 0.0,
+            "wall_seconds": 0.001761
+          },
+          "checking_tactic-03": {
+            "depth": 3,
+            "hit": true,
+            "move": "b7b3",
+            "nodes": 329,
+            "san": "Qxb3+",
+            "time": 0.0,
+            "wall_seconds": 0.001028
+          },
+          "checking_tactic-04": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6h1",
+            "nodes": 402,
+            "san": "Qh1+",
+            "time": 0.0,
+            "wall_seconds": 0.000951
+          },
+          "checking_tactic-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "g2a2",
+            "nodes": 618,
+            "san": "Qa2+",
+            "time": 0.0,
+            "wall_seconds": 0.000979
+          },
+          "checking_tactic-06": {
+            "depth": 3,
+            "hit": true,
+            "move": "e1e2",
+            "nodes": 800,
+            "san": "Re2+",
+            "time": 0.0,
+            "wall_seconds": 0.001053
+          },
+          "kpk-01": {
+            "depth": 9,
+            "hit": true,
+            "move": "h4h5",
+            "nodes": 14927,
+            "san": "h5",
+            "time": 0.001,
+            "wall_seconds": 0.002863
+          },
+          "kpk-02": {
+            "depth": 14,
+            "hit": true,
+            "move": "f5e5",
+            "nodes": 12491,
+            "san": "Kxe5",
+            "time": 0.001,
+            "wall_seconds": 0.002342
+          },
+          "kpk-03": {
+            "depth": 11,
+            "hit": true,
+            "move": "c4c5",
+            "nodes": 12192,
+            "san": "c5",
+            "time": 0.002,
+            "wall_seconds": 0.00354
+          },
+          "kpk-04": {
+            "depth": 13,
+            "hit": true,
+            "move": "h7g7",
+            "nodes": 10882,
+            "san": "Kxg7",
+            "time": 0.001,
+            "wall_seconds": 0.002711
+          },
+          "kpk-05": {
+            "depth": 8,
+            "hit": true,
+            "move": "f5f6",
+            "nodes": 13411,
+            "san": "f6",
+            "time": 0.001,
+            "wall_seconds": 0.003302
+          },
+          "kpk-06": {
+            "depth": 9,
+            "hit": true,
+            "move": "g6f6",
+            "nodes": 14329,
+            "san": "Kf6",
+            "time": 0.001,
+            "wall_seconds": 0.003183
+          },
+          "kpk-07": {
+            "depth": 13,
+            "hit": true,
+            "move": "e2e4",
+            "nodes": 15971,
+            "san": "e4",
+            "time": 0.002,
+            "wall_seconds": 0.003815
+          },
+          "kpk-08": {
+            "depth": 14,
+            "hit": true,
+            "move": "b8b7",
+            "nodes": 9368,
+            "san": "Kxb7",
+            "time": 0.001,
+            "wall_seconds": 0.002522
+          },
+          "quiet_attack-01": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6f7",
+            "nodes": 2446,
+            "san": "Kf7",
+            "time": 0.0,
+            "wall_seconds": 0.002862
+          },
+          "quiet_attack-02": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6c7",
+            "nodes": 1571,
+            "san": "Nc7",
+            "time": 0.0,
+            "wall_seconds": 0.002444
+          },
+          "quiet_attack-03": {
+            "depth": 4,
+            "hit": true,
+            "move": "g6g3",
+            "nodes": 2615,
+            "san": "Qg3",
+            "time": 0.0,
+            "wall_seconds": 0.002293
+          },
+          "quiet_attack-04": {
+            "depth": 4,
+            "hit": true,
+            "move": "f4g3",
+            "nodes": 1830,
+            "san": "Kg3",
+            "time": 0.0,
+            "wall_seconds": 0.001879
+          },
+          "quiet_attack-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 518,
+            "san": "Rd4",
+            "time": 0.0,
+            "wall_seconds": 0.001332
+          },
+          "quiet_attack-06": {
+            "depth": 4,
+            "hit": true,
+            "move": "c5g5",
+            "nodes": 5144,
+            "san": "Qg5",
+            "time": 0.001,
+            "wall_seconds": 0.002438
+          },
+          "quiet_defense-01": {
+            "depth": 7,
+            "hit": true,
+            "move": "b8c7",
+            "nodes": 9830,
+            "san": "Kc7",
+            "time": 0.002,
+            "wall_seconds": 0.005692
+          },
+          "quiet_defense-02": {
+            "depth": 5,
+            "hit": true,
+            "move": "f3g5",
+            "nodes": 8182,
+            "san": "Ng5",
+            "time": 0.002,
+            "wall_seconds": 0.005584
+          },
+          "quiet_defense-03": {
+            "depth": 6,
+            "hit": true,
+            "move": "h2g2",
+            "nodes": 7696,
+            "san": "Kg2",
+            "time": 0.002,
+            "wall_seconds": 0.005066
+          },
+          "quiet_defense-04": {
+            "depth": 6,
+            "hit": true,
+            "move": "g5g4",
+            "nodes": 5817,
+            "san": "Rg4",
+            "time": 0.001,
+            "wall_seconds": 0.004661
+          },
+          "quiet_defense-05": {
+            "depth": 6,
+            "hit": true,
+            "move": "e3g3",
+            "nodes": 5492,
+            "san": "Rg3",
+            "time": 0.001,
+            "wall_seconds": 0.002765
+          },
+          "quiet_defense-06": {
+            "depth": 6,
+            "hit": true,
+            "move": "d3f1",
+            "nodes": 6928,
+            "san": "Bf1",
+            "time": 0.001,
+            "wall_seconds": 0.002526
+          },
+          "quiet_defense-07": {
+            "depth": 6,
+            "hit": true,
+            "move": "d8c6",
+            "nodes": 4851,
+            "san": "Nc6",
+            "time": 0.001,
+            "wall_seconds": 0.002247
+          },
+          "quiet_defense-08": {
+            "depth": 6,
+            "hit": false,
+            "move": "d5b6",
+            "nodes": 11917,
+            "san": "Nb6",
+            "time": 0.002,
+            "wall_seconds": 0.004057
+          },
+          "quiet_middlegame-01": {
+            "depth": 8,
+            "hit": true,
+            "move": "c2c4",
+            "nodes": 11999,
+            "regret_cp": 0,
+            "san": "c4",
+            "time": 0.005,
+            "wall_seconds": 0.008422
+          },
+          "quiet_middlegame-02": {
+            "depth": 7,
+            "hit": true,
+            "move": "b7a6",
+            "nodes": 5502,
+            "regret_cp": 0,
+            "san": "Qa6",
+            "time": 0.002,
+            "wall_seconds": 0.008766
+          },
+          "quiet_middlegame-03": {
+            "depth": 8,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 8462,
+            "regret_cp": 0,
+            "san": "Qd4",
+            "time": 0.003,
+            "wall_seconds": 0.008201
+          },
+          "quiet_middlegame-04": {
+            "depth": 7,
+            "hit": true,
+            "move": "h3f4",
+            "nodes": 8295,
+            "regret_cp": 0,
+            "san": "Nf4",
+            "time": 0.003,
+            "wall_seconds": 0.008368
+          },
+          "quiet_middlegame-05": {
+            "depth": 6,
+            "hit": true,
+            "move": "h3g2",
+            "nodes": 13231,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.005,
+            "wall_seconds": 0.008898
+          },
+          "quiet_middlegame-06": {
+            "depth": 8,
+            "hit": false,
+            "move": "c4c5",
+            "nodes": 15968,
+            "regret_cp": 75,
+            "san": "c5",
+            "time": 0.007,
+            "wall_seconds": 0.008836
+          },
+          "v21_development": {
+            "depth": 5,
+            "move": "a8a7",
+            "nodes": 4933,
+            "san": "Ra7",
+            "time": 0.002,
+            "wall_seconds": 0.008191
+          }
+        },
+        "time": {
+          "capture_middlegame-01": {
+            "depth": 12,
+            "hit": true,
+            "move": "b7a8",
+            "nodes": 65341,
+            "regret_cp": 0,
+            "san": "Bxa8",
+            "time": 0.029,
+            "wall_seconds": 0.046681
+          },
+          "capture_middlegame-02": {
+            "depth": 12,
+            "hit": true,
+            "move": "g4f3",
+            "nodes": 68516,
+            "regret_cp": 0,
+            "san": "gxf3",
+            "time": 0.03,
+            "wall_seconds": 0.046604
+          },
+          "capture_middlegame-03": {
+            "depth": 10,
+            "hit": true,
+            "move": "h5g4",
+            "nodes": 121469,
+            "regret_cp": 0,
+            "san": "hxg4",
+            "time": 0.044,
+            "wall_seconds": 0.046621
+          },
+          "capture_middlegame-04": {
+            "depth": 13,
+            "hit": true,
+            "move": "b7c6",
+            "nodes": 77864,
+            "regret_cp": 0,
+            "san": "Bxc6",
+            "time": 0.036,
+            "wall_seconds": 0.046616
+          },
+          "capture_middlegame-05": {
+            "depth": 10,
+            "hit": true,
+            "move": "f6d5",
+            "nodes": 68469,
+            "regret_cp": 0,
+            "san": "Nxd5",
+            "time": 0.027,
+            "wall_seconds": 0.046566
+          },
+          "capture_middlegame-06": {
+            "depth": 13,
+            "hit": true,
+            "move": "d5b7",
+            "nodes": 79386,
+            "regret_cp": 0,
+            "san": "Qxb7",
+            "time": 0.032,
+            "wall_seconds": 0.046564
+          },
+          "checking_tactic-01": {
+            "depth": 3,
+            "hit": true,
+            "move": "e3c1",
+            "nodes": 810,
+            "san": "Qc1+",
+            "time": 0.0,
+            "wall_seconds": 0.0018
+          },
+          "checking_tactic-02": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6g6",
+            "nodes": 1612,
+            "san": "Qg6+",
+            "time": 0.0,
+            "wall_seconds": 0.001746
+          },
+          "checking_tactic-03": {
+            "depth": 3,
+            "hit": true,
+            "move": "b7b3",
+            "nodes": 329,
+            "san": "Qxb3+",
+            "time": 0.0,
+            "wall_seconds": 0.001171
+          },
+          "checking_tactic-04": {
+            "depth": 3,
+            "hit": true,
+            "move": "c6h1",
+            "nodes": 402,
+            "san": "Qh1+",
+            "time": 0.0,
+            "wall_seconds": 0.001021
+          },
+          "checking_tactic-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "g2a2",
+            "nodes": 618,
+            "san": "Qa2+",
+            "time": 0.0,
+            "wall_seconds": 0.001091
+          },
+          "checking_tactic-06": {
+            "depth": 3,
+            "hit": true,
+            "move": "e1e2",
+            "nodes": 800,
+            "san": "Re2+",
+            "time": 0.0,
+            "wall_seconds": 0.00109
+          },
+          "kpk-01": {
+            "depth": 13,
+            "hit": true,
+            "move": "h4h5",
+            "nodes": 187196,
+            "san": "h5",
+            "time": 0.015,
+            "wall_seconds": 0.045744
+          },
+          "kpk-02": {
+            "depth": 20,
+            "hit": true,
+            "move": "f5e5",
+            "nodes": 332661,
+            "san": "Kxe5",
+            "time": 0.025,
+            "wall_seconds": 0.046592
+          },
+          "kpk-03": {
+            "depth": 14,
+            "hit": true,
+            "move": "c4c5",
+            "nodes": 376405,
+            "san": "c5",
+            "time": 0.035,
+            "wall_seconds": 0.046527
+          },
+          "kpk-04": {
+            "depth": 19,
+            "hit": true,
+            "move": "h7g7",
+            "nodes": 662230,
+            "san": "Kxg7",
+            "time": 0.034,
+            "wall_seconds": 0.04657
+          },
+          "kpk-05": {
+            "depth": 13,
+            "hit": true,
+            "move": "f5f6",
+            "nodes": 413739,
+            "san": "f6",
+            "time": 0.037,
+            "wall_seconds": 0.046621
+          },
+          "kpk-06": {
+            "depth": 17,
+            "hit": true,
+            "move": "g6f6",
+            "nodes": 623391,
+            "san": "Kf6",
+            "time": 0.044,
+            "wall_seconds": 0.046822
+          },
+          "kpk-07": {
+            "depth": 16,
+            "hit": true,
+            "move": "e2e4",
+            "nodes": 410815,
+            "san": "e4",
+            "time": 0.037,
+            "wall_seconds": 0.047063
+          },
+          "kpk-08": {
+            "depth": 19,
+            "hit": true,
+            "move": "b8b7",
+            "nodes": 502143,
+            "san": "Kxb7",
+            "time": 0.034,
+            "wall_seconds": 0.046627
+          },
+          "quiet_attack-01": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6f7",
+            "nodes": 2446,
+            "san": "Kf7",
+            "time": 0.0,
+            "wall_seconds": 0.002226
+          },
+          "quiet_attack-02": {
+            "depth": 4,
+            "hit": true,
+            "move": "e6c7",
+            "nodes": 1571,
+            "san": "Nc7",
+            "time": 0.0,
+            "wall_seconds": 0.001459
+          },
+          "quiet_attack-03": {
+            "depth": 4,
+            "hit": true,
+            "move": "g6g3",
+            "nodes": 2615,
+            "san": "Qg3",
+            "time": 0.0,
+            "wall_seconds": 0.001588
+          },
+          "quiet_attack-04": {
+            "depth": 4,
+            "hit": true,
+            "move": "f4g3",
+            "nodes": 1830,
+            "san": "Kg3",
+            "time": 0.0,
+            "wall_seconds": 0.001269
+          },
+          "quiet_attack-05": {
+            "depth": 3,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 518,
+            "san": "Rd4",
+            "time": 0.0,
+            "wall_seconds": 0.001058
+          },
+          "quiet_attack-06": {
+            "depth": 4,
+            "hit": true,
+            "move": "c5g5",
+            "nodes": 5144,
+            "san": "Qg5",
+            "time": 0.001,
+            "wall_seconds": 0.002092
+          },
+          "quiet_defense-01": {
+            "depth": 10,
+            "hit": true,
+            "move": "b8c7",
+            "nodes": 182030,
+            "san": "Kc7",
+            "time": 0.036,
+            "wall_seconds": 0.045792
+          },
+          "quiet_defense-02": {
+            "depth": 6,
+            "hit": true,
+            "move": "f3g5",
+            "nodes": 22831,
+            "san": "Ng5",
+            "time": 0.005,
+            "wall_seconds": 0.006521
+          },
+          "quiet_defense-03": {
+            "depth": 10,
+            "hit": true,
+            "move": "h2g2",
+            "nodes": 148099,
+            "san": "Kg2",
+            "time": 0.023,
+            "wall_seconds": 0.046297
+          },
+          "quiet_defense-04": {
+            "depth": 7,
+            "hit": true,
+            "move": "g5g4",
+            "nodes": 28295,
+            "san": "Rg4",
+            "time": 0.005,
+            "wall_seconds": 0.006544
+          },
+          "quiet_defense-05": {
+            "depth": 6,
+            "hit": true,
+            "move": "e3g3",
+            "nodes": 5492,
+            "san": "Rg3",
+            "time": 0.001,
+            "wall_seconds": 0.00299
+          },
+          "quiet_defense-06": {
+            "depth": 6,
+            "hit": true,
+            "move": "d3f1",
+            "nodes": 6928,
+            "san": "Bf1",
+            "time": 0.001,
+            "wall_seconds": 0.002565
+          },
+          "quiet_defense-07": {
+            "depth": 6,
+            "hit": true,
+            "move": "d8c6",
+            "nodes": 4851,
+            "san": "Nc6",
+            "time": 0.001,
+            "wall_seconds": 0.002167
+          },
+          "quiet_defense-08": {
+            "depth": 10,
+            "hit": true,
+            "move": "d5b4",
+            "nodes": 187040,
+            "san": "Nb4",
+            "time": 0.033,
+            "wall_seconds": 0.046113
+          },
+          "quiet_middlegame-01": {
+            "depth": 11,
+            "hit": true,
+            "move": "c2c4",
+            "nodes": 52982,
+            "regret_cp": 0,
+            "san": "c4",
+            "time": 0.025,
+            "wall_seconds": 0.046723
+          },
+          "quiet_middlegame-02": {
+            "depth": 11,
+            "hit": true,
+            "move": "b7a6",
+            "nodes": 82967,
+            "regret_cp": 0,
+            "san": "Qa6",
+            "time": 0.041,
+            "wall_seconds": 0.046684
+          },
+          "quiet_middlegame-03": {
+            "depth": 12,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 90977,
+            "regret_cp": 0,
+            "san": "Qd4",
+            "time": 0.04,
+            "wall_seconds": 0.046588
+          },
+          "quiet_middlegame-04": {
+            "depth": 12,
+            "hit": true,
+            "move": "h3f4",
+            "nodes": 60100,
+            "regret_cp": 0,
+            "san": "Nf4",
+            "time": 0.026,
+            "wall_seconds": 0.046655
+          },
+          "quiet_middlegame-05": {
+            "depth": 9,
+            "hit": true,
+            "move": "h3g2",
+            "nodes": 76892,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.032,
+            "wall_seconds": 0.046681
+          },
+          "quiet_middlegame-06": {
+            "depth": 12,
+            "hit": false,
+            "move": "c4c5",
+            "nodes": 79030,
+            "regret_cp": 75,
+            "san": "c5",
+            "time": 0.032,
+            "wall_seconds": 0.046542
+          },
+          "v21_development": {
+            "depth": 9,
+            "move": "e7f6",
+            "nodes": 84511,
+            "san": "Bf6",
+            "time": 0.035,
+            "wall_seconds": 0.04647
+          }
+        }
+      },
+      "id": {
+        "author": "Meepo Chess Engine contributors",
+        "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)"
+      },
+      "sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+      "uci_settings": {
+        "Hash": 16
+      }
+    },
+    "stockfish": {
+      "cases": {
+        "nodes": {
+          "capture_middlegame-01": {
+            "depth": 11,
+            "hit": true,
+            "move": "b7a8",
+            "nodes": 16015,
+            "regret_cp": 0,
+            "san": "Bxa8",
+            "time": 0.011,
+            "wall_seconds": 0.014578
+          },
+          "capture_middlegame-02": {
+            "depth": 12,
+            "hit": true,
+            "move": "g4f3",
+            "nodes": 16009,
+            "regret_cp": 0,
+            "san": "gxf3",
+            "time": 0.014,
+            "wall_seconds": 0.018251
+          },
+          "capture_middlegame-03": {
+            "depth": 10,
+            "hit": true,
+            "move": "h5g4",
+            "nodes": 16008,
+            "regret_cp": 0,
+            "san": "hxg4",
+            "time": 0.013,
+            "wall_seconds": 0.016711
+          },
+          "capture_middlegame-04": {
+            "depth": 15,
+            "hit": true,
+            "move": "b7c6",
+            "nodes": 16010,
+            "regret_cp": 0,
+            "san": "Bxc6",
+            "time": 0.013,
+            "wall_seconds": 0.017003
+          },
+          "capture_middlegame-05": {
+            "depth": 13,
+            "hit": true,
+            "move": "f6d5",
+            "nodes": 16001,
+            "regret_cp": 0,
+            "san": "Nxd5",
+            "time": 0.012,
+            "wall_seconds": 0.016212
+          },
+          "capture_middlegame-06": {
+            "depth": 16,
+            "hit": true,
+            "move": "d5b7",
+            "nodes": 16018,
+            "regret_cp": 0,
+            "san": "Qxb7",
+            "time": 0.012,
+            "wall_seconds": 0.016459
+          },
+          "checking_tactic-01": {
+            "depth": 245,
+            "hit": true,
+            "move": "e3c1",
+            "nodes": 10741,
+            "san": "Qc1+",
+            "time": 0.002,
+            "wall_seconds": 0.013201
+          },
+          "checking_tactic-02": {
+            "depth": 245,
+            "hit": true,
+            "move": "c6g6",
+            "nodes": 14229,
+            "san": "Qg6+",
+            "time": 0.007,
+            "wall_seconds": 0.013626
+          },
+          "checking_tactic-03": {
+            "depth": 245,
+            "hit": true,
+            "move": "b7b3",
+            "nodes": 15116,
+            "san": "Qxb3+",
+            "time": 0.002,
+            "wall_seconds": 0.013244
+          },
+          "checking_tactic-04": {
+            "depth": 245,
+            "hit": true,
+            "move": "c6h1",
+            "nodes": 12635,
+            "san": "Qh1+",
+            "time": 0.006,
+            "wall_seconds": 0.014128
+          },
+          "checking_tactic-05": {
+            "depth": 245,
+            "hit": true,
+            "move": "g2a2",
+            "nodes": 14387,
+            "san": "Qa2+",
+            "time": 0.003,
+            "wall_seconds": 0.013112
+          },
+          "checking_tactic-06": {
+            "depth": 245,
+            "hit": true,
+            "move": "e1e2",
+            "nodes": 14875,
+            "san": "Re2+",
+            "time": 0.003,
+            "wall_seconds": 0.013572
+          },
+          "kpk-01": {
+            "depth": 14,
+            "hit": true,
+            "move": "h4h5",
+            "nodes": 16010,
+            "san": "h5",
+            "time": 0.006,
+            "wall_seconds": 0.01019
+          },
+          "kpk-02": {
+            "depth": 18,
+            "hit": true,
+            "move": "f5e5",
+            "nodes": 16001,
+            "san": "Kxe5",
+            "time": 0.003,
+            "wall_seconds": 0.008077
+          },
+          "kpk-03": {
+            "depth": 14,
+            "hit": true,
+            "move": "c4c5",
+            "nodes": 16047,
+            "san": "c5",
+            "time": 0.005,
+            "wall_seconds": 0.009594
+          },
+          "kpk-04": {
+            "depth": 19,
+            "hit": true,
+            "move": "h7g7",
+            "nodes": 16006,
+            "san": "Kxg7",
+            "time": 0.004,
+            "wall_seconds": 0.007933
+          },
+          "kpk-05": {
+            "depth": 13,
+            "hit": true,
+            "move": "f5f6",
+            "nodes": 16003,
+            "san": "f6",
+            "time": 0.005,
+            "wall_seconds": 0.009
+          },
+          "kpk-06": {
+            "depth": 10,
+            "hit": true,
+            "move": "g6f5",
+            "nodes": 16014,
+            "san": "Kf5",
+            "time": 0.003,
+            "wall_seconds": 0.007344
+          },
+          "kpk-07": {
+            "depth": 14,
+            "hit": true,
+            "move": "e2e4",
+            "nodes": 16028,
+            "san": "e4",
+            "time": 0.006,
+            "wall_seconds": 0.010077
+          },
+          "kpk-08": {
+            "depth": 21,
+            "hit": true,
+            "move": "b8b7",
+            "nodes": 16016,
+            "san": "Kxb7",
+            "time": 0.004,
+            "wall_seconds": 0.00817
+          },
+          "quiet_attack-01": {
+            "depth": 183,
+            "hit": true,
+            "move": "e6f7",
+            "nodes": 16004,
+            "san": "Kf7",
+            "time": 0.009,
+            "wall_seconds": 0.016199
+          },
+          "quiet_attack-02": {
+            "depth": 245,
+            "hit": true,
+            "move": "e6c7",
+            "nodes": 15035,
+            "san": "Nc7",
+            "time": 0.006,
+            "wall_seconds": 0.014062
+          },
+          "quiet_attack-03": {
+            "depth": 242,
+            "hit": true,
+            "move": "g6g3",
+            "nodes": 16011,
+            "san": "Qg3",
+            "time": 0.008,
+            "wall_seconds": 0.014133
+          },
+          "quiet_attack-04": {
+            "depth": 245,
+            "hit": true,
+            "move": "f4g3",
+            "nodes": 13836,
+            "san": "Kg3",
+            "time": 0.003,
+            "wall_seconds": 0.013292
+          },
+          "quiet_attack-05": {
+            "depth": 245,
+            "hit": true,
+            "move": "g5g7",
+            "nodes": 13696,
+            "san": "Rg7",
+            "time": 0.007,
+            "wall_seconds": 0.013258
+          },
+          "quiet_attack-06": {
+            "depth": 81,
+            "hit": true,
+            "move": "c5g5",
+            "nodes": 16013,
+            "san": "Qg5",
+            "time": 0.007,
+            "wall_seconds": 0.013104
+          },
+          "quiet_defense-01": {
+            "depth": 14,
+            "hit": true,
+            "move": "b8c7",
+            "nodes": 16018,
+            "san": "Kc7",
+            "time": 0.008,
+            "wall_seconds": 0.0122
+          },
+          "quiet_defense-02": {
+            "depth": 29,
+            "hit": true,
+            "move": "f3g5",
+            "nodes": 16000,
+            "san": "Ng5",
+            "time": 0.007,
+            "wall_seconds": 0.011143
+          },
+          "quiet_defense-03": {
+            "depth": 14,
+            "hit": true,
+            "move": "h2g2",
+            "nodes": 16003,
+            "san": "Kg2",
+            "time": 0.009,
+            "wall_seconds": 0.013131
+          },
+          "quiet_defense-04": {
+            "depth": 40,
+            "hit": true,
+            "move": "g5d5",
+            "nodes": 16014,
+            "san": "Rd5",
+            "time": 0.006,
+            "wall_seconds": 0.009737
+          },
+          "quiet_defense-05": {
+            "depth": 14,
+            "hit": false,
+            "move": "e3e6",
+            "nodes": 16000,
+            "san": "Rxe6",
+            "time": 0.006,
+            "wall_seconds": 0.010471
+          },
+          "quiet_defense-06": {
+            "depth": 34,
+            "hit": true,
+            "move": "d3f1",
+            "nodes": 16003,
+            "san": "Bf1",
+            "time": 0.005,
+            "wall_seconds": 0.009596
+          },
+          "quiet_defense-07": {
+            "depth": 54,
+            "hit": true,
+            "move": "d8c6",
+            "nodes": 16013,
+            "san": "Nc6",
+            "time": 0.004,
+            "wall_seconds": 0.009896
+          },
+          "quiet_defense-08": {
+            "depth": 14,
+            "hit": true,
+            "move": "d5e3",
+            "nodes": 16012,
+            "san": "Ne3",
+            "time": 0.008,
+            "wall_seconds": 0.011774
+          },
+          "quiet_middlegame-01": {
+            "depth": 13,
+            "hit": true,
+            "move": "c2c4",
+            "nodes": 16004,
+            "regret_cp": 0,
+            "san": "c4",
+            "time": 0.012,
+            "wall_seconds": 0.016367
+          },
+          "quiet_middlegame-02": {
+            "depth": 13,
+            "hit": true,
+            "move": "b7a6",
+            "nodes": 16006,
+            "regret_cp": 0,
+            "san": "Qa6",
+            "time": 0.013,
+            "wall_seconds": 0.016891
+          },
+          "quiet_middlegame-03": {
+            "depth": 12,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 16011,
+            "regret_cp": 0,
+            "san": "Qd4",
+            "time": 0.013,
+            "wall_seconds": 0.016328
+          },
+          "quiet_middlegame-04": {
+            "depth": 12,
+            "hit": true,
+            "move": "h3f4",
+            "nodes": 16005,
+            "regret_cp": 0,
+            "san": "Nf4",
+            "time": 0.012,
+            "wall_seconds": 0.016881
+          },
+          "quiet_middlegame-05": {
+            "depth": 12,
+            "hit": true,
+            "move": "h3g2",
+            "nodes": 16010,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.012,
+            "wall_seconds": 0.016565
+          },
+          "quiet_middlegame-06": {
+            "depth": 12,
+            "hit": true,
+            "move": "f1g2",
+            "nodes": 16004,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.014,
+            "wall_seconds": 0.017796
+          },
+          "v21_development": {
+            "depth": 12,
+            "move": "e7g5",
+            "nodes": 16010,
+            "san": "Bxg5",
+            "time": 0.012,
+            "wall_seconds": 0.016833
+          }
+        },
+        "time": {
+          "capture_middlegame-01": {
+            "depth": 16,
+            "hit": true,
+            "move": "b7a8",
+            "nodes": 74933,
+            "regret_cp": 0,
+            "san": "Bxa8",
+            "time": 0.05,
+            "wall_seconds": 0.053914
+          },
+          "capture_middlegame-02": {
+            "depth": 13,
+            "hit": true,
+            "move": "g4f3",
+            "nodes": 61400,
+            "regret_cp": 0,
+            "san": "gxf3",
+            "time": 0.05,
+            "wall_seconds": 0.053826
+          },
+          "capture_middlegame-03": {
+            "depth": 14,
+            "hit": true,
+            "move": "h5g4",
+            "nodes": 67714,
+            "regret_cp": 0,
+            "san": "hxg4",
+            "time": 0.05,
+            "wall_seconds": 0.054043
+          },
+          "capture_middlegame-04": {
+            "depth": 17,
+            "hit": true,
+            "move": "b7c6",
+            "nodes": 66412,
+            "regret_cp": 0,
+            "san": "Bxc6",
+            "time": 0.05,
+            "wall_seconds": 0.054125
+          },
+          "capture_middlegame-05": {
+            "depth": 13,
+            "hit": true,
+            "move": "f6d5",
+            "nodes": 62616,
+            "regret_cp": 0,
+            "san": "Nxd5",
+            "time": 0.05,
+            "wall_seconds": 0.053955
+          },
+          "capture_middlegame-06": {
+            "depth": 23,
+            "hit": true,
+            "move": "d5b7",
+            "nodes": 67489,
+            "regret_cp": 0,
+            "san": "Qxb7",
+            "time": 0.05,
+            "wall_seconds": 0.05367
+          },
+          "checking_tactic-01": {
+            "depth": 245,
+            "hit": true,
+            "move": "e3c1",
+            "nodes": 10741,
+            "san": "Qc1+",
+            "time": 0.002,
+            "wall_seconds": 0.012866
+          },
+          "checking_tactic-02": {
+            "depth": 245,
+            "hit": true,
+            "move": "c6g6",
+            "nodes": 14229,
+            "san": "Qg6+",
+            "time": 0.003,
+            "wall_seconds": 0.014124
+          },
+          "checking_tactic-03": {
+            "depth": 245,
+            "hit": true,
+            "move": "b7b3",
+            "nodes": 15116,
+            "san": "Qxb3+",
+            "time": 0.003,
+            "wall_seconds": 0.014046
+          },
+          "checking_tactic-04": {
+            "depth": 245,
+            "hit": true,
+            "move": "c6h1",
+            "nodes": 12635,
+            "san": "Qh1+",
+            "time": 0.002,
+            "wall_seconds": 0.01323
+          },
+          "checking_tactic-05": {
+            "depth": 245,
+            "hit": true,
+            "move": "g2a2",
+            "nodes": 14387,
+            "san": "Qa2+",
+            "time": 0.003,
+            "wall_seconds": 0.012762
+          },
+          "checking_tactic-06": {
+            "depth": 245,
+            "hit": true,
+            "move": "e1e2",
+            "nodes": 14875,
+            "san": "Re2+",
+            "time": 0.003,
+            "wall_seconds": 0.012906
+          },
+          "kpk-01": {
+            "depth": 23,
+            "hit": true,
+            "move": "h4h5",
+            "nodes": 177685,
+            "san": "h5",
+            "time": 0.05,
+            "wall_seconds": 0.05391
+          },
+          "kpk-02": {
+            "depth": 38,
+            "hit": true,
+            "move": "f5e5",
+            "nodes": 329386,
+            "san": "Kxe5",
+            "time": 0.05,
+            "wall_seconds": 0.053915
+          },
+          "kpk-03": {
+            "depth": 24,
+            "hit": true,
+            "move": "c4c5",
+            "nodes": 288351,
+            "san": "c5",
+            "time": 0.05,
+            "wall_seconds": 0.05407
+          },
+          "kpk-04": {
+            "depth": 39,
+            "hit": true,
+            "move": "h7g7",
+            "nodes": 310073,
+            "san": "Kxg7",
+            "time": 0.05,
+            "wall_seconds": 0.053847
+          },
+          "kpk-05": {
+            "depth": 17,
+            "hit": true,
+            "move": "f5f6",
+            "nodes": 197661,
+            "san": "f6",
+            "time": 0.05,
+            "wall_seconds": 0.053852
+          },
+          "kpk-06": {
+            "depth": 31,
+            "hit": true,
+            "move": "g6f5",
+            "nodes": 353041,
+            "san": "Kf5",
+            "time": 0.05,
+            "wall_seconds": 0.054009
+          },
+          "kpk-07": {
+            "depth": 25,
+            "hit": true,
+            "move": "e2e4",
+            "nodes": 177692,
+            "san": "e4",
+            "time": 0.05,
+            "wall_seconds": 0.053917
+          },
+          "kpk-08": {
+            "depth": 39,
+            "hit": true,
+            "move": "b8b7",
+            "nodes": 306348,
+            "san": "Kxb7",
+            "time": 0.05,
+            "wall_seconds": 0.054042
+          },
+          "quiet_attack-01": {
+            "depth": 245,
+            "hit": true,
+            "move": "e6f7",
+            "nodes": 19427,
+            "san": "Kf7",
+            "time": 0.006,
+            "wall_seconds": 0.017093
+          },
+          "quiet_attack-02": {
+            "depth": 245,
+            "hit": true,
+            "move": "e6c7",
+            "nodes": 15035,
+            "san": "Nc7",
+            "time": 0.007,
+            "wall_seconds": 0.014265
+          },
+          "quiet_attack-03": {
+            "depth": 245,
+            "hit": true,
+            "move": "g6g3",
+            "nodes": 16183,
+            "san": "Qg3",
+            "time": 0.008,
+            "wall_seconds": 0.014893
+          },
+          "quiet_attack-04": {
+            "depth": 245,
+            "hit": true,
+            "move": "f4g3",
+            "nodes": 13836,
+            "san": "Kg3",
+            "time": 0.003,
+            "wall_seconds": 0.012986
+          },
+          "quiet_attack-05": {
+            "depth": 245,
+            "hit": true,
+            "move": "g5g7",
+            "nodes": 13696,
+            "san": "Rg7",
+            "time": 0.003,
+            "wall_seconds": 0.013217
+          },
+          "quiet_attack-06": {
+            "depth": 245,
+            "hit": true,
+            "move": "c5g5",
+            "nodes": 29580,
+            "san": "Qg5",
+            "time": 0.01,
+            "wall_seconds": 0.018504
+          },
+          "quiet_defense-01": {
+            "depth": 21,
+            "hit": true,
+            "move": "b8c7",
+            "nodes": 149090,
+            "san": "Kc7",
+            "time": 0.05,
+            "wall_seconds": 0.054107
+          },
+          "quiet_defense-02": {
+            "depth": 245,
+            "hit": true,
+            "move": "f3g5",
+            "nodes": 308263,
+            "san": "Ng5",
+            "time": 0.047,
+            "wall_seconds": 0.051461
+          },
+          "quiet_defense-03": {
+            "depth": 34,
+            "hit": true,
+            "move": "h2g2",
+            "nodes": 139346,
+            "san": "Kg2",
+            "time": 0.05,
+            "wall_seconds": 0.054287
+          },
+          "quiet_defense-04": {
+            "depth": 245,
+            "hit": true,
+            "move": "g5d5",
+            "nodes": 164576,
+            "san": "Rd5",
+            "time": 0.032,
+            "wall_seconds": 0.035778
+          },
+          "quiet_defense-05": {
+            "depth": 245,
+            "hit": true,
+            "move": "e3g3",
+            "nodes": 236722,
+            "san": "Rg3",
+            "time": 0.043,
+            "wall_seconds": 0.047416
+          },
+          "quiet_defense-06": {
+            "depth": 245,
+            "hit": true,
+            "move": "d3f1",
+            "nodes": 288603,
+            "san": "Bf1",
+            "time": 0.045,
+            "wall_seconds": 0.048697
+          },
+          "quiet_defense-07": {
+            "depth": 245,
+            "hit": true,
+            "move": "d8c6",
+            "nodes": 111269,
+            "san": "Nc6",
+            "time": 0.021,
+            "wall_seconds": 0.02832
+          },
+          "quiet_defense-08": {
+            "depth": 35,
+            "hit": true,
+            "move": "d5b4",
+            "nodes": 161498,
+            "san": "Nb4",
+            "time": 0.05,
+            "wall_seconds": 0.05349
+          },
+          "quiet_middlegame-01": {
+            "depth": 15,
+            "hit": true,
+            "move": "c2c4",
+            "nodes": 64839,
+            "regret_cp": 0,
+            "san": "c4",
+            "time": 0.05,
+            "wall_seconds": 0.054147
+          },
+          "quiet_middlegame-02": {
+            "depth": 15,
+            "hit": true,
+            "move": "b7a6",
+            "nodes": 64077,
+            "regret_cp": 0,
+            "san": "Qa6",
+            "time": 0.05,
+            "wall_seconds": 0.054071
+          },
+          "quiet_middlegame-03": {
+            "depth": 15,
+            "hit": true,
+            "move": "d5d4",
+            "nodes": 64641,
+            "regret_cp": 0,
+            "san": "Qd4",
+            "time": 0.05,
+            "wall_seconds": 0.053572
+          },
+          "quiet_middlegame-04": {
+            "depth": 13,
+            "hit": true,
+            "move": "h3f4",
+            "nodes": 59832,
+            "regret_cp": 0,
+            "san": "Nf4",
+            "time": 0.05,
+            "wall_seconds": 0.0541
+          },
+          "quiet_middlegame-05": {
+            "depth": 13,
+            "hit": true,
+            "move": "h3g2",
+            "nodes": 64004,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.05,
+            "wall_seconds": 0.05377
+          },
+          "quiet_middlegame-06": {
+            "depth": 13,
+            "hit": true,
+            "move": "f1g2",
+            "nodes": 63764,
+            "regret_cp": 0,
+            "san": "Bg2",
+            "time": 0.05,
+            "wall_seconds": 0.054017
+          },
+          "v21_development": {
+            "depth": 14,
+            "move": "e7g5",
+            "nodes": 67041,
+            "san": "Bxg5",
+            "time": 0.05,
+            "wall_seconds": 0.05383
+          }
+        }
+      },
+      "id": {
+        "author": "the Stockfish developers (see AUTHORS file)",
+        "name": "Stockfish 19"
+      },
+      "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "uci_settings": {
+        "Hash": 16,
+        "Skill Level": 20,
+        "Threads": 1,
+        "UCI_LimitStrength": false
+      }
+    }
+  },
+  "primary_measurement_checks": {
+    "checking_tactics": true,
+    "depth11_wall_time": true,
+    "development_threat": true,
+    "heldout_quiet_gain": true,
+    "kpk": true,
+    "teacher_regret": true
+  },
+  "root_sha256": "759e49c068d85956f2c2dc3a23e6df48501a1d88c33b15f6a7c196961e8fe66e",
+  "speed_ratio": 1.0036,
+  "summary": {
+    "candidate": {
+      "nodes": {
+        "dev": "c5c4",
+        "hits": {
+          "capture_middlegame": 5,
+          "checking_tactic": 6,
+          "kpk": 8,
+          "quiet_attack": 6,
+          "quiet_defense": 8,
+          "quiet_middlegame": 5
+        },
+        "mean_regret_cp": 11.583
+      },
+      "time": {
+        "dev": "e7f6",
+        "hits": {
+          "capture_middlegame": 6,
+          "checking_tactic": 6,
+          "kpk": 8,
+          "quiet_attack": 6,
+          "quiet_defense": 8,
+          "quiet_middlegame": 5
+        },
+        "mean_regret_cp": 6.25
+      }
+    },
+    "stable": {
+      "nodes": {
+        "dev": "a8a7",
+        "hits": {
+          "capture_middlegame": 5,
+          "checking_tactic": 6,
+          "kpk": 8,
+          "quiet_attack": 6,
+          "quiet_defense": 7,
+          "quiet_middlegame": 5
+        },
+        "mean_regret_cp": 11.583
+      },
+      "time": {
+        "dev": "e7f6",
+        "hits": {
+          "capture_middlegame": 6,
+          "checking_tactic": 6,
+          "kpk": 8,
+          "quiet_attack": 6,
+          "quiet_defense": 8,
+          "quiet_middlegame": 5
+        },
+        "mean_regret_cp": 6.25
+      }
+    },
+    "stockfish": {
+      "nodes": {
+        "dev": "e7g5",
+        "hits": {
+          "capture_middlegame": 6,
+          "checking_tactic": 6,
+          "kpk": 8,
+          "quiet_attack": 6,
+          "quiet_defense": 7,
+          "quiet_middlegame": 6
+        },
+        "mean_regret_cp": 0
+      },
+      "time": {
+        "dev": "e7g5",
+        "hits": {
+          "capture_middlegame": 6,
+          "checking_tactic": 6,
+          "kpk": 8,
+          "quiet_attack": 6,
+          "quiet_defense": 8,
+          "quiet_middlegame": 6
+        },
+        "mean_regret_cp": 0
+      }
+    }
+  }
+}
