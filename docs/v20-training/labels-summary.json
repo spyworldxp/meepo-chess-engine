@@ -1,0 +1,2021 @@
+{
+  "complete_games": 200,
+  "cross_split_duplicate_positions_removed": 0,
+  "cross_split_duplicate_rows_removed": 0,
+  "dataset_sha256": "d77900355753f610dab8cf07f3f0449fd99996ea287f0ff303cac26539fd5f88",
+  "final_cross_split_shared_positions": 0,
+  "final_games_not_represented": [],
+  "label_input_rows": 2784,
+  "label_output_rows": 2765,
+  "pov": "side to move; WDL [win,draw,loss]/1000; mates use python-chess score(mate_score=30000) plus explicit teacher_mate",
+  "provenance": [
+    {
+      "game_id": 0,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 b5c6 b7c6 d2d3 d7d6",
+      "opening_id": 0,
+      "pg_sha256": "0609dac72e32b9dc876b22ecba9ef3839fcde90e63ad77c886b84c4716e6355d",
+      "split": "train"
+    },
+    {
+      "game_id": 1,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 b5c6 b7c6 d2d3 d7d6",
+      "opening_id": 0,
+      "pg_sha256": "80630a12d21f76821727312c7d40dbb5a6b1753932aaea1a16cea0b7d4151d30",
+      "split": "train"
+    },
+    {
+      "game_id": 2,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 c1g5 f7f6 g5h4 d8b6",
+      "opening_id": 1,
+      "pg_sha256": "d9864e4f3d237ccd154d5a146d5b41b7f998325a9a9cf19c256d4e1b8a4365f3",
+      "split": "train"
+    },
+    {
+      "game_id": 3,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 c1g5 f7f6 g5h4 d8b6",
+      "opening_id": 1,
+      "pg_sha256": "2a75af20c8e1b8f93a98e9d0342aeaec0d8c962a474fa5828c772dd041fd7fa7",
+      "split": "train"
+    },
+    {
+      "game_id": 4,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 c2c3 d8c7 b1a3 a7a6 a3c2 g8f6",
+      "opening_id": 2,
+      "pg_sha256": "0e47efd7e7ce103f0b1f24a6b0465c42e3f85fea98d23b80821cce4f9d6172fe",
+      "split": "train"
+    },
+    {
+      "game_id": 5,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 c2c3 d8c7 b1a3 a7a6 a3c2 g8f6",
+      "opening_id": 2,
+      "pg_sha256": "feeeb5e2fad4b151d0f33a36b0fd996431946f1f43565f456ff8ac99ee9dc096",
+      "split": "train"
+    },
+    {
+      "game_id": 6,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 b8c6 g1f3 f8b4 f1d3 d5e4",
+      "opening_id": 3,
+      "pg_sha256": "ee1d09a828fa3f4238e6d6f88c0df946759efeff42fac0d034d9edb8d7a65b37",
+      "split": "train"
+    },
+    {
+      "game_id": 7,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 b8c6 g1f3 f8b4 f1d3 d5e4",
+      "opening_id": 3,
+      "pg_sha256": "da295be5e0584bbb3f474dbdee9a80fefd3ae62784be55f3ac7303f6e0757225",
+      "split": "train"
+    },
+    {
+      "game_id": 8,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 h2h3 c8f5 c2c3 g8f6",
+      "opening_id": 4,
+      "pg_sha256": "766255f1e2fbff0fb5868b32d370f588d968ca220c2290fc82f1e8e054f260c4",
+      "split": "train"
+    },
+    {
+      "game_id": 9,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 h2h3 c8f5 c2c3 g8f6",
+      "opening_id": 4,
+      "pg_sha256": "ee86ca7fc493db50daaa8b6ae748a1d5826f3df2005e2ac7e2b88206ea306d0e",
+      "split": "train"
+    },
+    {
+      "game_id": 10,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f1d3 b8d7 d1e2 e7e5 f2f4 f8e7",
+      "opening_id": 5,
+      "pg_sha256": "da6ccf8615c95b222d3f8299b3c58cb40c2cdf7d535e55f0712cb21ac2e0b11b",
+      "split": "train"
+    },
+    {
+      "game_id": 11,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f1d3 b8d7 d1e2 e7e5 f2f4 f8e7",
+      "opening_id": 5,
+      "pg_sha256": "1cb382b912b73eedfa986c28274aff03a50577a813b50aacd499f3e96b6a4f09",
+      "split": "train"
+    },
+    {
+      "game_id": 12,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 e7e6 a2a3 b8d7 c4d5 e6d5 g1f3 d7f6",
+      "opening_id": 6,
+      "pg_sha256": "a63680fba3648cba2d525d7f8a5770d8509d469e3f7d66536881336e1f6f3352",
+      "split": "train"
+    },
+    {
+      "game_id": 13,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 e7e6 a2a3 b8d7 c4d5 e6d5 g1f3 d7f6",
+      "opening_id": 6,
+      "pg_sha256": "3c15438d0c7ff3ac0f91df40b03a1b113eb9889a061310c5d55c7051924fa5fa",
+      "split": "train"
+    },
+    {
+      "game_id": 14,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 c7c6 c2c3 c8f5 d1b3 f5c8",
+      "opening_id": 7,
+      "pg_sha256": "83baf78ca05a3b778ffd15268f0de9446185e493d9e241fd8baa3f87cfca99b8",
+      "split": "train"
+    },
+    {
+      "game_id": 15,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 c7c6 c2c3 c8f5 d1b3 f5c8",
+      "opening_id": 7,
+      "pg_sha256": "fc324580bd1b572615d6316856b86f3d98ace9f94ad55b46798b884242d2818a",
+      "split": "train"
+    },
+    {
+      "game_id": 16,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 g7g6 e2e3 c7c6 c1d2 d7d5 b1c3 e7e6",
+      "opening_id": 8,
+      "pg_sha256": "eadc6e8e02e8d9d3ac85bb4b9733b7dca807883007e606ac886871da71399fe7",
+      "split": "train"
+    },
+    {
+      "game_id": 17,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 g7g6 e2e3 c7c6 c1d2 d7d5 b1c3 e7e6",
+      "opening_id": 8,
+      "pg_sha256": "d2944e441b8c86ae1db2a7b56443e45200337fc5e865a085bfd7932fda0bc3e8",
+      "split": "train"
+    },
+    {
+      "game_id": 18,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 e7e6 g2g3 f8e7 g1f3 e8g8 b1c3 c7c5",
+      "opening_id": 9,
+      "pg_sha256": "b183003e728c3204c9adec9e592fb890e9ca0ce16971ad3e37ca06d7f6a25666",
+      "split": "train"
+    },
+    {
+      "game_id": 19,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 e7e6 g2g3 f8e7 g1f3 e8g8 b1c3 c7c5",
+      "opening_id": 9,
+      "pg_sha256": "b10eed979a4659e144ad514f7a1f17720fae900229887d14a314e20a3f06d990",
+      "split": "train"
+    },
+    {
+      "game_id": 20,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 e7e5 b1c3 g8f6 d2d4 b8c6 d4d5 c6d4 c1g5 h7h6",
+      "opening_id": 10,
+      "pg_sha256": "b35e7f5e8280b1daceff28f133afcc882e498211886353faf1ea70a01d87688e",
+      "split": "train"
+    },
+    {
+      "game_id": 21,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 e7e5 b1c3 g8f6 d2d4 b8c6 d4d5 c6d4 c1g5 h7h6",
+      "opening_id": 10,
+      "pg_sha256": "b85b71028142e5c9a722579e1096a73c7b3c0ce56030b581ec276a037cb8bd7f",
+      "split": "train"
+    },
+    {
+      "game_id": 22,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "g1f3 d7d5 g2g3 g8f6 d2d4 c8f5 c2c3 e7e6 c3c4 b8c6",
+      "opening_id": 11,
+      "pg_sha256": "fdafbbe414d7becfc7c897642a71f2d9f678151314cb5d3740bc505125490007",
+      "split": "train"
+    },
+    {
+      "game_id": 23,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "g1f3 d7d5 g2g3 g8f6 d2d4 c8f5 c2c3 e7e6 c3c4 b8c6",
+      "opening_id": 11,
+      "pg_sha256": "120860a9a9eaf148fe39d5269dceefb1879e7e8b5f29c6272801fad5503e9e87",
+      "split": "train"
+    },
+    {
+      "game_id": 24,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d1e2 f8e7 d2d4 d7d5 d4e5 d5c4",
+      "opening_id": 12,
+      "pg_sha256": "b2b844adbd7352dbada1faa21fbf8f3516cff262169952fa0f5da233519033e6",
+      "split": "train"
+    },
+    {
+      "game_id": 25,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d1e2 f8e7 d2d4 d7d5 d4e5 d5c4",
+      "opening_id": 12,
+      "pg_sha256": "3c6ee47167d76dcb9a4f5ca187ce6ce631850ce2c5631f41d55343906e4d08a1",
+      "split": "train"
+    },
+    {
+      "game_id": 26,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 c7c6 b1c3 g8f6 g2g3 d5c4 f1g2 e7e5",
+      "opening_id": 13,
+      "pg_sha256": "b77df2d3fdaaab1176eb798f7ee77a1c2827f744b212fcea780c82090759daa9",
+      "split": "train"
+    },
+    {
+      "game_id": 27,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 c7c6 b1c3 g8f6 g2g3 d5c4 f1g2 e7e5",
+      "opening_id": 13,
+      "pg_sha256": "48b5cd3ef477475d4fa16d402be57ee08ecad7ba4bf6b44f274e2623495d15b3",
+      "split": "train"
+    },
+    {
+      "game_id": 28,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 c7c5 g1f3 b8c6 e2e3 e7e6 b1c3 g8f6 h2h3 h7h6",
+      "opening_id": 14,
+      "pg_sha256": "653ca3ca55796819ea9b17c05f22b141b5cc7d9b01c4360296ede0d2554b936f",
+      "split": "train"
+    },
+    {
+      "game_id": 29,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 c7c5 g1f3 b8c6 e2e3 e7e6 b1c3 g8f6 h2h3 h7h6",
+      "opening_id": 14,
+      "pg_sha256": "d72ec41fd484fa3e49b7f95e8716659c8d04e3784922a56530cd240584ab7a11",
+      "split": "train"
+    },
+    {
+      "game_id": 30,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1f3 a7a6 f1e2 c6d4 e2c4 g7g6",
+      "opening_id": 15,
+      "pg_sha256": "f4952fa02408b442e8eb17d5f0e6932ae7decdc30ff4060fffc21fc289face45",
+      "split": "train"
+    },
+    {
+      "game_id": 31,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1f3 a7a6 f1e2 c6d4 e2c4 g7g6",
+      "opening_id": 15,
+      "pg_sha256": "51aae956478c211a83e2e384e9e7ca78ead9e313ca0602d66e9d7b63944fd019",
+      "split": "train"
+    },
+    {
+      "game_id": 32,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1b5 f8c5 e1g1 g8e7",
+      "opening_id": 16,
+      "pg_sha256": "2f5456774aecca67b2d3befd07fede4282769cd0094571f9cef3ae6d23ed1206",
+      "split": "train"
+    },
+    {
+      "game_id": 33,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1b5 f8c5 e1g1 g8e7",
+      "opening_id": 16,
+      "pg_sha256": "c7ed788a1fb342899abed706cc42aad64a860e6b1b0ac3054ff3a24dd8cf30e6",
+      "split": "train"
+    },
+    {
+      "game_id": 34,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 b1c3 e7e5 b2b4 c5b4 c3d5 b8d7",
+      "opening_id": 17,
+      "pg_sha256": "546e8b05d8941d524a9f0c4fe3d5479134416ee71f93321e48cfbc1d3e091a9d",
+      "split": "train"
+    },
+    {
+      "game_id": 35,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 b1c3 e7e5 b2b4 c5b4 c3d5 b8d7",
+      "opening_id": 17,
+      "pg_sha256": "cba11ede084344b68cfe1f6a15ec75e99b40dea9c0fc528afd5403fef5258c02",
+      "split": "train"
+    },
+    {
+      "game_id": 36,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 c2c3 d7d5 e4e5 a7a6 d2d4 e7e6",
+      "opening_id": 18,
+      "pg_sha256": "0620f4bc090df7324be7f424de4abfced256cef1c739dde028e094987ee3b784",
+      "split": "train"
+    },
+    {
+      "game_id": 37,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 c2c3 d7d5 e4e5 a7a6 d2d4 e7e6",
+      "opening_id": 18,
+      "pg_sha256": "9f24f981755ac4309928aed2d61266079848638af65cd1052fea9f0f3e766ccc",
+      "split": "train"
+    },
+    {
+      "game_id": 38,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 d5e4 c3e4 d8d5 e4g5 b8d7",
+      "opening_id": 19,
+      "pg_sha256": "7fe3c4d6a685657cb18de061026d74a4f33c182839424fb7bcdfd9f97da10527",
+      "split": "train"
+    },
+    {
+      "game_id": 39,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 d5e4 c3e4 d8d5 e4g5 b8d7",
+      "opening_id": 19,
+      "pg_sha256": "f3197b67440956b7f529cda57722caaa9b7bc8409b985474e812411dff3a2330",
+      "split": "train"
+    },
+    {
+      "game_id": 40,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c6 d2d4 d7d5 b1c3 a7a6 c1f4 g8f6 f2f3 b7b5",
+      "opening_id": 20,
+      "pg_sha256": "7586c6c1704cce2c1160b1fc793d41abaa422edf88d71d852c9563554ff36205",
+      "split": "train"
+    },
+    {
+      "game_id": 41,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c6 d2d4 d7d5 b1c3 a7a6 c1f4 g8f6 f2f3 b7b5",
+      "opening_id": 20,
+      "pg_sha256": "a681a498fd6283b39044c0c84f9a35c245091cbffe9286709056b3334b84a4aa",
+      "split": "train"
+    },
+    {
+      "game_id": 42,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f2f3 e7e5 d4e5 d6e5 b1c3 d8e7",
+      "opening_id": 21,
+      "pg_sha256": "bc8dab12fa19fa58100d445e167e5914e519027331b4832dac43a44c8e2ba21e",
+      "split": "train"
+    },
+    {
+      "game_id": 43,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f2f3 e7e5 d4e5 d6e5 b1c3 d8e7",
+      "opening_id": 21,
+      "pg_sha256": "040f88b3310f074e3de46f683bc1ccb865fe9f0963bbd31c9c709e39bcbbfdff",
+      "split": "train"
+    },
+    {
+      "game_id": 44,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 e7e6 e2e3 c7c6 g1f3 g8f6 a2a3 b8d7",
+      "opening_id": 22,
+      "pg_sha256": "4780066b4b8eafe763e47c8d1c655763e910480b3ca494180316677c910c7a07",
+      "split": "train"
+    },
+    {
+      "game_id": 45,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 e7e6 e2e3 c7c6 g1f3 g8f6 a2a3 b8d7",
+      "opening_id": 22,
+      "pg_sha256": "c0e786de69b871f39556741d3255d918944c58f0178f266134a864192f32d347",
+      "split": "train"
+    },
+    {
+      "game_id": 46,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6 c2c4 c7c5 e2e3 b8c6",
+      "opening_id": 23,
+      "pg_sha256": "a98b4622587b6f5063ea15818b1ee7d3ffd61d86a5360e0bd0cccbce6039dd0c",
+      "split": "train"
+    },
+    {
+      "game_id": 47,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6 c2c4 c7c5 e2e3 b8c6",
+      "opening_id": 23,
+      "pg_sha256": "68886bab8f42d77ce6c09c42436945e00641922980282ae16988cd8ecbfbce91",
+      "split": "train"
+    },
+    {
+      "game_id": 48,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 g7g6 b1c3 c7c5 d4c5 d8a5 c1f4 f8g7",
+      "opening_id": 24,
+      "pg_sha256": "978b13946d0e67cae876d38688ff1b87dc5d91f68870092108daa08c11412875",
+      "split": "train"
+    },
+    {
+      "game_id": 49,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 g7g6 b1c3 c7c5 d4c5 d8a5 c1f4 f8g7",
+      "opening_id": 24,
+      "pg_sha256": "e1bd3da9d98d5fb1f619a3e01a6806bd8fe074111bf59409b26ad538c593303b",
+      "split": "train"
+    },
+    {
+      "game_id": 50,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 e7e6 e2e3 c7c5 f1d3 a7a6 a2a3 b7b6",
+      "opening_id": 25,
+      "pg_sha256": "241b5167a71e76d4d307e218b9bbc00d7ac0819ca45cee083bc17e8fc37cddda",
+      "split": "train"
+    },
+    {
+      "game_id": 51,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 e7e6 e2e3 c7c5 f1d3 a7a6 a2a3 b7b6",
+      "opening_id": 25,
+      "pg_sha256": "4956cbce0b2d7dd3cac1779a70f16515a21839eca74facf5355f4e3ab69f87c2",
+      "split": "train"
+    },
+    {
+      "game_id": 52,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "c2c4 e7e5 b1c3 g8f6 a2a3 h7h6 e2e3 d7d6 h2h3 a7a5",
+      "opening_id": 26,
+      "pg_sha256": "7bec17e0094a39315f4aae1f3e0a2dee54374b804f98075cf397a5c2bb78f01b",
+      "split": "train"
+    },
+    {
+      "game_id": 53,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 e7e5 b1c3 g8f6 a2a3 h7h6 e2e3 d7d6 h2h3 a7a5",
+      "opening_id": 26,
+      "pg_sha256": "39c6aa77236f37d388ecf4c2cd025e639f03ba1c648dba9ebaeb44a3f56fc36f",
+      "split": "train"
+    },
+    {
+      "game_id": 54,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "g1f3 d7d5 g2g3 g8f6 d2d4 a7a5 f3e5 b8d7 c2c4 d5c4",
+      "opening_id": 27,
+      "pg_sha256": "9708cffdb7a4eb2dd26451187d1991890dfd827a9fce6aac1f172795883491aa",
+      "split": "train"
+    },
+    {
+      "game_id": 55,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "g1f3 d7d5 g2g3 g8f6 d2d4 a7a5 f3e5 b8d7 c2c4 d5c4",
+      "opening_id": 27,
+      "pg_sha256": "7f5bdf0654c5741c8eb15a937818a745b7274d77e25be8cd65aa9599392e05bf",
+      "split": "train"
+    },
+    {
+      "game_id": 56,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d2d3 c7c6 g1e2 h7h6 c4b3 f8e7",
+      "opening_id": 28,
+      "pg_sha256": "2bf17ddaf780a1249c6f283c025b299281b85fc779b68687957692d87d5d7b58",
+      "split": "train"
+    },
+    {
+      "game_id": 57,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d2d3 c7c6 g1e2 h7h6 c4b3 f8e7",
+      "opening_id": 28,
+      "pg_sha256": "a682c80baa06587c5e1dcbff8007427590546fed759582bca9c162a9714ef860",
+      "split": "train"
+    },
+    {
+      "game_id": 58,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 c7c6 d1c2 d5c4 b1d2 d8d4 e2e3 d4d6",
+      "opening_id": 29,
+      "pg_sha256": "39ca1effb515e838c28c8a7076161cb00f0af5422ded32f358f360e326e82d80",
+      "split": "train"
+    },
+    {
+      "game_id": 59,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 c7c6 d1c2 d5c4 b1d2 d8d4 e2e3 d4d6",
+      "opening_id": 29,
+      "pg_sha256": "b3343b71d3582bdbddf01d4db5c2e88faf03a12c5ddc4a2325f9f8e70ae62da5",
+      "split": "train"
+    },
+    {
+      "game_id": 60,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 c7c5 g1f3 b8c6 a2a3 b7b6 e2e4 g8f6 d1c2 c8b7",
+      "opening_id": 30,
+      "pg_sha256": "fa4ffa76443df1c9a29e616c33c29769b00e8f7f69c978e85677ed670fe1b376",
+      "split": "train"
+    },
+    {
+      "game_id": 61,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 c7c5 g1f3 b8c6 a2a3 b7b6 e2e4 g8f6 d1c2 c8b7",
+      "opening_id": 30,
+      "pg_sha256": "d08edffd97321c26f4c87142613b2d3963850e9d1d3948e7753731f3209805a2",
+      "split": "train"
+    },
+    {
+      "game_id": 62,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 b1c3 b8c6 f1c4 g8f6 c4b5 e7e5 g1f3 c6d4",
+      "opening_id": 31,
+      "pg_sha256": "51e30d2a3c3ff8402dd8dbc7bc1d1c20e1863586b3c5e0c8a3ab308680eb52ac",
+      "split": "train"
+    },
+    {
+      "game_id": 63,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 b1c3 b8c6 f1c4 g8f6 c4b5 e7e5 g1f3 c6d4",
+      "opening_id": 31,
+      "pg_sha256": "0ef5f472751ac7224b062585d392a5a606f80261d74087539b02be9d6a2bbc46",
+      "split": "train"
+    },
+    {
+      "game_id": 64,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 f1b5 d7d6 d2d3 g8e7 b5a4 a7a6",
+      "opening_id": 32,
+      "pg_sha256": "6ca736d305acc4e89bf2dc4d6995009f0f6865a8d77699336434512c96274a4d",
+      "split": "train"
+    },
+    {
+      "game_id": 65,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 f1b5 d7d6 d2d3 g8e7 b5a4 a7a6",
+      "opening_id": 32,
+      "pg_sha256": "0cbe17c8052ff18ee76545dd29071d7c24d2f2b94860b201bc53a6bd5aabe129",
+      "split": "train"
+    },
+    {
+      "game_id": 66,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 f1b5 c8d7 a2a4 a7a6 b5d3 d7g4",
+      "opening_id": 33,
+      "pg_sha256": "dc1c8de7838680ea7b41ae63f5dcd413c55581fd3b678df4165285f7830613d1",
+      "split": "train"
+    },
+    {
+      "game_id": 67,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 f1b5 c8d7 a2a4 a7a6 b5d3 d7g4",
+      "opening_id": 33,
+      "pg_sha256": "31f6c10e3e19baf04f21c2c9f14326f008d430b7c77139c53e78f0ac842376e3",
+      "split": "train"
+    },
+    {
+      "game_id": 68,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 f1b5 g7g6 c2c3 a7a6 b5c6 d7c6",
+      "opening_id": 34,
+      "pg_sha256": "88e0fd662b4508644777c3867a818db3104efd32a55993323658dd744d7b653c",
+      "split": "train"
+    },
+    {
+      "game_id": 69,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 f1b5 g7g6 c2c3 a7a6 b5c6 d7c6",
+      "opening_id": 34,
+      "pg_sha256": "96fc62e19cbaee1f42bf84f60e0d5f9c65db3a9795646a9c7c5b3a7f48f9f40e",
+      "split": "train"
+    },
+    {
+      "game_id": 70,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 f1d3 f8e7 b2b3 b8c6 c2c3 d5e4",
+      "opening_id": 35,
+      "pg_sha256": "91ab36f0a76df7c8d9f03b5c8b54882663c9165c68cc0b2be7d0b6ce99474025",
+      "split": "train"
+    },
+    {
+      "game_id": 71,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 f1d3 f8e7 b2b3 b8c6 c2c3 d5e4",
+      "opening_id": 35,
+      "pg_sha256": "695f11fd86be17f96920c7c705032b5f295ccc4e90070e89c9ab01f9be159f98",
+      "split": "train"
+    },
+    {
+      "game_id": 72,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c6 d2d4 d7d5 b1c3 h7h5 c1e3 d5e4 f2f3 d8b6",
+      "opening_id": 36,
+      "pg_sha256": "c0211530a83e7e1d9de3580b50fa7114d69663191600ccbbd14f05721656c276",
+      "split": "train"
+    },
+    {
+      "game_id": 73,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c6 d2d4 d7d5 b1c3 h7h5 c1e3 d5e4 f2f3 d8b6",
+      "opening_id": 36,
+      "pg_sha256": "3fd4f358759fa7e649f9ef6a9cf4502fc962fd98958dda02f3ada0ab2075a2d1",
+      "split": "train"
+    },
+    {
+      "game_id": 74,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 d7d6 d2d4 g8f6 g1f3 f6e4 f1d3 d6d5 c1e3 c8g4",
+      "opening_id": 37,
+      "pg_sha256": "b8971482c0eae88cd9ebf343c1d5be568f208bafbe80ac73befac5fda85625cf",
+      "split": "train"
+    },
+    {
+      "game_id": 75,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 d7d6 d2d4 g8f6 g1f3 f6e4 f1d3 d6d5 c1e3 c8g4",
+      "opening_id": 37,
+      "pg_sha256": "4c4de2e9e9d922cf52171cbab56264cca934464a68e4496060d55a010db2aa38",
+      "split": "train"
+    },
+    {
+      "game_id": 76,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 e7e6 a2a3 b8d7 e2e3 d7b6 b1c3 d5c4",
+      "opening_id": 38,
+      "pg_sha256": "b824faebe728aa25e0047a636fc7a6e9d0bccf9dde9c681242761f27e02dc813",
+      "split": "train"
+    },
+    {
+      "game_id": 77,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 e7e6 a2a3 b8d7 e2e3 d7b6 b1c3 d5c4",
+      "opening_id": 38,
+      "pg_sha256": "b0670947aefbb807dc7bec455ecd9fedde0f11d37ea2b7994e334bf7a0bd3a08",
+      "split": "train"
+    },
+    {
+      "game_id": 78,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c2c3 a7a6 d1b3 c7c5 c1g5 e7e6",
+      "opening_id": 39,
+      "pg_sha256": "df196b14ce7d102314e1329b97b24eccf91f5c7c5a837eb3807871551ac7b486",
+      "split": "train"
+    },
+    {
+      "game_id": 79,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c2c3 a7a6 d1b3 c7c5 c1g5 e7e6",
+      "opening_id": 39,
+      "pg_sha256": "62bd4f4de17af38497d5f27ed72d024b5e963d6ee11d8439e82ed9b30c1d26fd",
+      "split": "train"
+    },
+    {
+      "game_id": 80,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 g7g6 h2h3 f8g7 a2a3 d7d5 g1f3 e8g8",
+      "opening_id": 40,
+      "pg_sha256": "17aeee198de1b24db705e5f08ea9885534c872608c18e18661436e4474f98e3b",
+      "split": "train"
+    },
+    {
+      "game_id": 81,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 g7g6 h2h3 f8g7 a2a3 d7d5 g1f3 e8g8",
+      "opening_id": 40,
+      "pg_sha256": "ae690b657fac535fb55596f916c17b1df430d6ad4bc30d51a38171af01038ef9",
+      "split": "train"
+    },
+    {
+      "game_id": 82,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 e7e6 c1f4 c7c5 b1c3 d7d5 e2e3 c5d4",
+      "opening_id": 41,
+      "pg_sha256": "d60758b060faf3858c36d97d2cdb23b29b0a27fc45939b3075d3b878940c4182",
+      "split": "train"
+    },
+    {
+      "game_id": 83,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 e7e6 c1f4 c7c5 b1c3 d7d5 e2e3 c5d4",
+      "opening_id": 41,
+      "pg_sha256": "93d7c0ba3627614413e09046f104324ba7e49cf2a1cfc87c3b63412618605db5",
+      "split": "train"
+    },
+    {
+      "game_id": 84,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e4 f8b4 c3d5 b4c5",
+      "opening_id": 42,
+      "pg_sha256": "a027bf1bec4aea2db0cdbad99d45671a7fe8715fe4c558559209b7276bedd8a4",
+      "split": "train"
+    },
+    {
+      "game_id": 85,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e4 f8b4 c3d5 b4c5",
+      "opening_id": 42,
+      "pg_sha256": "f8e07508ed49be8adf882644529e3cd6dcbd6c8643570d49aeb4788e5e29e9bb",
+      "split": "train"
+    },
+    {
+      "game_id": 86,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "g1f3 d7d5 g2g3 g8f6 c2c3 b8d7 d2d4 a7a5 c1f4 a5a4",
+      "opening_id": 43,
+      "pg_sha256": "25b0538785fdd4e4ba95e14eab58934a1baeac2c41c1ee41dda6adcc06bb39fd",
+      "split": "train"
+    },
+    {
+      "game_id": 87,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "g1f3 d7d5 g2g3 g8f6 c2c3 b8d7 d2d4 a7a5 c1f4 a5a4",
+      "opening_id": 43,
+      "pg_sha256": "265591407be32bdca813ca258b129bfe5da6a3a79c41a0fab327629dcf2b3b85",
+      "split": "train"
+    },
+    {
+      "game_id": 88,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d2d3 h7h6 a2a3 c7c6 h2h3 d8c7",
+      "opening_id": 44,
+      "pg_sha256": "b52cbcf93e4f1d231af975673e0012e77d94fba6f550aef2de8d4d265af38f55",
+      "split": "train"
+    },
+    {
+      "game_id": 89,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d2d3 h7h6 a2a3 c7c6 h2h3 d8c7",
+      "opening_id": 44,
+      "pg_sha256": "7be89d35b05f5dfcbf171b663816d46c320b70e00c137a2f63cd14f16c5e92db",
+      "split": "train"
+    },
+    {
+      "game_id": 90,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 c7c6 b1c3 g8f6 d1c2 g7g6 g1f3 c8f5",
+      "opening_id": 45,
+      "pg_sha256": "ed9bf647ee6f267451e7f06f083eb221acc2a6a8815e28c3b833ae9f8df72a84",
+      "split": "train"
+    },
+    {
+      "game_id": 91,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 c7c6 b1c3 g8f6 d1c2 g7g6 g1f3 c8f5",
+      "opening_id": 45,
+      "pg_sha256": "5c170e135bbdd20cb60b1c6ac695cb89777499b2d1edfea4be8f1fd49e812756",
+      "split": "train"
+    },
+    {
+      "game_id": 92,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 c7c5 g1f3 b8c6 g2g3 e7e6 b1c3 d7d6 d1a4 h7h6",
+      "opening_id": 46,
+      "pg_sha256": "49b62bde6fd4081ce08eb696997ceadebd7069653548459c498059a4fc960506",
+      "split": "train"
+    },
+    {
+      "game_id": 93,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 c7c5 g1f3 b8c6 g2g3 e7e6 b1c3 d7d6 d1a4 h7h6",
+      "opening_id": 46,
+      "pg_sha256": "88ef335594186f1f5f8b2d9e6e9cc8776ac4ad67900c47926174a9c0db5f308c",
+      "split": "train"
+    },
+    {
+      "game_id": 94,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1f3 d7d6 d2d4 c5d4 f3d4 e7e6",
+      "opening_id": 47,
+      "pg_sha256": "1b375803e043d588ff9aac52a5fc8d1acabbdea2cc0c32851389fd8ab018d71d",
+      "split": "train"
+    },
+    {
+      "game_id": 95,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1f3 d7d6 d2d4 c5d4 f3d4 e7e6",
+      "opening_id": 47,
+      "pg_sha256": "891d2835f28fd09092faba0aee76bc74575e5bf0d552f8e18f0f0aba036d4bd3",
+      "split": "train"
+    },
+    {
+      "game_id": 96,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4",
+      "opening_id": 48,
+      "pg_sha256": "52a526fb905a4df6a99dc1dfb2d49514f11ed1c4e8c2a74735141f8998436f58",
+      "split": "train"
+    },
+    {
+      "game_id": 97,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4",
+      "opening_id": 48,
+      "pg_sha256": "707a554f0e2398d1314c38fd8e945589d64d44670858da07d09d9391cbbf3c9e",
+      "split": "train"
+    },
+    {
+      "game_id": 98,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 b1c3 c8d7 f1c4 g8f6 e1g1 b8c6",
+      "opening_id": 49,
+      "pg_sha256": "5c68481bc482510408f3d86df2a8312aaa5343c6baa262bc6c24ce1692509054",
+      "split": "train"
+    },
+    {
+      "game_id": 99,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 b1c3 c8d7 f1c4 g8f6 e1g1 b8c6",
+      "opening_id": 49,
+      "pg_sha256": "e74cf867ec7e38d587f81c7d898b9035f15299307aa8bebc01640918644b5074",
+      "split": "train"
+    },
+    {
+      "game_id": 100,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 b1c3 e7e6 h2h3 d7d6 d2d4 c5d4",
+      "opening_id": 50,
+      "pg_sha256": "f194bbb72a8c7274f3b5b85575ece6196dfc7810f7fbfd34ee62c4657c94df22",
+      "split": "train"
+    },
+    {
+      "game_id": 101,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 b1c3 e7e6 h2h3 d7d6 d2d4 c5d4",
+      "opening_id": 50,
+      "pg_sha256": "bb86537c8d04df27723fda82154f80195a7580dd1e5fd46e93941c82329620f5",
+      "split": "train"
+    },
+    {
+      "game_id": 102,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 e4e5 a7a6 c1e3 c8d7 h2h4 c7c5",
+      "opening_id": 51,
+      "pg_sha256": "4590ece2bb6fff60ea0478269c13940c3961ef94622cadb15dfc650197e6da3b",
+      "split": "train"
+    },
+    {
+      "game_id": 103,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 e4e5 a7a6 c1e3 c8d7 h2h4 c7c5",
+      "opening_id": 51,
+      "pg_sha256": "d191c81fb5531dc6fcb1e8af132cc9bfce0481a8dab743b7f8944e074a2d2be5",
+      "split": "train"
+    },
+    {
+      "game_id": 104,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c6 d2d4 d7d5 b1d2 d5e4 d2e4 c8f5 e4c5 g8f6",
+      "opening_id": 52,
+      "pg_sha256": "1a0e99ba5e9c6ffa07a1ef52e1cb1ef2cb3fb37e7f49829b11f261a4f6c78f6b",
+      "split": "train"
+    },
+    {
+      "game_id": 105,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c6 d2d4 d7d5 b1d2 d5e4 d2e4 c8f5 e4c5 g8f6",
+      "opening_id": 52,
+      "pg_sha256": "79ca79ec9cf20dc5a6e2aa088db4ad684a23d14bb88d4be3667654ee521f030f",
+      "split": "train"
+    },
+    {
+      "game_id": 106,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f2f3 e7e6 f1d3 c8d7 c2c3 f8e7",
+      "opening_id": 53,
+      "pg_sha256": "7702b0f03358a690882bcbfd68f3bf983d2b955f458c99a0b51df7c54dcaf196",
+      "split": "train"
+    },
+    {
+      "game_id": 107,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f2f3 e7e6 f1d3 c8d7 c2c3 f8e7",
+      "opening_id": 53,
+      "pg_sha256": "6f809b5b23a1925c2c7a40e404f6e3d3614310517b012e426f9520002dee2d58",
+      "split": "train"
+    },
+    {
+      "game_id": 108,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 f8e7 d1c2 g8f6 g2g3 c7c5",
+      "opening_id": 54,
+      "pg_sha256": "d8dc7b2e19aa677943df3babd51de376002f94267b3e3b060245c93a17d0aa9d",
+      "split": "train"
+    },
+    {
+      "game_id": 109,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 f8e7 d1c2 g8f6 g2g3 c7c5",
+      "opening_id": 54,
+      "pg_sha256": "54fc5e8c4d232e502d83988f807870e8af8bb1200479c022f04c9fb700090bb8",
+      "split": "train"
+    },
+    {
+      "game_id": 110,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 c7c5 e2e3 d8b6 c2c3 b8c6",
+      "opening_id": 55,
+      "pg_sha256": "eff45dda87c872d4ace132811142034798838b64f6de6875761eb014149d1417",
+      "split": "train"
+    },
+    {
+      "game_id": 111,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 c7c5 e2e3 d8b6 c2c3 b8c6",
+      "opening_id": 55,
+      "pg_sha256": "2e1c2fe16741432e92107908c6614c1040a9fdfd1465a1381c83d8439914d659",
+      "split": "train"
+    },
+    {
+      "game_id": 112,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 g7g6 b1c3 d7d6 b2b3 e7e5 c1b2 b8c6",
+      "opening_id": 56,
+      "pg_sha256": "778efdf30fa180078c7b0c6a667688ec9afd8aee0304fc51e0feb39e4eea6419",
+      "split": "train"
+    },
+    {
+      "game_id": 113,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 g7g6 b1c3 d7d6 b2b3 e7e5 c1b2 b8c6",
+      "opening_id": 56,
+      "pg_sha256": "ab88ea7b33d87cbdeee900d5f2de4be79da29ca11ece387b40e54ec70693f1e5",
+      "split": "train"
+    },
+    {
+      "game_id": 114,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 e7e6 g2g3 f8b4 b1c3 e8g8 g1h3 b7b6",
+      "opening_id": 57,
+      "pg_sha256": "ef71380722b844e9138765874b3bc3b7f24e73b0233fae8830ff2e2c8f302019",
+      "split": "train"
+    },
+    {
+      "game_id": 115,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 e7e6 g2g3 f8b4 b1c3 e8g8 g1h3 b7b6",
+      "opening_id": 57,
+      "pg_sha256": "c82c087a7f25d615d7419653d9aa1ec2a2a0a9d3ab41a97c59c027c659242832",
+      "split": "train"
+    },
+    {
+      "game_id": 116,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 e7e5 b1c3 g8f6 e2e4 f8b4 d2d3 d7d6 f1e2 b8c6",
+      "opening_id": 58,
+      "pg_sha256": "2bfe870c0e540fc380a08f439458a96fda9e369eb4634ba64d2f7f910ec631a7",
+      "split": "train"
+    },
+    {
+      "game_id": 117,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 e7e5 b1c3 g8f6 e2e4 f8b4 d2d3 d7d6 f1e2 b8c6",
+      "opening_id": 58,
+      "pg_sha256": "214da6e39ddf0efe4163c89e1c997b41f4fffc4c52dc9df4e4ad6a17ccef439d",
+      "split": "train"
+    },
+    {
+      "game_id": 118,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 d2d4 f8e7 e1g1 a7a5",
+      "opening_id": 59,
+      "pg_sha256": "b173b2673a23f5a5ad62d568d8d89cac09a4ae118136f09e6195ec4af0a723e0",
+      "split": "train"
+    },
+    {
+      "game_id": 119,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 d2d4 f8e7 e1g1 a7a5",
+      "opening_id": 59,
+      "pg_sha256": "c4055a4e15b5baa148e73fcda0894a5c9f9a5f3e36e143ceb374bf352c2b020d",
+      "split": "train"
+    },
+    {
+      "game_id": 120,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d2d4 d7d6 g1f3 b8d7 f3g5 d6d5",
+      "opening_id": 60,
+      "pg_sha256": "847ae367242c18232a4fbe0b3a6b00dd92adbe6d0dfdf400702b071af1da93c8",
+      "split": "train"
+    },
+    {
+      "game_id": 121,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d2d4 d7d6 g1f3 b8d7 f3g5 d6d5",
+      "opening_id": 60,
+      "pg_sha256": "00c5a75a3af310744fa3e45a682953b5ed0acd21005c811715c558f1b01e7a34",
+      "split": "train"
+    },
+    {
+      "game_id": 122,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 c7c6 d1c2 d5c4 b1c3 g8f6 g1f3 a7a6",
+      "opening_id": 61,
+      "pg_sha256": "207513cdc567910a8c9f886faea9fafa3d71c3641831e9491954137fda78cfd7",
+      "split": "train"
+    },
+    {
+      "game_id": 123,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 c7c6 d1c2 d5c4 b1c3 g8f6 g1f3 a7a6",
+      "opening_id": 61,
+      "pg_sha256": "38dec231607a053d4b246deefd461c9d8b7c499096cd29f39b3d2654445728f8",
+      "split": "train"
+    },
+    {
+      "game_id": 124,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 c7c5 g1f3 b8c6 g2g3 e7e6 d1a4 g8f6 d2d3 f8e7",
+      "opening_id": 62,
+      "pg_sha256": "c0ed544a861c398d2628473079b126341cb1b28540cff8d24e8d421d947cf229",
+      "split": "train"
+    },
+    {
+      "game_id": 125,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 c7c5 g1f3 b8c6 g2g3 e7e6 d1a4 g8f6 d2d3 f8e7",
+      "opening_id": 62,
+      "pg_sha256": "009dde721df7598418f69f426013911ee07d463c2d0fb35b33e10304f0ef11a9",
+      "split": "train"
+    },
+    {
+      "game_id": 126,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1e2 a7a6 g2g3 h7h5 h2h4 d7d6",
+      "opening_id": 63,
+      "pg_sha256": "996de36f9d4a282dda3b00a6605be4ff6a8d98d1300e480bcfe50c8ecbd8728a",
+      "split": "train"
+    },
+    {
+      "game_id": 127,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1e2 a7a6 g2g3 h7h5 h2h4 d7d6",
+      "opening_id": 63,
+      "pg_sha256": "a6798e3b215bfa9550a7d5dedce8b2cc8a5561e8dd6472677261b3b34a2fde3f",
+      "split": "train"
+    },
+    {
+      "game_id": 128,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1e2 f8b4 e2d3 h7h6",
+      "opening_id": 64,
+      "pg_sha256": "13a19a5e77fa5bd59f9cc4d83b5d871a82608ef700c1039fc7ac692f519b5840",
+      "split": "train"
+    },
+    {
+      "game_id": 129,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1e2 f8b4 e2d3 h7h6",
+      "opening_id": 64,
+      "pg_sha256": "22db18731fb039a7aaba8126d051a0b0478de3e0f06a3a3f5a1586a250e19a73",
+      "split": "train"
+    },
+    {
+      "game_id": 130,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 f1c4 g7g6 f3g5 e7e6 d2d3 f8g7",
+      "opening_id": 65,
+      "pg_sha256": "2f944045fb5d666b653ad90517fc595a7639403d85ee0c68d41e1ac46992bb5f",
+      "split": "train"
+    },
+    {
+      "game_id": 131,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 f1c4 g7g6 f3g5 e7e6 d2d3 f8g7",
+      "opening_id": 65,
+      "pg_sha256": "2c105f24386385f29c44dda3b25ac400d3e4178f3f7d2138ac894a43337c0a26",
+      "split": "train"
+    },
+    {
+      "game_id": 132,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 c2c3 e7e5 d2d4 e5d4 c3d4 c5d4",
+      "opening_id": 66,
+      "pg_sha256": "7d0988699ceb0fcb075ecedb841f855f605834d006f3a163e6eb6a7348d371f8",
+      "split": "train"
+    },
+    {
+      "game_id": 133,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 c2c3 e7e5 d2d4 e5d4 c3d4 c5d4",
+      "opening_id": 66,
+      "pg_sha256": "311476a7aca25c35ab269405279d10beb4fe1165b1abadc4f968ca401d17e446",
+      "split": "train"
+    },
+    {
+      "game_id": 134,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 f1d3 b8c6 g1f3 a7a5 c1g5 f7f6",
+      "opening_id": 67,
+      "pg_sha256": "8c4394efb97d3982ecd4d4d44fb019a39dc2ba74340cbce7dc39b8ef0969eaba",
+      "split": "train"
+    },
+    {
+      "game_id": 135,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 f1d3 b8c6 g1f3 a7a5 c1g5 f7f6",
+      "opening_id": 67,
+      "pg_sha256": "3502f8760375d6b2f317b163ed6e6a9bf2f7b4ea55d42ccea65002082f9b4c31",
+      "split": "train"
+    },
+    {
+      "game_id": 136,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c6 d2d4 d7d5 f1d3 d8c7 b1d2 b8d7 c2c4 d5e4",
+      "opening_id": 68,
+      "pg_sha256": "7c595b1df50394ad7aba0a46fa03594f3cd37af426f3f1b14b56d7c1c4037a07",
+      "split": "train"
+    },
+    {
+      "game_id": 137,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c6 d2d4 d7d5 f1d3 d8c7 b1d2 b8d7 c2c4 d5e4",
+      "opening_id": 68,
+      "pg_sha256": "e9a24eb270697d2079243a66620a47dd737c63cddff293554cdcb3f9760953a9",
+      "split": "train"
+    },
+    {
+      "game_id": 138,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f2f3 c7c6 a2a4 a7a5 f1d3 b8d7",
+      "opening_id": 69,
+      "pg_sha256": "e6ef1c8c6caa7dc4007fcad78a0dc6c5ee6ca98c71ad261346345f6444161d55",
+      "split": "train"
+    },
+    {
+      "game_id": 139,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 d7d6 d2d4 g8f6 f2f3 c7c6 a2a4 a7a5 f1d3 b8d7",
+      "opening_id": 69,
+      "pg_sha256": "5f579b504a2ec7fbdcb6d370d44bddcbececa61f53745532b64cd38887297242",
+      "split": "train"
+    },
+    {
+      "game_id": 140,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 g8f6 e2e3 c7c5 b1c3 f8e7",
+      "opening_id": 70,
+      "pg_sha256": "993070d4a4ba4e0e57479db4bc9cf38d52987042e7b727b0be31fc3f58771544",
+      "split": "train"
+    },
+    {
+      "game_id": 141,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 g8f6 e2e3 c7c5 b1c3 f8e7",
+      "opening_id": 70,
+      "pg_sha256": "d449801f98054955df2cd82fdf11271ef0432927ab62d4a99275534a6b35fe73",
+      "split": "train"
+    },
+    {
+      "game_id": 142,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 c8f5 c2c4 e7e6 b1d2 f8e7",
+      "opening_id": 71,
+      "pg_sha256": "a561e3dda280ca3e92359d8c9c269c83b3dfd8eb32e8c14c5580e73e111b26cd",
+      "split": "train"
+    },
+    {
+      "game_id": 143,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 c8f5 c2c4 e7e6 b1d2 f8e7",
+      "opening_id": 71,
+      "pg_sha256": "3821706aa5a29bd8af4863c391021b21ad5dc00127c2198548439414c78d1446",
+      "split": "train"
+    },
+    {
+      "game_id": 144,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 g7g6 h2h3 c7c6 c1f4 d8b6 e2e3 b6b2",
+      "opening_id": 72,
+      "pg_sha256": "729bf2b2944f798a9e0a69c3e030ddcfa69d7d88f6bca8bdf6d64f3f83dc2ee8",
+      "split": "train"
+    },
+    {
+      "game_id": 145,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 g7g6 h2h3 c7c6 c1f4 d8b6 e2e3 b6b2",
+      "opening_id": 72,
+      "pg_sha256": "d5c99407eff47211739c4ee1f4922e6954ed0e9c716e49dcf8ff5a3824c5e1ed",
+      "split": "train"
+    },
+    {
+      "game_id": 146,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 d7d5 c4d5 f6d5 c1d2 f8e7",
+      "opening_id": 73,
+      "pg_sha256": "c768973201cc088a7184956f963f58a26601f46f34b6671ab83314e7a6dbb733",
+      "split": "train"
+    },
+    {
+      "game_id": 147,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 e7e6 b1c3 d7d5 c4d5 f6d5 c1d2 f8e7",
+      "opening_id": 73,
+      "pg_sha256": "7eeb57a8a41ef331712894220ddfe523314ab3bd9ccf82adebc654ceb552f09b",
+      "split": "train"
+    },
+    {
+      "game_id": 148,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 e7e5 b1c3 g8f6 e2e4 f8e7 g1e2 d7d6 g2g3 c8g4",
+      "opening_id": 74,
+      "pg_sha256": "c0e1c17d2d3fc8d667f8596d5c075d9bfccceb7a8795d21dcf981950a4aa8b3b",
+      "split": "train"
+    },
+    {
+      "game_id": 149,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 e7e5 b1c3 g8f6 e2e4 f8e7 g1e2 d7d6 g2g3 c8g4",
+      "opening_id": 74,
+      "pg_sha256": "efe0ee07901cab4588b2f1edde9280659cec06f3dae5b9cafef23bad162f404a",
+      "split": "train"
+    },
+    {
+      "game_id": 150,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 a7a5 b2b3 c7c6 c1b2 e7e6",
+      "opening_id": 75,
+      "pg_sha256": "a04ae4d1160021f7d863505c219976c0d011084d5fb69e9cfc292b6f086d728f",
+      "split": "train"
+    },
+    {
+      "game_id": 151,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "g1f3 d7d5 g2g3 g8f6 f1g2 a7a5 b2b3 c7c6 c1b2 e7e6",
+      "opening_id": 75,
+      "pg_sha256": "82029426a3d81d163c91bcb07f1a3a058a6841f6c172f2a0a0e5f9606f9fb404",
+      "split": "train"
+    },
+    {
+      "game_id": 152,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 f1c4 g8f6 g1f3 d7d5 c4e2 b8c6 e4d5 f6d5",
+      "opening_id": 76,
+      "pg_sha256": "c1e269d8a495ff4487389cd5ccdfc47d437ce9f038f6f89aacad035009dc1fca",
+      "split": "train"
+    },
+    {
+      "game_id": 153,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 f1c4 g8f6 g1f3 d7d5 c4e2 b8c6 e4d5 f6d5",
+      "opening_id": 76,
+      "pg_sha256": "dde796b048ecf002829e95222fcfdae47e7877243c1d4d64c611f758f78db531",
+      "split": "train"
+    },
+    {
+      "game_id": 154,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 c8f5 d1b3 d8b6 e2e3 b6b3",
+      "opening_id": 77,
+      "pg_sha256": "e6b6881f3694d38a914ee86754e664cd09901c54ed650a757fcb5a48a38cc089",
+      "split": "train"
+    },
+    {
+      "game_id": 155,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 c7c6 g1f3 c8f5 d1b3 d8b6 e2e3 b6b3",
+      "opening_id": 77,
+      "pg_sha256": "934db9ff95bcd2dc58ade3e8ae4695ccb0a812f84c6f16487e1af6a97f0feaa7",
+      "split": "train"
+    },
+    {
+      "game_id": 156,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 c7c5 g1f3 b8c6 d2d3 d8a5 b1c3 g7g6 a2a3 f8g7",
+      "opening_id": 78,
+      "pg_sha256": "104c89f6dec5300f60f99f8a5485afd50c80820d958bc58a21e26384f84ef3e4",
+      "split": "train"
+    },
+    {
+      "game_id": 157,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 c7c5 g1f3 b8c6 d2d3 d8a5 b1c3 g7g6 a2a3 f8g7",
+      "opening_id": 78,
+      "pg_sha256": "b65b7ade34f00064ebf4b1068cb9992960800a0f5c183c6ab315f376addf6897",
+      "split": "train"
+    },
+    {
+      "game_id": 158,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 b1c3 b8c6 f1c4 g8f6 f2f4 d7d6 a2a3 g7g6",
+      "opening_id": 79,
+      "pg_sha256": "a078e1e8a6da3be504b2feb735c6caa01a0bf955e267679f94297167a25f130e",
+      "split": "train"
+    },
+    {
+      "game_id": 159,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 b1c3 b8c6 f1c4 g8f6 f2f4 d7d6 a2a3 g7g6",
+      "opening_id": 79,
+      "pg_sha256": "e74406490e27f5595d862324332d61f704a16e6ba273109138f2d85eaa4637f7",
+      "split": "train"
+    },
+    {
+      "game_id": 160,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 b1c3 g8e7 d2d4 e5d4 c3e2 e7g6",
+      "opening_id": 80,
+      "pg_sha256": "8c5ed86df4b4befb66a0d268c70b9473ec79a9841913dabf366d257bd22b6a45",
+      "split": "validation"
+    },
+    {
+      "game_id": 161,
+      "game_result": "1/2-1/2",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 b1c3 g8e7 d2d4 e5d4 c3e2 e7g6",
+      "opening_id": 80,
+      "pg_sha256": "e5de58b0baa99542822cb820d9929bb4461aa4f0403753c6e7a5687ac6ab18f0",
+      "split": "validation"
+    },
+    {
+      "game_id": 162,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7 e1g1 g8f6 f1e1 e7e6",
+      "opening_id": 81,
+      "pg_sha256": "c15b45eb5afa07fb878818d59a4d9f6dd2449c3b08bd9526a14618e2c8a22f73",
+      "split": "validation"
+    },
+    {
+      "game_id": 163,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 f1b5 b8d7 e1g1 g8f6 f1e1 e7e6",
+      "opening_id": 81,
+      "pg_sha256": "946d70753f6f4a7be087f49d537c441072ee695baa204ad15904d55fd9980a21",
+      "split": "validation"
+    },
+    {
+      "game_id": 164,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 a2a4 g8f6 e4e5 f6d5 b1c3 d5b4",
+      "opening_id": 82,
+      "pg_sha256": "6c3566d9012746a09ec60a2c73034d0004b9198e13286d59f55afb1574760ad9",
+      "split": "validation"
+    },
+    {
+      "game_id": 165,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 a2a4 g8f6 e4e5 f6d5 b1c3 d5b4",
+      "opening_id": 82,
+      "pg_sha256": "8947e1a97e97dc402fe6036d82b90432427b43c11d94a20ca596105ac11618d9",
+      "split": "validation"
+    },
+    {
+      "game_id": 166,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 a7a6 f1e2 c7c6 a2a4 h7h6",
+      "opening_id": 83,
+      "pg_sha256": "ea7b4884aba7057f0d934837562665c37b8947b204b370158365397b0ce53f91",
+      "split": "validation"
+    },
+    {
+      "game_id": 167,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 b1c3 a7a6 f1e2 c7c6 a2a4 h7h6",
+      "opening_id": 83,
+      "pg_sha256": "3190650825bcddc34c0c8f668805d706d2997db1b62fad7e43cdba24bd43330d",
+      "split": "validation"
+    },
+    {
+      "game_id": 168,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c6 d2d4 d7d5 f1d3 d8c7 e4d5 g8f6 h2h3 c6d5",
+      "opening_id": 84,
+      "pg_sha256": "d9e3009b939255c68a004b9a054880360f886b0e0411f2432e9ea3c73f4df06f",
+      "split": "validation"
+    },
+    {
+      "game_id": 169,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c6 d2d4 d7d5 f1d3 d8c7 e4d5 g8f6 h2h3 c6d5",
+      "opening_id": 84,
+      "pg_sha256": "5c639ed42eca65d2e7b99a43f3cd599825f0d32faead66f8ddf135e19ccb76cc",
+      "split": "validation"
+    },
+    {
+      "game_id": 170,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 d7d6 d2d4 g8f6 g1f3 f6e4 f1d3 d6d5 e1g1 g7g6",
+      "opening_id": 85,
+      "pg_sha256": "7a527a3135104ddf290d65c6ad1a2051b73c614faf8563c2026a8fb4e6fa35d0",
+      "split": "validation"
+    },
+    {
+      "game_id": 171,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 d7d6 d2d4 g8f6 g1f3 f6e4 f1d3 d6d5 e1g1 g7g6",
+      "opening_id": 85,
+      "pg_sha256": "3b44eaa55c49aca1ad9544d8638b1f1897709509dcefa1b61190fcdd487e64aa",
+      "split": "validation"
+    },
+    {
+      "game_id": 172,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 f8e7 e2e3 b8d7 b1c3 g8f6",
+      "opening_id": 86,
+      "pg_sha256": "090eb4871b3f1a82836ec4e921bed5e014f4290843d7c76c8d4ea2a3e662a016",
+      "split": "validation"
+    },
+    {
+      "game_id": 173,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 e7e6 g1f3 f8e7 e2e3 b8d7 b1c3 g8f6",
+      "opening_id": 86,
+      "pg_sha256": "b8a4d3a8b878a7887347c43a6e0f0a2707e25e3988b11d6c156de4057b2bc54f",
+      "split": "validation"
+    },
+    {
+      "game_id": 174,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6 c2c3 c7c5 b1d2 d8b6",
+      "opening_id": 87,
+      "pg_sha256": "d2fa23c3add7d4ece583421a403bf878db5d8a36098af9188c1c5e32d4b3eb43",
+      "split": "validation"
+    },
+    {
+      "game_id": 175,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 g1f3 g8f6 c1f4 e7e6 c2c3 c7c5 b1d2 d8b6",
+      "opening_id": 87,
+      "pg_sha256": "d193e248499338b76b74fcf69787c2543f7e42dbb1d5b5068bba0c7ffc001b25",
+      "split": "validation"
+    },
+    {
+      "game_id": 176,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 g7g6 d1c2 c7c5 e2e3 c5d4 e3d4 d7d5",
+      "opening_id": 88,
+      "pg_sha256": "c3dcdc6f3ecee093378280d5c3f0130895939ca5a6197f5e2f60031fd323d869",
+      "split": "validation"
+    },
+    {
+      "game_id": 177,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 g7g6 d1c2 c7c5 e2e3 c5d4 e3d4 d7d5",
+      "opening_id": 88,
+      "pg_sha256": "388c58139189468163a1ec2ac402cb1a78eed41fd17d31fbde602c2d62a7989c",
+      "split": "validation"
+    },
+    {
+      "game_id": 178,
+      "game_result": "1/2-1/2",
+      "meepo_color": "white",
+      "opening": "d2d4 g8f6 c2c4 e7e6 c1f4 f8b4 f4d2 d8e7 e2e3 c7c6",
+      "opening_id": 89,
+      "pg_sha256": "1f678cd9ea011e961073db1f9404ca30d0fe80bb0356771d92d674d8cfa91d97",
+      "split": "validation"
+    },
+    {
+      "game_id": 179,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 g8f6 c2c4 e7e6 c1f4 f8b4 f4d2 d8e7 e2e3 c7c6",
+      "opening_id": 89,
+      "pg_sha256": "bd4e6d7298965657c09a8fcb3fc499680d916f4290fff9650502a34875f6cac3",
+      "split": "validation"
+    },
+    {
+      "game_id": 180,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e3 d7d6 d2d3 h7h6",
+      "opening_id": 90,
+      "pg_sha256": "fe91b9f9dd101ca6721b222a268e691d34f790e8230203bdfd33eea85bfa1a93",
+      "split": "test"
+    },
+    {
+      "game_id": 181,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 e2e3 d7d6 d2d3 h7h6",
+      "opening_id": 90,
+      "pg_sha256": "c1dbaa4c1722671628bf799666a4d2d57d1c63816d0984a592cac9ca59db8770",
+      "split": "test"
+    },
+    {
+      "game_id": 182,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "g1f3 d7d5 g2g3 g8f6 d2d4 a7a5 c1f4 e7e6 c2c4 b8d7",
+      "opening_id": 91,
+      "pg_sha256": "78c025001356ab040ae4736ab0f5d2481049dcfe59619a1379e958c0b2e639a8",
+      "split": "test"
+    },
+    {
+      "game_id": 183,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "g1f3 d7d5 g2g3 g8f6 d2d4 a7a5 c1f4 e7e6 c2c4 b8d7",
+      "opening_id": 91,
+      "pg_sha256": "bfa4281e16aaa2a3ca2589584750cf9223abce36c2040f1e3cbb1b78fdaf2949",
+      "split": "test"
+    },
+    {
+      "game_id": 184,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d1e2 f8c5 g1f3 d7d6 h2h3 c7c6",
+      "opening_id": 92,
+      "pg_sha256": "a74d03973c4307949c6fc67fb5facb8755a5328b4266781f5035ecc654e2e469",
+      "split": "test"
+    },
+    {
+      "game_id": 185,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 f1c4 g8f6 d1e2 f8c5 g1f3 d7d6 h2h3 c7c6",
+      "opening_id": 92,
+      "pg_sha256": "ba5222f410c963062b90273e4f31e31cdb50c3f07317850be723d02451f1cbd4",
+      "split": "test"
+    },
+    {
+      "game_id": 186,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "d2d4 d7d5 c2c4 c7c6 b1c3 e7e6 c1f4 f8b4 h2h4 g8e7",
+      "opening_id": 93,
+      "pg_sha256": "caaec7d9028c0f2f9e3a3e04f069e50738e56f57a169fef959739fa1f70446b3",
+      "split": "test"
+    },
+    {
+      "game_id": 187,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "d2d4 d7d5 c2c4 c7c6 b1c3 e7e6 c1f4 f8b4 h2h4 g8e7",
+      "opening_id": 93,
+      "pg_sha256": "56933785ec8102529ef7c799e1e80c8359cc3f4b93d7ddf4c5021f6aa5e8a463",
+      "split": "test"
+    },
+    {
+      "game_id": 188,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "c2c4 c7c5 g1f3 b8c6 b1c3 e7e6 e2e4 c6d4 d2d3 d4f3",
+      "opening_id": 94,
+      "pg_sha256": "bde2c38de2adfc4d0163e1979796a381d367bcd6b91d6e0181761f6dfc252ac4",
+      "split": "test"
+    },
+    {
+      "game_id": 189,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "c2c4 c7c5 g1f3 b8c6 b1c3 e7e6 e2e4 c6d4 d2d3 d4f3",
+      "opening_id": 94,
+      "pg_sha256": "19be314bd532d8975ab0c140c15476891b213dc52de787d68581ced31131f478",
+      "split": "test"
+    },
+    {
+      "game_id": 190,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1e2 e7e6 e2f4 f8d6 g2g3 b7b6",
+      "opening_id": 95,
+      "pg_sha256": "51d7a1890f46ded735371d7739a7e9c65216ec8d841fa669d21f3cf1cd2e614b",
+      "split": "test"
+    },
+    {
+      "game_id": 191,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 b1c3 b8c6 g1e2 e7e6 e2f4 f8d6 g2g3 b7b6",
+      "opening_id": 95,
+      "pg_sha256": "2c7370326a40a19a71cefbc95999026eeda0ea0cc4be888e180c07c2f0302ff7",
+      "split": "test"
+    },
+    {
+      "game_id": 192,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 c2c3 d4c3 b1c3 d7d6",
+      "opening_id": 96,
+      "pg_sha256": "884f74cb768148ac2315b0ff66270bcfc3e7ab00d2fe79b2f92474dddbfd38af",
+      "split": "test"
+    },
+    {
+      "game_id": 193,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 c2c3 d4c3 b1c3 d7d6",
+      "opening_id": 96,
+      "pg_sha256": "499f0a0cbc2904db7f2757274ab77b192abe91fdbdc7e50198465bd45fd999df",
+      "split": "test"
+    },
+    {
+      "game_id": 194,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 d7d6 b1c3 b8c6 h2h3 e7e6 f1e2 a7a6",
+      "opening_id": 97,
+      "pg_sha256": "69f58e59fa008b398361f9b066099263b7ae4c8a28cd27e5b3001b6899cc98e3",
+      "split": "test"
+    },
+    {
+      "game_id": 195,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 d7d6 b1c3 b8c6 h2h3 e7e6 f1e2 a7a6",
+      "opening_id": 97,
+      "pg_sha256": "02ee66032061111e61644adeaf9fa209a6a5d3cea86aa5a10690677f8fd5f5d2",
+      "split": "test"
+    },
+    {
+      "game_id": 196,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 c7c5 g1f3 b8c6 f1e2 d7d6 h2h3 g7g6 e1g1 f8g7",
+      "opening_id": 98,
+      "pg_sha256": "bc6165d97f6ea61b048577f0b33f81b035c4e51933cdb18824a44156f270b7fd",
+      "split": "test"
+    },
+    {
+      "game_id": 197,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 c7c5 g1f3 b8c6 f1e2 d7d6 h2h3 g7g6 e1g1 f8g7",
+      "opening_id": 98,
+      "pg_sha256": "c9efe1343e4b641618da575688ceb540491868dd9c7f2be36bdc88556a9f4cae",
+      "split": "test"
+    },
+    {
+      "game_id": 198,
+      "game_result": "0-1",
+      "meepo_color": "white",
+      "opening": "e2e4 e7e6 d2d4 d7d5 f1d3 d5e4 d3e4 h7h6 c2c4 c7c5",
+      "opening_id": 99,
+      "pg_sha256": "9fd2665fe0ceeb6300610b61ede1a09ffecf7796e4d6eda7e6441c790444c8d9",
+      "split": "test"
+    },
+    {
+      "game_id": 199,
+      "game_result": "1-0",
+      "meepo_color": "black",
+      "opening": "e2e4 e7e6 d2d4 d7d5 f1d3 d5e4 d3e4 h7h6 c2c4 c7c5",
+      "opening_id": 99,
+      "pg_sha256": "cca6e1807c768bbb36597978698a6f7fdb5b1a71ef6c573d193ccf6ff2e5a687",
+      "split": "test"
+    }
+  ],
+  "sample": "up to two roots per temporal third/side/game; one optional quiet wrong-move diagnostic per game and two independently labeled nonterminal children",
+  "seed": 2026122720,
+  "split": {
+    "test": {
+      "exactly_equal_position_duplicates": 0,
+      "examples": 277,
+      "forced_quiet_diagnostics": 19,
+      "games": 20,
+      "kind_counts": {
+        "actual_child": 19,
+        "teacher_child": 18,
+        "trajectory_root": 240
+      },
+      "mate_score_examples": 21,
+      "meepo_and_stm": {
+        "black/black": 60,
+        "black/white": 79,
+        "white/black": 78,
+        "white/white": 60
+      },
+      "nonmate_abs_cp_le_1000": 243,
+      "opening_ids": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "phase_counts": {
+        "early": 101,
+        "late": 80,
+        "middle": 96
+      },
+      "stm_counts": {
+        "black": 138,
+        "white": 139
+      }
+    },
+    "train": {
+      "exactly_equal_position_duplicates": 0,
+      "examples": 2213,
+      "forced_quiet_diagnostics": 154,
+      "games": 160,
+      "kind_counts": {
+        "actual_child": 154,
+        "teacher_child": 154,
+        "trajectory_root": 1905
+      },
+      "mate_score_examples": 204,
+      "meepo_and_stm": {
+        "black/black": 479,
+        "black/white": 624,
+        "white/black": 630,
+        "white/white": 480
+      },
+      "nonmate_abs_cp_le_1000": 1942,
+      "opening_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "phase_counts": {
+        "early": 833,
+        "late": 663,
+        "middle": 717
+      },
+      "stm_counts": {
+        "black": 1109,
+        "white": 1104
+      }
+    },
+    "validation": {
+      "exactly_equal_position_duplicates": 0,
+      "examples": 275,
+      "forced_quiet_diagnostics": 19,
+      "games": 20,
+      "kind_counts": {
+        "actual_child": 19,
+        "teacher_child": 19,
+        "trajectory_root": 237
+      },
+      "mate_score_examples": 16,
+      "meepo_and_stm": {
+        "black/black": 60,
+        "black/white": 77,
+        "white/black": 79,
+        "white/white": 59
+      },
+      "nonmate_abs_cp_le_1000": 246,
+      "opening_ids": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "phase_counts": {
+        "early": 107,
+        "late": 81,
+        "middle": 87
+      },
+      "stm_counts": {
+        "black": 139,
+        "white": 136
+      }
+    }
+  },
+  "teacher": {
+    "Hash": 16,
+    "Skill Level": 20,
+    "SyzygyPath": "<empty>",
+    "Threads": 1,
+    "UCI_LimitStrength": false,
+    "UCI_ShowWDL": true,
+    "actual_total_nodes_including_forced_before_dedup": 93088069,
+    "id": "official Stockfish 19",
+    "requested_nodes": 32000,
+    "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+  },
+  "unique_canonical_openings": 100,
+  "within_split_duplicate_rows_removed": 19
+}
