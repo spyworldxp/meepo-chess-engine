@@ -7,6 +7,7 @@ description = "A portable UCI engine with native search and a licensed neural ev
 
 [features]
 reply-history = []
+fast-replies = ["reply-history"]
 default = ["pretrained"]
 pretrained = []
 fitted = []

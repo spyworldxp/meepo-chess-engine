@@ -259,6 +259,9 @@ impl Worker<'_> {
         #[cfg(feature = "reply-history")]
         if _full && !self.in_null {
             if let Some(prev) = self.previous[p] {
+                #[cfg(feature = "fast-replies")]
+                return base + self.replies.score_move(b, prev, m);
+                #[cfg(not(feature = "fast-replies"))]
                 return base
                     + self.replies.score(
                         b.side_to_move() as usize,
