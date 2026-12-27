@@ -1,0 +1,31 @@
+{
+  "scope": "exploratory, not holdout evidence; first two fixed-node V22 losses each color in published order; no time-arm analysis",
+  "criterion": "first played Meepo move with SF root >= -150 cp and played child <= -300 cp, estimated drop >=150 cp, Meepo perspective. Not all losing games satisfy this.",
+  "sf_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "rows": [
+    {
+      "game_index": 0,
+      "color": "white",
+      "screened_meepo_turns": 51,
+      "event": null
+    },
+    {
+      "game_index": 1,
+      "color": "black",
+      "screened_meepo_turns": 61,
+      "event": null
+    },
+    {
+      "game_index": 2,
+      "color": "white",
+      "screened_meepo_turns": 62,
+      "event": null
+    },
+    {
+      "game_index": 3,
+      "color": "black",
+      "screened_meepo_turns": 55,
+      "event": null
+    }
+  ]
+}
