@@ -2,6 +2,7 @@
 """Run Stockfish-only V22 comparisons. Detached engine process pair per game.
 Requires python-chess (1.999 / chess 1.11.2). CPU IDs may be set to fit machine.
 """
+import re
 import argparse, concurrent.futures as cf, datetime, gzip, hashlib, io, json, os, platform, statistics as st, time
 from pathlib import Path
 import chess, chess.engine as E, chess.pgn as P
@@ -28,7 +29,7 @@ def game(j):
     g.headers.update(dict(Event=f'Meepo V22 frozen {mode}',Site='local research system',Date=stamp.strftime('%Y.%m.%d'),Round=str(i+1),White=name if white else 'Stockfish 19',Black='Stockfish 19' if white else name,OpeningId=str(row['id']),BookPly=str(len(row['moves'])),MeepoColor=group(i),Threads='1',HashMiB='16',LimitStrength='false',Skill='20',Resource=('16000 nodes/move' if mode=='nodes' else '50 ms/move'),PinnedCpu=str(core),RunId=manifest))
     for u in row['moves']:m=b.parse_uci(u);tree=tree.add_variation(m);b.push(m)
     assert b.fen()==row['fen'];t0=time.monotonic();log=[]
-    with E.SimpleEngine.popen_uci(path,timeout=30) as m,E.SimpleEngine.popen_uci(sf,timeout=30) as s:
+    with E.SimpleEngine.popen_uci(path,timeout=30,env={**os.environ,"MEEPO_THREAT_STATS":"1"} if tag=="candidate" else None) as m,E.SimpleEngine.popen_uci(sf,timeout=30) as s:
         assert s.id['name']=='Stockfish 19'
         s.configure({'Threads':1,'Hash':16,'Move Overhead':0,'Skill Level':20,'UCI_LimitStrength':False,'SyzygyPath':'<empty>'})
         m.configure({'Hash':16,'Move Overhead':0})
@@ -38,6 +39,13 @@ def game(j):
             is_meepo=b.turn==white;e=m if is_meepo else s;t=time.monotonic();r=e.play(b,lim,info=E.INFO_BASIC|E.INFO_SCORE,game=token);ms=(time.monotonic()-t)*1000
             assert r.move in b.legal_moves
             inf=r.info;log.append(dict(ply=b.ply()+1,meepo=is_meepo,ms=round(ms,3),nodes=inf.get('nodes'),depth=inf.get('depth'),info_ms=round(inf['time']*1000,2) if 'time' in inf else None))
+            if is_meepo and tag=='candidate':
+                match=re.fullmatch(r'threat-proof visits (\d+) proofs (\d+) vetoes (\d+) total-nodes (\d+)',inf.get('string',''))
+                if not match:raise RuntimeError(('missing V22 proof telemetry',inf))
+                visits,proofs,vetoes,total=map(int,match.groups())
+                assert 0<=vetoes<=proofs and visits<=min(4096,2000 if mode=='nodes' else 4096) and visits<=total
+                if mode=='nodes':assert total<=16000
+                log[-1].update(threat_visits=visits,threat_proofs=proofs,threat_vetoes=vetoes,actual_total_nodes=total)
             tree=tree.add_variation(r.move);b.push(r.move)
     g.headers.update(Result=o.result(),Termination=o.termination.name,ElapsedSeconds=f'{time.monotonic()-t0:.3f}')
     txt=str(g)+'\n\n';score=outcome_score(P.read_game(io.StringIO(txt)),row,i);assert len(log)==b.ply()-len(row['moves'])
