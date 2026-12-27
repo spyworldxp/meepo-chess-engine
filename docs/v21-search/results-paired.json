@@ -1,0 +1,174 @@
+{
+  "bootstrap_draws": 25000,
+  "match_side_of_expansion_gate": false,
+  "modes": {
+    "nodes": {
+      "candidate_wdl": [
+        0,
+        2,
+        30
+      ],
+      "outright_wins": {
+        "delta_percentage_points": 0.0,
+        "fewer_by_game": 0,
+        "fewer_by_opening": 0,
+        "illustrative_exact_sign_flip_p_two_sided": 1.0,
+        "more_by_game": 0,
+        "more_by_opening": 0,
+        "opening_cluster_bootstrap_95_percentile_pp": [
+          0.0,
+          0.0
+        ],
+        "opening_pair_delta_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_by_game": 32,
+        "same_by_opening": 16
+      },
+      "scores": {
+        "delta_percentage_points": 1.5625,
+        "fewer_by_game": 1,
+        "fewer_by_opening": 1,
+        "illustrative_exact_sign_flip_p_two_sided": 1.0,
+        "more_by_game": 2,
+        "more_by_opening": 2,
+        "opening_cluster_bootstrap_95_percentile_pp": [
+          -3.125,
+          6.25
+        ],
+        "opening_pair_delta_fractions": [
+          0.0,
+          -0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ],
+        "same_by_game": 29,
+        "same_by_opening": 13
+      },
+      "stable_to_candidate_transition_counts": {
+        "D->L": 1,
+        "L->D": 2,
+        "L->L": 29
+      },
+      "stable_wdl": [
+        0,
+        1,
+        31
+      ]
+    },
+    "time": {
+      "candidate_wdl": [
+        0,
+        5,
+        27
+      ],
+      "outright_wins": {
+        "delta_percentage_points": 0.0,
+        "fewer_by_game": 0,
+        "fewer_by_opening": 0,
+        "illustrative_exact_sign_flip_p_two_sided": 1.0,
+        "more_by_game": 0,
+        "more_by_opening": 0,
+        "opening_cluster_bootstrap_95_percentile_pp": [
+          0.0,
+          0.0
+        ],
+        "opening_pair_delta_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_by_game": 32,
+        "same_by_opening": 16
+      },
+      "scores": {
+        "delta_percentage_points": 3.125,
+        "fewer_by_game": 2,
+        "fewer_by_opening": 1,
+        "illustrative_exact_sign_flip_p_two_sided": 0.625,
+        "more_by_game": 4,
+        "more_by_opening": 3,
+        "opening_cluster_bootstrap_95_percentile_pp": [
+          -3.125,
+          9.375
+        ],
+        "opening_pair_delta_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.25,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_by_game": 26,
+        "same_by_opening": 12
+      },
+      "stable_to_candidate_transition_counts": {
+        "D->D": 1,
+        "D->L": 2,
+        "L->D": 4,
+        "L->L": 25
+      },
+      "stable_wdl": [
+        0,
+        3,
+        29
+      ]
+    }
+  },
+  "opening_book_sha256": "a39c3e8a16ce7fa0f2515d5bb7077931105941094b7455830fddcfd13b69cb2e",
+  "preregistered_openings": 16,
+  "sampling_unit": "whole opening pair in matched arms; bootstrap illustrative, small finite panel",
+  "target_90pct_outright_attained_in_both": false,
+  "total_legally_replayed_games": 128
+}
