@@ -1,0 +1,50 @@
+{
+  "default": {
+    "passed": 21,
+    "result_lines": [
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  "reply": {
+    "passed": 23,
+    "result_lines": [
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  "fast": {
+    "passed": 24,
+    "result_lines": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  "perft": [
+    "perft depth 5 nodes 4865609 time 0.017s",
+    "perft depth 4 nodes 4085603 time 0.009s"
+  ],
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "candidate_source": "b937df69a203215a1bdcc89f5a9a6aaaa8646e37",
+  "protocol_commit": "f57b67b",
+  "engine_hashes": {
+    "stable": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+    "v18": "18c0eecf0f56ff89a5bdf52a638d1d3993ed83ef2dca77df875bb09aec3a0895",
+    "v19": "ee2c1caa26f000cb42ad94c417b2369e68f6f6c5728c917bbc199406571b5d68",
+    "sf19": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+  },
+  "verified_hashes_for_all_seven_rows": true,
+  "cpu": "Intel Core Ultra 7 265K, CPUs 12-15, nice 15; parity CPU 12",
+  "feature": "fast-replies implies reply-history; default unchanged",
+  "build": "cargo build --offline --release --locked --features fast-replies"
+}

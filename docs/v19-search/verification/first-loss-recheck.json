@@ -1,0 +1,150 @@
+{
+  "nodes": 512000,
+  "game_index": 12,
+  "moves": [
+    {
+      "ply": 18,
+      "san": "Qf3",
+      "fen": "r1b1k2r/p1p1qppp/2pp1n2/b7/4P3/P1N4P/1PPB1PP1/R2QKB1R w KQkq - 1 10",
+      "best": {
+        "cp": 5,
+        "move": "d1f3",
+        "depth": 20,
+        "nodes": 512023
+      },
+      "played": {
+        "cp": 5,
+        "move": "d1f3",
+        "depth": 20,
+        "nodes": 512023
+      },
+      "regret": 0
+    },
+    {
+      "ply": 20,
+      "san": "O-O-O",
+      "fen": "r1b2rk1/p1p1qppp/2pp1n2/b7/4P3/P1N2Q1P/1PPB1PP1/R3KB1R w KQ - 3 11",
+      "best": {
+        "cp": 1,
+        "move": "f1d3",
+        "depth": 22,
+        "nodes": 512181
+      },
+      "played": {
+        "cp": -17,
+        "move": "e1c1",
+        "depth": 22,
+        "nodes": 512247
+      },
+      "regret": 18
+    },
+    {
+      "ply": 22,
+      "san": "Qxc3",
+      "fen": "r1b2rk1/p1p1qppp/2pp1n2/8/4P3/P1b2Q1P/1PPB1PP1/2KR1B1R w - - 0 12",
+      "best": {
+        "cp": -17,
+        "move": "d2c3",
+        "depth": 19,
+        "nodes": 512025
+      },
+      "played": {
+        "cp": -57,
+        "move": "f3c3",
+        "depth": 20,
+        "nodes": 512073
+      },
+      "regret": 40
+    },
+    {
+      "ply": 24,
+      "san": "Re1",
+      "fen": "r1b2rk1/p1p1qppp/2pp4/8/4n3/P1Q4P/1PPB1PP1/2KR1B1R w - - 0 13",
+      "best": {
+        "cp": -46,
+        "move": "c3c6",
+        "depth": 18,
+        "nodes": 512236
+      },
+      "played": {
+        "cp": -202,
+        "move": "d1e1",
+        "depth": 20,
+        "nodes": 512328
+      },
+      "regret": 156
+    },
+    {
+      "ply": 26,
+      "san": "Qc4",
+      "fen": "r1b2rk1/p1p2ppp/2ppq3/8/4n3/P1Q4P/1PPB1PP1/2K1RB1R w - - 2 14",
+      "best": {
+        "cp": -240,
+        "move": "c3b3",
+        "depth": 18,
+        "nodes": 512536
+      },
+      "played": {
+        "cp": -215,
+        "move": "c3c4",
+        "depth": 20,
+        "nodes": 512146
+      },
+      "regret": -25
+    },
+    {
+      "ply": 28,
+      "san": "Kxd2",
+      "fen": "r1b2rk1/p1p2ppp/2ppq3/8/2Q5/P6P/1PPn1PP1/2K1RB1R w - - 0 15",
+      "best": {
+        "cp": -218,
+        "move": "c1d2",
+        "depth": 19,
+        "nodes": 512161
+      },
+      "played": {
+        "cp": -218,
+        "move": "c1d2",
+        "depth": 19,
+        "nodes": 512161
+      },
+      "regret": 0
+    },
+    {
+      "ply": 30,
+      "san": "Kd1",
+      "fen": "r1b2rk1/p1p2ppp/2pp3q/8/2Q5/P6P/1PPK1PP1/4RB1R w - - 1 16",
+      "best": {
+        "cp": -221,
+        "move": "d2d1",
+        "depth": 19,
+        "nodes": 512026
+      },
+      "played": {
+        "cp": -221,
+        "move": "d2d1",
+        "depth": 19,
+        "nodes": 512026
+      },
+      "regret": 0
+    },
+    {
+      "ply": 32,
+      "san": "Qc3",
+      "fen": "r1b2rk1/p1p2ppp/2pp1q2/8/2Q5/P6P/1PP2PP1/3KRB1R w - - 3 17",
+      "best": {
+        "cp": -222,
+        "move": "d1c1",
+        "depth": 20,
+        "nodes": 512350
+      },
+      "played": {
+        "cp": -228,
+        "move": "c4c3",
+        "depth": 18,
+        "nodes": 512142
+      },
+      "regret": 6
+    }
+  ]
+}

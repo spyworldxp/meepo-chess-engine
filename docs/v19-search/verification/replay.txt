@@ -1,0 +1,8 @@
+stable-sf19-16kn {'losses': 16}
+stable-sf19-50ms {'losses': 15, 'draws': 1}
+v19-sf19-16kn {'draws': 2, 'losses': 14}
+v19-sf19-50ms {'losses': 13, 'draws': 3}
+v19-stable-16kn {'draws': 6, 'wins': 6, 'losses': 4}
+v19-stable-50ms {'draws': 10, 'wins': 3, 'losses': 3}
+v19-v18-50ms {'losses': 3, 'draws': 9, 'wins': 4}
+112/112 PGN and JSON games agree with independent legal outcome replay.
