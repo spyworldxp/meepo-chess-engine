@@ -1,0 +1,24 @@
+[package]
+name = "meepo-board-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+publish = false
+description = "Independent, orthodox chess board and perft for Meepo"
+
+[lib]
+name = "meepo_board"
+path = "src/lib.rs"
+
+[[bin]]
+name = "meepo-perft"
+path = "src/main.rs"
+
+# Keep the debug consistency checks active but make millions of perft edges practical.
+[profile.test]
+opt-level = 2
+debug-assertions = true
+
+[profile.release]
+codegen-units = 1
+lto = "thin"

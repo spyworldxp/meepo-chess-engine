@@ -1,0 +1,70 @@
+# Meepo board core · Stage 1
+
+An independent orthodox-chess core in Rust, based on the stable Meepo repository but **not linked into the stable playing engine**. This crate has no dependencies. It implements legal moves, reversible position updates and perft. It does not evaluate a position, choose a move, accept UCI game commands, or claim a gain in playing strength.
+
+## Reproduce
+
+From this directory:
+
+```sh
+cargo fmt --all --check
+cargo clippy --offline --locked --all-targets -- -D warnings
+cargo test --offline --locked -- --nocapture            # optimized test build WITH debug assertions
+cargo test --offline --locked --release -- --nocapture  # shipping semantics
+cargo build --release --offline --locked
+target/release/meepo-perft 5
+target/release/meepo-perft 4 'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1'
+
+# Optional test-only dependency: Python 3.12 with chess==1.11.2.
+python tools/oracle.py
+python tools/oracle.py --seed 0xA73C09 --games 128 --plies 144
+
+# Regenerate and check original magic multipliers independently.
+rustc -O tools/generate_magics.rs -o /tmp/meepo-magic-gen
+/tmp/meepo-magic-gen | cmp - src/generated_magics.rs
+```
+
+The CLI accepts a depth from 0 through 8, optionally followed by a single quoted six-field FEN. The `oracle` subcommand consumes one FEN per input line and returns a depth-two count, tab, and legal UCI-coordinate moves; this is test plumbing, **not** the UCI protocol.
+
+## Design
+
+- A1 is square 0; H8 is square 63. Twelve piece bitboards, two aggregate occupancies and a 64-entry mailbox are kept in sync.
+- Original, reproducibly generated unsigned-multiply magic tables cover 102,400 rook and 5,248 bishop blocker subsets. Initialization builds each table once. A separately written between-squares oracle checks all 107,648 entries, with off-mask occupancy both cleared and filled.
+- A move packs two 6-bit square indices and a 4-bit flag into two bytes. A stack-local 512-entry list has headroom even for syntactically constructed positions: the FEN reader limits each side to sixteen pieces; no one piece generates more than 27 pseudo-moves. Promotion choices are emitted separately.
+- Perft filters pseudo-moves by the king's safety **after making them**, even at the last ply. Castling checks the origin and transit square separately; en passant removes the captured pawn before testing king safety.
+- Release undo saves irreversible metadata, the previous key and captured piece (at most 24 bytes). Inverse moves restore piece placement. Debug builds independently derive bitboards/occupancy and hash after every make and unmake, then compare the restored whole position to its saved pre-move snapshot.
+- Piece and state changes update an incremental Zobrist key. Clocks are stored but not part of repetition identity. The key includes an en-passant file only when a legally usable capture exists (not when every capture exposes the king).
+- Sliding tables allocate once during setup. After setup, legal generation and recursive perft use fixed stack space per ply and perform no heap allocation. This is tested using a counting allocator. No search loop exists in Stage 1.
+- FEN rejects malformed input, missing/extra kings, excess material, back-rank pawns, inconsistent castling/en-passant, invalid clocks and a side that has just left itself in check. This is local validation, **not** proof an arbitrary position is historically reachable. Clock counters saturate at `u32::MAX`. Orthodox chess only, no Chess960. Perft counts moves, ignoring repetition and claimable draws as intended.
+
+## Stage 1 evidence
+
+Verified on Linux x86-64 with Rust 1.100.1. All expected values were fixed before the tests ran; none were changed.
+
+| Position | d1 | d2 | d3 | d4 | d5 |
+|---|---:|---:|---:|---:|---:|
+| Standard start | 20 | 400 | 8,902 | 197,281 | 4,865,609 |
+| Supplied Kiwipete | 48 | 2,039 | 97,862 | 4,085,603 | not requested |
+| Supplied rook endgame | 14 | 191 | 2,812 | 43,238 | 674,624 |
+
+Debug-assertions and release profiles each passed **14 tests** (13 library, 1 allocator); rustfmt and Clippy with warnings denied passed. The seeded board-state test made and unwound **3,666 legal moves**, checking complete state after each undo. The new double-push test checks the target after both colors push, before any reply is made: the unchanged perft tests caught an incorrect target during development.
+
+The independent Python oracle compares exact legal move lists, duplicates and all depth-two leaf counts, not just the number of legal moves. Python 3.12.13, python-chess 1.999 (chess 1.11.2):
+
+| Seed | Positions | Legal moves | Depth-2 leaves | Mismatches |
+|---|---:|---:|---:|---:|
+| `0x4d4545504f3233` | 1,984 | 41,037 | 1,049,877 | 0 |
+| Holdout `0xA73C09` | 5,095 | 100,972 | 2,443,026 | 0 |
+
+The runs reuse curated positions; their counts are not additive as unique positions. A further local Stockfish 19 perft comparison agreed on the three supplied deepest depths and two extra reference positions (422,333 and 2,103,487 at depth four). These are rule tests, **not matches**. Example warm release observations were 61.2M perft leaves/s (start d5), 58.4M (Kiwipete d4), and 41.4M (rook endgame d5). These are single-host observations, not search NPS or strength evidence.
+
+## Acceptance gates for later work (not implementation)
+
+1. **Board and perft:** this stage. Stop for approval.
+2. **Plain search, evaluation and UCI:** one side-to-move `evaluate(position)` with material/PST; iterative deepening, plain negamax alpha-beta, basic quiescence and UCI. Establish a plain minimax comparator with TT, quiescence and selective features off. Implement history-aware draw logic (threefold, 50-move, insufficient material), distinguish mate from draw, and guarantee a legal timeout fallback and the last fully completed iteration. Add mate-in-1/2/3, stalemate, repetition, timeout, counting-allocator and deterministic fixed-depth search-bench tests. A TT key alone is not a draw detector. Stop for approval.
+3. **TT and ordering:** store depth, bound, score and best move. Normalize mate scores by ply on both store and probe, exercise different plies, and avoid history-dependent cutoffs. Order TT move, winning captures/promotions (SEE and MVV-LVA), killers, history, losing captures. Prepare a pinned fastchess SPRT two-build comparison with paired colors, fixed opening suite and equal resources. Stop for approval.
+4. **PVS and guarded selectivity:** separately commit and make switchable PVS and each of the four safety rules. (a) Extend checked nodes by one ply with a safe absolute ply limit. (b) No null move in check, in PV, twice consecutively or without non-pawn material; no unverified mate scores from null. (c) Reduce only quiet, non-checking moves outside check; smaller reductions in PV or when attacking the king zone; retry full depth if alpha is exceeded. (d) At checked qsearch nodes, forbid stand pat, search every legal evasion and detect mate; otherwise search captures and promotions. No post-search mate verifier. Test each toggle against the non-selective baseline and stop for approval.
+5. **NNUE:** ask the owner about the network, license and training data before starting. Incremental accumulators must agree with full rebuilds across special-move paths; keep the evaluation interface unchanged. Stop for approval.
+6. **Lazy SMP:** validate single-thread reproducibility, safe shared TT behavior and production resource constraints; compare strength using SPRT before any Elo claim. Stop for approval.
+
+At **every** stage: report exactly what ran, give known limits, and wait for explicit approval. Do not promote the research engine to stable because a perft test or isolated tactical test passed. No Stockfish win rate or Elo gain is asserted.
