@@ -150,9 +150,10 @@ impl Position {
         let mut count = 0;
         for i in 0..list.len {
             let m = list.moves[i];
-            let undo = self.make(m);
+            // This private legality probe never calls evaluate or exposes the child.
+            let undo = self.make_internal::<false>(m);
             let legal = !self.in_check(us);
-            self.unmake(m, undo);
+            self.unmake_internal::<false>(m, undo);
             if legal {
                 list.moves[count] = m;
                 count += 1;

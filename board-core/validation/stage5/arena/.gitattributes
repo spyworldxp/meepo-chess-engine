@@ -1,0 +1,3 @@
+# Preserve the final blank line emitted by fastchess in the original match evidence.
+*.pgn whitespace=-blank-at-eof
+match.log whitespace=-blank-at-eof

@@ -66,6 +66,7 @@ pub struct SearchStats {
 /// Allocate once before starting the search clock. No ordering state is shared
 /// between workers. Switching features clears the previous search semantics.
 pub struct SearchMemory {
+    nnue: bool,
     features: SearchFeatures,
     stats: SearchStats,
     tt: Table,
@@ -74,6 +75,7 @@ pub struct SearchMemory {
 impl SearchMemory {
     pub fn new(hash_mb: usize) -> Self {
         Self {
+            nnue: false,
             features: SearchFeatures::default(),
             stats: SearchStats::default(),
             tt: Table::new(hash_mb),
@@ -102,6 +104,10 @@ impl SearchMemory {
         use_tt: bool,
         order: bool,
     ) -> SearchResult {
+        if self.nnue != p.acc.enabled {
+            self.clear();
+            self.nnue = p.acc.enabled;
+        }
         self.stats = SearchStats::default();
         search_inner(p, history, limits, stop, Some(self), use_tt, order)
     }

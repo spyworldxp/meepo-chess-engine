@@ -1,0 +1,61 @@
+trial	type	mode	output
+1	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=39919373
+1	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=72110137
+1	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=40 nps=990113
+1	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=20 nps=1244130
+1	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=91 nps=1243701
+1	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=144 nps=1090548
+2	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=145 nps=1084012
+2	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=88 nps=1290743
+2	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=19 nps=1274379
+2	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=34 nps=1154903
+2	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=53687769
+2	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=44961163
+3	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=41413736
+3	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=54604263
+3	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=33 nps=1199170
+3	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=20 nps=1239565
+3	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=96 nps=1187293
+3	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=166 nps=942068
+4	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=207 nps=759106
+4	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=91 nps=1249347
+4	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=19 nps=1271813
+4	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=33 nps=1197384
+4	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=67823093
+4	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=65058926
+5	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=42709066
+5	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=55140277
+5	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=34 nps=1166037
+5	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=25 nps=1004104
+5	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=102 nps=1110452
+5	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=134 nps=1171775
+6	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=165 nps=951038
+6	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=108 nps=1050524
+6	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=20 nps=1243058
+6	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=35 nps=1115144
+6	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=54247101
+6	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=39971896
+7	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=44942908
+7	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=61130315
+7	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=36 nps=1099502
+7	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=20 nps=1257877
+7	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=89 nps=1270057
+7	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=143 nps=1095966
+8	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=136 nps=1150384
+8	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=154 nps=738871
+8	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=46 nps=550969
+8	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=33 nps=1183323
+8	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=54130289
+8	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=40138352
+9	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=40201469
+9	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=53886070
+9	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=59 nps=672766
+9	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=23 nps=1069684
+9	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=93 nps=1219600
+9	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=135 nps=1162031
+10	6	classical	info string bench positions=3 depth=6 quiescence=true nodes=157218 time_ms=223 nps=703728
+10	6	nnue	info string bench positions=3 depth=6 quiescence=true nodes=114186 time_ms=92 nps=1228432
+10	5	classical	info string bench positions=3 depth=5 quiescence=true nodes=25352 time_ms=24 nps=1049657
+10	5	nnue	info string bench positions=3 depth=5 quiescence=true nodes=40060 time_ms=33 nps=1178480
+10	eval	classical	mode=classical calls=1000000 checksum=-2999997 elapsed_ns=56732179
+10	eval	nnue	mode=nnue calls=1000000 checksum=72333280 elapsed_ns=68844530

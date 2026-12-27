@@ -1,0 +1,12 @@
+{
+  "games": 200,
+  "distinct_paired_openings": 100,
+  "W": 0,
+  "D": 0,
+  "L": 200,
+  "endings": {
+    "CHECKMATE": 200
+  },
+  "median_new_plies": 63.0,
+  "plies": 13414
+}

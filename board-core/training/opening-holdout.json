@@ -1,0 +1,21 @@
+{
+  "model_sha256": "9087f0b30a86303e71488117f5a4948a30fcae19fa0a2e5138fa559aa407b8fd",
+  "panel_sha256": "3ba43ce9091fdb3474e1dad662063cf491736a2e21bf04da0c8c92a9b135c4cd",
+  "network": {
+    "rows": 100,
+    "mean_absolute_cp": 42.66,
+    "median_absolute_cp": 30.5,
+    "clipped_mae_cp": 42.66,
+    "win_proxy_mae": 0.052706180007564905,
+    "rmse_cp": 56.60053003285393
+  },
+  "zero": {
+    "rows": 100,
+    "mean_absolute_cp": 44.96,
+    "median_absolute_cp": 44.0,
+    "clipped_mae_cp": 44.96,
+    "win_proxy_mae": 0.055735767457317835,
+    "rmse_cp": 51.788415693087195
+  },
+  "note": "SF19 8,192-node balanced opening screening values, not rank labels or game results"
+}

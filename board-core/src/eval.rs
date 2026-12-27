@@ -37,6 +37,9 @@ const PHASE: [i32; 7] = [0, 0, 1, 1, 2, 4, 0];
 /// Positive favors the side to move. This is a static position score, *not*
 /// a checkmate, repetition, rule-50 or stalemate test (search handles those).
 pub fn evaluate(p: &Position) -> i32 {
+    if p.acc.enabled {
+        return p.nnue_score();
+    }
     let (mut middle, mut ending, mut phase) = (0, 0, 0);
     for (sq, &v) in p.squares.iter().enumerate() {
         if v == EMPTY {

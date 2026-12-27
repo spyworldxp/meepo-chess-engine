@@ -513,3 +513,43 @@ fn stage3_node_limit_returns_last_fully_completed_depth() {
     );
     assert_eq!(p, p0);
 }
+
+#[test]
+fn learned_leaf_plain_alphabeta_matches_exhaustive_minimax_and_mates() {
+    for (f, depth, mate) in [
+        (START, 3, None),
+        ("7k/8/8/3pP3/8/8/8/K7 w - d6 0 9", 3, None),
+        ("7k/8/5KQ1/8/8/8/8/8 w - - 0 1", 1, Some(1)),
+        ("7k/8/1Q6/5K2/8/8/8/8 w - - 0 1", 3, Some(3)),
+        ("7k/8/6Q1/5K2/8/8/8/8 w - - 0 1", 5, Some(5)),
+    ] {
+        let mut p = board(f);
+        p.set_nnue(true);
+        let (sc, choices) = optimal(&mut p, depth, false, &mut Visits::default());
+        let r = run(&mut p, &[], limits(depth, false));
+        assert_eq!(r.score, sc, "{f}");
+        assert!(choices.contains(&r.best_move.unwrap()));
+        if let Some(plies) = mate {
+            assert_eq!(sc, MATE - plies);
+            let mut memory = SearchMemory::new(1);
+            memory.set_features(SearchFeatures {
+                pvs: true,
+                null_move: true,
+                lmr: true,
+                check_extension: true,
+            });
+            for qs in [true, false] {
+                let r = memory.search(
+                    &mut p,
+                    &[],
+                    limits(depth, qs),
+                    &AtomicBool::new(false),
+                    true,
+                    true,
+                );
+                assert_eq!(r.score, sc, "{f} qs={qs}");
+                assert!(choices.contains(&r.best_move.unwrap()));
+            }
+        }
+    }
+}

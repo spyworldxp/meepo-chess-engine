@@ -52,6 +52,7 @@ fn piece_key(sq: u8, p: u8) -> u64 {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Position {
+    pub(crate) acc: crate::nnue::Acc,
     pub(crate) squares: [u8; 64],
     pub(crate) bb: [[u64; 7]; 2],
     pub(crate) occ: [u64; 2],
@@ -94,7 +95,7 @@ const fn castle_mask(sq: u8) -> u8 {
 
 /// Return the two rook squares for a castle encoded as a king move to g/c.
 #[inline]
-fn castle_rook(to: u8) -> (u8, u8) {
+pub(crate) fn castle_rook(to: u8) -> (u8, u8) {
     match to {
         6 | 62 => (to + 1, to - 1),
         2 | 58 => (to - 2, to + 1),
@@ -105,6 +106,7 @@ fn castle_rook(to: u8) -> (u8, u8) {
 impl Position {
     pub(crate) fn empty() -> Self {
         Self {
+            acc: Default::default(),
             squares: [EMPTY; 64],
             bb: [[0; 7]; 2],
             occ: [0; 2],
@@ -268,6 +270,9 @@ impl Position {
     /// Internal interface: caller has validated the move or is testing a
     /// pseudo-legal move for king safety. Castles use king destination squares.
     pub(crate) fn make(&mut self, m: Move) -> Undo {
+        self.make_internal::<true>(m)
+    }
+    pub(crate) fn make_internal<const TRACK: bool>(&mut self, m: Move) -> Undo {
         let (from, to, flag) = (m.from(), m.to(), m.flag());
         let capture_sq = if flag == EN_PASSANT { to ^ 8 } else { to };
         let captured = self.squares[capture_sq as usize];
@@ -310,12 +315,18 @@ impl Position {
         }
         self.side = us ^ 1;
         self.key ^= KEYS[TURN] ^ RIGHTS_KEYS[self.rights as usize] ^ self.ep_key();
+        if TRACK {
+            self.update_acc::<false>(m, moving, captured);
+        }
         #[cfg(debug_assertions)]
         self.assert_consistent();
         undo
     }
 
     pub(crate) fn unmake(&mut self, m: Move, u: Undo) {
+        self.unmake_internal::<true>(m, u)
+    }
+    pub(crate) fn unmake_internal<const TRACK: bool>(&mut self, m: Move, u: Undo) {
         let (from, to, flag) = (m.from(), m.to(), m.flag());
         let us = self.side ^ 1;
         if flag == CASTLE {
@@ -340,6 +351,9 @@ impl Position {
         self.halfmove = u.halfmove;
         self.fullmove = u.fullmove;
         self.key = u.key;
+        if TRACK {
+            self.update_acc::<true>(m, self.squares[from as usize], u.captured);
+        }
         #[cfg(debug_assertions)]
         {
             self.assert_consistent();

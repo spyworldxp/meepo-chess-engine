@@ -1,0 +1,6 @@
+eval nnue median 42.061401000000004
+eval classical median 54.87227
+5 nnue median 40060.0 1160470.0 34.0
+5 classical median 25352.0 1241311.5 20.0
+6 nnue median 114186.0 1224016.0 92.5
+6 classical median 157218.0 1087280.0 144.5

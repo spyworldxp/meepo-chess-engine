@@ -1,0 +1,9 @@
+{
+  "procedure": "second new process, identical RNG seed/software and preprocessed dataset; all 16 quantized validation histories and complete binary compared",
+  "checksums_match": true,
+  "history_identical": true,
+  "first_fit_seconds": 6.248873892996926,
+  "second_fit_seconds": 5.763109092018567,
+  "sha256": "9087f0b30a86303e71488117f5a4948a30fcae19fa0a2e5138fa559aa407b8fd",
+  "steps_each": 4032
+}

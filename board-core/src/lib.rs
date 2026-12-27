@@ -3,6 +3,7 @@ mod attacks;
 mod eval;
 mod fen;
 mod movegen;
+mod nnue;
 mod ordering;
 mod position;
 mod search;

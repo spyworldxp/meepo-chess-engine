@@ -219,6 +219,7 @@ fn finish(active: &mut Option<Worker>) {
 struct Options {
     features: SearchFeatures,
     stage3: bool,
+    nnue: bool,
     tt: bool,
     order: bool,
     hash_mb: usize,
@@ -247,6 +248,7 @@ impl Options {
                 lmr: stage >= 4,
             },
             stage3,
+            nnue: stage >= 5,
             tt: stage3,
             order: stage3,
             hash_mb: if stage3 { 16 } else { 0 },
@@ -261,6 +263,7 @@ fn run_bench(d: u8, quiescence: bool, stop: &AtomicBool, options: Options) -> Re
     let mut nodes = 0u64;
     for fen in BENCH {
         let mut p = Position::from_fen(fen).expect("built-in bench FEN");
+        p.set_nnue(options.nnue);
         let result = memory.search(
             &mut p,
             &[],
@@ -303,6 +306,7 @@ fn run_uci(stage: u8) -> io::Result<()> {
             continue;
         };
         match cmd {
+            "uci" if stage>=5 => println!("id name Meepo Independent Stage 5\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name CheckExtension type check default true\noption name NullMove type check default true\noption name LMR type check default true\noption name UseNNUE type check default true\noption name Clear Hash type button\nuciok"),
             "uci" if stage>=4 => println!("id name Meepo Independent Stage 4\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name CheckExtension type check default true\noption name NullMove type check default true\noption name LMR type check default true\noption name Clear Hash type button\nuciok"),
             "uci" if stage3 => println!("id name Meepo Independent Stage 3\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name Clear Hash type button\nuciok"),
             "uci" => println!("id name Meepo Independent Stage 2\nid author Meepo contributors\noption name Quiescence type check default true\nuciok"),
@@ -311,6 +315,10 @@ fn run_uci(stage: u8) -> io::Result<()> {
             "quit" => break,
             "ucinewgame" => { finish(&mut active); game = startpos(); memory.lock().unwrap().clear(); }
             "setoption" => match args {
+                ["name", name, "value", val] if stage>=5 && name.eq_ignore_ascii_case("UseNNUE") => match val.parse::<bool>() {
+                    Ok(v)=>{ finish(&mut active); options.nnue=v; },
+                    Err(_)=>println!("info string error: UseNNUE expects true or false"),
+                },
                 ["name",name,"value",val] if stage>=4 && options.feature(name).is_some() => {
                     match val.parse::<bool>() {
                         Ok(enabled)=> *options.feature(name).expect("checked option")=enabled,
@@ -347,6 +355,7 @@ fn run_uci(stage: u8) -> io::Result<()> {
                 Ok((limits, wait_for_stop)) => {
                     finish(&mut active);
                     let (mut p, history) = game.clone();
+                    p.set_nnue(options.nnue);
                     let mem = Arc::clone(&memory);
                     active = Some(Worker::spawn(move |stop| {
                         let now = Instant::now();
@@ -380,6 +389,33 @@ pub fn entry(stage: u8) -> ExitCode {
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     let result = match args.as_slice() {
         [] => run_uci(stage).map_err(|e| e.to_string()),
+        ["eval", fen] if stage >= 5 => {
+            Position::from_fen(fen)
+                .map_err(|e| e.to_string())
+                .map(|mut p| {
+                    p.set_nnue(true);
+                    println!("{}", meepo_board::evaluate(&p));
+                })
+        }
+        ["evalbench", mode] if stage >= 5 && matches!(*mode, "classical" | "nnue") => {
+            let mut ps = BENCH.map(|f| Position::from_fen(f).expect("bench FEN"));
+            for p in &mut ps {
+                p.set_nnue(*mode == "nnue");
+            }
+            let mut sum = 0i64;
+            let start = Instant::now();
+            let n = 1_000_000;
+            for i in 0..n {
+                sum += i64::from(std::hint::black_box(meepo_board::evaluate(
+                    std::hint::black_box(&ps[i % ps.len()]),
+                )));
+            }
+            println!(
+                "mode={mode} calls={n} checksum={sum} elapsed_ns={}",
+                start.elapsed().as_nanos()
+            );
+            Ok(())
+        }
         ["bench", rest @ ..] if stage >= 4 => (|| {
             let first_option = rest
                 .iter()
@@ -393,6 +429,8 @@ pub fn entry(stage: u8) -> ExitCode {
                 let enabled = val.parse::<bool>().map_err(|_| "expected true or false")?;
                 if key.eq_ignore_ascii_case("Quiescence") {
                     qs = enabled;
+                } else if stage >= 5 && key.eq_ignore_ascii_case("UseNNUE") {
+                    options.nnue = enabled;
                 } else if key.eq_ignore_ascii_case("UseTT") {
                     options.tt = enabled;
                 } else if key.eq_ignore_ascii_case("MoveOrdering") {

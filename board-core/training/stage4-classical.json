@@ -1,0 +1,22 @@
+{
+  "stage4_commit": "b72538a50ad01db8fcf6ff9da797bce9dc2fce55",
+  "baseline": "actual clean Rust Stage 4 evaluate(Position::from_fen(fen)); tapered material + PST; no search, scores for mover",
+  "results": {
+    "test": {
+      "rows": 256,
+      "mean_absolute_cp": 275.40234375,
+      "median_absolute_cp": 265.5,
+      "clipped_mae_cp": 264.05859375,
+      "win_proxy_mae": 0.17444138227799813,
+      "rmse_cp": 353.0031150269782
+    },
+    "validation": {
+      "rows": 259,
+      "mean_absolute_cp": 240.7992277992278,
+      "median_absolute_cp": 160,
+      "clipped_mae_cp": 224.23552123552125,
+      "win_proxy_mae": 0.16037003570223293,
+      "rmse_cp": 367.48744626996876
+    }
+  }
+}
