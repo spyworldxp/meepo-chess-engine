@@ -3,6 +3,7 @@
 pub mod eval;
 pub mod game;
 pub mod search;
+mod threat;
 pub mod tuned;
 pub use cozy_chess::{Board, Color, Move, Piece, Square};
 

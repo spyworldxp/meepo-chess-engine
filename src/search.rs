@@ -129,6 +129,10 @@ pub struct ResultLine {
     pub nodes: u64,
     pub elapsed: Duration,
     pub pv: Vec<Move>,
+    /// Probe visits are included in nodes, not extra work beyond the limiter.
+    pub threat_nodes: u64,
+    pub threat_proofs: usize,
+    pub threat_vetoes: usize,
 }
 pub fn uci_score(score: i32) -> String {
     if score.abs() >= MATE_RANGE {
@@ -188,6 +192,8 @@ struct Worker<'a> {
     killers: [[Option<Move>; 2]; MAX],
     quiet: [[[i32; 64]; 64]; 2],
     in_null: bool,
+    excluded: Vec<Move>,
+    root_best: Option<Move>,
     #[cfg(feature = "nnue")]
     accumulators: [crate::nnue::Accumulator; MAX],
 }
@@ -392,6 +398,10 @@ impl Worker<'_> {
         if moves.is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
+        if p == 0 && !self.excluded.is_empty() {
+            moves.retain(|m| !self.excluded.contains(m));
+            debug_assert!(!moves.is_empty());
+        }
         let can_prune = p > 0
             && !check
             && beta == alpha + 1
@@ -516,7 +526,11 @@ impl Worker<'_> {
                 break;
             }
         }
-        if !self.in_null {
+        if p == 0 {
+            self.root_best = bestmove;
+        }
+        // A restricted-root decision is not an unrestricted TT score.
+        if !self.in_null && (p != 0 || self.excluded.is_empty()) {
             self.table.put(Entry {
                 key: k,
                 context: sig,
@@ -537,8 +551,13 @@ impl Worker<'_> {
     fn line(&self, b: &Board, depth: u8) -> Vec<Move> {
         let mut pv = Vec::new();
         let mut n = b.clone();
-        for _ in 0..depth {
-            let Some(m) = self.table.get(game::key(&n)).and_then(|e| e.best) else {
+        for ply in 0..depth {
+            let first = if ply == 0 {
+                self.root_best
+            } else {
+                self.table.get(game::key(&n)).and_then(|e| e.best)
+            };
+            let Some(m) = first else {
                 break;
             };
             if !n.is_legal(m) {
@@ -550,6 +569,29 @@ impl Worker<'_> {
         pv
     }
 }
+// Restore only a line that really completed. Without one, keep the last actual
+// result until a restricted re-search finishes. The final counters separately
+// report proofs and applied vetoes in case time expires in that gap.
+fn restore_line(last: &mut ResultLine, completed: &[ResultLine], excluded: &[Move]) -> bool {
+    if last.pv.first().is_some_and(|m| excluded.contains(m)) {
+        if let Some(old) = completed
+            .iter()
+            .rev()
+            .find(|r| !excluded.contains(&r.pv[0]))
+        {
+            *last = old.clone();
+            return true;
+        }
+    }
+    false
+}
+fn applied_vetoes(line: &ResultLine, excluded: &[Move]) -> usize {
+    excluded
+        .iter()
+        .filter(|m| Some(*m) != line.pv.first())
+        .count()
+}
+
 /// History includes the current board; use game::position for UCI histories.
 pub fn search(
     b: &Board,
@@ -575,6 +617,8 @@ pub fn search(
         killers: [[None; 2]; MAX],
         quiet: [[[0; 64]; 64]; 2],
         in_null: false,
+        excluded: Vec::new(),
+        root_best: None,
         #[cfg(feature = "nnue")]
         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
     };
@@ -584,6 +628,9 @@ pub fn search(
         nodes: 0,
         elapsed: Duration::ZERO,
         pv: game::legal_moves(b).into_iter().take(1).collect(),
+        threat_nodes: 0,
+        threat_proofs: 0,
+        threat_vetoes: 0,
     };
     if last.pv.is_empty() {
         last.score = if b.checkers().is_empty() { 0 } else { -MATE };
@@ -592,42 +639,163 @@ pub fn search(
     if w.drawn(b) {
         return last;
     }
-    for d in 1..=limits.depth.clamp(1, 96) {
-        let window = if d >= 4 { 32 } else { INF };
-        let lo = (last.score - window).max(-INF);
-        let hi = (last.score + window).min(INF);
-        let Some(mut score) = w.node(b, d as i32, lo, hi, 0, context) else {
-            break;
-        };
-        if score <= lo || score >= hi {
-            let Some(s) = w.node(b, d as i32, -INF, INF, 0, context) else {
-                break;
+    let legal_count = game::legal_moves(b).len();
+    let mut inspected = Vec::new();
+    let mut completed: Vec<ResultLine> = Vec::new();
+    let mut proof_nodes = 0;
+    let mut republish = false;
+    // No node is "free": root verification consumes at most one eighth of a
+    // finite budget, with absolute limits for timed and depth-only searches.
+    let quota = (limits.nodes / 8).min(4096);
+    'deepening: for d in 1..=limits.depth.clamp(1, 96) {
+        loop {
+            let window = if d >= 4 { 32 } else { INF };
+            let lo = (last.score - window).max(-INF);
+            let hi = (last.score + window).min(INF);
+            let Some(mut score) = w.node(b, d as i32, lo, hi, 0, context) else {
+                break 'deepening;
             };
-            score = s;
-        }
-        let pv = w.line(b, d);
-        if !pv.is_empty() {
-            last = ResultLine {
-                depth: d,
-                score,
-                pv,
-                nodes: w.nodes,
-                elapsed: start.elapsed(),
-            };
-            report(&last);
-        }
-        if score.abs() >= MATE_RANGE && MATE - score.abs() <= d as i32 {
+            if score <= lo || score >= hi {
+                let Some(s) = w.node(b, d as i32, -INF, INF, 0, context) else {
+                    break 'deepening;
+                };
+                score = s;
+            }
+            let pv = w.line(b, d);
+            if let Some(&mv) = pv.first() {
+                if d >= 3
+                    && score.abs() < MATE_RANGE
+                    && proof_nodes < quota
+                    && w.excluded.len() + 1 < legal_count
+                    && !inspected.contains(&mv)
+                {
+                    inspected.push(mv);
+                    let n = game::after(b, mv);
+                    if crate::threat::exposed(&n) {
+                        // Reserve a short burst per PV and cache the attempt only
+                        // within this search/real history. A new UCI root is clean.
+                        let end = (proof_nodes + 1536).min(quota);
+                        let mut trail = w.history.clone();
+                        trail.push(game::key(&n));
+                        let proven = crate::threat::proves_mate(&n, &mut trail, || {
+                            if proof_nodes >= end || w.tick().is_none() {
+                                false
+                            } else {
+                                proof_nodes += 1;
+                                true
+                            }
+                        });
+                        if proven {
+                            w.excluded.push(mv);
+                            // If a stop interrupts the re-search, retain an
+                            // already completed legal alternative when one
+                            // exists; don't invent a PV or a mate score.
+                            republish |= restore_line(&mut last, &completed, &w.excluded);
+                            continue; // Re-search real alternatives; never just pick an unchecked fallback.
+                        }
+                    }
+                }
+                last = ResultLine {
+                    depth: d,
+                    score,
+                    pv,
+                    threat_nodes: proof_nodes,
+                    threat_proofs: w.excluded.len(),
+                    threat_vetoes: w.excluded.len(),
+                    nodes: w.nodes,
+                    elapsed: start.elapsed(),
+                };
+                // At most one prior complete PV per distinct root move.
+                completed.retain(|r| r.pv[0] != mv);
+                completed.push(last.clone());
+                report(&last);
+                republish = false;
+            }
+            if score.abs() >= MATE_RANGE && MATE - score.abs() <= d as i32 {
+                break 'deepening;
+            }
             break;
         }
     }
+    last.threat_nodes = proof_nodes;
+    last.threat_proofs = w.excluded.len();
+    last.threat_vetoes = applied_vetoes(&last, &w.excluded);
     last.nodes = w.nodes;
     last.elapsed = start.elapsed();
+    if republish {
+        report(&last);
+    }
     last
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn interrupted_recheck_uses_a_completed_alternative_not_a_fabricated_line() {
+        let (b, _) = game::position("startpos").unwrap();
+        let m = game::legal_moves(&b);
+        let make = |depth, mv, score| ResultLine {
+            depth,
+            pv: vec![mv],
+            score,
+            nodes: 0,
+            elapsed: Duration::ZERO,
+            threat_nodes: 0,
+            threat_proofs: 0,
+            threat_vetoes: 0,
+        };
+        let alt = make(1, m[0], 30);
+        let mut last = make(2, m[1], 17);
+        let old = vec![alt.clone(), last.clone()];
+        assert!(restore_line(&mut last, &old, &[m[1]]));
+        assert_eq!(
+            (last.depth, last.score, last.pv.clone()),
+            (1, 30, alt.pv.clone())
+        );
+        assert_eq!(applied_vetoes(&last, &[m[1]]), 1);
+        // No complete alternate exists. We don't mark the returned move as
+        // successfully vetoed or invent a score for some unsearched move.
+        assert!(!restore_line(&mut last, &old, &[m[0], m[1]]));
+        assert_eq!(applied_vetoes(&last, &[m[0], m[1]]), 1);
+    }
+    #[cfg(all(feature = "pretrained", not(any(feature = "fitted", feature = "nnue"))))]
+    #[test]
+    fn finite_budget_before_during_and_after_real_proof_research() {
+        let (b, h) =
+            game::position("fen r4rk1/4b1p1/bq2p3/1pppR1PQ/p7/2PP2P1/PP3PB1/R5K1 b - - 0 22")
+                .unwrap();
+        let bad = game::parse_move(&b, "a8a7").unwrap();
+        for n in [2500, 2550, 16000] {
+            let mut announced = vec![];
+            let r = search(
+                &b,
+                h.clone(),
+                &mut Table::new(16),
+                Limits {
+                    nodes: n,
+                    ..Default::default()
+                },
+                Arc::new(AtomicBool::new(false)),
+                |r| announced = r.pv.clone(),
+            );
+            assert!(r.nodes <= n && r.threat_nodes <= n / 8);
+            assert_eq!(r.pv, announced);
+            let mut board = b.clone();
+            for &m in &r.pv {
+                assert!(board.is_legal(m));
+                board.play_unchecked(m);
+            }
+            if n == 2500 {
+                assert_eq!(r.threat_proofs, 0);
+                assert_eq!(r.pv[0], bad);
+            } else {
+                assert!(r.threat_vetoes > 0);
+                assert_ne!(r.pv[0], bad);
+            }
+        }
+    }
 
     #[test]
     fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
@@ -673,6 +841,8 @@ mod tests {
             killers: [[None; 2]; MAX],
             quiet: [[[0; 64]; 64]; 2],
             in_null: false,
+            excluded: Vec::new(),
+            root_best: None,
             #[cfg(feature = "nnue")]
             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
         };

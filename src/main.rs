@@ -185,6 +185,12 @@ fn uci() {
                                     ));
                                 },
                             );
+                            if std::env::var_os("MEEPO_THREAT_STATS").is_some() {
+                                say(&format!(
+                                    "info string threat-proof visits {} proofs {} vetoes {} total-nodes {}",
+                                    r.threat_nodes, r.threat_proofs, r.threat_vetoes, r.nodes
+                                ));
+                            }
                             while infinite && !signal.load(Ordering::Relaxed) {
                                 thread::sleep(Duration::from_millis(2));
                             }
