@@ -1,11 +1,13 @@
-//! Stage 2 baseline. No hash table, move ordering, selective pruning or reductions.
+//! Single-threaded nonselective alpha-beta; Stage 3 adds optional TT and move ordering.
+use crate::ordering::{OrderedMoves, OrderingState};
+use crate::tt::{Bound, Table};
 use crate::{evaluate, is_material_draw, Move, MoveList, Position, EMPTY, EN_PASSANT};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
 
 pub const MATE: i32 = 30_000;
 const INF: i32 = MATE + 1;
-const MAX_PLY: usize = 96;
+pub(crate) const MAX_PLY: usize = 96;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Limits {
@@ -40,7 +42,40 @@ pub struct SearchResult {
     pub nodes: u64,
 }
 
+/// Allocate once before starting the search clock. No ordering data is shared
+/// between workers. TT scores are reusable only across compatible positions.
+pub struct SearchMemory {
+    tt: Table,
+    ordering: OrderingState,
+}
+impl SearchMemory {
+    pub fn new(hash_mb: usize) -> Self {
+        Self {
+            tt: Table::new(hash_mb),
+            ordering: OrderingState::new(),
+        }
+    }
+    pub fn clear(&mut self) {
+        self.tt.clear();
+        self.ordering = OrderingState::new();
+    }
+    pub fn search(
+        &mut self,
+        p: &mut Position,
+        history: &[u64],
+        limits: Limits,
+        stop: &AtomicBool,
+        use_tt: bool,
+        order: bool,
+    ) -> SearchResult {
+        search_inner(p, history, limits, stop, Some(self), use_tt, order)
+    }
+}
+
 struct Context<'a> {
+    memory: Option<&'a mut SearchMemory>,
+    use_tt: bool,
+    order: bool,
     limits: Limits,
     stop: &'a AtomicBool,
     history: &'a [u64],
@@ -107,6 +142,29 @@ impl Context<'_> {
             return None;
         }
         self.path[ply] = p.key();
+        // Fifty-move and threefold draws can change an entire minimax path, not
+        // just a terminal node. At halfmove == 0 no previous position survives
+        // the reversible-move window. Other positions supply a move hint only.
+        // Keep quiescence separate and do not use a deeper horizon as an exact
+        // shallower result. Test TT moves against this actual node's legal list.
+        let score_safe = p.halfmove == 0;
+        let mut hint = None;
+        if self.use_tt && !horizon {
+            let (stored_move, cached) = self.memory.as_ref().unwrap().tt.probe(
+                p.key(),
+                depth,
+                ply,
+                score_safe,
+                self.limits.quiescence,
+                alpha,
+                beta,
+            );
+            hint = stored_move.filter(|m| moves.as_slice().contains(m));
+            if let (Some(mv), Some(score)) = (hint, cached) {
+                return Some((score, Some(mv)));
+            }
+        }
+        let original_alpha = alpha;
         let noisy_only = horizon && !p.in_check(p.side_to_move());
         let mut best = -INF;
         if noisy_only {
@@ -118,10 +176,27 @@ impl Context<'_> {
         }
 
         let mut best_move = None;
-        for &mv in moves.as_slice() {
-            if noisy_only && !tactical(p, mv) {
-                continue;
-            }
+        let mut ordered = if self.order {
+            Some(OrderedMoves::try_new(
+                p,
+                &moves,
+                hint,
+                &self.memory.as_ref().unwrap().ordering,
+                ply,
+                noisy_only,
+                || self.interrupted(),
+            )?)
+        } else {
+            None
+        };
+        let mut plain = moves.as_slice().iter().copied();
+        loop {
+            let mv = match &mut ordered {
+                Some(iter) => iter.next(),
+                None => plain.find(|&m| !noisy_only || tactical(p, m)),
+            };
+            let Some(mv) = mv else { break };
+
             let undo = p.make(mv);
             let child = self.visit(p, depth.saturating_sub(1), ply + 1, -beta, -alpha);
             p.unmake(mv, undo); // On interruption too.
@@ -132,7 +207,35 @@ impl Context<'_> {
             }
             alpha = alpha.max(score);
             if alpha >= beta {
+                if self.order && !horizon && !tactical(p, mv) {
+                    self.memory
+                        .as_mut()
+                        .unwrap()
+                        .ordering
+                        .cutoff(p.side_to_move(), mv, ply, depth);
+                }
                 break;
+            }
+        }
+        if self.use_tt && !horizon {
+            if let Some(mv) = best_move {
+                let bound = if best <= original_alpha {
+                    Bound::Upper
+                } else if best >= beta {
+                    Bound::Lower
+                } else {
+                    Bound::Exact
+                };
+                self.memory.as_mut().unwrap().tt.store(
+                    p.key(),
+                    depth,
+                    ply,
+                    score_safe,
+                    self.limits.quiescence,
+                    bound,
+                    best,
+                    mv,
+                );
             }
         }
         Some((best, best_move))
@@ -162,7 +265,23 @@ pub fn search(
     limits: Limits,
     stop: &AtomicBool,
 ) -> SearchResult {
+    search_inner(p, history, limits, stop, None, false, false)
+}
+
+// Keeping the baseline API stack-only also allows independent A/B controls.
+fn search_inner(
+    p: &mut Position,
+    history: &[u64],
+    limits: Limits,
+    stop: &AtomicBool,
+    memory: Option<&mut SearchMemory>,
+    use_tt: bool,
+    order: bool,
+) -> SearchResult {
     let mut ctx = Context {
+        memory,
+        use_tt,
+        order,
         limits,
         stop,
         history,
@@ -209,6 +328,9 @@ mod tests {
 
     fn ctx(stop: &AtomicBool) -> Context<'_> {
         Context {
+            memory: None,
+            use_tt: false,
+            order: false,
             limits: Limits::default(),
             stop,
             history: &[],

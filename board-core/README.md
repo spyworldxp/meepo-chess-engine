@@ -1,8 +1,19 @@
-# Meepo native UCI engine · Stage 2
+# Meepo native UCI engine · Stage 3
 
-This dependency-free Rust crate is the independent Meepo redesign. The Stage 2 playing binary is **`meepo-stage2`**; the top-level stable Meepo binary is different and unchanged. This research branch does not claim an Elo gain, and it has not been promoted to stable.
+This dependency-free Rust crate is the independent Meepo redesign. The Stage 3 playing binary is **`meepo-stage3`**; the Stage 2 control binary remains **`meepo-stage2`**; the top-level stable Meepo binary is different and unchanged. This research branch does not claim an Elo gain, and it has not been promoted to stable.
 
-## Play or test the Stage 2 engine
+## Play or test Stage 3
+
+Build from this directory. Open `target/release/meepo-stage3` as a UCI engine in a chess GUI:
+
+```sh
+cargo build --release --offline --locked --bin meepo-stage3
+./target/release/meepo-stage3 bench 4
+```
+
+Stage 3 is still plain, single-threaded alpha-beta. It adds an optional four-way transposition table, legal static exchange evaluation, two killer moves per ply and a side-specific quiet-history table. UCI defaults: `Hash` 16 MiB (1–256), `UseTT` true, `MoveOrdering` true, `Quiescence` true. Use `setoption name Clear Hash` to clear the table and learned ordering, or `ucinewgame` for a fresh game. Disable both `UseTT` and `MoveOrdering` to run the plain search; also disable `Quiescence` for the fixed-depth minimax comparison. No PVS, extensions, null move, LMR, NNUE or SMP. See [Stage 3 acceptance](STAGE3-VALIDATION.md).
+
+## Stage 2 control
 
 From this directory:
 
@@ -90,7 +101,7 @@ The independent Python oracle compares exact legal move lists, duplicates and al
 
 The runs reuse curated positions; their counts are not additive as unique positions. A further local Stockfish 19 perft comparison agreed on the three supplied deepest depths and two extra reference positions (422,333 and 2,103,487 at depth four). These are rule tests, **not matches**. Example warm release observations were 61.2M perft leaves/s (start d5), 58.4M (Kiwipete d4), and 41.4M (rook endgame d5). These are single-host observations, not search NPS or strength evidence.
 
-## Original stage gates (Stage 1 & 2 built; later implementation requires approval)
+## Original stage gates (Stages 1–3 built; Stage 4 requires approval)
 
 1. **Board and perft:** delivered in Stage 1.
 2. **Plain search, evaluation and UCI:** one side-to-move `evaluate(position)` with material/PST; iterative deepening, plain negamax alpha-beta, basic quiescence and UCI. Establish a plain minimax comparator with TT, quiescence and selective features off. Implement history-aware draw logic (threefold, 50-move, insufficient material), distinguish mate from draw, and guarantee a legal timeout fallback and the last fully completed iteration. Add mate-in-1/2/3, stalemate, repetition, timeout, counting-allocator and deterministic fixed-depth search-bench tests. A TT key alone is not a draw detector. Stop for approval.

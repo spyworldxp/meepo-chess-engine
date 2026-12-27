@@ -3,12 +3,14 @@ mod attacks;
 mod eval;
 mod fen;
 mod movegen;
+mod ordering;
 mod position;
 mod search;
+mod tt;
 mod uci_move;
 
 pub use eval::{evaluate, is_material_draw};
-pub use search::{search, Limits, SearchResult, MATE};
+pub use search::{search, Limits, SearchMemory, SearchResult, MATE};
 
 pub use fen::{FenError, START};
 pub use movegen::MoveList;

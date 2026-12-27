@@ -183,6 +183,17 @@ fn quiescence_matches_unpruned_oracle_including_quiet_promotions_ep_and_check_ev
         let actual = run(&mut p, &[], limits(1, true));
         assert_eq!((actual.depth, actual.score), (1, score), "{f}");
         assert!(choices.contains(&actual.best_move.unwrap()), "{f}");
+        let mut mem = SearchMemory::new(1);
+        let ordered = mem.search(
+            &mut p,
+            &[],
+            limits(1, true),
+            &AtomicBool::new(false),
+            true,
+            true,
+        );
+        assert_eq!(ordered.score, score, "Stage 3 ordered qsearch {f}");
+        assert!(choices.contains(&ordered.best_move.unwrap()), "{f}");
     }
     assert!(
         visits.quiet_promotions > 0
@@ -227,6 +238,20 @@ fn exact_mate_distances_for_attacker_and_defender() {
             let actual = run(&mut p, &[], limits(plies, q));
             assert_eq!(actual.score, expected, "{f}, q={q}");
             assert!(choices.contains(&actual.best_move.unwrap()), "{f}, q={q}");
+            let mut mem = SearchMemory::new(1);
+            // Both freshly searched and reused mate results must retain optimal distance.
+            for _ in 0..2 {
+                let cached = mem.search(
+                    &mut p,
+                    &[],
+                    limits(plies, q),
+                    &AtomicBool::new(false),
+                    true,
+                    true,
+                );
+                assert_eq!(cached.score, expected, "Stage 3: {f}, q={q}");
+                assert!(choices.contains(&cached.best_move.unwrap()), "{f}");
+            }
         }
     }
 }
@@ -356,4 +381,115 @@ fn interrupted_search_never_publishes_partial_depth_or_alters_root() {
             assert!(legal.as_slice().contains(&r.best_move.unwrap()));
         }
     }
+}
+
+// Reuse the original *independent*, exhaustive white-max/black-min oracle.
+// Compare the entire set of optimal root moves, since ordering may break ties.
+#[test]
+fn stage3_four_configurations_match_exhaustive_minimax() {
+    let stop = AtomicBool::new(false);
+    for fen in [
+        START,
+        "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 9",
+        "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+        "7k/8/8/3pP3/8/8/8/K7 w - d6 0 9",
+        "k7/1P6/8/8/8/8/7p/4K3 b - - 0 53",
+    ] {
+        let mut p = board(fen);
+        let original = p.clone();
+        let mut mem = SearchMemory::new(1);
+        for depth in 1..=3 {
+            let (s, optimal) = optimal(&mut p, depth, false, &mut Visits::default());
+            for (tt, order) in [(false, false), (true, false), (false, true), (true, true)] {
+                mem.clear();
+                let out = mem.search(&mut p, &[], limits(depth, false), &stop, tt, order);
+                assert_eq!(
+                    (out.depth, out.score),
+                    (depth, s),
+                    "{fen}; depth={depth}; tt={tt}; order={order}"
+                );
+                assert!(optimal.contains(&out.best_move.unwrap()));
+                assert_eq!(p, original);
+            }
+        }
+    }
+}
+
+#[test]
+fn stage3_warm_cache_respects_clock_history_and_search_mode() {
+    let stop = AtomicBool::new(false);
+    let mut mem = SearchMemory::new(1);
+    let mut p = board("4k3/8/8/8/8/8/8/K3Q3 b - - 0 1");
+    let l = limits(1, false);
+    let first = mem.search(&mut p, &[], l, &stop, true, true);
+    assert!(first.score < 0 && first.nodes > 1);
+    let warm = mem.search(&mut p, &[], l, &stop, true, true);
+    assert_eq!(
+        (warm.score, warm.best_move, warm.nodes),
+        (first.score, first.best_move, 1)
+    );
+    let other_mode = mem.search(&mut p, &[], limits(1, true), &stop, true, true);
+    assert!(other_mode.nodes > 1, "changed qsearch mode should not hit");
+    p.halfmove = 99;
+    let near50 = mem.search(&mut p, &[], l, &stop, true, true);
+    assert_eq!(near50.score, 0);
+    assert!(near50.nodes > 1, "unsafe context was not searched");
+    p.halfmove = 10;
+    let key = p.key();
+    let three = mem.search(&mut p, &[key, 32, key, 64], l, &stop, true, true);
+    assert_eq!((three.score, three.depth), (0, 0));
+    assert!(mem.search(&mut p, &[], l, &stop, true, true).score < 0);
+    // An earlier path may supply a draw one move below root even when the
+    // current root itself is not a repetition. The relevant history is real.
+    let mut g = board("6nk/8/8/8/8/8/8/3Q2NK w - - 0 1");
+    let mut hist = vec![];
+    for m in ["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1"] {
+        hist.push(g.key());
+        assert!(g.apply_uci(m));
+    }
+    let normal = mem.search(&mut g, &[], l, &stop, true, true);
+    let repeating = mem.search(&mut g, &hist, l, &stop, true, true);
+    assert!(normal.score < 0);
+    assert_eq!(
+        (repeating.score, repeating.best_move.unwrap().to_string()),
+        (0, "f6g8".into())
+    );
+    assert_eq!(
+        mem.search(&mut g, &[], l, &stop, true, true).score,
+        normal.score
+    );
+}
+
+#[test]
+fn stage3_node_limit_returns_last_fully_completed_depth() {
+    let p0 = board(START);
+    let mut p = p0.clone();
+    let mut mem = SearchMemory::new(1);
+    let stop = AtomicBool::new(false);
+    let l = limits(3, true);
+    let d3 = mem.search(&mut p, &[], l, &stop, true, true);
+    assert_eq!(d3.depth, 3);
+    mem.clear();
+    let partial = mem.search(
+        &mut p,
+        &[],
+        Limits {
+            depth: 5,
+            nodes: Some(d3.nodes + 7),
+            ..l
+        },
+        &stop,
+        true,
+        true,
+    );
+    assert_eq!(
+        (
+            partial.depth,
+            partial.nodes,
+            partial.score,
+            partial.best_move
+        ),
+        (3, d3.nodes + 7, d3.score, d3.best_move)
+    );
+    assert_eq!(p, p0);
 }

@@ -70,3 +70,29 @@ fn warmed_iterative_search_with_quiescence_and_history_allocates_nothing() {
     assert!(result.nodes > 100 && result.best_move.is_some());
     assert_eq!(before, p);
 }
+
+#[test]
+fn stage3_preallocated_search_allocates_zero_including_first_miss() {
+    let mut p = Position::from_fen(START).unwrap();
+    let orig = p.clone();
+    let stop = AtomicBool::new(false);
+    let mut mem = meepo_board::SearchMemory::new(2);
+    // Initialize the board's shared immutable sliding attack tables outside
+    // the measured region, but leave every TT slot and ordering heuristic cold.
+    let _ = p.legal_moves();
+    let limits = Limits {
+        depth: 4,
+        ..Limits::default()
+    };
+    COUNT.with(|c| c.set(Some(0)));
+    let result = std::hint::black_box(mem.search(&mut p, &[], limits, &stop, true, true));
+    let count = COUNT.with(|c| c.replace(None).unwrap());
+    println!(
+        "Stage 3 cold TT + ordering: depth {}, {} nodes, {} allocations",
+        result.depth, result.nodes, count
+    );
+    assert_eq!(count, 0);
+    assert_eq!(result.depth, 4);
+    assert!(result.nodes > 100);
+    assert_eq!(orig, p);
+}
