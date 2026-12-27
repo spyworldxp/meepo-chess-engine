@@ -6,6 +6,10 @@ rust-version = "1.82"
 publish = false
 description = "Independent orthodox chess board, perft, and baseline UCI search for Meepo"
 
+[features]
+v24-ensemble = []
+v24-stockfish-only = []
+
 [lib]
 name = "meepo_board"
 path = "src/lib.rs"

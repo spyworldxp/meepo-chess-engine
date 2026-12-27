@@ -4,8 +4,17 @@ use crate::{color, kind, piece, Move, Position, CASTLE, EMPTY, EN_PASSANT, KING,
 
 const H: usize = 32;
 const INPUT: usize = 4 * 12 * 64;
-const BYTES: &[u8; 8 + (INPUT * H + H + 2 * H) * 2 + 4] =
-    include_bytes!("../networks/meepo-s5.nnue");
+// Alternate original networks are opt-in research builds. The normal weights
+// and Stage 6 classical UCI default are unchanged.
+#[cfg(all(feature = "v24-stockfish-only", feature = "v24-ensemble"))]
+compile_error!("Choose only one V24 evaluator feature");
+type Weights = [u8; 8 + (INPUT * H + H + 2 * H) * 2 + 4];
+#[cfg(not(any(feature = "v24-stockfish-only", feature = "v24-ensemble")))]
+const BYTES: &Weights = include_bytes!("../networks/meepo-s5.nnue");
+#[cfg(feature = "v24-ensemble")]
+const BYTES: &Weights = include_bytes!("../networks/meepo-v24-ensemble.nnue");
+#[cfg(all(feature = "v24-stockfish-only", not(feature = "v24-ensemble")))]
+const BYTES: &Weights = include_bytes!("../networks/meepo-v24-stockfish-only.nnue");
 
 struct Network {
     rows: [[i16; H]; INPUT],
@@ -255,7 +264,13 @@ mod export_parity {
     #[test]
     fn frozen_python_integer_reference_is_bit_exact() {
         let mut count = 0;
-        for row in include_str!("../training/parity.tsv").lines() {
+        #[cfg(not(any(feature = "v24-stockfish-only", feature = "v24-ensemble")))]
+        let fixture = include_str!("../training/parity.tsv");
+        #[cfg(feature = "v24-ensemble")]
+        let fixture = include_str!("../experiments/v24/artifacts/ensemble-parity.tsv");
+        #[cfg(all(feature = "v24-stockfish-only", not(feature = "v24-ensemble")))]
+        let fixture = include_str!("../experiments/v24/artifacts/sf-only-parity.tsv");
+        for row in fixture.lines() {
             let (fen, answer) = row.rsplit_once('\t').unwrap();
             let mut p = Position::from_fen(fen).unwrap();
             p.set_nnue(true);
