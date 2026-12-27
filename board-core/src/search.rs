@@ -48,12 +48,15 @@ pub struct SearchResult {
 pub struct SearchFeatures {
     pub pvs: bool,
     pub null_move: bool,
+    pub lmr: bool,
     pub check_extension: bool,
 }
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchStats {
     pub scouts: u64,
     pub null_probes: u64,
+    pub reductions: u64,
+    pub reduction_researches: u64,
     pub null_cutoffs: u64,
     pub check_extensions: u64,
     pub pvs_researches: u64,
@@ -202,7 +205,7 @@ impl Context<'_> {
         // the reversible-move window. Other positions supply a move hint only.
         // Keep quiescence separate and do not use a deeper horizon as an exact
         // shallower result. Test TT moves against this actual node's legal list.
-        let score_safe = p.halfmove == 0 && !self.features.null_move;
+        let score_safe = p.halfmove == 0 && !self.features.null_move && !self.features.lmr;
         let mut hint = None;
         if self.null_floor.is_none() && self.use_tt && !horizon {
             let (stored_move, cached) = self.memory.as_ref().unwrap().tt.probe(
@@ -262,6 +265,8 @@ impl Context<'_> {
         } else {
             None
         };
+        let pv = beta - alpha > 1;
+        let mut move_no = 0;
         let mut plain = moves.as_slice().iter().copied();
         loop {
             let mv = match &mut ordered {
@@ -270,10 +275,31 @@ impl Context<'_> {
             };
             let Some(mv) = mv else { break };
 
+            move_no += 1;
+            let eligible = self.features.lmr
+                && depth >= 3
+                && move_no >= 4
+                && !checked
+                && !tactical(p, mv)
+                && mv.flag() != crate::CASTLE;
             let undo = p.make(mv);
+            let r = if eligible {
+                reduction(p, depth, move_no, pv)
+            } else {
+                0
+            };
             let child_depth = depth.saturating_sub(1);
-            let child = if self.features.pvs && !horizon && best_move.is_some() && beta - alpha > 1
-            {
+            let child = if r > 0 {
+                self.stats.reductions += 1;
+                let probe = self.node(p, child_depth - r, ply + 1, -alpha - 1, -alpha, false);
+                match probe {
+                    Some((s, _)) if -s > alpha || s.abs() >= MATE - MAX_PLY as i32 => {
+                        self.stats.reduction_researches += 1;
+                        self.node(p, child_depth, ply + 1, -beta, -alpha, false)
+                    }
+                    other => other,
+                }
+            } else if self.features.pvs && !horizon && best_move.is_some() && beta - alpha > 1 {
                 self.stats.scouts += 1;
                 let scout = self.node(p, child_depth, ply + 1, -alpha - 1, -alpha, horizon);
                 match scout {
@@ -329,6 +355,28 @@ impl Context<'_> {
     }
 }
 
+/// Post-move position. Protect checks and any pressure on the king's
+/// neighbouring squares, including discovered attacks from a different piece.
+fn reduction(p: &Position, depth: u8, move_no: usize, pv: bool) -> u8 {
+    let side = p.side_to_move();
+    if p.in_check(side) {
+        return 0;
+    }
+    let king = p.bb[side as usize][crate::KING as usize].trailing_zeros() as u8;
+    let mut zone = crate::attacks::king(king);
+    let occ = p.occ[0] | p.occ[1];
+    let mut pressure = false;
+    while zone != 0 {
+        if p.attacked(zone.trailing_zeros() as u8, side ^ 1, occ) {
+            pressure = true;
+            break;
+        }
+        zone &= zone - 1;
+    }
+    let base = 1u8 + u8::from(depth >= 5 && move_no >= 8);
+    base.saturating_sub(u8::from(pv))
+        .saturating_sub(u8::from(pressure))
+}
 fn null_eligible(p: &Position, depth: u8, checked: bool, alpha: i32, beta: i32) -> bool {
     if depth < 3
         || checked
@@ -548,6 +596,41 @@ mod tests {
         assert!(q.drawn(&pass, 2));
     }
 
+    #[test]
+    fn late_quiet_rules_shield_checks_and_king_zone_and_verify_improvements() {
+        let sharp = Position::from_fen("4k3/8/8/8/8/8/8/K3R3 b - - 0 1").unwrap();
+        let zone = Position::from_fen("4k3/8/8/8/8/8/8/K2R4 b - - 0 1").unwrap();
+        let safe = Position::from_fen("4k3/8/8/8/8/8/8/KR6 b - - 0 1").unwrap();
+        assert_eq!(reduction(&sharp, 6, 9, false), 0);
+        assert_eq!(reduction(&safe, 6, 9, false), 2);
+        assert_eq!(reduction(&safe, 6, 9, true), 1);
+        assert_eq!(reduction(&zone, 6, 9, false), 1);
+        assert_eq!(reduction(&zone, 6, 9, true), 0);
+        let stop = AtomicBool::new(false);
+        let mut p = Position::from_fen(crate::START).unwrap();
+        let orig = p.clone();
+        let mut m = SearchMemory::new(0);
+        m.set_features(SearchFeatures {
+            pvs: true,
+            lmr: true,
+            ..Default::default()
+        });
+        let res = m.search(
+            &mut p,
+            &[],
+            Limits {
+                depth: 5,
+                quiescence: false,
+                ..Default::default()
+            },
+            &stop,
+            false,
+            false,
+        );
+        assert_eq!(res.depth, 5);
+        assert_eq!(p, orig);
+        assert!(m.stats.reductions > 0 && m.stats.reduction_researches > 0);
+    }
     #[test]
     fn quiet_promotion_and_en_passant_extend_the_horizon() {
         let stop = AtomicBool::new(false);
