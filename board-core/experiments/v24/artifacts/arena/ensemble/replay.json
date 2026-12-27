@@ -1,0 +1,47 @@
+{
+  "games": 200,
+  "completed_color_swapped_pairs": 100,
+  "W": 0,
+  "D": 0,
+  "L": 200,
+  "score_points": 0.0,
+  "score_pct": 0.0,
+  "outright_win_pct": 0.0,
+  "endings": {
+    "CHECKMATE": 200
+  },
+  "plies": 11840,
+  "wins": [],
+  "reported_depth": {
+    "Meepo-stage6": {
+      "annotated_moves": 5869,
+      "median": 3,
+      "min": 1,
+      "max": 5
+    },
+    "Stockfish19": {
+      "annotated_moves": 5970,
+      "median": 12.0,
+      "min": 1,
+      "max": 33
+    }
+  },
+  "node_stats": {
+    "Meepo-stage6": {
+      "annotated_moves": 5870,
+      "median": 4096.0,
+      "max": 4096,
+      "min": 0,
+      "total": 24039424,
+      "exceeding_nominal_cap": 0
+    },
+    "Stockfish19": {
+      "annotated_moves": 5970,
+      "median": 4098.0,
+      "max": 4139,
+      "min": 7,
+      "total": 21862738,
+      "exceeding_nominal_cap": 3958
+    }
+  }
+}

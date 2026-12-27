@@ -1,0 +1,23 @@
+{
+  "name": "Stockfish 19",
+  "version": "sf_19",
+  "source": "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+  "license": "GPL-3.0 (external process, not redistributed)",
+  "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "requested_nodes": 8192,
+  "options": {
+    "Threads": 1,
+    "Hash": 16,
+    "UCI_ShowWDL": true
+  },
+  "pov": "side to move",
+  "policy": "deepest exact PV matching final bestmove when available, otherwise omit row without inventing a label; tables/hashes reset for every position",
+  "input_sha256": "3577967304916051b505e96530ede793c9d122bb2f6ec30cecd79197efc9e9a7",
+  "labels_sha256": "2d3b2891ca736828666ec501ba0eb981f2cd0704f518ef8b3ba11e7b9bb7d8ac",
+  "counts": {
+    "completed": 2544,
+    "mates": 186,
+    "actual_nodes": 20817804,
+    "different_final_move": 16
+  }
+}

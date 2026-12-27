@@ -1,0 +1,51 @@
+{
+  "teacher": "Leela Chess Zero",
+  "uci_id": {
+    "name": "Lc0 v0.32.1",
+    "author": "The LCZero Authors."
+  },
+  "version": "v0.32.1",
+  "source": "https://github.com/LeelaChessZero/lc0",
+  "revision": "fd71a2d921b689c5f479d3227c3806c8e272d9c5",
+  "common_revision": "b326b154221a6eb91977bdccf11d6f89e8547875",
+  "source_license": "GPL-3.0-or-later (see source COPYING and README; backend-specific linking exceptions)",
+  "network": "T1-256x10-distilled-swa-2432500",
+  "network_author": "masterkni6",
+  "network_url": "https://storage.lczero.org/files/networks-contrib/t1-256x10-distilled-swa-2432500.pb.gz",
+  "network_sha256": "bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406",
+  "network_use_permission": "Author confirmed unrestricted use of this exact net, not a named SPDX license. No third-party weights or executable are redistributed.",
+  "permission_url": "https://github.com/orgs/LeelaChessZero/discussions/2430",
+  "build": "Meson 1.7.2, GCC 15 release, official v0.32.1 source, ONNX backend",
+  "backend": "onnx-cuda",
+  "command": [
+    "--backend=onnx-cuda",
+    "--backend-opts=threads=1",
+    "--weights=$DATA/lc0-work/network.pb.gz",
+    "--threads=1",
+    "--minibatch-size=8",
+    "--max-prefetch=0",
+    "--smart-pruning-factor=0",
+    "--nncache=4096",
+    "--show-wdl",
+    "--score-type=WDL_mu"
+  ],
+  "precision": "float16 (onnx-cuda default)",
+  "limits": {
+    "requested_mcts_visits": 128,
+    "comparison": "MCTS visits, not alpha-beta nodes. Budget is not equivalent across teachers.",
+    "actual_node_min": 128,
+    "actual_node_max": 150,
+    "actual_nodes_sum": 337848
+  },
+  "isolation": "Each FEN receives ucinewgame; single thread and MultiPV 1. No game history carried between FENs.",
+  "score": "Side-to-move LC0 WDL_mu cp or mate; native WDL in permille where reported. Not calibrated to another engine.",
+  "rows": 2560,
+  "wdl_count": 2560,
+  "legal_bestmoves": 2560,
+  "run_seconds": 112.24,
+  "positions_sha256": "3577967304916051b505e96530ede793c9d122bb2f6ec30cecd79197efc9e9a7",
+  "labels_sha256": "96c21ce261eb1b0cc5bd373bbf588490998b01e7f2e3fd31b1c8d4232674a2ae",
+  "executable_sha256": "314f15a23896be12105f79d7e802c9019a206dc50b235888ae057c8426646731",
+  "library": "Microsoft ONNX Runtime 1.23.2",
+  "net_embedded_in_meepo": false
+}

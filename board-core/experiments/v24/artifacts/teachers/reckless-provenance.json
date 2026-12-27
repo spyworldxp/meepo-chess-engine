@@ -1,0 +1,96 @@
+{
+  "teacher": "Reckless",
+  "version": "0.9.0",
+  "id": {
+    "name": "Reckless 0.9.0",
+    "author": "Arseniy Surkov, Shahin M. Shahin, and Styx"
+  },
+  "source": "https://github.com/codedeliveryservice/Reckless",
+  "source_commit": "0e92358f5acd66e5ac77b1bf558202e47c515435",
+  "source_license": "AGPL-3.0",
+  "license_url": "https://github.com/codedeliveryservice/Reckless/blob/0e92358f5acd66e5ac77b1bf558202e47c515435/LICENSE",
+  "asset": "https://github.com/codedeliveryservice/Reckless/releases/download/v0.9.0/reckless-linux-avx2",
+  "binary_sha256": "09ba1634faaffec55d237a7efecfb27d5152f6f1400f24dd63af9bde00a054f6",
+  "binary_bytes": 65004440,
+  "default_network": "v54-5478683c.nnue (embedded official binary, named in pinned build/build.rs; no network copied or shared with Meepo)",
+  "network_source": "https://github.com/codedeliveryservice/Reckless/blob/0e92358f5acd66e5ac77b1bf558202e47c515435/build/build.rs",
+  "node_budget": 8192,
+  "options": {
+    "Threads": 1,
+    "Hash": 16,
+    "MultiPV": 1,
+    "SyzygyPath": "default empty"
+  },
+  "game_reset": "new game / ucinewgame for each FEN",
+  "score_policy": "deepest exact non-bound UCI score matching final bestmove, side-to-move cp or signed mate-in-moves; does not encode bound as exact",
+  "nodes_policy": "maximum reported search node count (not necessarily nodes at selected score); separate audit file records scored nodes",
+  "practical_scope": "offline executable used as local teacher only; no executable, source, or network redistributed in Meepo",
+  "python_chess_version": "1.11.2",
+  "driver_sha256": "2c5577c2a2d4708965cfcb0e5d6871fd57d14702372781c74d0a85d5f22b075e",
+  "input_sha256": "3577967304916051b505e96530ede793c9d122bb2f6ec30cecd79197efc9e9a7",
+  "output_sha256": "7051eaf80d8ac435644529dced085e9a4100cc89dd6ee26cb5f9f3e0890e37f6",
+  "input_records": 2560,
+  "written_records": 2552,
+  "omitted": [
+    {
+      "id": "6aea7280e4470a5f194c",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "f6f5"
+    },
+    {
+      "id": "ec173f28f37f057fc0e4",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "g4f6"
+    },
+    {
+      "id": "d81b6acb6574b0d50271",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "d7d5"
+    },
+    {
+      "id": "6932d3a002c2baf753a1",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "g6f5"
+    },
+    {
+      "id": "a79110c39dcd06efee9d",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "h1g1"
+    },
+    {
+      "id": "59fdfcfe46e2523440df",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "g5g6"
+    },
+    {
+      "id": "f504b532c7a2082fb7f8",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "d1e1"
+    },
+    {
+      "id": "7bb409ca2de30c96e2db",
+      "reason": "no unbounded score on actual final bestmove",
+      "move": "e2e3"
+    }
+  ],
+  "counts": {
+    "test": 256,
+    "cp": 2370,
+    "mate": 182,
+    "validation": 256,
+    "train": 2040
+  },
+  "score_depth_min_median_max": [
+    4,
+    8.0,
+    127
+  ],
+  "nodes_min_median_max": [
+    264,
+    8193.0,
+    8195
+  ],
+  "total_reported_nodes": 20723916,
+  "bounded_info_seen_on_records": 656,
+  "wall_seconds": 27.44
+}

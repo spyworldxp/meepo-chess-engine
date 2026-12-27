@@ -1,0 +1,14 @@
+{
+  "classical": {
+    "better": 0,
+    "equal": 199,
+    "worse": 1,
+    "net_points": -0.5
+  },
+  "sf-only": {
+    "better": 0,
+    "equal": 200,
+    "worse": 0,
+    "net_points": 0.0
+  }
+}

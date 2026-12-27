@@ -1,0 +1,1 @@
+Integer parity: 858/858 Rust results matched the independent Python decoder exactly.
