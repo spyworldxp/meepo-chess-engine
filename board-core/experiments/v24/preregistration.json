@@ -1,0 +1,23 @@
+{
+  "base": "6709f1e9541b524f05656895770da16ff8c1be43",
+  "pgn_sha": "94daba4a96a2d5c05f201d1ba0c301fdace46b4f42cfe558a8f0372238197ae3",
+  "data_sha": "3577967304916051b505e96530ede793c9d122bb2f6ec30cecd79197efc9e9a7",
+  "arena_sha": "bdd0de20276b0bc663881e3b425e26c16f45926b9e945c44c4b1b4f880d2cd35",
+  "panel_attempts": 333,
+  "source": "all 200 Stage 6 node-target games; split by whole opening+color pair; canonicalize STM/color+rank and horizontal reflection and exclude entire higher-priority split candidate positions",
+  "rows": {
+    "test": 256,
+    "validation": 256,
+    "train": 2048
+  },
+  "roots": {
+    "test": 10,
+    "validation": 10,
+    "train": 80
+  },
+  "baseline": "unchanged Stage6 classical; identical 100 new openings/color swap; each tested build vs full SF19",
+  "controls": "original Stage5 NN initial weights; independent Stockfish-only and full consensus fine-tunes, matching initial weights/optimizer/row order/selection, final unopened arena of 200 games per variant",
+  "match": "1 thread each; 16MB; 4096 nodes/move; generous safety clock; no resignation or eval adjudication. Report all wins, draws, losses; no Elo claim",
+  "data_seed": 240001,
+  "opening_seed": 240002
+}
