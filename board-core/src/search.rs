@@ -47,11 +47,14 @@ pub struct SearchResult {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchFeatures {
     pub pvs: bool,
+    pub null_move: bool,
     pub check_extension: bool,
 }
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchStats {
     pub scouts: u64,
+    pub null_probes: u64,
+    pub null_cutoffs: u64,
     pub check_extensions: u64,
     pub pvs_researches: u64,
 }
@@ -98,6 +101,7 @@ impl SearchMemory {
 }
 
 struct Context<'a> {
+    null_floor: Option<usize>,
     features: SearchFeatures,
     stats: SearchStats,
     memory: Option<&'a mut SearchMemory>,
@@ -130,10 +134,15 @@ impl Context<'_> {
             // Need two *earlier* occurrences. Exact position identity includes turn,
             // castling rights and legally effective ep. Pawn moves/captures reset
             // the window; a FEN's clock alone never invents any prior positions.
-            self.path[..ply]
+            let history = if self.null_floor.is_none() {
+                self.history
+            } else {
+                &[]
+            };
+            self.path[self.null_floor.unwrap_or(0)..ply]
                 .iter()
                 .rev()
-                .chain(self.history.iter().rev())
+                .chain(history.iter().rev())
                 .take(p.halfmove as usize)
                 .filter(|&&key| key == p.key())
                 .nth(1)
@@ -193,9 +202,9 @@ impl Context<'_> {
         // the reversible-move window. Other positions supply a move hint only.
         // Keep quiescence separate and do not use a deeper horizon as an exact
         // shallower result. Test TT moves against this actual node's legal list.
-        let score_safe = p.halfmove == 0;
+        let score_safe = p.halfmove == 0 && !self.features.null_move;
         let mut hint = None;
-        if self.use_tt && !horizon {
+        if self.null_floor.is_none() && self.use_tt && !horizon {
             let (stored_move, cached) = self.memory.as_ref().unwrap().tt.probe(
                 p.key(),
                 depth,
@@ -208,6 +217,24 @@ impl Context<'_> {
             hint = stored_move.filter(|m| moves.as_slice().contains(m));
             if let (Some(mv), Some(score)) = (hint, cached) {
                 return Some((score, Some(mv)));
+            }
+        }
+        // A pass is a counterfactual, not a played move. It gets a private
+        // board and repetition boundary, and neither reads nor populates TT.
+        // Ban further nulls throughout that subtree (stronger than consecutive).
+        if self.features.null_move
+            && self.null_floor.is_none()
+            && null_eligible(p, depth, checked, alpha, beta)
+            && evaluate(p) >= beta
+        {
+            self.stats.null_probes += 1;
+            let mut passed = p.after_null();
+            self.null_floor = Some(ply + 1);
+            let probe = self.node(&mut passed, depth - 3, ply + 1, -beta, 1 - beta, false);
+            self.null_floor = None; // restore even when cancelled
+            if null_cutoff(-probe?.0, beta) {
+                self.stats.null_cutoffs += 1;
+                return Some((beta, None)); // a lower bound, never a synthetic mate/PV
             }
         }
         let original_alpha = alpha;
@@ -267,7 +294,7 @@ impl Context<'_> {
             }
             alpha = alpha.max(score);
             if alpha >= beta {
-                if self.order && !horizon && !tactical(p, mv) {
+                if self.null_floor.is_none() && self.order && !horizon && !tactical(p, mv) {
                     self.memory
                         .as_mut()
                         .unwrap()
@@ -277,7 +304,7 @@ impl Context<'_> {
                 break;
             }
         }
-        if self.use_tt && !horizon {
+        if self.null_floor.is_none() && self.use_tt && !horizon {
             if let Some(mv) = best_move {
                 let bound = if best <= original_alpha {
                     Bound::Upper
@@ -302,6 +329,29 @@ impl Context<'_> {
     }
 }
 
+fn null_eligible(p: &Position, depth: u8, checked: bool, alpha: i32, beta: i32) -> bool {
+    if depth < 3
+        || checked
+        || beta - alpha != 1
+        || beta.abs() >= MATE - MAX_PLY as i32
+        || p.halfmove.saturating_add(depth as u32 + 3) >= 100
+    {
+        return false;
+    }
+    let us = p.side_to_move() as usize;
+    let b = &p.bb[us];
+    // Avoid pawn endings and thin zugzwang-prone endings; do not hand the
+    // opponent a synthetic move if it has no pawn or other piece for mobility.
+    let nonpawns =
+        |c: usize| p.occ[c] & !(p.bb[c][crate::PAWN as usize] | p.bb[c][crate::KING as usize]);
+    nonpawns(us).count_ones() >= 2
+        && nonpawns(us ^ 1) != 0
+        && b[crate::PAWN as usize] != 0
+        && p.bb[us ^ 1][crate::PAWN as usize] != 0
+}
+fn null_cutoff(score: i32, beta: i32) -> bool {
+    score >= beta && score.abs() < MATE - MAX_PLY as i32
+}
 fn tactical(p: &Position, mv: Move) -> bool {
     p.squares[mv.to() as usize] != EMPTY || mv.flag() == EN_PASSANT || mv.promoted().is_some()
 }
@@ -342,6 +392,7 @@ fn search_inner(
         .as_ref()
         .map_or_else(SearchFeatures::default, |m| m.features);
     let mut ctx = Context {
+        null_floor: None,
         features,
         stats: SearchStats::default(),
         memory,
@@ -396,6 +447,7 @@ mod tests {
 
     fn ctx(stop: &AtomicBool) -> Context<'_> {
         Context {
+            null_floor: None,
             features: SearchFeatures::default(),
             stats: SearchStats::default(),
             memory: None,
@@ -447,6 +499,55 @@ mod tests {
         assert_eq!(c.visit(&mut p, 1, MAX_PLY, -INF, INF), None);
         assert_eq!(p, orig);
     }
+    #[test]
+    fn null_probe_guards_draw_boundary_mate_and_cancellation() {
+        let stop = AtomicBool::new(false);
+        let mut p = Position::from_fen(crate::START).unwrap();
+        let orig = p.clone();
+        let mut c = ctx(&stop);
+        c.features.null_move = true;
+        c.limits.quiescence = false;
+        assert!(!null_eligible(&p, 3, true, -1, 0));
+        assert!(!null_eligible(&p, 3, false, -INF, INF));
+        assert!(!null_eligible(&p, 3, false, MATE - 3, MATE - 2));
+        assert!(!null_cutoff(MATE - 1, 0));
+        assert!(!null_eligible(
+            &Position::from_fen("8/8/8/8/8/2k5/p7/K7 w - - 0 1").unwrap(),
+            4,
+            false,
+            -1,
+            0
+        ));
+        p.halfmove = 99;
+        assert!(!null_eligible(&p, 4, false, -1, 0));
+        p.halfmove = 0;
+        assert_eq!(c.visit(&mut p, 3, 0, -1201, -1200), Some((-1200, None)));
+        assert_eq!((c.stats.null_probes, c.stats.null_cutoffs), (1, 1));
+        c.null_floor = Some(0);
+        c.visit(&mut p, 3, 0, -1201, -1200).unwrap();
+        assert_eq!(c.stats.null_probes, 1);
+        let mut q = ctx(&stop);
+        q.features.null_move = true;
+        q.limits.nodes = Some(1);
+        assert!(q.visit(&mut p, 3, 0, -1201, -1200).is_none());
+        assert!(q.null_floor.is_none());
+        assert_eq!(p, orig);
+        let ep = Position::from_fen("7k/8/8/3pP3/8/8/8/K7 w - d6 0 91").unwrap();
+        let mut pass = ep.after_null();
+        assert!(ep.ep.is_some());
+        assert!(pass.ep.is_none());
+        assert_eq!(pass.key(), pass.compute_key());
+        assert_eq!(pass.halfmove, 0);
+        pass.halfmove = 10;
+        let past = [pass.key(); 2];
+        q.history = &past;
+        q.path[..2].copy_from_slice(&past);
+        q.null_floor = Some(2);
+        assert!(!q.drawn(&pass, 2));
+        q.null_floor = None;
+        assert!(q.drawn(&pass, 2));
+    }
+
     #[test]
     fn quiet_promotion_and_en_passant_extend_the_horizon() {
         let stop = AtomicBool::new(false);

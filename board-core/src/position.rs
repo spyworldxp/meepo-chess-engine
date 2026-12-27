@@ -213,6 +213,19 @@ impl Position {
             .map_or(0, |f| KEYS[EP_START + usize::from(f)])
     }
 
+    /// Stack-only synthetic position. A pass gives up en passant and switches
+    /// turn; zero the synthetic clock rather than advance the real game clock.
+    pub(crate) fn after_null(&self) -> Self {
+        debug_assert!(!self.in_check(self.side));
+        let mut n = self.clone();
+        n.key ^= self.ep_key() ^ KEYS[TURN];
+        n.ep = None;
+        n.side ^= 1;
+        n.halfmove = 0;
+        debug_assert_eq!(n.key, n.compute_key());
+        n
+    }
+
     /// Rebuild identity from contents, never from the running hash.
     pub fn compute_key(&self) -> u64 {
         let mut key = RIGHTS_KEYS[self.rights as usize] ^ self.ep_key();
