@@ -54,6 +54,8 @@ pub struct SearchFeatures {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchStats {
     pub scouts: u64,
+    pub q_evasions: u64,
+    pub q_promotions: u64,
     pub null_probes: u64,
     pub reductions: u64,
     pub reduction_researches: u64,
@@ -99,6 +101,7 @@ impl SearchMemory {
         use_tt: bool,
         order: bool,
     ) -> SearchResult {
+        self.stats = SearchStats::default();
         search_inner(p, history, limits, stop, Some(self), use_tt, order)
     }
 }
@@ -191,13 +194,18 @@ impl Context<'_> {
             depth
         };
         let horizon = depth == 0;
-        if horizon && !self.limits.quiescence {
-            // The explicit no-qsearch control is conventional fixed-depth minimax.
-            return Some((evaluate(p), None));
+        let leaf = if horizon {
+            q_mode(self.limits.quiescence, checked)
+        } else {
+            Leaf::Main
+        };
+        if ply == MAX_PLY
+            && (leaf != Leaf::Static || (self.features.check_extension && !q_only && checked))
+        {
+            return None; // don't silently stand pat at a live checked horizon.
         }
-        if ply == MAX_PLY {
-            // No invented score, including when there is a legal check evasion.
-            return None;
+        if leaf == Leaf::Static {
+            return Some((evaluate(p), None));
         }
         self.path[ply] = p.key();
         // Fifty-move and threefold draws can change an entire minimax path, not
@@ -241,7 +249,7 @@ impl Context<'_> {
             }
         }
         let original_alpha = alpha;
-        let noisy_only = horizon && !checked;
+        let noisy_only = leaf == Leaf::StandPat;
         let mut best = -INF;
         if noisy_only {
             best = evaluate(p);
@@ -275,6 +283,12 @@ impl Context<'_> {
             };
             let Some(mv) = mv else { break };
 
+            if leaf == Leaf::Evade {
+                self.stats.q_evasions += 1;
+            }
+            if horizon && mv.promoted().is_some() {
+                self.stats.q_promotions += 1;
+            }
             move_no += 1;
             let eligible = self.features.lmr
                 && depth >= 3
@@ -399,6 +413,21 @@ fn null_eligible(p: &Position, depth: u8, checked: bool, alpha: i32, beta: i32) 
 }
 fn null_cutoff(score: i32, beta: i32) -> bool {
     score >= beta && score.abs() < MATE - MAX_PLY as i32
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Leaf {
+    Main,
+    Static,
+    StandPat,
+    Evade,
+}
+/// Quiescence off means no quiescence search, not an unsafe variant of one.
+fn q_mode(enabled: bool, checked: bool) -> Leaf {
+    match (enabled, checked) {
+        (false, _) => Leaf::Static,
+        (true, true) => Leaf::Evade,
+        (true, false) => Leaf::StandPat,
+    }
 }
 fn tactical(p: &Position, mv: Move) -> bool {
     p.squares[mv.to() as usize] != EMPTY || mv.flag() == EN_PASSANT || mv.promoted().is_some()
@@ -630,6 +659,27 @@ mod tests {
         assert_eq!(res.depth, 5);
         assert_eq!(p, orig);
         assert!(m.stats.reductions > 0 && m.stats.reduction_researches > 0);
+    }
+    #[test]
+    fn qsearch_counts_all_underpromotions_and_all_quiet_evasions_no_stand_pat() {
+        let stop = AtomicBool::new(false);
+        let mut c = ctx(&stop);
+        let mut p = Position::from_fen("4k3/8/8/8/8/8/8/K3R3 b - - 0 1").unwrap();
+        let n = p.legal_moves().as_slice().len() as u64;
+        let (_, best) = c.visit(&mut p, 0, 0, -INF, INF).unwrap();
+        assert!(best.is_some());
+        assert_eq!(c.stats.q_evasions, n);
+        assert_eq!(q_mode(true, true), Leaf::Evade);
+        assert_eq!(q_mode(false, true), Leaf::Static);
+        c.limits.quiescence = false;
+        assert_eq!(c.visit(&mut p, 0, 0, -INF, INF), Some((evaluate(&p), None)));
+        let mut mate = Position::from_fen("7k/6Q1/5K2/8/8/8/8/8 b - - 0 1").unwrap();
+        assert_eq!(c.visit(&mut mate, 0, 4, -INF, INF), Some((-MATE + 4, None)));
+        c.limits.quiescence = true;
+        assert_eq!(c.visit(&mut mate, 0, 4, -INF, INF), Some((-MATE + 4, None)));
+        let mut promote = Position::from_fen("8/P7/7k/8/8/8/8/7K w - - 0 1").unwrap();
+        c.visit(&mut promote, 0, 0, -INF, INF).unwrap();
+        assert_eq!(c.stats.q_promotions, 4);
     }
     #[test]
     fn quiet_promotion_and_en_passant_extend_the_horizon() {
