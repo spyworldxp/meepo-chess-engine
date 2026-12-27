@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "capture_middlegame": 6,
+    "checking_tactic": 6,
+    "kpk": 8,
+    "quiet_attack": 6,
+    "quiet_defense": 8,
+    "quiet_middlegame": 6
+  },
+  "legal_actions_checked": 923,
+  "minimax_nodes": 2870,
+  "roots_sha256": "759e49c068d85956f2c2dc3a23e6df48501a1d88c33b15f6a7c196961e8fe66e",
+  "scope": "Legal action coverage on 40 roots; independent exhaustive minimax gold on 20, exact tablebase on eight; 12 reference-engine labels checked for completeness and scoring consistency, not proof.",
+  "status": "PASS"
+}
