@@ -1,0 +1,239 @@
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "1"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "threefold repetition"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Ndb5 d6 7. Bg5 a6 8. Na3 Be7 9. Nc4 O-O { End of predetermined opening; colors reversed for the paired game. } 10. Bxf6 Bxf6 11. Nd5 Be6 12. Ncb6 Rb8 13. Bc4 Nb4 14. O-O Nxd5 15. Nxd5 b5 16. Nxf6+ Qxf6 17. Bxe6 Qxe6 18. Qd3 Rfc8 19. c3 Rb6 20. Rfd1 Rcc6 21. Rd2 b4 22. cxb4 Rxb4 23. b3 h6 24. Rad1 a5 25. h3 a4 26. bxa4 Rxa4 27. Qb5 Raa6 28. Qb7 Qe8 29. a3 Rab6 30. Qa7 Ra6 31. Qb7 Rcb6 32. Qc7 Rc6 1/2-1/2
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Ndb5 d6 7. Bg5 a6 8. Na3 Be7 9. Nc4 O-O { End of predetermined opening; colors reversed for the paired game. } 10. Bxf6 Bxf6 11. Qxd6 Be6 12. O-O-O Qe8 13. Nd5 Rd8 14. Qa3 Bg5+ 15. Kb1 Be7 16. Qg3 f5 17. Be2 f4 18. Qc3 Nd4 19. Bd3 Rc8 20. Qd2 f3 21. Nxe5 fxg2 22. Rhg1 Bd6 23. f4 Bxe5 24. fxe5 Bh3 25. Qe3 Nf3 26. Nf6+ gxf6 27. Qxf3 Qe6 28. Qg3+ Kh8 29. exf6 Rxf6 30. e5 Rg8 31. Qh4 Rh6 32. Qf4 Rg4 33. Qf3 Rg8 34. Rde1 Qe7 35. Bc4 Qf8 36. Qxb7 Qg7 37. Qb3 Re8 38. e6 Rh5 39. Qf3 Rh6 40. e7 Qf6 41. Qe3 Rh5 42. a4 h6 43. Ka2 Rh4 44. Bb3 Rh5 45. Qg3 Rh4 46. Re2 Rh5 47. Qd3 Rh4 48. Qd5 Qg6 49. Qf3 Qg7 50. Qc6 Rxe7 51. Qa8+ Kh7 52. Rxe7 Rxa4+ 53. Kb1 Bc8 54. Qxc8 Ra1+ 55. Kxa1 a5 56. Rxg7+ Kxg7 57. Rxg2+ Kh7 58. Qg8# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "3"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. h4 Qa5 8. Nf3 Bd7 9. Qd2 cxd4 { End of predetermined opening; colors reversed for the paired game. } 10. cxd4 Qxd2+ 11. Bxd2 h5 12. a4 Nbc6 13. a5 O-O 14. Be2 b6 15. axb6 axb6 16. O-O Nf5 17. c3 b5 18. Bd3 Na5 19. Bc2 Nc4 20. Bf4 Ne7 21. Ng5 Rfc8 22. Rfb1 f6 23. Rxa8 Rxa8 24. Nh3 Be8 25. exf6 gxf6 26. Re1 Ra6 27. Bc1 Ra1 28. Bd3 Bf7 29. f3 Nc6 30. Nf4 b4 31. cxb4 Nxd4 32. Kf1 Ra4 33. Bxc4 dxc4 34. Rd1 e5 35. Ne2 Nb5 36. Rd8+ Kg7 37. Bd2 Ra1+ 38. Kf2 Ra2 39. Ke1 Ra1+ 40. Kf2 Ra2 41. Ke1 Rb2 42. f4 Rb3 43. fxe5 fxe5 44. Rb8 c3 45. Bh6+ Kxh6 46. Rxb5 Rb1+ 47. Kf2 c2 48. Rc5 Bg6 49. Ke3 Rxb4 50. Rxe5 Rg4 51. Rc5 Rxg2 52. Nd4 Rh2 53. Rc6 Kg7 54. Ne6+ Kf7 55. Nf4 Bh7 56. Rc7+ Ke8 57. Ne2 Kd8 58. Rc4 Bg6 59. Kd2 Kd7 60. Ke3 Kd6 61. Nc1 Rh1 62. Ne2 Kd5 63. Rc8 Bf5 64. Rf8 Bg4 65. Rd8+ Ke5 66. Re8+ Kf6 67. Kd3 Bxe2+ 68. Kxc2 Bg4 69. Kd2 Kf5 70. Rf8+ Ke4 71. Kc3 Rxh4 72. Re8+ Kf3 73. Rd8 Ke3 74. Re8+ Kf2 75. Rf8+ Bf3 76. Kd2 Rd4+ 77. Kc3 Ra4 78. Kd2 h4 79. Rh8 Kg1 80. Ke3 Bg2 81. Rd8 h3 82. Ke2 Re4+ 83. Kd2 h2 84. Rh8 h1=Q 85. Rxh1+ Bxh1 86. Kc3 Bg2 87. Kd2 Kf2 88. Kd3 Rh4 89. Kd2 Rc4 90. Kd3 Bf1+ 91. Kd2 Rc5 92. Kd1 Ke3 93. Ke1 Rc1# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "4"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. h4 Qa5 8. Nf3 Bd7 9. Qd2 cxd4 { End of predetermined opening; colors reversed for the paired game. } 10. cxd4 Qxd2+ 11. Kxd2 O-O 12. h5 h6 13. a4 Nec6 14. a5 f6 15. Ba3 Rf7 16. Bd6 Be8 17. exf6 Rxf6 18. Bd3 Na6 19. c3 Rd8 20. Bg3 Rf7 21. Rhe1 Nc7 22. Ne5 Nxe5 23. Rxe5 Bb5 24. Bg6 Rff8 25. Ree1 Rc8 26. f3 Bd7 27. Bd6 Rf6 28. Be7 Rf4 29. Ke3 Rf7 30. Bxf7+ Kxf7 31. Bc5 Nb5 32. Rec1 e5 33. Kf2 Bf5 34. Re1 e4 35. g4 Bd7 36. c4 dxc4 37. Rxe4 Kg8 38. Rc1 c3 39. Bb4 c2 40. d5 Nc3 41. Bxc3 Rxc3 42. d6 Bc6 43. Re3 Rxe3 44. Kxe3 Kf7 45. Rxc2 Ke6 46. Rd2 Kd7 47. f4 b6 48. axb6 axb6 49. f5 b5 50. Rd4 b4 51. Kf4 b3 52. Ke5 Bf3 53. Rb4 Bd1 54. Rb7+ Kc6 55. Rc7+ Kb6 56. Rc8 b2 57. d7 Ka6 58. d8=Q Bf3 59. Rc5 Bc6 60. Ra5+ Kb7 61. Kd6 b1=Q 62. Qc7# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "5"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 Nc6 6. Nf3 Bg4 7. cxd5 Nxd5 8. h3 Be6 9. Na4 Rc8 { End of predetermined opening; colors reversed for the paired game. } 10. Be2 Bf5 11. O-O e6 12. Qb3 Be7 13. Qxb7 O-O 14. Bd2 Bf6 15. Rfc1 Nxd4 16. Nxd4 Rxc1+ 17. Rxc1 Bxd4 18. Nc3 Bb6 19. Nxd5 exd5 20. Bf1 Qf6 21. Be3 d4 22. Bd2 d3 23. Bc3 Qh4 24. Qf3 Be4 25. g3 Qg5 26. Qf4 Qxf4 27. gxf4 f5 28. Bg2 Rc8 29. Rd1 Kf7 30. a3 Rd8 31. Bd2 Bd4 32. b4 Ke6 33. Be1 Re8 34. Bf1 Kd5 35. Rc1 Re6 36. Kh2 Rg6 37. Rc8 d2 38. Bxd2 Bxf2 39. Rd8+ Ke6 40. Re8+ Kd6 41. Rxe4 fxe4 42. f5 Rg1 43. Bf4+ Kd5 44. Ba6 Ra1 45. Bb7+ Kd4 46. Bd6 Ra2 47. Kh1 Kd3 48. Bd5 Rxa3 49. Kg2 Bd4 50. Bg8 h6 51. h4 Ra6 52. Bc7 e3 53. Bh7 Bf6 54. Bg3 Ra4 55. b5 Ra5 56. Bg6 Rxb5 57. Kf3 e2 58. Kg2 Kd2 59. Bf4+ Kd3 60. Bg3 Rb1 61. h5 Rf1 62. Bf7 Ke3 63. Be8 e1=R 64. Bxe1 Rxe1 65. Bd7 Rd1 66. Be8 a5 67. Kg3 Rd4 68. Bf7 a4 69. Be6 Be5+ 70. Kh3 Kf2 71. f6 Bg3 72. Bg4 gxf6 73. Be6 Rh4# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "6"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 Nc6 6. Nf3 Bg4 7. cxd5 Nxd5 8. h3 Be6 9. Na4 Rc8 { End of predetermined opening; colors reversed for the paired game. } 10. Nc5 Bf5 11. Bc4 b6 12. Nd3 e6 13. O-O Be7 14. Nde5 Nxe5 15. Nxe5 O-O 16. Qe2 h6 17. Bd2 Bd6 18. Rac1 Bb8 19. Bb3 Rxc1 20. Rxc1 Qd6 21. a3 a5 22. Rc6 Qd8 23. g4 Qe8 24. Bxd5 exd5 25. Rxb6 Be4 26. Nc6 Bc7 27. Ra6 Qd7 28. f3 Bg6 29. Qe7 Qc8 30. Ra7 Bh2+ 31. Kxh2 Qxc6 32. Kg3 Qc2 33. Bc3 a4 34. Rd7 Qb1 35. Qe1 Qd3 36. Bb4 Rc8 37. Rxd5 Kh7 38. h4 f6 39. h5 Bf7 40. Rd7 Be8 41. Rd6 Kh8 42. Qe6 Rb8 43. Qe4 Qf1 44. Qe1 Qc4 45. Qd2 Bf7 46. d5 Re8 47. Rd7 Re2 48. Qc3 Bxd5 49. Qxc4 Bxc4 50. Bf8 Kg8 51. Bxg7 Bb5 52. Rc7 Rxb2 53. Bxh6 Rb3 54. Bd2 Rxa3 55. Bc3 Rb3 56. h6 Rxc3 57. Rxc3 Kh7 58. Kf4 Kg6 59. h7 Kg7 60. h8=Q+ Kxh8 61. Kf5 Kg7 62. Rc7+ Kh8 63. Kxf6 a3 64. g5 Ba6 65. Kf7 Bb5 66. Rc8+ Kh7 67. g6+ Kh6 68. Kf6 Be8 69. Rxe8 a2 70. Rh8# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "7"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O dxc4 8. Be2 Nd5 9. Ne4 cxd4 { End of predetermined opening; colors reversed for the paired game. } 10. Nxd4 Nb6 11. Bd2 Be7 12. f4 Bd7 13. Qc2 Nc6 14. Nf3 f5 15. Nf2 Rc8 16. Rac1 Nb4 17. Qb1 N4d5 18. e4 fxe4 19. Qxe4 Bc5 20. Ne5 Nf6 21. Qb1 Ba4 22. Ba5 Nfd5 23. Kh1 Nxf4 24. Bf3 Bxf2 25. Rxf2 Qd4 26. Ng4 Nd3 27. Rcf1 Qc5 28. Bc3 h5 29. Nh6+ gxh6 30. Rd2 Qf5 31. b3 Bc6 32. bxc4 Be4 33. Qa1 Nxc4 34. Re2 Nd6 35. Bg7 Rf7 36. Bxh6 Qg6 37. Qd4 Qxh6 38. Qxd6 Rc1 39. h4 Rxf1+ 40. Kh2 Bxf3 41. Rxe6 Qf4+ 42. Qxf4 Rxf4 43. gxf3 Rxh4+ 44. Kg3 Rhh1 45. f4 Nxf4 46. Rg6+ Nxg6 47. Kg2 Nf4+ 48. Kg3 Rh3# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "8"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O dxc4 8. Be2 Nd5 9. Ne4 cxd4 { End of predetermined opening; colors reversed for the paired game. } 10. Nxd4 Nb6 11. Bd2 Be7 12. Ba5 Qd5 13. Bxb6 axb6 14. Nd2 b5 15. a4 Bb4 16. N2f3 bxa4 17. Rxa4 Rxa4 18. Qxa4 Na6 19. b3 Qd6 20. bxc4 Qe7 21. Qa1 Rd8 22. Ne5 Bd6 23. Nb5 Bb8 24. g3 Rd2 25. Bg4 Nc5 26. Rd1 Rxd1+ 27. Bxd1 Qf6 28. Qd4 Qe7 29. h4 h6 30. h5 Nd7 31. Nxd7 Qxd7 32. Qa1 Qd3 33. Qa8 Qxd1+ 34. Kg2 e5 35. Qxb8 Qd8 36. Kh2 Kh7 37. Qxe5 Be6 38. Nc7 Bc8 39. Ne8 f6 40. Qe4+ f5 41. Qe5 Qg5 42. Nd6 Bd7 43. Kg2 Bc6+ 44. f3 Qxh5 45. e4 Bd7 46. Nxf5 Qg5 47. Qd5 Bc6 48. Qd6 Ba4 49. c5 h5 50. Qe7 Qxe7 51. Nxe7 g5 52. Nf5 Kg6 53. f4 Kf6 54. Kf3 Bd1+ 55. Kf2 Bc2 56. Ke3 Ba4 57. Nd6 Bc6 58. Kf3 gxf4 59. gxf4 h4 60. Kg4 Ke6 61. Kxh4 b6 62. f5+ Kd7 63. Kg5 bxc5 64. e5 Bd5 65. Kg6 c4 66. Nb5 Ke7 67. Kg7 Bf7 68. Nd4 c3 69. f6+ Ke8 70. e6 Bxe6 71. Nxe6 c2 72. f7+ Kd7 73. Nc5+ Kc6 74. Nb3 Kd5 75. f8=Q Ke4 76. Qb4+ Kf3 77. Nc1 Ke3 78. Qc3+ Ke4 79. Qd3+ Ke5 80. Kf7 Kf4 81. Kf6 Kg4 82. Ne2 c1=B 83. Qg3+ Kh5 84. Qh3# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "9"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Be2 O-O 8. Be3 c5 9. Nf3 cxd4 { End of predetermined opening; colors reversed for the paired game. } 10. cxd4 Qa5+ 11. Bd2 Qa3 12. Qc1 Qa4 13. O-O Bg4 14. Bd1 Qd7 15. Rb1 Bxf3 16. Bxf3 Bxd4 17. Rd1 Rc8 18. Qa3 Nc6 19. Be3 e5 20. Be2 h5 21. Bc4 Rc7 22. Rbc1 Rac8 23. Bb5 Qe6 24. h3 Bxe3 25. fxe3 Kg7 26. Rd3 Nd4 27. Rxc7 Nxb5 28. Re7 Nxa3 29. Rxe6 fxe6 30. Rxa3 a6 31. Kf2 Kf6 32. Kf3 Rc4 33. h4 Ke7 34. g4 Kd6 35. g5 Kc7 36. Ra5 Rc6 37. Ra4 b5 38. Ra3 Kb6 39. Rd3 a5 40. Rd8 b4 41. Rg8 a4 42. Rb8+ Kc5 43. Ke2 Rb6 44. Rc8+ Rc6 45. Rb8 Rb6 46. Rc8+ Kb5 47. Rg8 b3 48. axb3 a3 49. Ra8 Kb4 50. Kd1 Kxb3 51. Kd2 Kb2 52. Kd3 a2 53. Kc4 Rc6+ 54. Kb5 Rc1 55. Kb6 Rc2 56. Ra4 a1=Q 57. Rxa1 Kxa1 58. Ka5 Rc4 59. Kb5 Rc2 60. Ka6 Kb1 61. Kb5 Rc8 62. Kb6 Ka1 63. Kb7 Rc1 64. Kb6 Ka2 65. Kb5 Kb2 66. Kb4 Rc3 67. Kb5 Kc2 68. Ka4 Rxe3 69. Kb4 Rxe4+ 70. Kc5 Rd4 71. Kc6 e4 72. Kb5 e5 73. Kc6 e3 74. Kc7 e2 75. Kc8 e1=Q 76. Kb8 Qc3 77. Ka7 Rb4 78. Ka8 Qa3# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "10"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Be2 O-O 8. Be3 c5 9. Nf3 cxd4 { End of predetermined opening; colors reversed for the paired game. } 10. cxd4 Nc6 11. O-O Bg4 12. d5 Nb4 13. Qd2 Bxa1 14. Rxa1 Bxf3 15. gxf3 Qd6 16. Rb1 a5 17. a3 Na6 18. Rxb7 Rfb8 19. Qb2 Nb4 20. Rxb8+ Rxb8 21. axb4 Qxb4 22. Qe5 a4 23. Bh6 Qb2 24. Qxe7 Qxe2 25. Kg2 Qb2 26. d6 Qb6 27. Qf6 Qb2 28. e5 Qxf2+ 29. Kxf2 Rb2+ 30. Kg3 Rg2+ 31. Kxg2 a3 32. Qg7# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "11"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 d5 2. Nf3 Nf6 3. Bf4 e6 4. e3 Bd6 5. Bg3 O-O 6. Bd3 c5 7. Nbd2 c4 8. Bxd6 Qxd6 9. Be2 h6 { End of predetermined opening; colors reversed for the paired game. } 10. b3 b5 11. c3 Bb7 12. O-O Nbd7 13. a4 a6 14. Qb1 Bc6 15. Qb2 Qc7 16. axb5 axb5 17. Rxa8 Rxa8 18. Ra1 Qd8 19. h3 Nb6 20. Ra3 cxb3 21. Rxa8 Qxa8 22. Qxb3 Nc4 23. Qb1 Qa3 24. Qc2 Qa1+ 25. Bf1 Ne4 26. Nxe4 dxe4 27. Nh2 Bd5 28. g4 Na3 29. Qd2 Nc4 30. Qc2 Nb2 31. Kg2 Nd3 32. Qd2 Ne1+ 33. Kg3 Nf3 34. Nxf3 exf3 35. e4 Qxf1 36. exd5 g5 37. Kxf3 Qxh3+ 38. Ke2 exd5 39. f3 Qh2+ 40. Kd3 Qxd2+ 41. Kxd2 Kg7 42. Ke2 h5 43. gxh5 Kh6 44. Kf2 Kxh5 45. Kg3 f5 46. Kh3 g4+ 47. Kg2 Kh4 48. fxg4 fxg4 49. Kh2 g3+ 50. Kg2 Kg4 51. Kf1 Kf3 52. Ke1 g2 53. Kd1 g1=Q+ 54. Kc2 Qa1 55. c4 bxc4 56. Kd2 Qb2+ 57. Kd1 c3 58. Ke1 Qc1# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "12"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 d5 2. Nf3 Nf6 3. Bf4 e6 4. e3 Bd6 5. Bg3 O-O 6. Bd3 c5 7. Nbd2 c4 8. Bxd6 Qxd6 9. Be2 h6 { End of predetermined opening; colors reversed for the paired game. } 10. b3 b5 11. c3 Nc6 12. O-O Rb8 13. a4 a6 14. Qc2 Bd7 15. axb5 axb5 16. h3 Rfc8 17. Ra2 Ra8 18. Rfa1 Rxa2 19. Rxa2 Be8 20. b4 Rb8 21. Bd1 Qd8 22. Ne5 Ne7 23. Qb1 Ra8 24. Bc2 Kf8 25. Kh1 Qc8 26. Ra5 Qb8 27. Qa1 Rxa5 28. bxa5 Nc8 29. Kg1 b4 30. cxb4 Qxb4 31. Nef3 Bb5 32. Nb1 Ba6 33. Nc3 Na7 34. Ne5 Kg8 35. g3 Ne8 36. Qa4 Qxa4 37. Bxa4 Kf8 38. e4 Nc7 39. exd5 Nxd5 40. Nxd5 exd5 41. Kf1 Ke7 42. Ke2 f6 43. Ng6+ Kd6 44. Kd2 Bb5 45. Bxb5 Nxb5 46. a6 Nc7 47. a7 Kc6 48. a8=Q+ Nxa8 49. Ne7+ Kb5 50. Nxd5 Nb6 51. Nxb6 Kxb6 52. Kc3 Kb5 53. g4 g6 54. h4 h5 55. gxh5 gxh5 56. f3 Kb6 57. Kxc4 Kc6 58. d5+ Kd6 59. Kd4 Ke7 60. Kc5 Kd7 61. d6 f5 62. f4 Kd8 63. Kc6 Kc8 64. Kd5 Kd7 65. Ke5 Kd8 66. Kxf5 Kd7 67. Ke5 Ke8 68. f5 Kd7 69. f6 Kc6 70. f7 Kc5 71. f8=Q Kb4 72. d7+ Kb3 73. d8=Q Kc4 74. Qf3 Kb5 75. Qfd5+ Ka4 76. Q8a5# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "13"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd2 d6 8. a3 Ba5 9. h3 Qe7 { End of predetermined opening; colors reversed for the paired game. } 10. Qf3 Rb8 11. O-O-O O-O 12. Qg3 Bb6 13. Bg5 Qe6 14. f3 h6 15. Bd2 Bd4 16. Qe1 c5 17. Be3 Be5 18. g4 Re8 19. Rg1 d5 20. Bxc5 dxe4 21. f4 Bxf4+ 22. Kb1 Ba6 23. Bxa7 Rb7 24. Bd4 e3 25. Be2 Reb8 26. b4 c5 27. Bxc5 Rc7 28. Bd4 Rbc8 29. Bxa6 Qxa6 30. Rd3 Ne4 31. Nxe4 Rxc2 32. Rxe3 Qc4 33. Nf6+ gxf6 34. Bb2 Be5 35. Rxe5 Qb3 36. Re8+ Rxe8 37. Qc1 Ree2 38. a4 Rxb2+ 39. Qxb2 Qxb2# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "14"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd2 d6 8. a3 Ba5 9. h3 Qe7 { End of predetermined opening; colors reversed for the paired game. } 10. Qf3 O-O 11. Bd3 Rb8 12. b4 Bb6 13. O-O Nd7 14. Rae1 Ne5 15. Qg3 a5 16. Na4 Bd4 17. bxa5 Nxd3 18. Qxd3 c5 19. Nc3 Ra8 20. Nd5 Qd8 21. Kh1 Re8 22. Qg3 Be6 23. Bg5 f6 24. Bh6 Qd7 25. c3 Be5 26. f4 Bxd5 27. exd5 Bxc3 28. Qxc3 gxh6 29. Qxf6 Rf8 30. Qxh6 Qg7 31. Qh4 Qf6 32. Qg3+ Qg7 33. Qf3 Rf7 34. Re4 Rxa5 35. f5 Kf8 36. f6 Qg5 37. Kh2 Ra8 38. h4 Qh6 39. a4 Kg8 40. a5 Qf8 41. Qe3 Kh8 42. Rff4 Qh6 43. a6 Qf8 44. a7 Qc8 45. Re7 Qg8 46. Rf3 Rxa7 47. Rg3 Qf8 48. Rxf7 Qxf7 49. Qh6 c6 50. Rg7 Qxg7 51. fxg7+ Rxg7 52. dxc6 Rg6 53. Qf8+ Rg8 54. Qf6+ Rg7 55. c7 h5 56. Qh6+ Kg8 57. c8=Q+ Kf7 58. Qhe6# 1-0
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "15"]
+[White "Meepo stable 1113e0d"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. Qc2 cxd4 8. exd4 Be7 9. Rd1 Nc6 { End of predetermined opening; colors reversed for the paired game. } 10. a3 Na5 11. Ba2 b5 12. b4 Nc4 13. Bxc4 bxc4 14. Ne5 Bb7 15. Qa4+ Kf8 16. Nc3 Nd5 17. Nxd5 Qxd5 18. f3 Qb5 19. Qc2 Bd5 20. Ng4 h5 21. Ne3 h4 22. h3 Rh5 23. Bd2 Rc8 24. a4 Qb7 25. Rf1 Bxb4 26. Bxb4+ Qxb4 27. Rab1 Qa3 28. Qe2 Kg8 29. Rfc1 Qxa4 30. Rc3 Qa5 31. Rbc1 Qb6 32. Qd1 a5 33. Qd2 Qb4 34. Qc2 Qd6 35. Kh1 Qf4 36. Qa4 Qxd4 37. Qd7 Rb8 38. Nxc4 Qf4 39. Ne3 Kh7 40. Rf1 a4 41. Ng4 Rb3 42. Rc8 a3 43. Rf8 Kg6 44. Qa7 Rc3 45. Qe7 Rc1 46. Rxc1 Qxc1+ 47. Kh2 Qf4+ 48. Kh1 a2 49. Qa7 Bc4 50. Ra8 Rb5 51. Qg1 Rb1 52. Rxa2 Rxg1+ 53. Kxg1 Bxa2 54. Kh1 f5 55. Nf2 Qd4 56. Kg1 Bc4 57. Kh1 Qxf2 58. Kh2 Bf1 59. Kh1 Qxg2# 0-1
+
+[Event "Meepo controlled match: openings.txt"]
+[Site "Local Linux research host"]
+[Date "2026.12.27"]
+[Round "16"]
+[White "Stockfish 19"]
+[Black "Meepo stable 1113e0d"]
+[Result "1-0"]
+[TimeControl "?"]
+[MoveTimeMs "50"]
+[CandidateSHA256 "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed"]
+[ReferenceSHA256 "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. Qc2 cxd4 8. exd4 Be7 9. Rd1 Nc6 { End of predetermined opening; colors reversed for the paired game. } 10. a3 O-O 11. Nc3 Qc7 12. Ba2 Bd7 13. Bg5 h6 14. Bh4 Rac8 15. d5 Ne5 16. Nxe5 Qxe5 17. Re1 Qd4 18. Bg3 Qb6 19. Rad1 Rfe8 20. d6 Bf8 21. Be5 Ng4 22. Bf4 Rcd8 23. h3 Nf6 24. Be5 Bc6 25. Bb1 Bxd6 26. Bxd6 Bxg2 27. Be5 Bc6 28. b4 Rxd1 29. Rxd1 Rd8 30. Bxf6 Rxd1+ 31. Nxd1 gxf6 32. Qh7+ Kf8 33. Qxh6+ Ke7 34. Nc3 a5 35. Qe3 Qxe3 36. fxe3 axb4 37. axb4 f5 38. Kf2 Bd7 39. Bd3 e5 40. h4 Kf8 41. Nd5 Bc6 42. Nb6 f4 43. exf4 exf4 44. b5 Kg7 45. bxc6 bxc6 46. Kf3 Kh6 47. Kxf4 Kh5 48. Kg3 Kh6 49. Bf5 c5 50. Nc4 Kg7 51. Nb6 Kf6 52. Kg4 Kg7 53. Kg5 Kh8 54. Kf6 Kg8 55. Nd7 c4 56. h5 Kh8 57. h6 c3 58. h7 c2 59. Ne5 c1=R 60. Nxf7# 1-0
