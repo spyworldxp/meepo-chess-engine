@@ -1,0 +1,293 @@
+{
+  "seed": 20261227,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "torch_version": "2.12.0+cu130",
+  "deterministic_algorithms": true,
+  "features": [
+    "tempo",
+    "base_early",
+    "base_middle",
+    "base_late",
+    "pawn_material",
+    "knight_material",
+    "bishop_material",
+    "rook_material",
+    "queen_material",
+    "bishop_pair",
+    "central_minors",
+    "back_rank_minors",
+    "central_pawns",
+    "central_pawn_attacks",
+    "protected_pawns",
+    "pawn_attacked_minors",
+    "seventh_rank_rooks",
+    "king_pawn_shield",
+    "enemy_king_pawn_pressure",
+    "enemy_king_adjacent_pieces"
+  ],
+  "cap_cp": 32,
+  "fixed_point_scale": 256,
+  "classification": "bounded residual, not WDL model or trained full NNUE",
+  "fit_filter": {
+    "max_abs_teacher_cp": 1000,
+    "conversion_endings_excluded": true
+  },
+  "selection": "minimum quantized validation MAE among nonzero candidates; ties lower L1 then regularization; never test",
+  "options": [
+    {
+      "regularization": 0.001,
+      "steps": 600,
+      "quantized_weights": [
+        1829,
+        -1029,
+        -547,
+        -384,
+        -2164,
+        -6555,
+        -2355,
+        -3208,
+        -6069,
+        -3602,
+        692,
+        -189,
+        1015,
+        275,
+        59,
+        -1933,
+        -2807,
+        -3264,
+        4338,
+        -1949
+      ],
+      "final_train_objective": 561.3967895507812,
+      "validation": {
+        "count": 246,
+        "baseline_mae_cp": 178.6382113821138,
+        "residual_mae_cp": 172.3739837398374,
+        "baseline_rmse_cp": 347.1734237796174,
+        "residual_rmse_cp": 337.61378088083194,
+        "mean_delta_cp": 7.90650406504065,
+        "mean_abs_delta_cp": 19.678861788617887,
+        "nonzero_delta_count": 239,
+        "saturated_count": 85
+      },
+      "l1_fixed_point": 44263
+    },
+    {
+      "regularization": 0.01,
+      "steps": 600,
+      "quantized_weights": [
+        1810,
+        -1015,
+        -543,
+        -387,
+        -2033,
+        -5943,
+        -2067,
+        -2750,
+        -5594,
+        -3264,
+        790,
+        -50,
+        964,
+        236,
+        -36,
+        -1908,
+        -2491,
+        -3284,
+        4196,
+        -1381
+      ],
+      "final_train_objective": 563.273681640625,
+      "validation": {
+        "count": 246,
+        "baseline_mae_cp": 178.6382113821138,
+        "residual_mae_cp": 172.41463414634146,
+        "baseline_rmse_cp": 347.1734237796174,
+        "residual_rmse_cp": 337.5968033409325,
+        "mean_delta_cp": 7.82520325203252,
+        "mean_abs_delta_cp": 19.841463414634145,
+        "nonzero_delta_count": 241,
+        "saturated_count": 85
+      },
+      "l1_fixed_point": 40742
+    },
+    {
+      "regularization": 0.1,
+      "steps": 600,
+      "quantized_weights": [
+        1530,
+        -913,
+        -493,
+        -386,
+        -957,
+        -2681,
+        -980,
+        -1169,
+        -2425,
+        -1180,
+        716,
+        -327,
+        487,
+        182,
+        -187,
+        -1273,
+        -1130,
+        -3234,
+        3030,
+        -94
+      ],
+      "final_train_objective": 573.8541259765625,
+      "validation": {
+        "count": 246,
+        "baseline_mae_cp": 178.6382113821138,
+        "residual_mae_cp": 172.7439024390244,
+        "baseline_rmse_cp": 347.1734237796174,
+        "residual_rmse_cp": 337.76691944285886,
+        "mean_delta_cp": 7.056910569105691,
+        "mean_abs_delta_cp": 19.504065040650406,
+        "nonzero_delta_count": 241,
+        "saturated_count": 77
+      },
+      "l1_fixed_point": 23374
+    },
+    {
+      "regularization": 1.0,
+      "steps": 600,
+      "quantized_weights": [
+        800,
+        -441,
+        -316,
+        -338,
+        -374,
+        -763,
+        -533,
+        -173,
+        -815,
+        -606,
+        202,
+        -334,
+        374,
+        -32,
+        99,
+        -57,
+        34,
+        -1394,
+        529,
+        33
+      ],
+      "final_train_objective": 607.05908203125,
+      "validation": {
+        "count": 246,
+        "baseline_mae_cp": 178.6382113821138,
+        "residual_mae_cp": 173.39430894308944,
+        "baseline_rmse_cp": 347.1734237796174,
+        "residual_rmse_cp": 338.223509349103,
+        "mean_delta_cp": 4.869918699186992,
+        "mean_abs_delta_cp": 14.16260162601626,
+        "nonzero_delta_count": 233,
+        "saturated_count": 32
+      },
+      "l1_fixed_point": 8247
+    }
+  ],
+  "selected_regularization": 0.001,
+  "selected_weights": [
+    1829,
+    -1029,
+    -547,
+    -384,
+    -2164,
+    -6555,
+    -2355,
+    -3208,
+    -6069,
+    -3602,
+    692,
+    -189,
+    1015,
+    275,
+    59,
+    -1933,
+    -2807,
+    -3264,
+    4338,
+    -1949
+  ],
+  "validation_improves_baseline": true,
+  "metrics": {
+    "train": {
+      "filter_counts": {
+        "rows": 2213,
+        "decisive_or_mate_excluded": 266,
+        "conversion_excluded": 9,
+        "fit_eligible": 1938
+      },
+      "count": 1938,
+      "baseline_mae_cp": 191.67595459236327,
+      "residual_mae_cp": 182.98813209494324,
+      "baseline_rmse_cp": 324.31206703029943,
+      "residual_rmse_cp": 313.83520864252074,
+      "mean_delta_cp": 5.582559339525284,
+      "mean_abs_delta_cp": 21.57843137254902,
+      "nonzero_delta_count": 1885,
+      "saturated_count": 856
+    },
+    "validation": {
+      "filter_counts": {
+        "rows": 275,
+        "decisive_or_mate_excluded": 29,
+        "fit_eligible": 246
+      },
+      "count": 246,
+      "baseline_mae_cp": 178.6382113821138,
+      "residual_mae_cp": 172.3739837398374,
+      "baseline_rmse_cp": 347.1734237796174,
+      "residual_rmse_cp": 337.61378088083194,
+      "mean_delta_cp": 7.90650406504065,
+      "mean_abs_delta_cp": 19.678861788617887,
+      "nonzero_delta_count": 239,
+      "saturated_count": 85
+    },
+    "test": {
+      "filter_counts": {
+        "rows": 277,
+        "decisive_or_mate_excluded": 34,
+        "fit_eligible": 243
+      },
+      "count": 243,
+      "baseline_mae_cp": 213.7119341563786,
+      "residual_mae_cp": 205.46913580246914,
+      "baseline_rmse_cp": 324.6118543230949,
+      "residual_rmse_cp": 315.98566800858435,
+      "mean_delta_cp": 5.493827160493828,
+      "mean_abs_delta_cp": 22.473251028806583,
+      "nonzero_delta_count": 234,
+      "saturated_count": 126
+    }
+  },
+  "all_rows_correction_bound": [
+    {
+      "split": "train",
+      "rows": 2213,
+      "max_abs_delta_cp": 32,
+      "corrected_rows": 2151
+    },
+    {
+      "split": "validation",
+      "rows": 275,
+      "max_abs_delta_cp": 32,
+      "corrected_rows": 268
+    },
+    {
+      "split": "test",
+      "rows": 277,
+      "max_abs_delta_cp": 32,
+      "corrected_rows": 268
+    }
+  ],
+  "labels_sha256": "d77900355753f610dab8cf07f3f0449fd99996ea287f0ff303cac26539fd5f88",
+  "extractor_sha256": "9aadd2f7e0d25a487e31c0b090befc401d3309e0e220180341c1b4435ec137a2",
+  "model_source_sha256": "537990468ee494cbe09fcf7f8cfdcdf3c9edc4ccec651b37306e27a740acd86c"
+}
