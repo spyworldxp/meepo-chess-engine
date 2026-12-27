@@ -11,6 +11,7 @@ def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("stage2", type=Path)
     ap.add_argument("stage3", type=Path)
+    ap.add_argument("--pvs-only", action="store_true", help="second executable is Stage 4: compare PVS to plain full-window Stage 3, with selective features disabled")
     args = ap.parse_args()
     rng = Random(0x533350)
     boards = []
@@ -27,6 +28,8 @@ def main():
     with chess.engine.SimpleEngine.popen_uci(str(args.stage2.resolve())) as control, \
          chess.engine.SimpleEngine.popen_uci(str(args.stage3.resolve())) as candidate:
         candidate.configure({"Hash": 2, "UseTT": True, "MoveOrdering": True})
+        if args.pvs_only:
+            candidate.configure({"PVS":True,"CheckExtension":False,"NullMove":False,"LMR":False})
         for q, selected in [(False, boards), (True, boards[:8])]:
             for e in (control, candidate):
                 e.configure({"Quiescence": q})
