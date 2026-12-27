@@ -10,6 +10,10 @@ default = ["pretrained"]
 pretrained = []
 fitted = []
 nnue = []
+v21-qhash = []
+v21-exchange = []
+v21-search = ["v21-qhash", "v21-exchange"]
+v21-profile = []
 
 [dependencies]
 cozy-chess = "=0.3.4"

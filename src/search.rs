@@ -30,7 +30,20 @@ struct EvalEntry {
     score: i16,
     valid: bool,
 }
+// Horizon scores are distinct from full-depth scores. Do not evict a deep
+// main-table entry with a cheap stand-pat result. Every hit checks both full
+// position identity and the reversible-history context before using its bound.
+#[cfg(feature = "v21-qhash")]
+#[derive(Clone, Copy, Default)]
+struct QEntry {
+    key: u64,
+    context: u64,
+    score: i16,
+    bound: u8,
+}
 pub struct Table {
+    #[cfg(feature = "v21-qhash")]
+    qslots: Vec<QEntry>,
     slots: Vec<Entry>,
     evaluations: Vec<EvalEntry>,
     #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
@@ -44,19 +57,31 @@ impl Table {
         let cache_count = (bytes / 8 / std::mem::size_of::<EvalEntry>())
             .max(1)
             .next_power_of_two();
-        let count = ((bytes - cache_count * std::mem::size_of::<EvalEntry>())
+        #[cfg(feature = "v21-qhash")]
+        let qcount = (bytes / 8 / std::mem::size_of::<QEntry>()).max(1);
+        #[cfg(feature = "v21-qhash")]
+        let qcount = 1usize << qcount.ilog2();
+        #[cfg(feature = "v21-qhash")]
+        let qbytes = qcount * std::mem::size_of::<QEntry>();
+        #[cfg(not(feature = "v21-qhash"))]
+        let qbytes = 0;
+        let count = ((bytes - qbytes - cache_count * std::mem::size_of::<EvalEntry>())
             / std::mem::size_of::<Entry>())
         .max(1);
         Self {
             #[cfg(all(feature = "pretrained", not(any(feature = "nnue", feature = "fitted"))))]
             net: crate::pretrained::Cache::default(),
             slots: vec![Entry::default(); count],
+            #[cfg(feature = "v21-qhash")]
+            qslots: vec![QEntry::default(); qcount],
             evaluations: vec![EvalEntry::default(); cache_count],
         }
     }
     pub fn clear(&mut self) {
         self.slots.fill(Entry::default());
         self.evaluations.fill(EvalEntry::default());
+        #[cfg(feature = "v21-qhash")]
+        self.qslots.fill(QEntry::default());
     }
     #[cfg(any(not(feature = "nnue"), test))]
     fn static_eval(&mut self, b: &Board) -> i32 {
@@ -94,6 +119,30 @@ impl Table {
             valid: true,
         };
         score
+    }
+    #[cfg(feature = "v21-qhash")]
+    #[inline]
+    fn q_index(&self, k: u64, sig: u64) -> usize {
+        (k ^ sig.rotate_left(19)) as usize & (self.qslots.len() - 1)
+    }
+    #[cfg(feature = "v21-qhash")]
+    fn q_probe(&self, k: u64, sig: u64, p: usize, alpha: i32, beta: i32) -> Option<i32> {
+        let e = self.qslots[self.q_index(k, sig)];
+        if e.key != k || e.context != sig {
+            return None;
+        }
+        let v = unpack(e.score, p);
+        (e.bound == 1 || (e.bound == 2 && v >= beta) || (e.bound == 3 && v <= alpha)).then_some(v)
+    }
+    #[cfg(feature = "v21-qhash")]
+    fn q_store(&mut self, k: u64, sig: u64, p: usize, v: i32, bound: u8) {
+        let i = self.q_index(k, sig);
+        self.qslots[i] = QEntry {
+            key: k,
+            context: sig,
+            score: packed(v, p),
+            bound,
+        };
     }
     fn get(&self, k: u64) -> Option<Entry> {
         let e = self.slots[(k as usize) % self.slots.len()];
@@ -178,7 +227,35 @@ fn tt_context(history: u64, b: &Board) -> u64 {
     history ^ (b.halfmove_clock() as u64).wrapping_mul(0x8ebc6af09c88c6e3)
 }
 
+// Separate offline counters from production builds. In a profiling build,
+// one line on stderr per search keeps the result inspectable via normal UCI.
+#[cfg(feature = "v21-profile")]
+#[derive(Default, Debug)]
+#[allow(dead_code)] // q_hit exists on the shared report schema even for the no-horizon-cache control.
+struct Profile {
+    q_nodes: u64,
+    q_stand: u64,
+    q_hit: u64,
+    q_generated: u64,
+    q_searched: u64,
+    q_delta: u64,
+    full_nodes: u64,
+    full_generated: u64,
+    full_searched: u64,
+    tt_hit: u64,
+    tt_bound: u64,
+}
+macro_rules! stat {
+    ($s:expr,$f:ident,$n:expr) => {
+        #[cfg(feature = "v21-profile")]
+        {
+            $s.profile.$f += $n as u64;
+        }
+    };
+}
 struct Worker<'a> {
+    #[cfg(feature = "v21-profile")]
+    profile: Profile,
     table: &'a mut Table,
     stop: Arc<AtomicBool>,
     begin: Instant,
@@ -239,6 +316,14 @@ impl Worker<'_> {
         }
         let mut val = m.promotion.map_or(0, |pc| 90000 + ORDER_VALUE[pc as usize]);
         if let Some(v) = game::capture(b, m) {
+            #[cfg(feature = "v21-exchange")]
+            if m.promotion.is_none() && crate::exchange::losing_capture(b, m) {
+                // Ordering only: no SEE-identified capture is removed.
+                // Search a bad exchange after normal quiet moves, but retain
+                // MVV/LVA ordering among these moves and TT priority above.
+                return -100000 + 16 * ORDER_VALUE[v as usize]
+                    - ORDER_VALUE[b.piece_on(m.from).unwrap() as usize] / 8;
+            }
             val += 100000 + 16 * ORDER_VALUE[v as usize]
                 - ORDER_VALUE[b.piece_on(m.from).unwrap() as usize] / 8;
         }
@@ -286,8 +371,9 @@ impl Worker<'_> {
         let bonus = (16 * depth * depth).min(2048);
         *h += bonus - *h * bonus / 16000;
     }
-    fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize) -> Option<i32> {
+    fn q(&mut self, b: &Board, mut alpha: i32, beta: i32, p: usize, _context: u64) -> Option<i32> {
         self.tick()?;
+        stat!(self, q_nodes, 1);
         let check = !b.checkers().is_empty();
         if !game::has_legal(b) {
             return Some(if check { -MATE + p as i32 } else { 0 });
@@ -298,9 +384,34 @@ impl Worker<'_> {
         if p >= MAX - 1 {
             return Some(self.static_eval(b, p));
         }
+        // Terminal/legal-draw precedence stays identical to the baseline. Null
+        // subtrees cannot consult or write actual-game bounds. Do not reuse
+        // or cache values near the recursion horizon.
+        #[cfg(feature = "v21-qhash")]
+        let key = *self.history.last().unwrap();
+        #[cfg(feature = "v21-qhash")]
+        let sig = tt_context(_context, b);
+        #[cfg(feature = "v21-qhash")]
+        let allowed = !self.in_null && p < MAX / 2;
+        #[cfg(feature = "v21-qhash")]
+        let original_alpha = alpha;
+        #[cfg(feature = "v21-qhash")]
+        let mut skipped = false;
+        #[cfg(feature = "v21-qhash")]
+        if allowed {
+            if let Some(v) = self.table.q_probe(key, sig, p, alpha, beta) {
+                stat!(self, q_hit, 1);
+                return Some(v);
+            }
+        }
         let stand = if !check {
             let score = self.static_eval(b, p);
             if score >= beta {
+                stat!(self, q_stand, 1);
+                #[cfg(feature = "v21-qhash")]
+                if allowed {
+                    self.table.q_store(key, sig, p, score, 2);
+                }
                 return Some(score);
             }
             alpha = alpha.max(score);
@@ -328,6 +439,7 @@ impl Worker<'_> {
             moves.extend(group);
             false
         });
+        stat!(self, q_generated, moves.len());
         self.sort(b, &mut moves, p, None);
         for m in moves {
             let n = game::after(b, m);
@@ -340,18 +452,43 @@ impl Worker<'_> {
                     && b.occupied().len() >= 16
                     && base + ORDER_VALUE[victim as usize] + 250 < alpha
                 {
+                    stat!(self, q_delta, 1);
+                    #[cfg(feature = "v21-qhash")]
+                    {
+                        skipped = true;
+                    }
                     continue;
                 }
             }
             self.transition_move(b, &n, m, p);
-            self.history.push(game::key(&n));
-            let value = self.q(&n, -beta, -alpha, p + 1);
+            let nk = game::key(&n);
+            self.history.push(nk);
+            #[cfg(feature = "v21-qhash")]
+            let ctx = next_context(_context, &n, nk);
+            #[cfg(not(feature = "v21-qhash"))]
+            let ctx = 0;
+            stat!(self, q_searched, 1);
+            let value = self.q(&n, -beta, -alpha, p + 1, ctx);
             self.history.pop();
             let score = -value?;
             if score >= beta {
+                #[cfg(feature = "v21-qhash")]
+                if allowed {
+                    self.table.q_store(key, sig, p, score, 2);
+                }
                 return Some(score);
             }
             alpha = alpha.max(score);
+        }
+        #[cfg(feature = "v21-qhash")]
+        if allowed && !skipped {
+            self.table.q_store(
+                key,
+                sig,
+                p,
+                alpha,
+                if alpha <= original_alpha { 3 } else { 1 },
+            );
         }
         Some(alpha)
     }
@@ -365,9 +502,10 @@ impl Worker<'_> {
         context: u64,
     ) -> Option<i32> {
         if d <= 0 || p >= MAX - 1 {
-            return self.q(b, alpha, beta, p);
+            return self.q(b, alpha, beta, p, context);
         }
         self.tick()?;
+        stat!(self, full_nodes, 1);
         let check = !b.checkers().is_empty();
         if self.drawn(b) {
             return Some(if check && !game::has_legal(b) {
@@ -381,14 +519,17 @@ impl Worker<'_> {
         let entry = self.table.get(k);
         let first = entry.and_then(|e| e.best);
         if let Some(e) = entry {
+            stat!(self, tt_hit, 1);
             if !self.in_null && e.depth as i32 >= d && e.context == sig && p != 0 {
                 let v = unpack(e.score, p);
                 if e.bound == 1 || (e.bound == 2 && v >= beta) || (e.bound == 3 && v <= alpha) {
+                    stat!(self, tt_bound, 1);
                     return Some(v);
                 }
             }
         }
         let mut moves = game::legal_moves(b);
+        stat!(self, full_generated, moves.len());
         if moves.is_empty() {
             return Some(if check { -MATE + p as i32 } else { 0 });
         }
@@ -470,6 +611,7 @@ impl Worker<'_> {
             let nk = game::key(&n);
             let ctx = next_context(context, &n, nk);
             self.history.push(nk);
+            stat!(self, full_searched, 1);
             let val = (|| -> Option<i32> {
                 if i == 0 {
                     return self.node(&n, d - 1, -beta, -alpha, p + 1, ctx).map(|s| -s);
@@ -566,6 +708,8 @@ pub fn search(
     }
     let context = initial_context(b, &history);
     let mut w = Worker {
+        #[cfg(feature = "v21-profile")]
+        profile: Profile::default(),
         table,
         stop,
         begin: start,
@@ -620,6 +764,8 @@ pub fn search(
             break;
         }
     }
+    #[cfg(feature = "v21-profile")]
+    eprintln!("meepo-profile {:?}", w.profile);
     last.nodes = w.nodes;
     last.elapsed = start.elapsed();
     last
@@ -629,12 +775,41 @@ pub fn search(
 mod tests {
     use super::*;
 
+    #[cfg(feature = "v21-qhash")]
+    #[test]
+    fn horizon_bounds_respect_window_full_context_ply_and_table_clear() {
+        let mut t = Table::new(1);
+        let (k, h) = (0x2910, 0x477);
+        for &v in &[70, -70] {
+            t.q_store(k, h, 3, v, 2);
+            assert_eq!(t.q_probe(k, h, 3, v - 3, v - 2), Some(v));
+            assert_eq!(t.q_probe(k, h, 3, v + 2, v + 3), None);
+            t.q_store(k, h, 3, v, 3);
+            assert_eq!(t.q_probe(k, h, 3, v + 2, v + 3), Some(v));
+            assert_eq!(t.q_probe(k, h, 3, v - 3, v - 2), None);
+        }
+        t.q_store(k, h, 4, MATE - 8, 1);
+        assert_eq!(t.q_probe(k, h, 7, -INF, INF), Some(MATE - 11));
+        assert_eq!(t.q_probe(k, h + 1, 4, -INF, INF), None);
+        assert_eq!(t.q_probe(k + 1, h, 4, -INF, INF), None);
+        assert!(
+            t.get(k).is_none(),
+            "horizon scores cannot supply full-depth TT scores"
+        );
+        t.clear();
+        assert_eq!(t.q_probe(k, h, 4, -INF, INF), None);
+    }
     #[test]
     fn static_cache_respects_hash_budget_matches_uncached_and_clears() {
         for mb in [1, 16] {
             let mut table = Table::new(mb);
+            #[cfg(feature = "v21-qhash")]
+            let qbytes = table.qslots.len() * std::mem::size_of::<QEntry>();
+            #[cfg(not(feature = "v21-qhash"))]
+            let qbytes = 0;
             assert!(
-                table.slots.len() * std::mem::size_of::<Entry>()
+                qbytes
+                    + table.slots.len() * std::mem::size_of::<Entry>()
                     + table.evaluations.len() * std::mem::size_of::<EvalEntry>()
                     <= mb * 1024 * 1024
             );
@@ -661,6 +836,8 @@ mod tests {
         let key = game::key(&b);
         let mut table = Table::new(1);
         let mut w = Worker {
+            #[cfg(feature = "v21-profile")]
+            profile: Profile::default(),
             table: &mut table,
             stop: Arc::new(AtomicBool::new(false)),
             begin: Instant::now(),
@@ -685,6 +862,11 @@ mod tests {
         assert!(
             w.table.get(key).is_none(),
             "hypothetical positions must not write TT scores"
+        );
+        #[cfg(feature = "v21-qhash")]
+        assert!(
+            w.table.qslots.iter().all(|e| e.bound == 0),
+            "null subtree wrote a horizon bound"
         );
         w.in_null = false;
         assert!(w.drawn(&b));

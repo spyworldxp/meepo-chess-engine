@@ -11,3 +11,6 @@ pub mod nnue;
 
 #[cfg(feature = "pretrained")]
 pub mod pretrained;
+
+#[cfg(feature = "v21-exchange")]
+mod exchange;
