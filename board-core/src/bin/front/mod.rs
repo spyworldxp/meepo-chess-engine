@@ -227,7 +227,10 @@ impl Options {
     fn new(stage: u8) -> Self {
         let stage3 = stage >= 3;
         Self {
-            features: SearchFeatures { pvs: stage >= 4 },
+            features: SearchFeatures {
+                pvs: stage >= 4,
+                check_extension: stage >= 4,
+            },
             stage3,
             tt: stage3,
             order: stage3,
@@ -285,7 +288,7 @@ fn run_uci(stage: u8) -> io::Result<()> {
             continue;
         };
         match cmd {
-            "uci" if stage>=4 => println!("id name Meepo Independent Stage 4\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name Clear Hash type button\nuciok"),
+            "uci" if stage>=4 => println!("id name Meepo Independent Stage 4\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name CheckExtension type check default true\noption name Clear Hash type button\nuciok"),
             "uci" if stage3 => println!("id name Meepo Independent Stage 3\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name Clear Hash type button\nuciok"),
             "uci" => println!("id name Meepo Independent Stage 2\nid author Meepo contributors\noption name Quiescence type check default true\nuciok"),
             "isready" => println!("readyok"),
@@ -293,8 +296,8 @@ fn run_uci(stage: u8) -> io::Result<()> {
             "quit" => break,
             "ucinewgame" => { finish(&mut active); game = startpos(); memory.lock().unwrap().clear(); }
             "setoption" => match args {
-                ["name",name,"value",val] if stage>=4 && name.eq_ignore_ascii_case("PVS") => {
-                    match *val { "true"|"false"=> options.features.pvs=*val=="true", _=>println!("info string error: {name} expects true or false") }
+                ["name",name,"value",val] if stage>=4 && (name.eq_ignore_ascii_case("PVS") || name.eq_ignore_ascii_case("CheckExtension")) => {
+                    match *val { "true"|"false"=> if name.eq_ignore_ascii_case("PVS"){ options.features.pvs=*val=="true" }else{options.features.check_extension=*val=="true"}, _=>println!("info string error: {name} expects true or false") }
                 }
                 ["name", name, "value", val] if stage3 && name.eq_ignore_ascii_case("Hash") => match unsigned(val) {
                     Ok(size @ 1..=256) => { finish(&mut active); options.hash_mb = size as usize;

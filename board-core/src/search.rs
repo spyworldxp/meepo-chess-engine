@@ -47,10 +47,12 @@ pub struct SearchResult {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchFeatures {
     pub pvs: bool,
+    pub check_extension: bool,
 }
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchStats {
     pub scouts: u64,
+    pub check_extensions: u64,
     pub pvs_researches: u64,
 }
 
@@ -145,8 +147,20 @@ impl Context<'_> {
         p: &mut Position,
         depth: u8,
         ply: usize,
+        alpha: i32,
+        beta: i32,
+    ) -> Option<(i32, Option<Move>)> {
+        self.node(p, depth, ply, alpha, beta, false)
+    }
+
+    fn node(
+        &mut self,
+        p: &mut Position,
+        depth: u8,
+        ply: usize,
         mut alpha: i32,
         beta: i32,
+        q_only: bool,
     ) -> Option<(i32, Option<Move>)> {
         self.enter()?;
         let moves = p.legal_moves();
@@ -157,6 +171,13 @@ impl Context<'_> {
             return Some((0, None));
         }
 
+        let checked = p.in_check(p.side_to_move());
+        let depth = if self.features.check_extension && !q_only && checked && ply < MAX_PLY {
+            self.stats.check_extensions += 1;
+            depth + 1
+        } else {
+            depth
+        };
         let horizon = depth == 0;
         if horizon && !self.limits.quiescence {
             // The explicit no-qsearch control is conventional fixed-depth minimax.
@@ -190,7 +211,7 @@ impl Context<'_> {
             }
         }
         let original_alpha = alpha;
-        let noisy_only = horizon && !p.in_check(p.side_to_move());
+        let noisy_only = horizon && !checked;
         let mut best = -INF;
         if noisy_only {
             best = evaluate(p);
@@ -227,16 +248,16 @@ impl Context<'_> {
             let child = if self.features.pvs && !horizon && best_move.is_some() && beta - alpha > 1
             {
                 self.stats.scouts += 1;
-                let scout = self.visit(p, child_depth, ply + 1, -alpha - 1, -alpha);
+                let scout = self.node(p, child_depth, ply + 1, -alpha - 1, -alpha, horizon);
                 match scout {
                     Some((s, _)) if -s > alpha && -s < beta => {
                         self.stats.pvs_researches += 1;
-                        self.visit(p, child_depth, ply + 1, -beta, -alpha)
+                        self.node(p, child_depth, ply + 1, -beta, -alpha, horizon)
                     }
                     other => other,
                 }
             } else {
-                self.visit(p, child_depth, ply + 1, -beta, -alpha)
+                self.node(p, child_depth, ply + 1, -beta, -alpha, horizon)
             };
             p.unmake(mv, undo); // On interruption too.
             let score = -child?.0;
@@ -410,6 +431,20 @@ mod tests {
             (baseline.score, baseline.best_move)
         );
         assert!(m.stats.scouts > 0 && m.stats.pvs_researches > 0);
+        assert_eq!(p, orig);
+    }
+    #[test]
+    fn check_extension_is_one_main_ply_and_uses_no_fake_score_at_ceiling() {
+        let stop = AtomicBool::new(false);
+        let mut p = Position::from_fen("4k3/8/8/8/8/8/8/K3R3 b - - 0 1").unwrap();
+        let orig = p.clone();
+        let mut c = ctx(&stop);
+        c.limits.quiescence = false;
+        let baseline = c.visit(&mut p, 1, 0, -INF, INF).unwrap();
+        c.features.check_extension = true;
+        assert_eq!(c.visit(&mut p, 0, 0, -INF, INF).unwrap(), baseline);
+        assert_eq!(c.stats.check_extensions, 1);
+        assert_eq!(c.visit(&mut p, 1, MAX_PLY, -INF, INF), None);
         assert_eq!(p, orig);
     }
     #[test]
