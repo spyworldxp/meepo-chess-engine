@@ -176,6 +176,12 @@ fn bad_position_is_atomic_and_bad_limit_does_not_start_search() {
         "go infinite nodes 1",
         "go wtime 20",
     ] {
+        // Stage 6 accepts an explicit zero-node budget as a safe no-search fallback.
+        if invalid == "go nodes 0"
+            && std::path::Path::new(EXE).file_stem() == Some(std::ffi::OsStr::new("meepo-stage6"))
+        {
+            continue;
+        }
         gui.send(&format!("{invalid}\nisready"));
         let output = gui.until("readyok");
         assert_eq!(output.len(), 2, "{output:?}");

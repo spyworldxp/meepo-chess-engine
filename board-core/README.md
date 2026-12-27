@@ -1,4 +1,19 @@
-# Meepo native UCI engine · Stage 5
+# Meepo native UCI engine · Stage 6 Lazy SMP
+
+The research executable defaults to classical evaluation and one search thread. Set `Threads` to 2 or 4 to enable parallel search; `Hash` is the total shared table budget, **not per thread**. Select `UseNNUE=true` to try the original Stage 5 model. The stable repository-root engine is separate.
+
+```sh
+cargo build --locked --offline --release --bin meepo-stage6
+./target/release/meepo-stage6                 # UCI engine for a chess GUI
+./target/release/meepo-stage6 bench 6 Threads=4
+./target/release/meepo-stage6 bench movetime=250 Threads=2
+```
+
+For a manual UCI session: enter `uci`, `setoption name Threads value 4`, `isready`, `position startpos`, then `go movetime 1000`. Wait for `bestmove`; send `quit` when done.
+
+[Stage 6 design, test output and limitations](STAGE6-VALIDATION.md) · [Stockfish results and scaling measurements](STAGE6-RESULTS.md). This research engine is not a promoted release.
+
+# Historical Stage 5 build
 
 The standalone research UCI binary now includes Meepo's own 32-wide quantized, incrementally updated NNUE. It is not a Stockfish network. Everything needed for CPU inference is embedded; no downloaded assets, Python or GPU are needed to **play**.
 
@@ -9,7 +24,7 @@ cargo build --release --offline --locked --bin meepo-stage5
 ./target/release/meepo-stage5 bench 5 UseNNUE=false
 ```
 
-`UseNNUE=true` is the Stage 5 default; set `UseNNUE=false` for the unchanged classical evaluator. Previous stage executables retain their classical defaults. In 200 matched games per build against full Stockfish 19, **both the candidate and the Stage 4 baseline lost all 200**. This branch verifies implementation, not a playing-strength gain. [Stage 5 tests, benchmarks and matches](STAGE5-VALIDATION.md) · [Original model and data provenance](training/README.md). No stable promotion or Stage 6/SMP.
+`UseNNUE=true` is the Stage 5 default; set `UseNNUE=false` for the unchanged classical evaluator. Previous stage executables retain their classical defaults. In 200 matched games per build against full Stockfish 19, **both the candidate and the Stage 4 baseline lost all 200**. This branch verifies implementation, not a playing-strength gain. [Stage 5 tests, benchmarks and matches](STAGE5-VALIDATION.md) · [Original model and data provenance](training/README.md). No stable promotion or SMP in Stage 5.
 
 ## Historical Stage 4 build
 

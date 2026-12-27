@@ -27,6 +27,13 @@ impl MoveList {
         &self.moves[..self.len]
     }
 
+    /// Isolate helper search order without adding, dropping or modifying moves.
+    pub(crate) fn rotate(&mut self, offset: usize) {
+        if self.len > 1 {
+            self.moves[..self.len].rotate_left(offset % self.len);
+        }
+    }
+
     #[inline]
     fn push(&mut self, from: u8, to: u8, flag: u8) {
         self.moves[self.len] = Move::new(from, to, flag);

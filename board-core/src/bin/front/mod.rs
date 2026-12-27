@@ -1,7 +1,8 @@
-//! Independent, single-search-worker UCI front end. Commands and search state
-//! live on separate threads so even an infinite search cannot block isready.
+//! Independent UCI front end: a command thread and one coordinator per search.
+//! Stage 6 may use additional search workers, joined by the coordinator.
 use meepo_board::{
-    search, Limits, Position, SearchFeatures, SearchMemory, SearchResult, MATE, START, WHITE,
+    search, Limits, Position, SearchFeatures, SearchMemory, SearchResult, MATE, MAX_THREADS, START,
+    WHITE,
 };
 use std::{
     env,
@@ -93,7 +94,12 @@ fn clock_budget(remaining: u64, increment: u64, moves: u64) -> u64 {
         .min(available)
 }
 
-fn parse_go(args: &[&str], side: u8, quiescence: bool) -> Result<(Limits, bool), &'static str> {
+fn parse_go(
+    args: &[&str],
+    side: u8,
+    quiescence: bool,
+    allow_zero_nodes: bool,
+) -> Result<(Limits, bool), &'static str> {
     let mut args = args.iter().copied();
     let (mut d, mut nodes, mut movetime, mut mtg) = (None, None, None, None);
     let (mut clocks, mut increments) = ([None; 2], [None; 2]);
@@ -109,7 +115,7 @@ fn parse_go(args: &[&str], side: u8, quiescence: bool) -> Result<(Limits, bool),
         )?;
         match k {
             "depth" => d = Some(depth(value)?),
-            "nodes" if value > 0 => nodes = Some(value),
+            "nodes" if value > 0 || allow_zero_nodes => nodes = Some(value),
             "movetime" => movetime = Some(value),
             "wtime" => clocks[0] = Some(value),
             "btime" => clocks[1] = Some(value),
@@ -223,6 +229,8 @@ struct Options {
     tt: bool,
     order: bool,
     hash_mb: usize,
+    threads: usize,
+    smp: bool,
 }
 impl Options {
     fn feature(&mut self, name: &str) -> Option<&mut bool> {
@@ -248,7 +256,9 @@ impl Options {
                 lmr: stage >= 4,
             },
             stage3,
-            nnue: stage >= 5,
+            nnue: stage == 5,
+            smp: stage >= 6,
+            threads: 1,
             tt: stage3,
             order: stage3,
             hash_mb: if stage3 { 16 } else { 0 },
@@ -256,21 +266,65 @@ impl Options {
     }
 }
 
-fn run_bench(d: u8, quiescence: bool, stop: &AtomicBool, options: Options) -> Result<(), String> {
+#[derive(Clone, Copy)]
+enum BenchLimit {
+    Depth(u8),
+    Millis(u64),
+}
+
+fn threads(value: &str) -> Result<usize, &'static str> {
+    let n = unsigned(value)?;
+    if n == 0 || n > MAX_THREADS as u64 {
+        return Err("thread count outside supported range");
+    }
+    Ok(n as usize)
+}
+
+fn run_bench(
+    limit: BenchLimit,
+    quiescence: bool,
+    stop: &AtomicBool,
+    options: Options,
+) -> Result<(), String> {
     let mut memory = SearchMemory::new(if options.tt { options.hash_mb } else { 0 });
+    bench_using(&mut memory, limit, quiescence, stop, options)
+}
+
+fn bench_using(
+    memory: &mut SearchMemory,
+    limit: BenchLimit,
+    quiescence: bool,
+    stop: &AtomicBool,
+    options: Options,
+) -> Result<(), String> {
+    if options.smp {
+        memory.set_threads(options.threads);
+    }
     memory.set_features(options.features);
     let now = Instant::now();
     let mut nodes = 0u64;
-    for fen in BENCH {
+    let mut depths = [0; BENCH.len()];
+    for (i, fen) in BENCH.iter().enumerate() {
         let mut p = Position::from_fen(fen).expect("built-in bench FEN");
         p.set_nnue(options.nnue);
+        let (depth, deadline) = match limit {
+            BenchLimit::Depth(d) => (d, None),
+            BenchLimit::Millis(ms) => (
+                MAX_DEPTH,
+                Some(
+                    Instant::now()
+                        .checked_add(Duration::from_millis(ms))
+                        .ok_or("bench deadline out of range")?,
+                ),
+            ),
+        };
         let result = memory.search(
             &mut p,
             &[],
             Limits {
-                depth: d,
+                depth,
                 nodes: None,
-                deadline: None,
+                deadline,
                 quiescence,
             },
             stop,
@@ -280,18 +334,55 @@ fn run_bench(d: u8, quiescence: bool, stop: &AtomicBool, options: Options) -> Re
         if stop.load(Ordering::Acquire) {
             return Err("bench interrupted".into());
         }
-        if result.depth != d {
+        if matches!(limit, BenchLimit::Depth(d) if d != result.depth) {
             return Err(format!(
-                "bench incomplete: requested depth {d}, reached {} for {fen}",
+                "bench incomplete: requested depth {depth}, reached {} for {fen}",
                 result.depth
             ));
         }
+        depths[i] = result.depth;
         nodes = nodes.saturating_add(result.nodes);
     }
     let elapsed = now.elapsed();
-    println!("info string bench positions={} depth={d} quiescence={quiescence} nodes={nodes} time_ms={} nps={}",
-        BENCH.len(), elapsed.as_millis(), nps(nodes, elapsed));
+    let mode = match limit {
+        BenchLimit::Depth(d) => format!("depth={d}"),
+        BenchLimit::Millis(ms) => format!(
+            "movetime_ms_per_position={ms} depths={},{},{}",
+            depths[0], depths[1], depths[2]
+        ),
+    };
+    println!("info string bench positions={} {mode} quiescence={quiescence} nodes={nodes} time_ms={} nps={} requested_threads={} threads={} hash_mib={} eval={}",
+        BENCH.len(), elapsed.as_millis(), nps(nodes, elapsed), options.threads, memory.threads(), if options.tt {options.hash_mb} else {0},
+        if options.nnue {"nnue"} else {"classical"});
     Ok(())
+}
+
+// Describe options from the same defaults used to construct this instance.
+fn identify(stage: u8, defaults: Options) {
+    println!("id name Meepo Independent Stage {stage}\nid author Meepo contributors");
+    if stage >= 6 {
+        println!("option name Threads type spin default 1 min 1 max {MAX_THREADS}");
+    }
+    println!("option name Quiescence type check default true");
+    if stage >= 3 {
+        println!(
+            "option name Hash type spin default {} min 1 max 256",
+            defaults.hash_mb
+        );
+        println!("option name UseTT type check default true\noption name MoveOrdering type check default true");
+    }
+    if stage >= 4 {
+        for name in ["PVS", "CheckExtension", "NullMove", "LMR"] {
+            println!("option name {name} type check default true");
+        }
+    }
+    if stage >= 5 {
+        println!("option name UseNNUE type check default {}", defaults.nnue);
+    }
+    if stage >= 3 {
+        println!("option name Clear Hash type button");
+    }
+    println!("uciok");
 }
 
 fn run_uci(stage: u8) -> io::Result<()> {
@@ -300,58 +391,122 @@ fn run_uci(stage: u8) -> io::Result<()> {
     let mut memory = Arc::new(Mutex::new(SearchMemory::new(options.hash_mb)));
     let (mut game, mut active, mut qs) = (startpos(), None, true);
     for line in io::stdin().lock().lines() {
-        let line = line?;
+        let line = match line {
+            Ok(line) => line,
+            Err(e) => {
+                finish(&mut active);
+                return Err(e);
+            }
+        };
         let tokens = line.split_ascii_whitespace().collect::<Vec<_>>();
         let Some((&cmd, args)) = tokens.split_first() else {
             continue;
         };
         match cmd {
-            "uci" if stage>=5 => println!("id name Meepo Independent Stage 5\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name CheckExtension type check default true\noption name NullMove type check default true\noption name LMR type check default true\noption name UseNNUE type check default true\noption name Clear Hash type button\nuciok"),
-            "uci" if stage>=4 => println!("id name Meepo Independent Stage 4\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name CheckExtension type check default true\noption name NullMove type check default true\noption name LMR type check default true\noption name Clear Hash type button\nuciok"),
-            "uci" if stage3 => println!("id name Meepo Independent Stage 3\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name Clear Hash type button\nuciok"),
-            "uci" => println!("id name Meepo Independent Stage 2\nid author Meepo contributors\noption name Quiescence type check default true\nuciok"),
+            "uci" => identify(stage, Options::new(stage)),
             "isready" => println!("readyok"),
             "stop" => finish(&mut active),
             "quit" => break,
-            "ucinewgame" => { finish(&mut active); game = startpos(); memory.lock().unwrap().clear(); }
+            "ucinewgame" => {
+                finish(&mut active);
+                game = startpos();
+                memory.lock().unwrap().clear();
+            }
             "setoption" => match args {
-                ["name", name, "value", val] if stage>=5 && name.eq_ignore_ascii_case("UseNNUE") => match val.parse::<bool>() {
-                    Ok(v)=>{ finish(&mut active); options.nnue=v; },
-                    Err(_)=>println!("info string error: UseNNUE expects true or false"),
-                },
-                ["name",name,"value",val] if stage>=4 && options.feature(name).is_some() => {
-                    match val.parse::<bool>() {
-                        Ok(enabled)=> *options.feature(name).expect("checked option")=enabled,
-                        Err(_)=>println!("info string error: {name} expects true or false"),
+                ["name", name, "value", val]
+                    if options.smp && name.eq_ignore_ascii_case("Threads") =>
+                {
+                    match threads(val) {
+                        Ok(n) => {
+                            finish(&mut active);
+                            memory.lock().unwrap().set_threads(n);
+                            options.threads = n;
+                        }
+                        Err(_) => println!("info string error: Threads expects 1..{MAX_THREADS}"),
                     }
                 }
-                ["name", name, "value", val] if stage3 && name.eq_ignore_ascii_case("Hash") => match unsigned(val) {
-                    Ok(size @ 1..=256) => { finish(&mut active); options.hash_mb = size as usize;
-                        memory = Arc::new(Mutex::new(SearchMemory::new(options.hash_mb))); }
-                    _ => println!("info string error: Hash expects 1..256 MiB"),
-                },
-                ["name","Clear","Hash"] if stage3 => { finish(&mut active); memory.lock().unwrap().clear(); }
-                ["name",name,"value",val] if stage3 && (name.eq_ignore_ascii_case("UseTT") || name.eq_ignore_ascii_case("MoveOrdering")) => {
-                    match *val { "true" | "false" => {
-                        let enabled = *val == "true";
-                        if name.eq_ignore_ascii_case("UseTT") {options.tt=enabled} else {options.order=enabled}
-                    }, _ => println!("info string error: {name} expects true or false") }
+                ["name", name, "value", val]
+                    if stage >= 5 && name.eq_ignore_ascii_case("UseNNUE") =>
+                {
+                    match val.parse::<bool>() {
+                        Ok(v) => {
+                            finish(&mut active);
+                            options.nnue = v;
+                        }
+                        Err(_) => println!("info string error: UseNNUE expects true or false"),
+                    }
+                }
+                ["name", name, "value", val] if stage >= 4 && options.feature(name).is_some() => {
+                    match val.parse::<bool>() {
+                        Ok(enabled) => {
+                            if options.smp {
+                                finish(&mut active);
+                            }
+                            *options.feature(name).expect("checked option") = enabled;
+                        }
+                        Err(_) => println!("info string error: {name} expects true or false"),
+                    }
+                }
+                ["name", name, "value", val] if stage3 && name.eq_ignore_ascii_case("Hash") => {
+                    match unsigned(val) {
+                        Ok(size @ 1..=256) => {
+                            finish(&mut active);
+                            options.hash_mb = size as usize;
+                            let mut next = SearchMemory::new(options.hash_mb);
+                            if options.smp {
+                                next.set_threads(options.threads);
+                            }
+                            memory = Arc::new(Mutex::new(next));
+                        }
+                        _ => println!("info string error: Hash expects 1..256 MiB"),
+                    }
+                }
+                ["name", "Clear", "Hash"] if stage3 => {
+                    finish(&mut active);
+                    memory.lock().unwrap().clear();
+                }
+                ["name", name, "value", val]
+                    if stage3
+                        && (name.eq_ignore_ascii_case("UseTT")
+                            || name.eq_ignore_ascii_case("MoveOrdering")) =>
+                {
+                    match *val {
+                        "true" | "false" => {
+                            if options.smp {
+                                finish(&mut active);
+                            }
+                            let enabled = *val == "true";
+                            if name.eq_ignore_ascii_case("UseTT") {
+                                options.tt = enabled
+                            } else {
+                                options.order = enabled
+                            }
+                        }
+                        _ => println!("info string error: {name} expects true or false"),
+                    }
                 }
 
                 ["name", name, "value", val] if name.eq_ignore_ascii_case("Quiescence") => {
                     match *val {
-                        "true" => qs = true,
-                        "false" => qs = false,
+                        "true" | "false" => {
+                            if options.smp {
+                                finish(&mut active);
+                            }
+                            qs = *val == "true";
+                        }
                         _ => println!("info string error: Quiescence expects true or false"),
                     }
                 }
                 _ => println!("info string error: unsupported option"),
             },
             "position" => match parse_position(args) {
-                Ok(g) => { finish(&mut active); game = g; }
+                Ok(g) => {
+                    finish(&mut active);
+                    game = g;
+                }
                 Err(e) => println!("info string error: position: {e}"),
             },
-            "go" => match parse_go(args, game.0.side_to_move(), qs) {
+            "go" => match parse_go(args, game.0.side_to_move(), qs, options.smp) {
                 Ok((limits, wait_for_stop)) => {
                     finish(&mut active);
                     let (mut p, history) = game.clone();
@@ -359,7 +514,13 @@ fn run_uci(stage: u8) -> io::Result<()> {
                     let mem = Arc::clone(&memory);
                     active = Some(Worker::spawn(move |stop| {
                         let now = Instant::now();
-                        let result = if options.stage3 {let mut lock=mem.lock().unwrap();lock.set_features(options.features);lock.search(&mut p, &history, limits, stop, options.tt, options.order)} else { search(&mut p, &history, limits, stop) };
+                        let result = if options.stage3 {
+                            let mut lock = mem.lock().unwrap();
+                            lock.set_features(options.features);
+                            lock.search(&mut p, &history, limits, stop, options.tt, options.order)
+                        } else {
+                            search(&mut p, &history, limits, stop)
+                        };
                         let elapsed = now.elapsed();
                         // Even terminal positions and the depth safety ceiling must
                         // not emit bestmove unprompted in infinite analysis mode.
@@ -372,9 +533,27 @@ fn run_uci(stage: u8) -> io::Result<()> {
                 Err(e) => println!("info string error: go: {e}"),
             },
             "bench" => match bench_depth(args) {
-                Ok(d) => { finish(&mut active); active = Some(Worker::spawn(move |stop| {
-                        if let Err(e) = run_bench(d, qs, stop, options) { println!("info string {e}"); }
-                    })); }
+                Ok(d) => {
+                    finish(&mut active);
+                    let mem = Arc::clone(&memory);
+                    active = Some(Worker::spawn(move |stop| {
+                        let limit = BenchLimit::Depth(d);
+                        let result = if options.smp {
+                            // Keep one Hash allocation even for an interactive bench.
+                            // Bench starts cold and leaves no test-position hints behind.
+                            let mut state = mem.lock().unwrap();
+                            state.clear();
+                            let r = bench_using(&mut state, limit, qs, stop, options);
+                            state.clear();
+                            r
+                        } else {
+                            run_bench(limit, qs, stop, options)
+                        };
+                        if let Err(e) = result {
+                            println!("info string {e}");
+                        }
+                    }));
+                }
                 Err(e) => println!("info string error: {e}"),
             },
             _ => {} // UCI clients may send extension commands.
@@ -384,18 +563,21 @@ fn run_uci(stage: u8) -> io::Result<()> {
     Ok(())
 }
 
+fn eval(fen: &str, nnue: bool) -> Result<(), String> {
+    let mut p = Position::from_fen(fen).map_err(|e| e.to_string())?;
+    p.set_nnue(nnue);
+    println!("{}", meepo_board::evaluate(&p));
+    Ok(())
+}
+
 pub fn entry(stage: u8) -> ExitCode {
     let args = env::args().skip(1).collect::<Vec<_>>();
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     let result = match args.as_slice() {
         [] => run_uci(stage).map_err(|e| e.to_string()),
-        ["eval", fen] if stage >= 5 => {
-            Position::from_fen(fen)
-                .map_err(|e| e.to_string())
-                .map(|mut p| {
-                    p.set_nnue(true);
-                    println!("{}", meepo_board::evaluate(&p));
-                })
+        ["eval", fen] if stage >= 5 => eval(fen, Options::new(stage).nnue),
+        ["eval", mode, fen] if stage >= 6 && matches!(*mode, "classical" | "nnue") => {
+            eval(fen, *mode == "nnue")
         }
         ["evalbench", mode] if stage >= 5 && matches!(*mode, "classical" | "nnue") => {
             let mut ps = BENCH.map(|f| Position::from_fen(f).expect("bench FEN"));
@@ -421,11 +603,32 @@ pub fn entry(stage: u8) -> ExitCode {
                 .iter()
                 .position(|s| s.contains('='))
                 .unwrap_or(rest.len());
-            let d = bench_depth(&rest[..first_option])?;
+            let mut limit = BenchLimit::Depth(bench_depth(&rest[..first_option])?);
+            let mut has_movetime = false;
             let mut options = Options::new(stage);
             let mut qs = true;
             for arg in &rest[first_option..] {
                 let (key, val) = arg.split_once('=').ok_or("expected option=true|false")?;
+                if stage >= 6 && key.eq_ignore_ascii_case("Threads") {
+                    options.threads = threads(val)?;
+                    continue;
+                }
+                if stage >= 6 && key.eq_ignore_ascii_case("Hash") {
+                    let size = unsigned(val)?;
+                    if !(1..=256).contains(&size) {
+                        return Err("Hash expects 1..256 MiB".into());
+                    }
+                    options.hash_mb = size as usize;
+                    continue;
+                }
+                if stage >= 6 && key.eq_ignore_ascii_case("movetime") {
+                    if first_option != 0 || has_movetime {
+                        return Err("choose one bench limit: depth or movetime".into());
+                    }
+                    limit = BenchLimit::Millis(unsigned(val)?);
+                    has_movetime = true;
+                    continue;
+                }
                 let enabled = val.parse::<bool>().map_err(|_| "expected true or false")?;
                 if key.eq_ignore_ascii_case("Quiescence") {
                     qs = enabled;
@@ -439,11 +642,16 @@ pub fn entry(stage: u8) -> ExitCode {
                     *options.feature(key).ok_or("unknown Stage 4 bench option")? = enabled;
                 }
             }
-            run_bench(d, qs, &AtomicBool::new(false), options)
+            run_bench(limit, qs, &AtomicBool::new(false), options)
         })(),
-        ["bench", rest @ ..] => bench_depth(rest)
-            .map_err(str::to_owned)
-            .and_then(|d| run_bench(d, true, &AtomicBool::new(false), Options::new(stage))),
+        ["bench", rest @ ..] => bench_depth(rest).map_err(str::to_owned).and_then(|d| {
+            run_bench(
+                BenchLimit::Depth(d),
+                true,
+                &AtomicBool::new(false),
+                Options::new(stage),
+            )
+        }),
         _ => Err("usage: engine [bench [depth]]".into()),
     };
     if let Err(e) = result {
@@ -481,12 +689,14 @@ mod tests {
         assert_eq!(clock_budget(20, u64::MAX, 1), 18);
         assert_eq!(clock_budget(1050, 100, 10), 150);
         assert_eq!(clock_budget(u64::MAX, u64::MAX, 1), u64::MAX - 50);
-        assert!(parse_go(&["wtime", "0"], 1, true).is_err());
-        let (white, wait) = parse_go(&["wtime", "0", "btime", "50000"], WHITE, true).unwrap();
+        assert!(parse_go(&["wtime", "0"], 1, true, false).is_err());
+        let (white, wait) =
+            parse_go(&["wtime", "0", "btime", "50000"], WHITE, true, false).unwrap();
         assert!(white.deadline.unwrap() <= Instant::now() && !wait);
-        let (black, _) = parse_go(&["wtime", "0", "btime", "50000"], 1, true).unwrap();
+        let (black, _) = parse_go(&["wtime", "0", "btime", "50000"], 1, true, false).unwrap();
         assert!(black.deadline.unwrap() > Instant::now() + Duration::from_millis(500));
-        let (fixed, _) = parse_go(&["wtime", "0", "movetime", "50000"], WHITE, true).unwrap();
+        let (fixed, _) =
+            parse_go(&["wtime", "0", "movetime", "50000"], WHITE, true, false).unwrap();
         assert!(fixed.deadline.unwrap() > Instant::now() + Duration::from_secs(1));
     }
 }

@@ -11,7 +11,9 @@ mod tt;
 mod uci_move;
 
 pub use eval::{evaluate, is_material_draw};
-pub use search::{search, Limits, SearchFeatures, SearchMemory, SearchResult, SearchStats, MATE};
+pub use search::{
+    search, Limits, SearchFeatures, SearchMemory, SearchResult, SearchStats, MATE, MAX_THREADS,
+};
 
 pub use fen::{FenError, START};
 pub use movegen::MoveList;

@@ -13,6 +13,8 @@ def main():
     args.add_argument("engine", type=Path)
     args.add_argument("--positions", type=int, default=64)
     args.add_argument("--seed", type=lambda x: int(x, 0), default=0x53544732)
+    args.add_argument("--threads", type=int, help="Set a supported UCI Threads count")
+    args.add_argument("--nnue", choices=["true","false"], help="Select supported UCI UseNNUE setting")
     opt = args.parse_args()
     if opt.positions < 1:
         args.error("--positions must be positive")
@@ -20,6 +22,10 @@ def main():
     seen = set()
     terminal = 0
     with chess.engine.SimpleEngine.popen_uci(str(opt.engine.resolve()), timeout=10.0) as engine:
+        if opt.threads is not None:
+            engine.configure({"Threads": opt.threads})
+        if opt.nnue is not None:
+            engine.configure({"UseNNUE": opt.nnue == "true"})
         engine.ping()
         while len(seen) < opt.positions:
             b = chess.Board()

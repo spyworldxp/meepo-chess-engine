@@ -1,7 +1,11 @@
-//! Single-threaded, four-way transposition table. The payload is allocated once
-//! at construction; lookup, replacement and clearing do not grow the table.
+//! Shared four-way transposition table. One separately locked cache-line bucket
+//! publishes the complete 64-bit key, move, score, depth, and flags together;
+//! replacement chooses a victim under the same lock (there are no torn hits).
+//! Contention never locks unrelated buckets. All storage, including locks, is
+//! allocated once within the configured Hash budget.
 use crate::search::{MATE, MAX_PLY};
 use crate::Move;
+use std::sync::Mutex;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Bound {
@@ -32,7 +36,60 @@ impl Slot {
 }
 
 const WAYS: usize = 4;
-type Bucket = [Slot; WAYS];
+// Split columns so that four full keys and four complete payloads occupy 56
+// bytes instead of 64. This leaves space for the inline Linux mutex without
+// reducing the number of slots compared with the Stage 5 per-MiB table.
+#[derive(Default)]
+struct Entries {
+    keys: [u64; WAYS],
+    scores: [i16; WAYS],
+    moves: [Move; WAYS],
+    depths: [u8; WAYS],
+    flags: [u8; WAYS],
+}
+
+impl Entries {
+    fn get(&self, i: usize) -> Slot {
+        let f = self.flags[i];
+        Slot {
+            key: self.keys[i],
+            score: self.scores[i],
+            best: self.moves[i],
+            depth: self.depths[i],
+            bound: match f & 3 {
+                1 => Some(Bound::Exact),
+                2 => Some(Bound::Lower),
+                3 => Some(Bound::Upper),
+                _ => None,
+            },
+            score_safe: f & 4 != 0,
+            quiescence: f & 8 != 0,
+        }
+    }
+
+    fn write(&mut self, i: usize, s: Slot) {
+        self.keys[i] = s.key;
+        self.scores[i] = s.score;
+        self.moves[i] = s.best;
+        self.depths[i] = s.depth;
+        let tag = match s.bound {
+            None => 0,
+            Some(Bound::Exact) => 1,
+            Some(Bound::Lower) => 2,
+            Some(Bound::Upper) => 3,
+        };
+        self.flags[i] = tag | (u8::from(s.score_safe) << 2) | (u8::from(s.quiescence) << 3);
+    }
+
+    fn find(&self, key: u64) -> Option<usize> {
+        (0..WAYS).find(|&i| self.flags[i] & 3 != 0 && self.keys[i] == key)
+    }
+}
+
+#[repr(align(64))]
+#[derive(Default)]
+struct Bucket(Mutex<Entries>);
+
 const MAX_MIB: usize = 256;
 const MATE_BAND: i32 = MATE - MAX_PLY as i32;
 
@@ -67,12 +124,17 @@ impl Table {
     pub(crate) fn new(mb: usize) -> Self {
         let len = mb.min(MAX_MIB) * (1 << 20) / std::mem::size_of::<Bucket>();
         Self {
-            buckets: vec![[Slot::default(); WAYS]; len].into_boxed_slice(),
+            buckets: (0..len).map(|_| Bucket::default()).collect(),
         }
     }
 
-    pub(crate) fn clear(&mut self) {
-        self.buckets.fill([Slot::default(); WAYS]);
+    /// The coordinator clears between searches, after every worker has joined.
+    pub(crate) fn clear(&self) {
+        for bucket in &self.buckets {
+            // Invalidating the flags is sufficient; retaining old key bytes
+            // cannot produce a hit, even for key zero.
+            bucket.0.lock().unwrap().flags = [0; WAYS];
+        }
     }
 
     fn index(&self, key: u64) -> usize {
@@ -103,8 +165,12 @@ impl Table {
         let Some(bucket) = self.buckets.get(self.index(key)) else {
             return (None, None);
         };
-        let Some(slot) = bucket.iter().find(|s| s.bound.is_some() && s.key == key) else {
-            return (None, None);
+        let slot = {
+            let entries = bucket.0.lock().unwrap();
+            let Some(i) = entries.find(key) else {
+                return (None, None);
+            };
+            entries.get(i)
         };
         let hint = Some(slot.best);
         if !(score_safe && slot.score_safe && depth == slot.depth && quiescence == slot.quiescence)
@@ -131,7 +197,7 @@ impl Table {
     /// a pair. Never substitute another history's move for an exact best move.
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn store(
-        &mut self,
+        &self,
         key: u64,
         depth: u8,
         ply: usize,
@@ -142,7 +208,7 @@ impl Table {
         best: Move,
     ) {
         let index = self.index(key);
-        let Some(bucket) = self.buckets.get_mut(index) else {
+        let Some(bucket) = self.buckets.get(index) else {
             return;
         };
         let new = Slot {
@@ -154,32 +220,33 @@ impl Table {
             score_safe,
             quiescence,
         };
-        if let Some(slot) = bucket
-            .iter_mut()
-            .find(|s| s.bound.is_some() && s.key == key)
-        {
+        let mut entries = bucket.0.lock().unwrap();
+        if let Some(i) = entries.find(key) {
+            let slot = entries.get(i);
             if (slot.score_safe && !new.score_safe)
                 || (slot.quiescence == new.quiescence && slot.priority() > new.priority())
             {
                 return;
             }
-            *slot = new;
+            entries.write(i, new);
             return;
         }
-        if let Some(slot) = bucket.iter_mut().find(|s| s.bound.is_none()) {
-            *slot = new;
+        if let Some(i) = (0..WAYS).find(|&i| entries.flags[i] & 3 == 0) {
+            entries.write(i, new);
             return;
         }
         // Three depth-preferred slots plus one always-replace slot. Even a
         // shallow new position can enter a saturated bucket without evicting
         // its deepest principal results. On ties prefer the lowest index.
-        let victim = (0..WAYS - 1).min_by_key(|&i| bucket[i].priority()).unwrap();
-        let victim = if new.priority() >= bucket[victim].priority() {
+        let victim = (0..WAYS - 1)
+            .min_by_key(|&i| entries.get(i).priority())
+            .unwrap();
+        let victim = if new.priority() >= entries.get(victim).priority() {
             victim
         } else {
             WAYS - 1
         };
-        bucket[victim] = new;
+        entries.write(victim, new);
     }
 }
 
@@ -194,8 +261,11 @@ mod tests {
 
     #[test]
     fn fixed_capacity_clear_disabled_and_complete_keys() {
+        // The target's native mutex should not halve per-MiB capacity on Linux.
+        #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+        assert_eq!(std::mem::size_of::<Bucket>(), 64);
         for size in [0, 1, 3] {
-            let mut t = Table::new(size);
+            let t = Table::new(size);
             assert_eq!(std::mem::size_of_val(&*t.buckets), size << 20);
             let addr = t.buckets.as_ptr();
             assert_eq!(t.probe(0, 1, 0, true, false, -100, 100), (None, None));
@@ -217,7 +287,7 @@ mod tests {
 
     #[test]
     fn depth_configuration_and_both_draw_contexts_gate_every_bound() {
-        let mut t = Table::new(1);
+        let t = Table::new(1);
         for bound in [Bound::Exact, Bound::Lower, Bound::Upper] {
             for saved_safe in [false, true] {
                 t.clear();
@@ -244,7 +314,7 @@ mod tests {
 
     #[test]
     fn mate_scores_convert_both_signs_before_testing_bounds() {
-        let mut t = Table::new(1);
+        let t = Table::new(1);
         for (save_ply, load_ply) in [(3, 9), (12, 1), (17, 17)] {
             for sign in [1, -1] {
                 let distance = 4;
@@ -277,7 +347,7 @@ mod tests {
 
     #[test]
     fn replacement_keeps_safe_scores_and_the_move_they_proved() {
-        let mut t = Table::new(1);
+        let t = Table::new(1);
         t.store(1, 7, 0, true, true, Bound::Exact, 25, mv(1));
         t.store(1, 19, 0, false, false, Bound::Exact, 0, mv(2));
         t.store(1, 7, 0, true, true, Bound::Lower, 2, mv(3));
@@ -311,5 +381,103 @@ mod tests {
         ] {
             assert_eq!(t.probe(k, 1, 0, true, true, -100, 100).0.is_some(), want);
         }
+    }
+
+    #[test]
+    fn contending_writers_never_publish_a_torn_key_move_or_mate_score() {
+        use std::sync::Barrier;
+        let t = Table::new(1);
+        let start = Barrier::new(8);
+        // Eight distinct complete keys hash to the very same four-way bucket.
+        // For each key the four writers supply different legal move encodings
+        // and positive/negative mate distances. A miss or replacement is fine;
+        // every hit must be a coherent result from exactly one writer.
+        let key = |k: usize| 1 + k as u64;
+        let code = |k: usize, writer: usize| (4 * k + writer) as u8;
+        let mate = |n: u8, ply: usize| {
+            let sign = if n % 2 == 0 { 1 } else { -1 };
+            sign * (MATE - i32::from(n) - 2 - ply as i32)
+        };
+        for k in 0..8 {
+            assert_eq!(t.index(key(0)), t.index(key(k)));
+            let n = code(k, 0);
+            t.store(key(k), 6, 0, true, true, Bound::Exact, mate(n, 0), mv(n));
+        }
+        std::thread::scope(|scope| {
+            for id in 0..8 {
+                let (t, start) = (&t, &start);
+                scope.spawn(move || {
+                    start.wait();
+                    let mut hits = 0;
+                    for j in 0..8192usize {
+                        let k = (j + id) % 8;
+                        let ply = (j >> 3) % 21;
+                        if id < 4 {
+                            let n = code(k, id);
+                            t.store(
+                                key(k),
+                                6,
+                                ply,
+                                true,
+                                true,
+                                Bound::Exact,
+                                mate(n, ply),
+                                mv(n),
+                            );
+                        }
+                        let (hint, score) = t.probe(key(k), 6, ply, true, true, -MATE, MATE);
+                        if let Some(m) = hint {
+                            let n = m.from();
+                            assert_eq!(usize::from(n) / 4, k);
+                            assert_eq!(mv(n), m);
+                            assert_eq!(score, Some(mate(n, ply)));
+                            hits += 1;
+                        } else {
+                            assert_eq!(score, None);
+                        }
+                    }
+                    assert!(hits > 0);
+                });
+            }
+        });
+    }
+
+    #[test]
+    fn concurrent_rights_keys_and_history_sensitive_probes_are_not_interchangeable() {
+        use crate::Position;
+        let t = Table::new(1);
+        let setup = |flags: &str| {
+            Position::from_fen(&format!("r3k2r/8/8/8/8/8/8/R3K2R w {flags} - 0 1"))
+                .unwrap()
+                .key()
+        };
+        let keys = [setup("KQkq"), setup("Qkq"), setup("KQq"), setup("-")];
+        for (id, k) in keys.iter().enumerate() {
+            assert!(!keys[..id].contains(k));
+        }
+        let start = std::sync::Barrier::new(keys.len());
+        std::thread::scope(|scope| {
+            for (id, &key) in keys.iter().enumerate() {
+                let (t, start) = (&t, &start);
+                scope.spawn(move || {
+                    let best = mv(id as u8);
+                    t.store(key, 3, 0, true, false, Bound::Exact, 20 + id as i32, best);
+                    start.wait();
+                    for j in 0..1024 {
+                        let other = (id + j) % keys.len();
+                        let key = keys[other];
+                        let want = Some(mv(other as u8));
+                        // A reversible/repeating path must not import a bound
+                        // or corrupt the safe position's previously proven move.
+                        t.store(key, 8, 0, false, false, Bound::Exact, -90, mv(12));
+                        assert_eq!(t.probe(key, 3, 0, false, false, -MATE, MATE), (want, None));
+                        assert_eq!(
+                            t.probe(key, 3, 0, true, false, -MATE, MATE),
+                            (want, Some(20 + other as i32))
+                        );
+                    }
+                });
+            }
+        });
     }
 }

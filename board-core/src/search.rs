@@ -1,8 +1,9 @@
-//! Single-threaded alpha-beta. Stage 4 selectively searches only when its features are enabled.
+//! Independent iterative alpha-beta workers; Lazy SMP shares only the TT and search limits.
 use crate::ordering::{OrderedMoves, OrderingState};
 use crate::tt::{Bound, Table};
 use crate::{evaluate, is_material_draw, Move, MoveList, Position, EMPTY, EN_PASSANT};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::Arc;
 use std::time::Instant;
 
 pub const MATE: i32 = 30_000;
@@ -63,37 +64,94 @@ pub struct SearchStats {
     pub pvs_researches: u64,
 }
 
-/// Allocate once before starting the search clock. No ordering state is shared
-/// between workers. Switching features clears the previous search semantics.
-pub struct SearchMemory {
-    nnue: bool,
+/// Total search lanes, including the calling worker. UCI I/O is separate.
+pub const MAX_THREADS: usize = 16;
+
+struct WorkerMemory {
     features: SearchFeatures,
     stats: SearchStats,
-    tt: Table,
+    tt: Arc<Table>,
     ordering: OrderingState,
+    #[cfg(test)]
+    audited_nodes: u64,
+}
+impl WorkerMemory {
+    fn new(tt: Arc<Table>, features: SearchFeatures) -> Self {
+        Self {
+            tt,
+            features,
+            stats: SearchStats::default(),
+            ordering: OrderingState::new(),
+            #[cfg(test)]
+            audited_nodes: 0,
+        }
+    }
+    fn clear(&mut self) {
+        self.ordering = OrderingState::new();
+        self.stats = SearchStats::default();
+    }
+}
+
+/// Per-engine memory: one shared hash allocation; private histories per worker.
+/// Worker setup and joins live outside the recursive/iterative search kernel.
+pub struct SearchMemory {
+    nnue: bool,
+    primary: WorkerMemory,
+    helpers: Vec<WorkerMemory>,
+    #[cfg(test)]
+    audit_workers: bool,
 }
 impl SearchMemory {
     pub fn new(hash_mb: usize) -> Self {
         Self {
             nnue: false,
-            features: SearchFeatures::default(),
-            stats: SearchStats::default(),
-            tt: Table::new(hash_mb),
-            ordering: OrderingState::new(),
+            primary: WorkerMemory::new(Arc::new(Table::new(hash_mb)), SearchFeatures::default()),
+            helpers: Vec::new(),
+            #[cfg(test)]
+            audit_workers: false,
         }
     }
+    pub fn set_threads(&mut self, requested: usize) {
+        let hardware = std::thread::available_parallelism().map_or(1, usize::from);
+        let total = requested.clamp(1, MAX_THREADS).min(hardware);
+        self.helpers.resize_with(total - 1, || {
+            WorkerMemory::new(Arc::clone(&self.primary.tt), self.primary.features)
+        });
+    }
+    pub fn threads(&self) -> usize {
+        self.helpers.len() + 1
+    }
     pub fn set_features(&mut self, features: SearchFeatures) {
-        if self.features != features {
+        if self.primary.features != features {
             self.clear();
-            self.features = features;
+            self.primary.features = features;
+            for w in &mut self.helpers {
+                w.features = features;
+            }
         }
     }
     pub fn stats(&self) -> SearchStats {
-        self.stats
+        let mut out = self.primary.stats;
+        for w in &self.helpers {
+            let s = w.stats;
+            out.scouts += s.scouts;
+            out.q_evasions += s.q_evasions;
+            out.q_promotions += s.q_promotions;
+            out.null_probes += s.null_probes;
+            out.reductions += s.reductions;
+            out.reduction_researches += s.reduction_researches;
+            out.null_cutoffs += s.null_cutoffs;
+            out.check_extensions += s.check_extensions;
+            out.pvs_researches += s.pvs_researches;
+        }
+        out
     }
     pub fn clear(&mut self) {
-        self.tt.clear();
-        self.ordering = OrderingState::new();
+        self.primary.tt.clear();
+        self.primary.clear();
+        for h in &mut self.helpers {
+            h.clear();
+        }
     }
     pub fn search(
         &mut self,
@@ -108,16 +166,129 @@ impl SearchMemory {
             self.clear();
             self.nnue = p.acc.enabled;
         }
-        self.stats = SearchStats::default();
-        search_inner(p, history, limits, stop, Some(self), use_tt, order)
+        self.primary.stats = SearchStats::default();
+        for w in &mut self.helpers {
+            w.stats = SearchStats::default();
+        }
+        if self.helpers.is_empty()
+            || limits.nodes == Some(0)
+            || stop.load(Ordering::Relaxed)
+            || limits.deadline.is_some_and(|d| Instant::now() >= d)
+        {
+            return search_inner(
+                p,
+                history,
+                limits,
+                stop,
+                Some(&mut self.primary),
+                use_tt,
+                order,
+                Lane::default(),
+            );
+        }
+        let shared = Shared {
+            #[cfg(test)]
+            audit: self.audit_workers,
+            claimed: AtomicU64::new(0),
+            finished: AtomicBool::new(false),
+        };
+        let seed = &*p;
+        let primary = &mut self.primary;
+        let helpers = &mut self.helpers;
+        std::thread::scope(|scope| {
+            let mut handles = Vec::with_capacity(helpers.len());
+            for (i, helper) in helpers.iter_mut().enumerate() {
+                let mut board = seed.clone();
+                let lane = Lane {
+                    id: i + 1,
+                    shared: Some(&shared),
+                };
+                // If the OS denies another thread, degrade to the already-running
+                // lanes; their node accounting and cancellation remain exact.
+                if let Ok(handle) = std::thread::Builder::new()
+                    .name(format!("meepo-smp-{}", lane.id))
+                    .stack_size(8 * 1024 * 1024)
+                    .spawn_scoped(scope, move || {
+                        search_inner(
+                            &mut board,
+                            history,
+                            limits,
+                            stop,
+                            Some(helper),
+                            use_tt,
+                            order,
+                            lane,
+                        )
+                    })
+                {
+                    handles.push(handle);
+                }
+            }
+            let mut main_board = seed.clone();
+            let main = search_inner(
+                &mut main_board,
+                history,
+                limits,
+                stop,
+                Some(primary),
+                use_tt,
+                order,
+                Lane {
+                    id: 0,
+                    shared: Some(&shared),
+                },
+            );
+            let mut results = [main; MAX_THREADS];
+            let len = 1 + handles.len();
+            for (i, handle) in handles.into_iter().enumerate() {
+                results[i + 1] = handle.join().expect("Lazy SMP worker panicked");
+            }
+            arbitrate(&results[..len])
+        })
     }
+}
+
+struct Shared {
+    // CAS is needed only in node-limited searches. Clock/depth searches count
+    // locally and sum after all joins, without contending on a global counter.
+    #[cfg(test)]
+    audit: bool,
+    claimed: AtomicU64,
+    finished: AtomicBool,
+}
+#[derive(Clone, Copy, Default)]
+struct Lane<'a> {
+    id: usize,
+    shared: Option<&'a Shared>,
+}
+
+/// Only completed full-window root iterations participate. Among equally deep
+/// results prefer the move with the most same-depth votes, then the lowest worker
+/// ID. A speculative high score from an incomplete or shallower line cannot win.
+fn arbitrate(results: &[SearchResult]) -> SearchResult {
+    let deepest = results.iter().map(|r| r.depth).max().unwrap();
+    let mut chosen = results[0];
+    let mut votes = 0;
+    for r in results.iter().filter(|r| r.depth == deepest) {
+        let support = results
+            .iter()
+            .filter(|s| s.depth == deepest && s.best_move == r.best_move)
+            .count();
+        if support > votes {
+            chosen = *r;
+            votes = support;
+        }
+    }
+    chosen.nodes = results.iter().map(|r| r.nodes).sum();
+    chosen
 }
 
 struct Context<'a> {
     null_floor: Option<usize>,
     features: SearchFeatures,
     stats: SearchStats,
-    memory: Option<&'a mut SearchMemory>,
+    memory: Option<&'a mut WorkerMemory>,
+    lane: Lane<'a>,
     use_tt: bool,
     order: bool,
     limits: Limits,
@@ -131,12 +302,35 @@ struct Context<'a> {
 impl Context<'_> {
     fn interrupted(&self) -> bool {
         self.stop.load(Ordering::Relaxed)
+            || self
+                .lane
+                .shared
+                .is_some_and(|s| s.finished.load(Ordering::Relaxed))
             || self.limits.deadline.is_some_and(|d| Instant::now() >= d)
     }
 
     fn enter(&mut self) -> Option<()> {
         if self.interrupted() || self.limits.nodes.is_some_and(|n| self.nodes >= n) {
             return None;
+        }
+        if let (Some(shared), Some(limit)) = (self.lane.shared, self.limits.nodes) {
+            // Claim exactly one node across the whole search. The final node is
+            // allowed to finish; cancellation is distinct from exhausted permits.
+            let mut n = shared.claimed.load(Ordering::Relaxed);
+            loop {
+                if n >= limit {
+                    return None;
+                }
+                match shared.claimed.compare_exchange_weak(
+                    n,
+                    n + 1,
+                    Ordering::Relaxed,
+                    Ordering::Relaxed,
+                ) {
+                    Ok(_) => break,
+                    Err(actual) => n = actual,
+                }
+            }
         }
         self.nodes += 1;
         Some(())
@@ -185,7 +379,16 @@ impl Context<'_> {
         q_only: bool,
     ) -> Option<(i32, Option<Move>)> {
         self.enter()?;
-        let moves = p.legal_moves();
+        #[cfg(test)]
+        if self.lane.shared.is_some_and(|s| s.audit) {
+            stage6_tests::audit_position(p);
+        }
+        let mut moves = p.legal_moves();
+        // Different legal sibling order in the top two plies seeds independent
+        // trees; order class and TT priority remain untouched. Lane 0 is unchanged.
+        if self.lane.id != 0 && ply < 2 {
+            moves.rotate(self.lane.id * 7 + ply * 3);
+        }
         if let Some(score) = terminal(p, &moves, ply) {
             return Some((score, None));
         }
@@ -457,23 +660,40 @@ pub fn search(
     limits: Limits,
     stop: &AtomicBool,
 ) -> SearchResult {
-    search_inner(p, history, limits, stop, None, false, false)
+    search_inner(
+        p,
+        history,
+        limits,
+        stop,
+        None,
+        false,
+        false,
+        Lane::default(),
+    )
 }
 
 // Keeping the baseline API stack-only also allows independent A/B controls.
+#[allow(clippy::too_many_arguments)]
 fn search_inner(
     p: &mut Position,
     history: &[u64],
     limits: Limits,
     stop: &AtomicBool,
-    memory: Option<&mut SearchMemory>,
+    memory: Option<&mut WorkerMemory>,
     use_tt: bool,
     order: bool,
+    lane: Lane<'_>,
 ) -> SearchResult {
+    #[cfg(test)]
+    let _heap_guard = lane
+        .shared
+        .filter(|s| s.audit)
+        .map(|_| stage6_tests::HeapGuard::start());
     let features = memory
         .as_ref()
         .map_or_else(SearchFeatures::default, |m| m.features);
     let mut ctx = Context {
+        lane,
         null_floor: None,
         features,
         stats: SearchStats::default(),
@@ -516,9 +736,18 @@ fn search_inner(
         result.score = score;
         result.depth = depth;
     }
+    if result.depth > 0 && result.depth == limits.depth.min(64) {
+        if let Some(shared) = lane.shared {
+            shared.finished.store(true, Ordering::Relaxed);
+        }
+    }
     result.nodes = ctx.nodes;
     if let Some(m) = ctx.memory {
         m.stats = ctx.stats;
+        #[cfg(test)]
+        if lane.shared.is_some_and(|s| s.audit) {
+            m.audited_nodes = ctx.nodes;
+        }
     }
     result
 }
@@ -529,6 +758,7 @@ mod tests {
 
     fn ctx(stop: &AtomicBool) -> Context<'_> {
         Context {
+            lane: Lane::default(),
             null_floor: None,
             features: SearchFeatures::default(),
             stats: SearchStats::default(),
@@ -564,7 +794,7 @@ mod tests {
             (advanced.score, advanced.best_move),
             (baseline.score, baseline.best_move)
         );
-        assert!(m.stats.scouts > 0 && m.stats.pvs_researches > 0);
+        assert!(m.stats().scouts > 0 && m.stats().pvs_researches > 0);
         assert_eq!(p, orig);
     }
     #[test]
@@ -681,7 +911,7 @@ mod tests {
         );
         assert_eq!(res.depth, 5);
         assert_eq!(p, orig);
-        assert!(m.stats.reductions > 0 && m.stats.reduction_researches > 0);
+        assert!(m.stats().reductions > 0 && m.stats().reduction_researches > 0);
     }
     #[test]
     fn qsearch_counts_all_underpromotions_and_all_quiet_evasions_no_stand_pat() {
@@ -827,3 +1057,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "stage6_tests.rs"]
+mod stage6_tests;

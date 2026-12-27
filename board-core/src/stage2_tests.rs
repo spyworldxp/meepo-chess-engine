@@ -553,3 +553,40 @@ fn learned_leaf_plain_alphabeta_matches_exhaustive_minimax_and_mates() {
         }
     }
 }
+
+/// Exercise the Stage 6 public coordinator against the independent exhaustive
+/// oracle above, not against the same engine with a different thread count.
+#[test]
+fn stage6_parallel_and_serial_exact_search_match_independent_minimax() {
+    for fen in [
+        START,
+        "7k/8/8/3pP3/8/8/8/K7 w - d6 0 9",
+        "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+    ] {
+        let mut p = board(fen);
+        for nnue in [false, true] {
+            p.set_nnue(nnue);
+            let saved = p.clone();
+            let (expected, moves) = optimal(&mut p, 3, false, &mut Visits::default());
+            for n in [1, 2, 4] {
+                let mut memory = SearchMemory::new(1);
+                memory.set_threads(n);
+                let r = memory.search(
+                    &mut p,
+                    &[],
+                    limits(3, false),
+                    &AtomicBool::new(false),
+                    false,
+                    false,
+                );
+                assert_eq!(
+                    (r.depth, r.score),
+                    (3, expected),
+                    "threads={n} nnue={nnue} {fen}"
+                );
+                assert!(moves.contains(&r.best_move.unwrap()));
+                assert_eq!(p, saved);
+            }
+        }
+    }
+}
