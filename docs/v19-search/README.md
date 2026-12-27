@@ -10,10 +10,10 @@ The initial 64k-node independent Stockfish 19 best-versus-forced-move scan cover
 |---|---|---|---:|
 | Game 12, White | 13.Re1 after initially balanced position | Qxc6 vs Re1 (512k post-panel) | 156 cp |
 | Game 14, White | 31.Rf8; teacher still estimates equality before the move | Re8 vs Rf8 (256k) | 227 cp |
-| Game 15, Black | 38...f5 | Kd7 vs f5 (256k) | 162 cp |
-| Game 15, Black | 42...Bc4+ | Qb2 vs Bc4+ (256k) | 588 cp |
+| Game 15, Black | 38...f5 | Bd7 vs f5 (256k) | 162 cp |
+| Game 15, Black | 42...Bc4+ | Bb2 vs Bc4+ (256k) | 588 cp |
 
-The original 256k scan's game-12 selection Qxc3 was only 19 cp; deeper follow-up identifies the subsequent quiet 13.Re1 (teacher estimate -46 vs -202 cp) as a likely early contributor, not a proof of a singular cause. At 128k nodes both stable and V18 still chose Rf8 and Bc4+, so extra compute does not automatically repair these defensive errors. On f5, stable found the teacher's preferred Kd7 at 32k and f6 at 128k (46cp estimated regret); V18 persisted with f5 at both budgets. This indicates search/order/evaluation quality, not only throughput. For the three timed losses, V18 vs stable had median reported completed depths 11/11, 10/10, 10/10 and median reported completed-iteration nodes 67,394/73,771, 65,194/66,125, 51,877.5/64,469 (V18 deficits of 8.6%, 1.4%, 19.5%). These node counters do not measure work discarded after the last completed iteration. They are confounded by different positions, not an isolated per-node performance test.
+The original 256k scan's game-12 selection Qxc3 was only 19 cp; deeper follow-up identifies the subsequent quiet 13.Re1 (teacher estimate -46 vs -202 cp) as a likely early contributor, not a proof of a singular cause. At 128k nodes both stable and V18 still chose Rf8 and Bc4+, so extra compute does not automatically repair these defensive errors. On f5, stable found the teacher's preferred Bd7 at 32k and f6 at 128k (46cp estimated regret); V18 persisted with f5 at both budgets. This indicates search/order/evaluation quality, not only throughput. For the three timed losses, V18 vs stable had median reported completed depths 11/11, 10/10, 10/10 and median reported completed-iteration nodes 67,394/73,771, 65,194/66,125, 51,877.5/64,469 (V18 deficits of 8.6%, 1.4%, 19.5%). These node counters do not measure work discarded after the last completed iteration. They are confounded by different positions, not an isolated per-node performance test.
 
 ## Conservative exact-order change
 
