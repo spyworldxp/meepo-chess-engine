@@ -1,6 +1,8 @@
 //! Independent, single-search-worker UCI front end. Commands and search state
 //! live on separate threads so even an infinite search cannot block isready.
-use meepo_board::{search, Limits, Position, SearchMemory, SearchResult, MATE, START, WHITE};
+use meepo_board::{
+    search, Limits, Position, SearchFeatures, SearchMemory, SearchResult, MATE, START, WHITE,
+};
 use std::{
     env,
     io::{self, BufRead, Write},
@@ -215,14 +217,17 @@ fn finish(active: &mut Option<Worker>) {
 
 #[derive(Clone, Copy)]
 struct Options {
+    features: SearchFeatures,
     stage3: bool,
     tt: bool,
     order: bool,
     hash_mb: usize,
 }
 impl Options {
-    fn new(stage3: bool) -> Self {
+    fn new(stage: u8) -> Self {
+        let stage3 = stage >= 3;
         Self {
+            features: SearchFeatures { pvs: stage >= 4 },
             stage3,
             tt: stage3,
             order: stage3,
@@ -233,6 +238,7 @@ impl Options {
 
 fn run_bench(d: u8, quiescence: bool, stop: &AtomicBool, options: Options) -> Result<(), String> {
     let mut memory = SearchMemory::new(if options.tt { options.hash_mb } else { 0 });
+    memory.set_features(options.features);
     let now = Instant::now();
     let mut nodes = 0u64;
     for fen in BENCH {
@@ -267,8 +273,9 @@ fn run_bench(d: u8, quiescence: bool, stop: &AtomicBool, options: Options) -> Re
     Ok(())
 }
 
-fn run_uci(stage3: bool) -> io::Result<()> {
-    let mut options = Options::new(stage3);
+fn run_uci(stage: u8) -> io::Result<()> {
+    let stage3 = stage >= 3;
+    let mut options = Options::new(stage);
     let mut memory = Arc::new(Mutex::new(SearchMemory::new(options.hash_mb)));
     let (mut game, mut active, mut qs) = (startpos(), None, true);
     for line in io::stdin().lock().lines() {
@@ -278,6 +285,7 @@ fn run_uci(stage3: bool) -> io::Result<()> {
             continue;
         };
         match cmd {
+            "uci" if stage>=4 => println!("id name Meepo Independent Stage 4\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name PVS type check default true\noption name Clear Hash type button\nuciok"),
             "uci" if stage3 => println!("id name Meepo Independent Stage 3\nid author Meepo contributors\noption name Quiescence type check default true\noption name Hash type spin default 16 min 1 max 256\noption name UseTT type check default true\noption name MoveOrdering type check default true\noption name Clear Hash type button\nuciok"),
             "uci" => println!("id name Meepo Independent Stage 2\nid author Meepo contributors\noption name Quiescence type check default true\nuciok"),
             "isready" => println!("readyok"),
@@ -285,6 +293,9 @@ fn run_uci(stage3: bool) -> io::Result<()> {
             "quit" => break,
             "ucinewgame" => { finish(&mut active); game = startpos(); memory.lock().unwrap().clear(); }
             "setoption" => match args {
+                ["name",name,"value",val] if stage>=4 && name.eq_ignore_ascii_case("PVS") => {
+                    match *val { "true"|"false"=> options.features.pvs=*val=="true", _=>println!("info string error: {name} expects true or false") }
+                }
                 ["name", name, "value", val] if stage3 && name.eq_ignore_ascii_case("Hash") => match unsigned(val) {
                     Ok(size @ 1..=256) => { finish(&mut active); options.hash_mb = size as usize;
                         memory = Arc::new(Mutex::new(SearchMemory::new(options.hash_mb))); }
@@ -318,7 +329,7 @@ fn run_uci(stage3: bool) -> io::Result<()> {
                     let mem = Arc::clone(&memory);
                     active = Some(Worker::spawn(move |stop| {
                         let now = Instant::now();
-                        let result = if options.stage3 {mem.lock().unwrap().search(&mut p, &history, limits, stop, options.tt, options.order)} else { search(&mut p, &history, limits, stop) };
+                        let result = if options.stage3 {let mut lock=mem.lock().unwrap();lock.set_features(options.features);lock.search(&mut p, &history, limits, stop, options.tt, options.order)} else { search(&mut p, &history, limits, stop) };
                         let elapsed = now.elapsed();
                         // Even terminal positions and the depth safety ceiling must
                         // not emit bestmove unprompted in infinite analysis mode.
@@ -343,14 +354,14 @@ fn run_uci(stage3: bool) -> io::Result<()> {
     Ok(())
 }
 
-pub fn entry(stage3: bool) -> ExitCode {
+pub fn entry(stage: u8) -> ExitCode {
     let args = env::args().skip(1).collect::<Vec<_>>();
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     let result = match args.as_slice() {
-        [] => run_uci(stage3).map_err(|e| e.to_string()),
+        [] => run_uci(stage).map_err(|e| e.to_string()),
         ["bench", rest @ ..] => bench_depth(rest)
             .map_err(str::to_owned)
-            .and_then(|d| run_bench(d, true, &AtomicBool::new(false), Options::new(stage3))),
+            .and_then(|d| run_bench(d, true, &AtomicBool::new(false), Options::new(stage))),
         _ => Err("usage: engine [bench [depth]]".into()),
     };
     if let Err(e) = result {

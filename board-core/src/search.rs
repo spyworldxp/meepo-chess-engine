@@ -44,16 +44,39 @@ pub struct SearchResult {
 
 /// Allocate once before starting the search clock. No ordering data is shared
 /// between workers. TT scores are reusable only across compatible positions.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct SearchFeatures {
+    pub pvs: bool,
+}
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct SearchStats {
+    pub scouts: u64,
+    pub pvs_researches: u64,
+}
+
 pub struct SearchMemory {
+    features: SearchFeatures,
+    stats: SearchStats,
     tt: Table,
     ordering: OrderingState,
 }
 impl SearchMemory {
     pub fn new(hash_mb: usize) -> Self {
         Self {
+            features: SearchFeatures::default(),
+            stats: SearchStats::default(),
             tt: Table::new(hash_mb),
             ordering: OrderingState::new(),
         }
+    }
+    pub fn set_features(&mut self, features: SearchFeatures) {
+        if self.features != features {
+            self.clear();
+            self.features = features;
+        }
+    }
+    pub fn stats(&self) -> SearchStats {
+        self.stats
     }
     pub fn clear(&mut self) {
         self.tt.clear();
@@ -73,6 +96,8 @@ impl SearchMemory {
 }
 
 struct Context<'a> {
+    features: SearchFeatures,
+    stats: SearchStats,
     memory: Option<&'a mut SearchMemory>,
     use_tt: bool,
     order: bool,
@@ -198,7 +223,21 @@ impl Context<'_> {
             let Some(mv) = mv else { break };
 
             let undo = p.make(mv);
-            let child = self.visit(p, depth.saturating_sub(1), ply + 1, -beta, -alpha);
+            let child_depth = depth.saturating_sub(1);
+            let child = if self.features.pvs && !horizon && best_move.is_some() && beta - alpha > 1
+            {
+                self.stats.scouts += 1;
+                let scout = self.visit(p, child_depth, ply + 1, -alpha - 1, -alpha);
+                match scout {
+                    Some((s, _)) if -s > alpha && -s < beta => {
+                        self.stats.pvs_researches += 1;
+                        self.visit(p, child_depth, ply + 1, -beta, -alpha)
+                    }
+                    other => other,
+                }
+            } else {
+                self.visit(p, child_depth, ply + 1, -beta, -alpha)
+            };
             p.unmake(mv, undo); // On interruption too.
             let score = -child?.0;
             if score > best {
@@ -278,7 +317,12 @@ fn search_inner(
     use_tt: bool,
     order: bool,
 ) -> SearchResult {
+    let features = memory
+        .as_ref()
+        .map_or_else(SearchFeatures::default, |m| m.features);
     let mut ctx = Context {
+        features,
+        stats: SearchStats::default(),
         memory,
         use_tt,
         order,
@@ -319,6 +363,9 @@ fn search_inner(
         result.depth = depth;
     }
     result.nodes = ctx.nodes;
+    if let Some(m) = ctx.memory {
+        m.stats = ctx.stats;
+    }
     result
 }
 
@@ -328,6 +375,8 @@ mod tests {
 
     fn ctx(stop: &AtomicBool) -> Context<'_> {
         Context {
+            features: SearchFeatures::default(),
+            stats: SearchStats::default(),
             memory: None,
             use_tt: false,
             order: false,
@@ -339,6 +388,30 @@ mod tests {
         }
     }
 
+    #[test]
+    fn pvs_scout_fail_high_is_researched_and_matches_full_window() {
+        let stop = AtomicBool::new(false);
+        let mut p = Position::from_fen(crate::START).unwrap();
+        let orig = p.clone();
+        let limits = Limits {
+            depth: 3,
+            quiescence: false,
+            ..Limits::default()
+        };
+        let baseline = search(&mut p, &[], limits, &stop);
+        let mut m = SearchMemory::new(0);
+        m.set_features(SearchFeatures {
+            pvs: true,
+            ..Default::default()
+        });
+        let advanced = m.search(&mut p, &[], limits, &stop, false, false);
+        assert_eq!(
+            (advanced.score, advanced.best_move),
+            (baseline.score, baseline.best_move)
+        );
+        assert!(m.stats.scouts > 0 && m.stats.pvs_researches > 0);
+        assert_eq!(p, orig);
+    }
     #[test]
     fn quiet_promotion_and_en_passant_extend_the_horizon() {
         let stop = AtomicBool::new(false);
