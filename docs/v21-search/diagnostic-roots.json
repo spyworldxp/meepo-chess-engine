@@ -1,0 +1,146 @@
+[
+  {
+    "phase": "early",
+    "fen": "r1b1kb1r/1p1n1pp1/1np1p1p1/p7/4P3/5N2/PP1NBPPP/R1B2RK1 w kq - 0 14",
+    "game": 58,
+    "actual": "f1d1"
+  },
+  {
+    "phase": "early",
+    "fen": "r4r2/3q1pk1/bp1bpn1p/p2p2p1/3P4/P1N1P1P1/1P2NPBP/R1RQ2K1 w - - 4 18",
+    "game": 114,
+    "actual": "e3e4"
+  },
+  {
+    "phase": "early",
+    "fen": "Qn1qr2k/B1p2ppp/2P2n2/3p1B2/5P2/b1N5/2K2P1P/1R6 b - - 0 24",
+    "game": 75,
+    "actual": "b8a6"
+  },
+  {
+    "phase": "early",
+    "fen": "r1bqrbk1/5ppp/1n1p1n2/p1pP4/Pp2PB2/6P1/1P1N1PBP/R1NQR1K1 w - - 2 18",
+    "game": 18,
+    "actual": "b2b3"
+  },
+  {
+    "phase": "early",
+    "fen": "rn2k2r/pp1qb1pp/4pp2/3P3n/3PP3/5Q1P/PP1N1PP1/2R1KB1R b Kkq - 0 12",
+    "game": 143,
+    "actual": "g7g6"
+  },
+  {
+    "phase": "early",
+    "fen": "rn2k2r/2q1b3/2pppnpp/pp2p3/4P3/P1NP1QNP/1PPB1PP1/R3K2R w KQkq - 0 13",
+    "game": 88,
+    "actual": "e1g1"
+  },
+  {
+    "phase": "early",
+    "fen": "3r1bk1/4qp1p/1p1N2p1/p1p1P3/Pn3P2/1bN4P/1P1Q1BP1/2R3K1 b - - 1 26",
+    "game": 69,
+    "actual": "f7f5"
+  },
+  {
+    "phase": "early",
+    "fen": "r2q1rk1/pp1bbppp/n2p1n2/2pP4/2P5/2NB1P2/PP2N1PP/R1BQK2R b KQ - 0 10",
+    "game": 107,
+    "actual": "b7b5"
+  },
+  {
+    "phase": "middle",
+    "fen": "8/2r2pk1/4pb2/7p/2B3p1/1P1R2P1/2nB1PKP/8 w - - 10 44",
+    "game": 82,
+    "actual": "h2h3"
+  },
+  {
+    "phase": "middle",
+    "fen": "rr4k1/3b1ppn/3p1q1B/p1p1pP2/2P1P3/3n1BQ1/P3N2R/R5K1 b - - 3 26",
+    "game": 149,
+    "actual": "b8b2"
+  },
+  {
+    "phase": "middle",
+    "fen": "2kr4/1p1b3Q/p1n1p3/3pP3/3N4/3Bq3/P5PP/5R1K w - - 0 22",
+    "game": 36,
+    "actual": "d4f3"
+  },
+  {
+    "phase": "middle",
+    "fen": "r1b2rk1/1p3ppp/2pb4/8/q2Np3/2B3P1/P1QPPP1P/RR4K1 w - - 0 18",
+    "game": 150,
+    "actual": "g1g2"
+  },
+  {
+    "phase": "middle",
+    "fen": "3N4/3R4/5k2/5r1n/8/8/8/6K1 b - - 1 76",
+    "game": 33,
+    "actual": "f5a5"
+  },
+  {
+    "phase": "middle",
+    "fen": "8/2k2ppp/bN2p3/p7/P7/1P3P2/3K2PP/8 w - - 3 31",
+    "game": 6,
+    "actual": "b6c4"
+  },
+  {
+    "phase": "middle",
+    "fen": "3r2k1/p3bppp/2r1p3/qp6/4NP2/1R1BQ3/PPP3PP/1K6 w - - 0 25",
+    "game": 94,
+    "actual": "a2a3"
+  },
+  {
+    "phase": "middle",
+    "fen": "7r/r1pq1kp1/1p2np2/4p2p/P2pP2P/1Q1P1NP1/2R2PK1/5R2 w - - 7 26",
+    "game": 64,
+    "actual": "f1c1"
+  },
+  {
+    "phase": "late",
+    "fen": "r4rk1/4b1p1/bq2p3/1pppR1PQ/p7/2PP2P1/PP3PB1/R5K1 b - - 0 22",
+    "game": 5,
+    "actual": "c5c4"
+  },
+  {
+    "phase": "late",
+    "fen": "8/8/8/r7/7k/3K4/8/8 w - - 12 75",
+    "game": 128,
+    "actual": "d3c4"
+  },
+  {
+    "phase": "late",
+    "fen": "8/ppp3p1/4k2p/8/P5N1/1Pn4P/2P1r1P1/5RK1 w - - 3 30",
+    "game": 120,
+    "actual": "f1f2"
+  },
+  {
+    "phase": "late",
+    "fen": "5rk1/p3np2/7R/1pp1PP1R/r6P/4N3/5K2/8 b - - 2 36",
+    "game": 61,
+    "actual": "e7g6"
+  },
+  {
+    "phase": "late",
+    "fen": "5K1k/8/5N1P/8/8/1b6/8/2B5 b - - 32 95",
+    "game": 39,
+    "actual": "b3c4"
+  },
+  {
+    "phase": "late",
+    "fen": "8/1p6/1P3k2/2Nbp1pp/5p2/5P2/5KPP/8 w - - 2 46",
+    "game": 76,
+    "actual": "f2e2"
+  },
+  {
+    "phase": "late",
+    "fen": "r1b2rk1/b4pp1/pqnQp2p/3pP2P/N4B2/5P2/PPP3P1/2KR1B1R b - - 6 23",
+    "game": 41,
+    "actual": "b6b7"
+  },
+  {
+    "phase": "late",
+    "fen": "6k1/rp3ppp/2p5/n5P1/1R2BP2/P5P1/1P2P3/6K1 b - - 4 28",
+    "game": 27,
+    "actual": "g7g6"
+  }
+]
