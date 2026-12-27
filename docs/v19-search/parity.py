@@ -20,7 +20,7 @@ def main():
     assert len(roots)==12
     report=[]
     with chess.engine.SimpleEngine.popen_uci(a.v18) as old, chess.engine.SimpleEngine.popen_uci(a.v19) as new:
-        for e in (old,new):e.configure({'Hash':16,'Threads':1,'Move Overhead':0})
+        for e in (old,new):e.configure({k:v for k,v in [('Hash',16),('Threads',1),('Move Overhead',0)] if k in e.options})
         for i,(name,moves) in enumerate(roots):
             b=board_for(moves); record=dict(name=name,moves=moves,budgets={})
             for n,reps in [(32000,1),(128000,3)]:
