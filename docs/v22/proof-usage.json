@@ -1,0 +1,28 @@
+{
+  "nodes": {
+    "candidate_moves": 2312,
+    "enforced_vetoes": 45,
+    "games_with_enforced_veto": 13,
+    "maximum_reported_actual_total_nodes": 16000,
+    "moves_with_enforced_veto": 16,
+    "moves_with_probe": 389,
+    "moves_with_proof": 16,
+    "proof_node_pct": 0.1521,
+    "proof_nodes": 53905,
+    "total_candidate_nodes": 35438696,
+    "total_proofs": 45
+  },
+  "time": {
+    "candidate_moves": 2436,
+    "enforced_vetoes": 37,
+    "games_with_enforced_veto": 15,
+    "maximum_reported_actual_total_nodes": 625024,
+    "moves_with_enforced_veto": 18,
+    "moves_with_probe": 470,
+    "moves_with_proof": 18,
+    "proof_node_pct": 0.0184,
+    "proof_nodes": 59336,
+    "total_candidate_nodes": 322180995,
+    "total_proofs": 37
+  }
+}
