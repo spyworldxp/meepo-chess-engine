@@ -1,0 +1,12 @@
+{
+  "source_games": 200,
+  "verified_unique_positions": 2765,
+  "forced_teacher_variants": 192,
+  "verified_kind_counts": {
+    "trajectory_root": 2382,
+    "actual_child": 192,
+    "teacher_child": 191
+  },
+  "dataset_sha256": "d77900355753f610dab8cf07f3f0449fd99996ea287f0ff303cac26539fd5f88",
+  "canonical_mirror_overlap": 0
+}

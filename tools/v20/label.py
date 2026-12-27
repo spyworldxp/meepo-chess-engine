@@ -11,6 +11,7 @@ import concurrent.futures as futures
 import gzip
 import hashlib
 import json
+from multiprocessing import util as mp_util
 import os
 from pathlib import Path
 import random
@@ -57,6 +58,10 @@ def read_game(path):
     meepo_color_str = game.headers['MeepoColor'].lower()
     assert meepo_color_str in ('white', 'black')
     color = meepo_color_str == 'white'
+    assert game.headers["White" if color else "Black"].startswith("Meepo stable")
+    assert game.headers["Black" if color else "White"] == "Stockfish 19"
+    assert game.headers["Skill"] == "20" and game.headers["LimitStrength"] == "false"
+    assert game.headers["Threads"] == "1" and game.headers["HashMiB"] == "16"
     board = game.board()
     moves = list(game.mainline_moves())
     assert 0 < book_ply < len(moves), (path, book_ply, len(moves))
@@ -72,6 +77,14 @@ def read_game(path):
 ENGINE = None
 
 
+def close_engine():
+    if ENGINE is not None:
+        try:
+            ENGINE.quit()
+        finally:
+            ENGINE.close()
+
+
 def init_worker(binary):
     global ENGINE
     # Initializing one engine per worker avoids repeated model loading.
@@ -83,6 +96,7 @@ def init_worker(binary):
     for k in required:
         assert k in ENGINE.options, ("missing option", k)
     ENGINE.configure(required)
+    mp_util.Finalize(None, close_engine, exitpriority=10)
 
 
 def score(board, nodes, only=None):

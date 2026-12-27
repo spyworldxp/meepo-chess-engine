@@ -1,0 +1,11 @@
+{
+  "positions_reproduced": 2765,
+  "converted_unchanged": 9,
+  "nonzero_delta": 2687,
+  "delta_saturated": 1368,
+  "max_abs_delta": 32,
+  "labels_sha256": "d77900355753f610dab8cf07f3f0449fd99996ea287f0ff303cac26539fd5f88",
+  "baseline_sha256": "9aadd2f7e0d25a487e31c0b090befc401d3309e0e220180341c1b4435ec137a2",
+  "candidate_sha256": "615761c1391a3485bfe9d78842a682726518a966710d18e9a1f8240bac4e0e53",
+  "model_source_sha256": "537990468ee494cbe09fcf7f8cfdcdf3c9edc4ccec651b37306e27a740acd86c"
+}
