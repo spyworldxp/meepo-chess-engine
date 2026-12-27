@@ -1,0 +1,148 @@
+{
+  "name": "sf-only",
+  "teachers": [
+    "stockfish"
+  ],
+  "network_sha256": "35e73e17d01c81ed3c2e3d22633f09d9830da332bb3a7d797fff1363a80cd70b",
+  "original_warm_start_sha256": "9087f0b30a86303e71488117f5a4948a30fcae19fa0a2e5138fa559aa407b8fd",
+  "actual_cuda": "NVIDIA GeForce RTX 5080",
+  "optimizer_steps": 372,
+  "epochs": 12,
+  "seed": 240003,
+  "batch_size": 64,
+  "train_rows": 1964,
+  "selection": "minimum common validation Stockfish probability-proxy MAE; no test or arena selection",
+  "selected_epoch": 12,
+  "frozen_validation": {
+    "rows": 250,
+    "sf_proxy_mae": 0.22235167026519775,
+    "consensus_proxy_mae": 0.22235167026519775,
+    "game_outcome_brier": 0.13420648872852325,
+    "preferred_move_beats_alternative": 0.6163265109062195,
+    "mean_abs_raw_eval": 213.08401489257812
+  },
+  "validation": {
+    "rows": 250,
+    "sf_proxy_mae": 0.11227454990148544,
+    "consensus_proxy_mae": 0.11227454990148544,
+    "game_outcome_brier": 0.06177875027060509,
+    "preferred_move_beats_alternative": 0.559183657169342,
+    "mean_abs_raw_eval": 406.9840087890625
+  },
+  "frozen_test": {
+    "rows": 251,
+    "sf_proxy_mae": 0.2186194211244583,
+    "consensus_proxy_mae": 0.2186194211244583,
+    "game_outcome_brier": 0.13068757951259613,
+    "preferred_move_beats_alternative": 0.6504064798355103,
+    "mean_abs_raw_eval": 235.34263610839844
+  },
+  "test": {
+    "rows": 251,
+    "sf_proxy_mae": 0.16241978108882904,
+    "consensus_proxy_mae": 0.16241978108882904,
+    "game_outcome_brier": 0.09414785355329514,
+    "preferred_move_beats_alternative": 0.672764241695404,
+    "mean_abs_raw_eval": 401.86456298828125
+  },
+  "integer_decoder_equal": 251,
+  "seconds": 1.3646721949917264,
+  "history": [
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.17306481301784515,
+      "consensus_proxy_mae": 0.17306481301784515,
+      "game_outcome_brier": 0.09901610016822815,
+      "preferred_move_beats_alternative": 0.6183673739433289,
+      "mean_abs_raw_eval": 278.9320068359375
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.14698074758052826,
+      "consensus_proxy_mae": 0.14698074758052826,
+      "game_outcome_brier": 0.08355546742677689,
+      "preferred_move_beats_alternative": 0.6163265109062195,
+      "mean_abs_raw_eval": 329.4000244140625
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.1346079558134079,
+      "consensus_proxy_mae": 0.1346079558134079,
+      "game_outcome_brier": 0.07765617221593857,
+      "preferred_move_beats_alternative": 0.5959183573722839,
+      "mean_abs_raw_eval": 355.25201416015625
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.12562686204910278,
+      "consensus_proxy_mae": 0.12562686204910278,
+      "game_outcome_brier": 0.07203464210033417,
+      "preferred_move_beats_alternative": 0.5755102038383484,
+      "mean_abs_raw_eval": 368.7840270996094
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11910475790500641,
+      "consensus_proxy_mae": 0.11910475790500641,
+      "game_outcome_brier": 0.06787736713886261,
+      "preferred_move_beats_alternative": 0.563265323638916,
+      "mean_abs_raw_eval": 381.9720153808594
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11855601519346237,
+      "consensus_proxy_mae": 0.11855601519346237,
+      "game_outcome_brier": 0.06678678840398788,
+      "preferred_move_beats_alternative": 0.559183657169342,
+      "mean_abs_raw_eval": 382.94403076171875
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11795567721128464,
+      "consensus_proxy_mae": 0.11795567721128464,
+      "game_outcome_brier": 0.06606552749872208,
+      "preferred_move_beats_alternative": 0.559183657169342,
+      "mean_abs_raw_eval": 386.6920166015625
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11589391529560089,
+      "consensus_proxy_mae": 0.11589391529560089,
+      "game_outcome_brier": 0.06467852741479874,
+      "preferred_move_beats_alternative": 0.563265323638916,
+      "mean_abs_raw_eval": 393.83203125
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11408544331789017,
+      "consensus_proxy_mae": 0.11408544331789017,
+      "game_outcome_brier": 0.06259579211473465,
+      "preferred_move_beats_alternative": 0.5693877339363098,
+      "mean_abs_raw_eval": 398.5080261230469
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11285334080457687,
+      "consensus_proxy_mae": 0.11285334080457687,
+      "game_outcome_brier": 0.062366653233766556,
+      "preferred_move_beats_alternative": 0.5673469305038452,
+      "mean_abs_raw_eval": 402.30401611328125
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11348135769367218,
+      "consensus_proxy_mae": 0.11348135769367218,
+      "game_outcome_brier": 0.06246115267276764,
+      "preferred_move_beats_alternative": 0.5693877339363098,
+      "mean_abs_raw_eval": 402.5600280761719
+    },
+    {
+      "rows": 250,
+      "sf_proxy_mae": 0.11227454990148544,
+      "consensus_proxy_mae": 0.11227454990148544,
+      "game_outcome_brier": 0.06177875027060509,
+      "preferred_move_beats_alternative": 0.559183657169342,
+      "mean_abs_raw_eval": 406.9840087890625
+    }
+  ]
+}

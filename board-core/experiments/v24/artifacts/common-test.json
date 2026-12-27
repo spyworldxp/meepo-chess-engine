@@ -1,0 +1,27 @@
+{
+  "rows": 251,
+  "metrics": {
+    "warm-start": {
+      "stockfish_proxy_mae": 0.21861941325525958,
+      "five_teacher_proxy_mae": 0.21877293160022562,
+      "real_game_outcome_brier": 0.1306875772539042,
+      "stockfish_top_vs_random": 0.6504065040650406,
+      "vote_top_vs_random": 0.7040302267002517
+    },
+    "sf-only": {
+      "stockfish_proxy_mae": 0.16241977925600784,
+      "five_teacher_proxy_mae": 0.16262484775551367,
+      "real_game_outcome_brier": 0.09414785228978002,
+      "stockfish_top_vs_random": 0.6727642276422764,
+      "vote_top_vs_random": 0.7147355163727958
+    },
+    "ensemble": {
+      "stockfish_proxy_mae": 0.1626452161647909,
+      "five_teacher_proxy_mae": 0.16279242167765653,
+      "real_game_outcome_brier": 0.09419282293367867,
+      "stockfish_top_vs_random": 0.6544715447154471,
+      "vote_top_vs_random": 0.7040302267002517
+    }
+  },
+  "note": "Already frozen checkpoints; weighted rank concordance uses one deterministic legal alternative, not full legal move top-1 accuracy. Probability proxy is tanh(cp/400), not calibrated outcome probability. Real outcomes come overwhelmingly from SF wins."
+}
