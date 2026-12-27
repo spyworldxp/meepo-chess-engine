@@ -103,6 +103,8 @@ fn uci() {
                     "Meepo research NNUE"
                 } else if cfg!(feature = "fitted") {
                     "fitted"
+                } else if cfg!(feature = "v20-residual") {
+                    "Akimbo v1.0.0 + V20 bounded residual"
                 } else if cfg!(feature = "pretrained") {
                     "Akimbo v1.0.0 eval"
                 } else {
@@ -278,6 +280,21 @@ fn run() -> Result<(), String> {
                 let fen = line.map_err(|e| e.to_string())?;
                 let (b, _) = game::position(&format!("fen {fen}"))?;
                 println!("{}", cache.score(&b));
+            }
+        }
+        #[cfg(feature = "v20-residual")]
+        Some("residual-features") => {
+            let mut cache = meepo_chess_engine::pretrained::Cache::default();
+            for line in io::stdin().lock().lines() {
+                let fen = line.map_err(|e| e.to_string())?;
+                let (b, _) = game::position(&format!("fen {fen}"))?;
+                let (base, converted, correction, f) =
+                    meepo_chess_engine::residual::inspect(&b, &mut cache);
+                print!("{base}\t{}\t{correction}", u8::from(converted));
+                for value in f {
+                    print!("\t{value}");
+                }
+                println!();
             }
         }
         Some("features") => {

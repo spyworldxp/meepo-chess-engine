@@ -68,7 +68,7 @@ impl Table {
             if e.valid && e.key == key {
                 return i32::from(e.score);
             }
-            let score = crate::eval::conversion(b).unwrap_or_else(|| self.net.score(b));
+            let score = crate::eval::pretrained_evaluate(b, &mut self.net);
             self.evaluations[idx] = EvalEntry {
                 key,
                 score: score as i16,

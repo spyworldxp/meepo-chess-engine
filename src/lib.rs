@@ -11,3 +11,6 @@ pub mod nnue;
 
 #[cfg(feature = "pretrained")]
 pub mod pretrained;
+
+#[cfg(feature = "v20-residual")]
+pub mod residual;

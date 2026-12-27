@@ -77,6 +77,17 @@ pub(crate) fn conversion(b: &Board) -> Option<i32> {
     })
 }
 
+// Keep public evaluation and the search table's cached evaluation identical.
+#[cfg(all(feature = "pretrained", not(any(feature = "fitted", feature = "nnue"))))]
+#[inline]
+pub(crate) fn pretrained_evaluate(b: &Board, cache: &mut crate::pretrained::Cache) -> i32 {
+    conversion(b).unwrap_or_else(|| {
+        let base = cache.score(b);
+        #[cfg(feature = "v20-residual")]
+        let base = crate::residual::correct(b, base);
+        base
+    })
+}
 pub fn evaluate(b: &Board) -> i32 {
     #[cfg(feature = "nnue")]
     {
@@ -94,7 +105,7 @@ pub fn evaluate(b: &Board) -> i32 {
     }
     #[cfg(all(feature = "pretrained", not(any(feature = "fitted", feature = "nnue"))))]
     {
-        conversion(b).unwrap_or_else(|| crate::pretrained::Cache::default().score(b))
+        pretrained_evaluate(b, &mut crate::pretrained::Cache::default())
     }
     #[cfg(not(any(feature = "fitted", feature = "nnue", feature = "pretrained")))]
     {

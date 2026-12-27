@@ -8,6 +8,7 @@ description = "A portable UCI engine with native search and a licensed neural ev
 [features]
 default = ["pretrained"]
 pretrained = []
+v20-residual = ["pretrained"]
 fitted = []
 nnue = []
 
