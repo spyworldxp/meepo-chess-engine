@@ -234,7 +234,27 @@ fn exact_mate_distances_for_attacker_and_defender() {
                 .iter()
                 .all(|m| matches!(m.to_string().as_str(), "g8h8" | "g8h7")));
         }
+        let mut stage4 = SearchMemory::new(1);
+        stage4.set_features(crate::SearchFeatures {
+            pvs: true,
+            check_extension: true,
+            null_move: true,
+            lmr: true,
+        });
         for q in [false, true] {
+            let v = stage4.search(
+                &mut p,
+                &[],
+                limits(plies, q),
+                &AtomicBool::new(false),
+                true,
+                true,
+            );
+            assert_eq!(v.score, expected, "all Stage 4: {f}, q={q}");
+            assert!(
+                choices.contains(&v.best_move.unwrap()),
+                "{f}, all-on, q={q}"
+            );
             let actual = run(&mut p, &[], limits(plies, q));
             assert_eq!(actual.score, expected, "{f}, q={q}");
             assert!(choices.contains(&actual.best_move.unwrap()), "{f}, q={q}");

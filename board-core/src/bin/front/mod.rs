@@ -224,6 +224,19 @@ struct Options {
     hash_mb: usize,
 }
 impl Options {
+    fn feature(&mut self, name: &str) -> Option<&mut bool> {
+        if name.eq_ignore_ascii_case("PVS") {
+            Some(&mut self.features.pvs)
+        } else if name.eq_ignore_ascii_case("CheckExtension") {
+            Some(&mut self.features.check_extension)
+        } else if name.eq_ignore_ascii_case("NullMove") {
+            Some(&mut self.features.null_move)
+        } else if name.eq_ignore_ascii_case("LMR") {
+            Some(&mut self.features.lmr)
+        } else {
+            None
+        }
+    }
     fn new(stage: u8) -> Self {
         let stage3 = stage >= 3;
         Self {
@@ -298,8 +311,11 @@ fn run_uci(stage: u8) -> io::Result<()> {
             "quit" => break,
             "ucinewgame" => { finish(&mut active); game = startpos(); memory.lock().unwrap().clear(); }
             "setoption" => match args {
-                ["name",name,"value",val] if stage>=4 && (name.eq_ignore_ascii_case("PVS") || name.eq_ignore_ascii_case("CheckExtension") || name.eq_ignore_ascii_case("NullMove") || name.eq_ignore_ascii_case("LMR")) => {
-                    match *val { "true"|"false"=> if name.eq_ignore_ascii_case("PVS"){ options.features.pvs=*val=="true" }else if name.eq_ignore_ascii_case("LMR"){options.features.lmr=*val=="true"}else if name.eq_ignore_ascii_case("NullMove"){options.features.null_move=*val=="true"}else{options.features.check_extension=*val=="true"}, _=>println!("info string error: {name} expects true or false") }
+                ["name",name,"value",val] if stage>=4 && options.feature(name).is_some() => {
+                    match val.parse::<bool>() {
+                        Ok(enabled)=> *options.feature(name).expect("checked option")=enabled,
+                        Err(_)=>println!("info string error: {name} expects true or false"),
+                    }
                 }
                 ["name", name, "value", val] if stage3 && name.eq_ignore_ascii_case("Hash") => match unsigned(val) {
                     Ok(size @ 1..=256) => { finish(&mut active); options.hash_mb = size as usize;
@@ -364,6 +380,29 @@ pub fn entry(stage: u8) -> ExitCode {
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     let result = match args.as_slice() {
         [] => run_uci(stage).map_err(|e| e.to_string()),
+        ["bench", rest @ ..] if stage >= 4 => (|| {
+            let first_option = rest
+                .iter()
+                .position(|s| s.contains('='))
+                .unwrap_or(rest.len());
+            let d = bench_depth(&rest[..first_option])?;
+            let mut options = Options::new(stage);
+            let mut qs = true;
+            for arg in &rest[first_option..] {
+                let (key, val) = arg.split_once('=').ok_or("expected option=true|false")?;
+                let enabled = val.parse::<bool>().map_err(|_| "expected true or false")?;
+                if key.eq_ignore_ascii_case("Quiescence") {
+                    qs = enabled;
+                } else if key.eq_ignore_ascii_case("UseTT") {
+                    options.tt = enabled;
+                } else if key.eq_ignore_ascii_case("MoveOrdering") {
+                    options.order = enabled;
+                } else {
+                    *options.feature(key).ok_or("unknown Stage 4 bench option")? = enabled;
+                }
+            }
+            run_bench(d, qs, &AtomicBool::new(false), options)
+        })(),
         ["bench", rest @ ..] => bench_depth(rest)
             .map_err(str::to_owned)
             .and_then(|d| run_bench(d, true, &AtomicBool::new(false), Options::new(stage))),

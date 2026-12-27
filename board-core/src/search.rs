@@ -1,4 +1,4 @@
-//! Single-threaded nonselective alpha-beta; Stage 3 adds optional TT and move ordering.
+//! Single-threaded alpha-beta. Stage 4 selectively searches only when its features are enabled.
 use crate::ordering::{OrderedMoves, OrderingState};
 use crate::tt::{Bound, Table};
 use crate::{evaluate, is_material_draw, Move, MoveList, Position, EMPTY, EN_PASSANT};
@@ -42,8 +42,7 @@ pub struct SearchResult {
     pub nodes: u64,
 }
 
-/// Allocate once before starting the search clock. No ordering data is shared
-/// between workers. TT scores are reusable only across compatible positions.
+/// Defaults preserve the Stage 3 tree. The Stage 4 UCI binary explicitly opts in.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SearchFeatures {
     pub pvs: bool,
@@ -64,6 +63,8 @@ pub struct SearchStats {
     pub pvs_researches: u64,
 }
 
+/// Allocate once before starting the search clock. No ordering state is shared
+/// between workers. Switching features clears the previous search semantics.
 pub struct SearchMemory {
     features: SearchFeatures,
     stats: SearchStats,
@@ -290,12 +291,7 @@ impl Context<'_> {
                 self.stats.q_promotions += 1;
             }
             move_no += 1;
-            let eligible = self.features.lmr
-                && depth >= 3
-                && move_no >= 4
-                && !checked
-                && !tactical(p, mv)
-                && mv.flag() != crate::CASTLE;
+            let eligible = self.features.lmr && lmr_candidate(p, mv, depth, move_no, checked);
             let undo = p.make(mv);
             let r = if eligible {
                 reduction(p, depth, move_no, pv)
@@ -369,6 +365,9 @@ impl Context<'_> {
     }
 }
 
+fn lmr_candidate(p: &Position, mv: Move, depth: u8, move_no: usize, in_check: bool) -> bool {
+    depth >= 3 && move_no >= 4 && !in_check && !tactical(p, mv) && mv.flag() != crate::CASTLE
+}
 /// Post-move position. Protect checks and any pressure on the king's
 /// neighbouring squares, including discovered attacks from a different piece.
 fn reduction(p: &Position, depth: u8, move_no: usize, pv: bool) -> u8 {
@@ -630,6 +629,24 @@ mod tests {
         let sharp = Position::from_fen("4k3/8/8/8/8/8/8/K3R3 b - - 0 1").unwrap();
         let zone = Position::from_fen("4k3/8/8/8/8/8/8/K2R4 b - - 0 1").unwrap();
         let safe = Position::from_fen("4k3/8/8/8/8/8/8/KR6 b - - 0 1").unwrap();
+        for (fen, mv, eligible) in [
+            (crate::START, "g1f3", true),
+            ("4k3/8/8/8/8/8/8/K3R3 b - - 0 1", "e8d8", false),
+            ("7k/8/8/3pP3/8/8/8/K7 w - d6 0 1", "e5d6", false),
+            ("7k/8/8/8/8/3p4/4P3/K7 w - - 1 9", "e2d3", false),
+            ("8/P7/7k/8/8/8/8/7K w - - 0 1", "a7a8n", false),
+        ] {
+            let mut q = Position::from_fen(fen).unwrap();
+            let mv = *q
+                .legal_moves()
+                .as_slice()
+                .iter()
+                .find(|m| m.to_string() == mv)
+                .unwrap();
+            assert_eq!(lmr_candidate(&q, mv, 5, 6, q.in_check(q.side)), eligible);
+            assert!(!lmr_candidate(&q, mv, 5, 1, false));
+            assert!(!lmr_candidate(&q, mv, 2, 6, false));
+        }
         assert_eq!(reduction(&sharp, 6, 9, false), 0);
         assert_eq!(reduction(&safe, 6, 9, false), 2);
         assert_eq!(reduction(&safe, 6, 9, true), 1);
