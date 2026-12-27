@@ -2,7 +2,7 @@
 Only candidate-vs-SF19 losses. Take first two per color from fixed-node games.
 SF19 scores are finite-budget estimates, not proofs of a blunder or its cause.
 """
-import argparse, gzip, hashlib, json, statistics
+import argparse, gzip, hashlib, json
 from pathlib import Path
 import chess, chess.engine as E, chess.pgn
 
@@ -43,7 +43,7 @@ def run(d,sf):
                     traces.append(trace);board.pop()
                     if before['cp']>=-150 and after['cp']<=-300 and before['cp']-after['cp']>=150:break
                 board.push(m)
-            item={'game_index':i,'color':'white' if color else 'black','screened_meepo_turns':len(traces),'event':None}
+            item={'game_index':i,'color':'white' if color else 'black','screened_meepo_turns':len(traces),'screened_turns':traces,'event':None}
             if traces:
                 z=traces[-1]
                 if z['before_cp']>=-150 and z['after_cp']<=-300 and z['before_cp']-z['after_cp']>=150:
