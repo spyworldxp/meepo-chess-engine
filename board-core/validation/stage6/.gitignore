@@ -1,0 +1,3 @@
+# fastchess writes a restart snapshot with machine-local executable paths.
+**/config.json
+__pycache__/

@@ -1,0 +1,78 @@
+{
+  "positions": [
+    [
+      "start",
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    ],
+    [
+      "castling",
+      "r3k2r/p4ppp/8/3p4/3P4/8/P4PPP/R3K2R w KQkq - 0 16"
+    ],
+    [
+      "rook_endgame",
+      "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1"
+    ]
+  ],
+  "hash_mib_per_engine": 16,
+  "depth": 6,
+  "clock_ms": 250,
+  "trials": 6,
+  "warmups_excluded": 1,
+  "affinity": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "sha256": "711e1518c14c6e5de638fe8ad8cd2e3ef43c52d7a1f14cd030140a9486ce79cc",
+  "medians": [
+    {
+      "mode": "depth",
+      "threads": 1,
+      "nodes": 165116.0,
+      "wall_ms": 130.002,
+      "nps": 1270101.466,
+      "mean_position_depth": 6.0
+    },
+    {
+      "mode": "depth",
+      "threads": 2,
+      "nodes": 267793.0,
+      "wall_ms": 102.032,
+      "nps": 2602170.473,
+      "mean_position_depth": 6.0
+    },
+    {
+      "mode": "depth",
+      "threads": 4,
+      "nodes": 448429.5,
+      "wall_ms": 85.261,
+      "nps": 5312144.658,
+      "mean_position_depth": 6.0
+    },
+    {
+      "mode": "clock",
+      "threads": 1,
+      "nodes": 956965.5,
+      "wall_ms": 751.801,
+      "nps": 1272851.677,
+      "mean_position_depth": 7.0
+    },
+    {
+      "mode": "clock",
+      "threads": 2,
+      "nodes": 1930091.5,
+      "wall_ms": 752.246,
+      "nps": 2565875.576,
+      "mean_position_depth": 7.333
+    },
+    {
+      "mode": "clock",
+      "threads": 4,
+      "nodes": 3921351.5,
+      "wall_ms": 752.189,
+      "nps": 5210008.544,
+      "mean_position_depth": 7.333
+    }
+  ]
+}

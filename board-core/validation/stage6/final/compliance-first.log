@@ -1,0 +1,17 @@
+Passed Step 1: Start the engine
+Passed Step 2: Check if engine is ready
+Passed Step 3: Check id name
+Passed Step 4: Check id author
+Passed Step 5: Send ucinewgame
+Passed Step 6: Set position to startpos
+Passed Step 7: Check if engine is ready after startpos
+Passed Step 8: Set position to fen
+Passed Step 9: Check if engine is ready after fen
+Passed Step 10: Send go wtime 100
+Passed Step 11: Read bestmove
+Step 12: Check if engine prints an info line...
+Fastchess's stderr for this failed attempt (combined log retained manually):
+Failed Step 12: Check if engine prints an info line
+Your engine's stdout output was:
+ info depth 0 nodes 87 time 2 nps 30195
+ bestmove a2a3
