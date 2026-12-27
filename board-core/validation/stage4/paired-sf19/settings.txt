@@ -1,0 +1,20 @@
+Match type: bounded 8-game color-paired smoke per Meepo build vs the same SF19 binary. No Elo/strength inference.
+CPU affinity: logical CPU 19; Linux x86_64
+Runner: fastchess alpha 1.8.3 20261107-d7b47e8
+Opponent: Stockfish 19 by the Stockfish developers (see AUTHORS file)
+Clock: 2 seconds + 0.02 seconds per move per side, time margin 0 ms.
+Both: Hash=16 MiB, one search thread (Meepo fixed; SF Threads=1), UCI, new process each game, concurrency 1.
+SF: default full strength, no ponder; no tablebase directory.
+Meepo: Quiescence, UseTT, MoveOrdering true; Stage4 also PVS, CheckExtension, NullMove, LMR true; Stage3 has no Stage4 selective options.
+Four distinct sequential EPD roots, two games each with swapped colors. No win/resign/draw-score adjudication; cap 200 moves, nonterminal cap draws recorded.
+
+SHA-256:
+30476def301a6a531697a1d1f459686e9de1e4a670124ae3b5605899eac1bf66  fastchess
+c589a6561ebbc0df3dca77fe5bf1e6381d8d8e31b0c22510f07af115b4a5ce75  meepo-stage3
+b68036102b7850129a69463ed71140ca0d6a8622dc1f5c8ffc62cd32dd43ee98  meepo-stage4
+0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19  stockfish19
+54f18b85a2487e7dfe3e413e3f767a6bace011fe2ff4b49716841aceb8415591  openings.epd
+
+Stage 3 command: taskset -c 19 ./fastchess -engine cmd=./meepo-stage3 name=Meepo-stage3 option.Quiescence=true option.UseTT=true option.MoveOrdering=true -engine cmd=./stockfish19 name=Stockfish19 option.Threads=1 option.Ponder=false option.UCI_LimitStrength=false -each proto=uci tc=2+0.02 timemargin=0 restart=on option.Hash=16 -rounds 4 -games 2 -concurrency 1 -openings file=openings.epd format=epd order=sequential start=1 -maxmoves 200 -pgnout file=stage3.pgn notation=san append=false nodes=true timeleft=true -event Stage3-vs-SF19-paired-smoke -site Local-Linux -output format=cutechess -ratinginterval 0
+
+Stage 4 command: taskset -c 19 ./fastchess -engine cmd=./meepo-stage4 name=Meepo-stage4 option.Quiescence=true option.UseTT=true option.MoveOrdering=true option.PVS=true option.CheckExtension=true option.NullMove=true option.LMR=true -engine cmd=./stockfish19 name=Stockfish19 option.Threads=1 option.Ponder=false option.UCI_LimitStrength=false -each proto=uci tc=2+0.02 timemargin=0 restart=on option.Hash=16 -rounds 4 -games 2 -concurrency 1 -openings file=openings.epd format=epd order=sequential start=1 -maxmoves 200 -pgnout file=stage4.pgn notation=san append=false nodes=true timeleft=true -event Stage4-vs-SF19-paired-smoke -site Local-Linux -output format=cutechess -ratinginterval 0

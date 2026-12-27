@@ -1,0 +1,17 @@
+stage	game	opening_1based	meepo_color	pgn_result	meepo_outcome	plies	runner_reason	python_chess_final_status	forfeit	timeout
+3	1	1	White	0-1	L	26	Black mates	CHECKMATE	0	0
+3	2	1	Black	1-0	L	43	White mates	CHECKMATE	0	0
+3	3	2	White	0-1	L	48	Black mates	CHECKMATE	0	0
+3	4	2	Black	1-0	L	39	White mates	CHECKMATE	0	0
+3	5	3	White	0-1	L	66	Black mates	CHECKMATE	0	0
+3	6	3	Black	1-0	L	57	White mates	CHECKMATE	0	0
+3	7	4	White	0-1	L	70	Black mates	CHECKMATE	0	0
+3	8	4	Black	1-0	L	45	White mates	CHECKMATE	0	0
+4	1	1	White	0-1	L	34	Black mates	CHECKMATE	0	0
+4	2	1	Black	1-0	L	43	White mates	CHECKMATE	0	0
+4	3	2	White	0-1	L	52	Black mates	CHECKMATE	0	0
+4	4	2	Black	1-0	L	53	White mates	CHECKMATE	0	0
+4	5	3	White	0-1	L	80	Black mates	CHECKMATE	0	0
+4	6	3	Black	1-0	L	31	White mates	CHECKMATE	0	0
+4	7	4	White	0-1	L	122	Black mates	CHECKMATE	0	0
+4	8	4	Black	1-0	L	71	White mates	CHECKMATE	0	0

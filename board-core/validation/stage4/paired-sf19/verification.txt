@@ -1,0 +1,6 @@
+Independent python-chess 1.11.2: legal PGN replay, 4 same roots x 2 swapped colors per build, two complete matches.
+Stage3 vs Stockfish19: 0W/0D/8L; 0 forfeits; 0 timeouts; 394 legal plies.
+  Ending reasons: Black mates: 4; White mates: 4
+Stage4 vs Stockfish19: 0W/0D/8L; 0 forfeits; 0 timeouts; 546 legal plies.
+  Ending reasons: Black mates: 4; White mates: 4
+This is a bounded smoke comparison, not an Elo estimate or promotion test.
