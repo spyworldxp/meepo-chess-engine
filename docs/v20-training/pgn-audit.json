@@ -1,0 +1,54 @@
+{
+  "train": {
+    "games": 200,
+    "color_swapped_pairs": 100,
+    "logged_nonbook_plies": 19978,
+    "recorded_response_seconds": 276.42,
+    "terminations": {
+      "CHECKMATE": 183,
+      "THREEFOLD_REPETITION": 16,
+      "INSUFFICIENT_MATERIAL": 1
+    },
+    "wdl": [
+      0,
+      17,
+      183
+    ],
+    "pgn_sha256": "f169b450047b54535c646e5875f12dc6498a07c6c3d622d21ef4fdca9c9a2697",
+    "telemetry_sha256": "455929b5e44389726c7d3b3288b85986fdf70aae530ae7ce7fb53cb1fdeeb156"
+  },
+  "stable": {
+    "games": 32,
+    "color_swapped_pairs": 16,
+    "logged_nonbook_plies": 3245,
+    "recorded_response_seconds": 41.41,
+    "terminations": {
+      "CHECKMATE": 29,
+      "THREEFOLD_REPETITION": 3
+    },
+    "wdl": [
+      0,
+      3,
+      29
+    ],
+    "pgn_sha256": "85fefe550701fbca3b69ea2cbf47258eacba8cc6075c0991827c39efd17ff8c4",
+    "telemetry_sha256": "112e55beb102580e76102f4e9d4317e580291d02a7554f9e34b9b502b2d63213"
+  },
+  "candidate": {
+    "games": 32,
+    "color_swapped_pairs": 16,
+    "logged_nonbook_plies": 3110,
+    "recorded_response_seconds": 41.62,
+    "terminations": {
+      "CHECKMATE": 26,
+      "THREEFOLD_REPETITION": 6
+    },
+    "wdl": [
+      0,
+      6,
+      26
+    ],
+    "pgn_sha256": "65bbaa94036850a8e95d05c4a4f5b6395fc477073a355bf0468c7df218020db2",
+    "telemetry_sha256": "0c42bfbff7425affdc8b9ece19dac2f7a5e68f57cd7b92d30969c08322f7bec5"
+  }
+}

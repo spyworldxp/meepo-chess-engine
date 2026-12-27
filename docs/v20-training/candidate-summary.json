@@ -1,0 +1,27 @@
+{
+  "panel": "candidate",
+  "games": 32,
+  "pairs": 16,
+  "wins": 0,
+  "draws": 6,
+  "losses": 26,
+  "unfinished": 0,
+  "nodes_per_move": 16000,
+  "threads": 1,
+  "hash_mib": 16,
+  "sf19_strength_limiter": false,
+  "skill": 20,
+  "tablebases": false,
+  "book_sha256": "4b365859251bc7832ab1c6243e7369584e88908803f52a16a6472e8d5e063bb7",
+  "meepo_sha256": "615761c1391a3485bfe9d78842a682726518a966710d18e9a1f8240bac4e0e53",
+  "stockfish_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "median_response_ms": {
+    "meepo": 10.526,
+    "stockfish": 17.206
+  },
+  "median_reported_depth": {
+    "meepo": 7.0,
+    "stockfish": 14.0
+  },
+  "moves_logged": 3110
+}

@@ -1,0 +1,42 @@
+{
+  "same_opening_color_games": 32,
+  "matched_openings": 16,
+  "score_gain_percentage_points": 4.6875,
+  "per_opening_score_change": {
+    "100": 0.0,
+    "101": 0.0,
+    "102": -0.25,
+    "103": 0.25,
+    "104": 0.25,
+    "105": 0.0,
+    "106": -0.25,
+    "107": 0.0,
+    "108": 0.0,
+    "109": 0.25,
+    "110": 0.25,
+    "111": 0.25,
+    "112": 0.0,
+    "113": 0.0,
+    "114": 0.25,
+    "115": -0.25
+  },
+  "better_equal_worse_opening_pairs": {
+    "same": 7,
+    "worse": 3,
+    "better": 6
+  },
+  "better_equal_worse_matched_games": {
+    "same": 23,
+    "worse": 3,
+    "better": 6
+  },
+  "paired_cluster_bootstrap_score_gain_percentage_points_2p5_97p5": [
+    -4.6875,
+    14.0625
+  ],
+  "bootstrap": "illustrative interval only; 10,000 resamples of 16 two-game opening clusters, seed 2026122720",
+  "external_opening_roots_in_train_labels": 0,
+  "candidate_postbook_boards_in_train_labels": 0,
+  "stable_postbook_boards_in_train_labels": 0,
+  "note": "Openings are frozen. A later in-game transposition or common endgame may occur; shared post-book positions are counted, not silently removed."
+}

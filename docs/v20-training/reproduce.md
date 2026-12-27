@@ -47,3 +47,5 @@ nice -n 12 "$PY" tools/v20/panel.py panel --sf "$SF" --meepo "$CAND" --name 'Mee
 ```
 
 The training PGN set always has exactly 200 full games (100 book positions × white and black). Stable and V20 external evaluations are two further separate 32-game panels, never added to the count for training or used to select the model. All games are against Stockfish, not against another Meepo build.
+
+Additional independent check of the included teacher FENs, legal PVs, actual moves and counterfactual children: `"$PY" tools/v20/audit_labels.py "$D" --out "$OUT/label-audit.json"`. Check trained Rust/Python bit-exact fixed-point predictions after your own rebuild: `"$PY" tools/v20/verify_fit.py "$D/labels.jsonl.gz" "$OUT/fit-metrics.json" "$OUT/residual_model.rs" "$ZERO" "$CAND" "$OUT/deployment-verify.json"`. Use your reproduced fit metrics for the latter command: they record the digest of your own compiler's extractor and the actual quantized model source.
