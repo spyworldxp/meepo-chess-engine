@@ -187,6 +187,10 @@ struct Worker<'a> {
     history: Vec<u64>,
     killers: [[Option<Move>; 2]; MAX],
     quiet: [[[i32; 64]; 64]; 2],
+    #[cfg(feature = "reply-history")]
+    replies: crate::reply_history::Replies,
+    #[cfg(feature = "reply-history")]
+    previous: [Option<u16>; MAX],
     in_null: bool,
     #[cfg(feature = "nnue")]
     accumulators: [crate::nnue::Accumulator; MAX],
@@ -233,7 +237,7 @@ impl Worker<'_> {
         game::insufficient(b)
             || (!self.in_null && (b.halfmove_clock() >= 100 || game::repeated(b, &self.history)))
     }
-    fn order(&self, b: &Board, m: Move, p: usize, tt: Option<Move>) -> i32 {
+    fn order(&self, b: &Board, m: Move, p: usize, tt: Option<Move>, _full: bool) -> i32 {
         if Some(m) == tt {
             return 1000000;
         }
@@ -251,9 +255,21 @@ impl Worker<'_> {
         if Some(m) == self.killers[p][1] {
             return 79000;
         }
-        self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize]
+        let base = self.quiet[b.side_to_move() as usize][m.from as usize][m.to as usize];
+        #[cfg(feature = "reply-history")]
+        if _full && !self.in_null {
+            if let Some(prev) = self.previous[p] {
+                return base
+                    + self.replies.score(
+                        b.side_to_move() as usize,
+                        prev,
+                        crate::reply_history::class(b, m),
+                    );
+            }
+        }
+        base
     }
-    fn sort(&self, b: &Board, moves: &mut [Move], ply: usize, tt: Option<Move>) {
+    fn sort(&self, b: &Board, moves: &mut [Move], ply: usize, tt: Option<Move>, full: bool) {
         if moves.len() < 2 {
             return;
         }
@@ -263,7 +279,7 @@ impl Worker<'_> {
             let mut keys = [0; 48];
             for i in 0..moves.len() {
                 let mv = moves[i];
-                let value = self.order(b, mv, ply, tt);
+                let value = self.order(b, mv, ply, tt, full);
                 let mut j = i;
                 while j > 0 && keys[j - 1] < value {
                     moves[j] = moves[j - 1];
@@ -274,7 +290,7 @@ impl Worker<'_> {
                 keys[j] = value;
             }
         } else {
-            moves.sort_by_cached_key(|&m| std::cmp::Reverse(self.order(b, m, ply, tt)));
+            moves.sort_by_cached_key(|&m| std::cmp::Reverse(self.order(b, m, ply, tt, full)));
         }
     }
     fn reward(&mut self, b: &Board, m: Move, ply: usize, depth: i32) {
@@ -328,7 +344,7 @@ impl Worker<'_> {
             moves.extend(group);
             false
         });
-        self.sort(b, &mut moves, p, None);
+        self.sort(b, &mut moves, p, None, false);
         for m in moves {
             let n = game::after(b, m);
             // Delta pruning only in material-rich, non-check quiescence.
@@ -438,7 +454,7 @@ impl Worker<'_> {
                 }
             }
         }
-        self.sort(b, &mut moves, p, first);
+        self.sort(b, &mut moves, p, first, true);
         let orig = alpha;
         let mut best = -INF;
         let mut bestmove = None;
@@ -467,6 +483,10 @@ impl Worker<'_> {
                 continue;
             }
             self.transition_move(b, &n, m, p);
+            #[cfg(feature = "reply-history")]
+            {
+                self.previous[p + 1] = Some(crate::reply_history::class(b, m));
+            }
             let nk = game::key(&n);
             let ctx = next_context(context, &n, nk);
             self.history.push(nk);
@@ -502,6 +522,17 @@ impl Worker<'_> {
             alpha = alpha.max(score);
             if alpha >= beta {
                 if quiet {
+                    #[cfg(feature = "reply-history")]
+                    if !self.in_null {
+                        if let Some(prev) = self.previous[p] {
+                            self.replies.credit(
+                                b.side_to_move() as usize,
+                                prev,
+                                crate::reply_history::class(b, m),
+                                d,
+                            );
+                        }
+                    }
                     self.reward(b, m, p, d);
                     // Reduce history values for previous quiets that failed to cut.
                     for &failed in &moves[..i] {
@@ -574,6 +605,10 @@ pub fn search(
         history,
         killers: [[None; 2]; MAX],
         quiet: [[[0; 64]; 64]; 2],
+        #[cfg(feature = "reply-history")]
+        replies: crate::reply_history::Replies::new(),
+        #[cfg(feature = "reply-history")]
+        previous: [None; MAX],
         in_null: false,
         #[cfg(feature = "nnue")]
         accumulators: [crate::nnue::Accumulator::from_board(b); MAX],
@@ -672,6 +707,10 @@ mod tests {
             history: h,
             killers: [[None; 2]; MAX],
             quiet: [[[0; 64]; 64]; 2],
+            #[cfg(feature = "reply-history")]
+            replies: crate::reply_history::Replies::new(),
+            #[cfg(feature = "reply-history")]
+            previous: [None; MAX],
             in_null: false,
             #[cfg(feature = "nnue")]
             accumulators: [crate::nnue::Accumulator::from_board(&b); MAX],
