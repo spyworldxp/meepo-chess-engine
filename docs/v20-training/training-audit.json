@@ -1,0 +1,20 @@
+{
+  "train": {
+    "games": 200,
+    "color_swapped_pairs": 100,
+    "logged_nonbook_plies": 19978,
+    "recorded_response_seconds": 276.42,
+    "terminations": {
+      "CHECKMATE": 183,
+      "THREEFOLD_REPETITION": 16,
+      "INSUFFICIENT_MATERIAL": 1
+    },
+    "wdl": [
+      0,
+      17,
+      183
+    ],
+    "pgn_sha256": "f169b450047b54535c646e5875f12dc6498a07c6c3d622d21ef4fdca9c9a2697",
+    "telemetry_sha256": "455929b5e44389726c7d3b3288b85986fdf70aae530ae7ce7fb53cb1fdeeb156"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "panel": "train",
+  "games": 200,
+  "pairs": 100,
+  "wins": 0,
+  "draws": 17,
+  "losses": 183,
+  "unfinished": 0,
+  "nodes_per_move": 16000,
+  "threads": 1,
+  "hash_mib": 16,
+  "sf19_strength_limiter": false,
+  "skill": 20,
+  "tablebases": false,
+  "book_sha256": "4b365859251bc7832ab1c6243e7369584e88908803f52a16a6472e8d5e063bb7",
+  "meepo_sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+  "stockfish_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "median_response_ms": {
+    "meepo": 10.6005,
+    "stockfish": 18.106
+  },
+  "median_reported_depth": {
+    "meepo": 8.0,
+    "stockfish": 14.0
+  },
+  "moves_logged": 19978
+}
