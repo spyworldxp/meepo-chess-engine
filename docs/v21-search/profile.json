@@ -1,0 +1,144 @@
+{
+  "stable": {
+    "roots": [
+      {
+        "q_nodes": 83348,
+        "q_stand": 40149,
+        "q_hit": 0,
+        "q_generated": 80803,
+        "q_searched": 37944,
+        "q_delta": 6715,
+        "full_nodes": 79862,
+        "full_generated": 2237355,
+        "full_searched": 122345,
+        "tt_hit": 20178,
+        "tt_bound": 4766
+      },
+      {
+        "q_nodes": 115981,
+        "q_stand": 47777,
+        "q_hit": 0,
+        "q_generated": 318015,
+        "q_searched": 93891,
+        "q_delta": 89271,
+        "full_nodes": 55655,
+        "full_generated": 2290767,
+        "full_searched": 76354,
+        "tt_hit": 7037,
+        "tt_bound": 1001
+      },
+      {
+        "q_nodes": 83982,
+        "q_stand": 48693,
+        "q_hit": 0,
+        "q_generated": 47673,
+        "q_searched": 30588,
+        "q_delta": 0,
+        "full_nodes": 33021,
+        "full_generated": 527836,
+        "full_searched": 86205,
+        "tt_hit": 16644,
+        "tt_bound": 3247
+      },
+      {
+        "q_nodes": 112969,
+        "q_stand": 41307,
+        "q_hit": 0,
+        "q_generated": 197530,
+        "q_searched": 61349,
+        "q_delta": 57930,
+        "full_nodes": 73432,
+        "full_generated": 2637533,
+        "full_searched": 122139,
+        "tt_hit": 13902,
+        "tt_bound": 2836
+      }
+    ],
+    "total": {
+      "q_nodes": 396280,
+      "q_stand": 177926,
+      "q_hit": 0,
+      "q_generated": 644021,
+      "q_searched": 223772,
+      "q_delta": 153916,
+      "full_nodes": 241970,
+      "full_generated": 7693491,
+      "full_searched": 407043,
+      "tt_hit": 57761,
+      "tt_bound": 11850
+    },
+    "nodes": 638250,
+    "q_node_share": 0.6208852330591461
+  },
+  "combined": {
+    "roots": [
+      {
+        "q_nodes": 43787,
+        "q_stand": 19478,
+        "q_hit": 5049,
+        "q_generated": 37041,
+        "q_searched": 17251,
+        "q_delta": 3156,
+        "full_nodes": 49048,
+        "full_generated": 1379079,
+        "full_searched": 73664,
+        "tt_hit": 11418,
+        "tt_bound": 2341
+      },
+      {
+        "q_nodes": 112550,
+        "q_stand": 42926,
+        "q_hit": 7638,
+        "q_generated": 294127,
+        "q_searched": 86476,
+        "q_delta": 83274,
+        "full_nodes": 64486,
+        "full_generated": 2645570,
+        "full_searched": 88907,
+        "tt_hit": 8255,
+        "tt_bound": 1296
+      },
+      {
+        "q_nodes": 85173,
+        "q_stand": 42994,
+        "q_hit": 15696,
+        "q_generated": 37116,
+        "q_searched": 22943,
+        "q_delta": 0,
+        "full_nodes": 37809,
+        "full_generated": 627983,
+        "full_searched": 99844,
+        "tt_hit": 19363,
+        "tt_bound": 3444
+      },
+      {
+        "q_nodes": 59625,
+        "q_stand": 23027,
+        "q_hit": 2869,
+        "q_generated": 93353,
+        "q_searched": 29376,
+        "q_delta": 31250,
+        "full_nodes": 55434,
+        "full_generated": 2052721,
+        "full_searched": 83944,
+        "tt_hit": 7968,
+        "tt_bound": 1642
+      }
+    ],
+    "total": {
+      "q_nodes": 301135,
+      "q_stand": 128425,
+      "q_hit": 31252,
+      "q_generated": 461637,
+      "q_searched": 156046,
+      "q_delta": 117680,
+      "full_nodes": 206777,
+      "full_generated": 6705353,
+      "full_searched": 346359,
+      "tt_hit": 47004,
+      "tt_bound": 8723
+    },
+    "nodes": 507912,
+    "q_node_share": 0.5928881381026635
+  }
+}

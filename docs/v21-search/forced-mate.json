@@ -1,0 +1,785 @@
+{
+  "scope": "Single historical V20 loss diagnostic; not an independent strength panel",
+  "fen": "r4rk1/4b1p1/bq2p3/1pppR1PQ/p7/2PP2P1/PP3PB1/R5K1 b - - 0 22",
+  "bad_move": "a8a7",
+  "bad_move_san": "Ra7",
+  "history_note": "Analysis assumes the supplied FEN as the root; earlier move history is not supplied. Draw claims in all enumerated continuations are legal python-chess claims.",
+  "chess_version": "1.11.2",
+  "proof": [
+    {
+      "plies": 1,
+      "visited": 45,
+      "exists": false
+    },
+    {
+      "plies": 3,
+      "visited": 1862,
+      "exists": false
+    },
+    {
+      "plies": 5,
+      "visited": 52430,
+      "exists": true,
+      "tree": {
+        "g6": {
+          "a3": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bb7": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bc8": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Raa8": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Rb7": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Rc7": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Rd7": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "b4": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qa5": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qb7": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qb8": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qc6": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qc7": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qd6": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Qd8": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "c4": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "d4": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bd6": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bd8": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bf6": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bg5": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Bh4": {
+            "Qh7#": {
+              "checkmate": true
+            }
+          },
+          "Rfa8": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rb8": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rc8": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rd8": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Re8": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rxf2": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rf3": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rf4": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rf5": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rf6": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          },
+          "Rf7": {
+            "Qh7+": {
+              "Kf8": {
+                "Qh8#": {
+                  "checkmate": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "verified_checkmate_leaves": 33
+    }
+  ],
+  "engine_probes": {
+    "stable": {
+      "sha256": "ac5f8619f39f7e5a0f171b46547ad7969b7deafe2dccfb08b98ae7714126d8ed",
+      "budgets": [
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 16000,
+          "actual_reported_nodes": 4933,
+          "depth": 5,
+          "score_side_to_move": {
+            "cp": -106,
+            "mate": null
+          },
+          "bestmove_uci": "a8a7",
+          "bestmove_san": "Ra7",
+          "pv_uci": [
+            "a8a7",
+            "g5g6",
+            "f8f6",
+            "h5h7",
+            "g8f8"
+          ],
+          "pv_san": [
+            "Ra7",
+            "g6",
+            "Rf6",
+            "Qh7+",
+            "Kf8"
+          ],
+          "engine_time_seconds": 0.002,
+          "wall_seconds": 0.008751
+        },
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 64000,
+          "actual_reported_nodes": 26892,
+          "depth": 7,
+          "score_side_to_move": {
+            "cp": -212,
+            "mate": null
+          },
+          "bestmove_uci": "c5c4",
+          "bestmove_san": "c4",
+          "pv_uci": [
+            "c5c4",
+            "d3d4",
+            "b5b4",
+            "g5g6",
+            "f8f6",
+            "h5h7",
+            "g8f8"
+          ],
+          "pv_san": [
+            "c4",
+            "d4",
+            "b4",
+            "g6",
+            "Rf6",
+            "Qh7+",
+            "Kf8"
+          ],
+          "engine_time_seconds": 0.011,
+          "wall_seconds": 0.027772
+        },
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 256000,
+          "actual_reported_nodes": 242489,
+          "depth": 12,
+          "score_side_to_move": {
+            "cp": -262,
+            "mate": null
+          },
+          "bestmove_uci": "e7f6",
+          "bestmove_san": "Bf6",
+          "pv_uci": [
+            "e7f6",
+            "g5f6",
+            "f8f6",
+            "e5d5",
+            "a8f8",
+            "d5g5",
+            "a6b7",
+            "g2b7",
+            "b6b7",
+            "a1f1",
+            "c5c4",
+            "d3d4"
+          ],
+          "pv_san": [
+            "Bf6",
+            "gxf6",
+            "Rxf6",
+            "Rxd5",
+            "Raf8",
+            "Rg5",
+            "Bb7",
+            "Bxb7",
+            "Qxb7",
+            "Rf1",
+            "c4",
+            "d4"
+          ],
+          "engine_time_seconds": 0.108,
+          "wall_seconds": 0.116163
+        },
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 1000000,
+          "actual_reported_nodes": 994366,
+          "depth": 14,
+          "score_side_to_move": {
+            "cp": -308,
+            "mate": null
+          },
+          "bestmove_uci": "e7f6",
+          "bestmove_san": "Bf6",
+          "pv_uci": [
+            "e7f6",
+            "g5f6",
+            "f8f6",
+            "e5d5",
+            "a8f8",
+            "d5g5",
+            "a6b7",
+            "g2b7",
+            "b6b7",
+            "a1f1",
+            "b5b4"
+          ],
+          "pv_san": [
+            "Bf6",
+            "gxf6",
+            "Rxf6",
+            "Rxd5",
+            "Raf8",
+            "Rg5",
+            "Bb7",
+            "Bxb7",
+            "Qxb7",
+            "Rf1",
+            "b4"
+          ],
+          "engine_time_seconds": 0.489,
+          "wall_seconds": 0.494439
+        }
+      ]
+    },
+    "candidate": {
+      "sha256": "49280c70d947c130d3de60cd5f2e9e672fd297daaf575ad9408e490da0aa3150",
+      "budgets": [
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 16000,
+          "actual_reported_nodes": 3005,
+          "depth": 5,
+          "score_side_to_move": {
+            "cp": -106,
+            "mate": null
+          },
+          "bestmove_uci": "a8a7",
+          "bestmove_san": "Ra7",
+          "pv_uci": [
+            "a8a7",
+            "g5g6",
+            "f8f6",
+            "h5h7",
+            "g8f8"
+          ],
+          "pv_san": [
+            "Ra7",
+            "g6",
+            "Rf6",
+            "Qh7+",
+            "Kf8"
+          ],
+          "engine_time_seconds": 0.001,
+          "wall_seconds": 0.009132
+        },
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 64000,
+          "actual_reported_nodes": 48790,
+          "depth": 9,
+          "score_side_to_move": {
+            "cp": -272,
+            "mate": null
+          },
+          "bestmove_uci": "e7f6",
+          "bestmove_san": "Bf6",
+          "pv_uci": [
+            "e7f6",
+            "e5d5",
+            "a6b7",
+            "g5g6",
+            "f8e8",
+            "d5d7",
+            "b7g2",
+            "h5h7",
+            "g8f8"
+          ],
+          "pv_san": [
+            "Bf6",
+            "Rxd5",
+            "Bb7",
+            "g6",
+            "Rfe8",
+            "Rd7",
+            "Bxg2",
+            "Qh7+",
+            "Kf8"
+          ],
+          "engine_time_seconds": 0.023,
+          "wall_seconds": 0.033521
+        },
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 256000,
+          "actual_reported_nodes": 251580,
+          "depth": 12,
+          "score_side_to_move": {
+            "cp": -255,
+            "mate": null
+          },
+          "bestmove_uci": "e7f6",
+          "bestmove_san": "Bf6",
+          "pv_uci": [
+            "e7f6",
+            "e5d5",
+            "f8f7",
+            "g5g6",
+            "f7c7",
+            "a1e1",
+            "a6b7",
+            "h5h7",
+            "g8f8",
+            "h7h8",
+            "f8e7",
+            "d5d7"
+          ],
+          "pv_san": [
+            "Bf6",
+            "Rxd5",
+            "Rf7",
+            "g6",
+            "Rc7",
+            "Re1",
+            "Bb7",
+            "Qh7+",
+            "Kf8",
+            "Qh8+",
+            "Ke7",
+            "Rd7+"
+          ],
+          "engine_time_seconds": 0.127,
+          "wall_seconds": 0.131606
+        },
+        {
+          "id": {
+            "name": "Meepo 0.2.0 (Akimbo v1.0.0 eval)",
+            "author": "Meepo Chess Engine contributors"
+          },
+          "requested_nodes": 1000000,
+          "actual_reported_nodes": 675351,
+          "depth": 14,
+          "score_side_to_move": {
+            "cp": -275,
+            "mate": null
+          },
+          "bestmove_uci": "e7f6",
+          "bestmove_san": "Bf6",
+          "pv_uci": [
+            "e7f6",
+            "g5f6",
+            "f8f6",
+            "h5h4",
+            "a8f8",
+            "e5h5",
+            "g8f7",
+            "a1e1",
+            "b5b4",
+            "c3c4",
+            "d5c4"
+          ],
+          "pv_san": [
+            "Bf6",
+            "gxf6",
+            "Rxf6",
+            "Qh4",
+            "Raf8",
+            "Rh5",
+            "Kf7",
+            "Re1",
+            "b4",
+            "c4",
+            "dxc4"
+          ],
+          "engine_time_seconds": 0.353,
+          "wall_seconds": 0.524275
+        }
+      ]
+    },
+    "stockfish19": {
+      "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "budgets": [
+        {
+          "id": {
+            "name": "Stockfish 19",
+            "author": "the Stockfish developers (see AUTHORS file)"
+          },
+          "requested_nodes": 16000,
+          "actual_reported_nodes": 16010,
+          "depth": 12,
+          "score_side_to_move": {
+            "cp": -287,
+            "mate": null
+          },
+          "bestmove_uci": "e7g5",
+          "bestmove_san": "Bxg5",
+          "pv_uci": [
+            "e7g5",
+            "a1e1"
+          ],
+          "pv_san": [
+            "Bxg5",
+            "Rae1"
+          ],
+          "engine_time_seconds": 0.014,
+          "wall_seconds": 0.017283
+        },
+        {
+          "id": {
+            "name": "Stockfish 19",
+            "author": "the Stockfish developers (see AUTHORS file)"
+          },
+          "requested_nodes": 64000,
+          "actual_reported_nodes": 64036,
+          "depth": 14,
+          "score_side_to_move": {
+            "cp": -311,
+            "mate": null
+          },
+          "bestmove_uci": "e7g5",
+          "bestmove_san": "Bxg5",
+          "pv_uci": [
+            "e7g5",
+            "a1e1",
+            "c5c4",
+            "d3d4",
+            "b6d8",
+            "e5g5",
+            "a4a3",
+            "b2a3",
+            "a6c8",
+            "g5d5",
+            "d8f6",
+            "e1e2"
+          ],
+          "pv_san": [
+            "Bxg5",
+            "Rae1",
+            "c4",
+            "d4",
+            "Qd8",
+            "Rxg5",
+            "a3",
+            "bxa3",
+            "Bc8",
+            "Rxd5",
+            "Qf6",
+            "Re2"
+          ],
+          "engine_time_seconds": 0.051,
+          "wall_seconds": 0.054565
+        },
+        {
+          "id": {
+            "name": "Stockfish 19",
+            "author": "the Stockfish developers (see AUTHORS file)"
+          },
+          "requested_nodes": 256000,
+          "actual_reported_nodes": 256241,
+          "depth": 16,
+          "score_side_to_move": {
+            "cp": -328,
+            "mate": null
+          },
+          "bestmove_uci": "e7g5",
+          "bestmove_san": "Bxg5",
+          "pv_uci": [
+            "e7g5",
+            "e5g5",
+            "f8f6",
+            "a1e1",
+            "a4a3",
+            "b2a3",
+            "c5c4",
+            "d3d4",
+            "a8f8",
+            "h5g4",
+            "b6a7",
+            "e1e6",
+            "a6c8",
+            "g2d5",
+            "c8e6",
+            "d5e6",
+            "g8h8",
+            "g5h5",
+            "f6h6",
+            "g4h4",
+            "h8h7",
+            "h4e4",
+            "h7h8"
+          ],
+          "pv_san": [
+            "Bxg5",
+            "Rxg5",
+            "Rf6",
+            "Re1",
+            "a3",
+            "bxa3",
+            "c4",
+            "d4",
+            "Raf8",
+            "Qg4",
+            "Qa7",
+            "Rxe6",
+            "Bc8",
+            "Bxd5",
+            "Bxe6",
+            "Bxe6+",
+            "Kh8",
+            "Rh5+",
+            "Rh6",
+            "Qh4",
+            "Kh7",
+            "Qe4+",
+            "Kh8"
+          ],
+          "engine_time_seconds": 0.198,
+          "wall_seconds": 0.201996
+        },
+        {
+          "id": {
+            "name": "Stockfish 19",
+            "author": "the Stockfish developers (see AUTHORS file)"
+          },
+          "requested_nodes": 1000000,
+          "actual_reported_nodes": 1000044,
+          "depth": 19,
+          "score_side_to_move": {
+            "cp": -370,
+            "mate": null
+          },
+          "bestmove_uci": "e7g5",
+          "bestmove_san": "Bxg5",
+          "pv_uci": [
+            "e7g5",
+            "e5g5",
+            "a4a3",
+            "h5g6",
+            "b6c7",
+            "g6e6",
+            "c7f7",
+            "g2d5",
+            "a6b7",
+            "e6f7",
+            "f8f7",
+            "d5f7",
+            "g8f7",
+            "g5c5",
+            "a3b2",
+            "a1b1",
+            "a8e8"
+          ],
+          "pv_san": [
+            "Bxg5",
+            "Rxg5",
+            "a3",
+            "Qg6",
+            "Qc7",
+            "Qxe6+",
+            "Qf7",
+            "Bxd5",
+            "Bb7",
+            "Qxf7+",
+            "Rxf7",
+            "Bxf7+",
+            "Kxf7",
+            "Rxc5",
+            "axb2",
+            "Rb1",
+            "Re8"
+          ],
+          "engine_time_seconds": 0.751,
+          "wall_seconds": 0.756328
+        }
+      ]
+    }
+  },
+  "defensive_branches": {
+    "after_g6": 33,
+    "permitting_mate_on_second_white_turn": 22,
+    "requiring_third_white_turn_for_certificate": 11
+  },
+  "alternatives": [
+    {
+      "move_san": "c4",
+      "move_uci": "c5c4",
+      "forced_white_mate_within_three_moves": false,
+      "visited": 8382
+    },
+    {
+      "move_san": "Bf6",
+      "move_uci": "e7f6",
+      "forced_white_mate_within_three_moves": false,
+      "visited": 78405
+    },
+    {
+      "move_san": "Bxg5",
+      "move_uci": "e7g5",
+      "forced_white_mate_within_three_moves": false,
+      "visited": 71788
+    }
+  ]
+}

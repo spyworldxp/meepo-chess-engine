@@ -1,0 +1,519 @@
+{
+  "oracle": "python-chess KPvK.rtbw (WDL only) external test fixture; independent of both entrants. The test harness alone loaded this file. Starting positions chosen by fixed seed before UCI evaluation. A WDL-optimal legal move must impose a child where the opponent would improve true WDL by a hypothetical pass; at the parent there are both WDL-preserving and worse legal choices. No clock simulation: all roots are at 0.",
+  "source": "https://github.com/niklasf/python-chess/blob/master/data/syzygy/regular/KPvK.rtbw",
+  "sha256": "63ad9e15cd0f5e91e42e6f669a9f6116ae9f9eabd85757e9fb28d2be6074aed9",
+  "cases": [
+    {
+      "fen": "8/8/8/k7/8/1K6/3P4/8 w - - 0 1",
+      "wdl": 2,
+      "hypothetical_pass_wdl": 0,
+      "optimal_zugzwang_moves": [
+        "b3a3"
+      ],
+      "legal_choices": {
+        "b3c4": 2,
+        "b3c3": 2,
+        "b3a3": 2,
+        "b3c2": 2,
+        "b3b2": 0,
+        "b3a2": 0,
+        "d2d3": 0,
+        "d2d4": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "b3c4",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "b3c4",
+            "wdl": 2,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "b3c4",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "b3c4",
+            "wdl": 2,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/8/6k1/8/5K2/4P3/8/8 b - - 0 1",
+      "wdl": 0,
+      "hypothetical_pass_wdl": -2,
+      "optimal_zugzwang_moves": [
+        "g6f6"
+      ],
+      "legal_choices": {
+        "g6h7": -2,
+        "g6g7": -2,
+        "g6f7": -2,
+        "g6h6": -2,
+        "g6f6": 0,
+        "g6h5": -2
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "g6f6",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "g6f6",
+            "wdl": 0,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "g6f6",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "g6f6",
+            "wdl": 0,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "7k/8/7K/6P1/8/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "hypothetical_pass_wdl": 2,
+      "optimal_zugzwang_moves": [
+        "g5g6"
+      ],
+      "legal_choices": {
+        "h6g6": 2,
+        "h6h5": 0,
+        "g5g6": 2
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "g5g6",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "g5g6",
+            "wdl": 2,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "g5g6",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "g5g6",
+            "wdl": 2,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/1k6/8/K7/1P6/8/8/8 b - - 0 1",
+      "wdl": 0,
+      "hypothetical_pass_wdl": -2,
+      "optimal_zugzwang_moves": [
+        "b7a7"
+      ],
+      "legal_choices": {
+        "b7c8": -2,
+        "b7b8": -2,
+        "b7a8": -2,
+        "b7c7": -2,
+        "b7a7": 0,
+        "b7c6": -2
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "b7a7",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "b7a7",
+            "wdl": 0,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "b7a7",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "b7a7",
+            "wdl": 0,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/7k/8/6K1/6P1/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "hypothetical_pass_wdl": 0,
+      "optimal_zugzwang_moves": [
+        "g5h5"
+      ],
+      "legal_choices": {
+        "g5f6": 2,
+        "g5h5": 2,
+        "g5f5": 2,
+        "g5h4": 0,
+        "g5f4": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "g5h5",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "g5f6",
+            "wdl": 2,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "g5h5",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "g5h5",
+            "wdl": 2,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/8/3k4/8/4K3/5P2/8/8 b - - 0 1",
+      "wdl": 0,
+      "hypothetical_pass_wdl": -2,
+      "optimal_zugzwang_moves": [
+        "d6e6"
+      ],
+      "legal_choices": {
+        "d6e7": -2,
+        "d6d7": -2,
+        "d6c7": -2,
+        "d6e6": 0,
+        "d6c6": -2,
+        "d6c5": -2
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "d6e6",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "d6e6",
+            "wdl": 0,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "d6e6",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "d6e6",
+            "wdl": 0,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/5k2/8/4K3/4P3/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "hypothetical_pass_wdl": 0,
+      "optimal_zugzwang_moves": [
+        "e5f5"
+      ],
+      "legal_choices": {
+        "e5d6": 2,
+        "e5f5": 2,
+        "e5d5": 2,
+        "e5f4": 0,
+        "e5d4": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "e5d6",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "e5d6",
+            "wdl": 2,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "e5d6",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "e5d6",
+            "wdl": 2,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/4k3/8/3K4/3P4/8/8/8 b - - 0 1",
+      "wdl": 0,
+      "hypothetical_pass_wdl": -2,
+      "optimal_zugzwang_moves": [
+        "e7d7"
+      ],
+      "legal_choices": {
+        "e7f8": -2,
+        "e7e8": -2,
+        "e7d8": -2,
+        "e7f7": -2,
+        "e7d7": 0,
+        "e7f6": -2
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "e7d7",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "e7d7",
+            "wdl": 0,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "e7d7",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "e7d7",
+            "wdl": 0,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/8/8/2k5/8/3K4/4P3/8 w - - 0 1",
+      "wdl": 2,
+      "hypothetical_pass_wdl": 0,
+      "optimal_zugzwang_moves": [
+        "d3c3"
+      ],
+      "legal_choices": {
+        "d3e4": 2,
+        "d3e3": 2,
+        "d3c3": 2,
+        "d3d2": 0,
+        "d3c2": 0,
+        "e2e3": 0,
+        "e2e4": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "d3e4",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "d3e4",
+            "wdl": 2,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "d3e4",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "d3e4",
+            "wdl": 2,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/4k3/8/5K2/3P4/8/8/8 b - - 0 1",
+      "wdl": 0,
+      "hypothetical_pass_wdl": -2,
+      "optimal_zugzwang_moves": [
+        "e7f7"
+      ],
+      "legal_choices": {
+        "e7f8": -2,
+        "e7e8": -2,
+        "e7d8": -2,
+        "e7f7": 0,
+        "e7d7": 0,
+        "e7d6": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "e7d6",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "e7d6",
+            "wdl": 0,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "e7d6",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "e7d6",
+            "wdl": 0,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/6k1/8/5K2/4P3/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "hypothetical_pass_wdl": 0,
+      "optimal_zugzwang_moves": [
+        "f5g5"
+      ],
+      "legal_choices": {
+        "f5e6": 2,
+        "f5g5": 2,
+        "f5e5": 2,
+        "f5g4": 0,
+        "f5f4": 0,
+        "e4e5": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "f5e6",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "f5e6",
+            "wdl": 2,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "f5e6",
+            "wdl": 2,
+            "optimal": true
+          },
+          "128000": {
+            "move": "f5e6",
+            "wdl": 2,
+            "optimal": true
+          }
+        }
+      }
+    },
+    {
+      "fen": "8/8/2k5/8/1K6/3P4/8/8 b - - 0 1",
+      "wdl": 0,
+      "hypothetical_pass_wdl": -2,
+      "optimal_zugzwang_moves": [
+        "c6b6"
+      ],
+      "legal_choices": {
+        "c6d7": -2,
+        "c6c7": -2,
+        "c6b7": -2,
+        "c6d6": 0,
+        "c6b6": 0,
+        "c6d5": 0
+      },
+      "result": {
+        "stable": {
+          "16000": {
+            "move": "c6d5",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "c6d5",
+            "wdl": 0,
+            "optimal": true
+          }
+        },
+        "candidate": {
+          "16000": {
+            "move": "c6d5",
+            "wdl": 0,
+            "optimal": true
+          },
+          "128000": {
+            "move": "c6d5",
+            "wdl": 0,
+            "optimal": true
+          }
+        }
+      }
+    }
+  ],
+  "optimal": {
+    "stable": {
+      "16000": 12,
+      "128000": 12
+    },
+    "candidate": {
+      "16000": 12,
+      "128000": 12
+    }
+  }
+}
